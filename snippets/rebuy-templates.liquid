@@ -1,0 +1,285 @@
+<script id="rebuy-widget-295320" type="text/template">
+    <div class="rebuy-widget" v-cloak v-on:click="stopPropagation($event)" v-bind:id="'rebuy-widget-' + id" v-bind:class="['widget-type-' + config.type.replace('_','-'), 'widget-display-' + config.display_type, products.length > 0 ? 'is-visible' : 'is-hidden', 'widget-layout-' + currentLayout()]">
+        <div class="rebuy-widget-container" v-cloak v-bind:class="['widget-display-' + config.display_type, visible ? 'is-visible' : 'is-hidden' ]" v-on:click.self="hide()">
+            <div class="rebuy-widget-content">
+                <div class="rebuy-modal-close" v-on:click="hide()" aria-label="close modal">
+                    <rebuy-icon name="x"></rebuy-icon>
+                </div>
+                <h4 class="primary-title" v-if="config.language.title != ''" v-html="config.language.title"></h4>
+                <div class="description" v-if="config.language.description != ''" v-html="config.language.description"></div>
+
+                <div class="rebuy-product-grid" v-bind:class="layoutClasses" v-bind:id="'splide' + id">
+                    <div class="splide__track" v-bind:id="'splide' + id + '-track'">
+                        <div class="splide__list" v-bind:id="'splide' + id + '-list'">
+                            <div
+                                class="rebuy-product-block"
+                                v-for="(product, product_index) in products"
+                                v-if="matchesCartVariant(product, products)"
+                                v-bind:key="product.id + '-' + product.selected_variant_id"
+                                v-bind:class="[
+                                product.handle,
+                                'product-id-' + product.id,
+                                cartHasProduct(product) ? 'cart-has-item' : '',
+                                productTagClasses(product),
+                                hasSplideCarousel ? 'splide__slide' : '',
+                                ]">
+
+                                <div class="rebuy-product-media">
+                                    <a class="rebuy-product-image" v-bind:href="learnMoreURL(product)" v-bind:style="imageStyles" v-on:click="learnMore(product, $event);" v-bind:class="[hasLearnMore() ? 'clickable' : '']" rel="nofollow">
+                                        <img v-bind:src="itemImage(product, product.selected_variant, '400x400')" v-bind:alt="'View ' + product.title">
+                                    </a>
+                                </div>
+                                <div class="rebuy-product-info">
+                                    <h5 class="rebuy-product-title" v-bind:class="[hasLearnMore() ? 'clickable' : '']">
+                                        <a v-bind:href="learnMoreURL(product)" class="rebuy-product-title-link" v-on:click="learnMore(product, $event);" v-html="product.title" v-bind:class="[hasLearnMore() ? 'clickable' : '']" v-bind:aria-label="'View ' + product.title" rel="nofollow"></a>
+                                    </h5>
+                                    <div class="rebuy-variant-title" v-if="showVariantTitle(product)" v-html="product.selected_variant.title"></div>
+                                    <div class="rebuy-product-price">
+                                        <div v-if="variantOnSale(product, product.selected_variant)">
+                                            <span class="rebuy-money sale">
+                                                <span class="sr-only">Sale price</span>
+                                                <span v-html="formatMoney(variantPrice(product, product.selected_variant)).replace(/\.00(?=<|$)/, '')"></span>
+                                            </span>
+                                            <span class="rebuy-money compare-at">
+                                                <span class="sr-only">Original price</span>
+                                                <span v-html="formatMoney(variantCompareAtPrice(product, product.selected_variant)).replace(/\.00(?=<|$)/, '')"></span>
+                                            </span>
+                                        </div>
+                                        <div v-if="!(variantOnSale(product, product.selected_variant))">
+                                            <span class="rebuy-money">
+                                                <span class="sr-only">Price</span>
+                                                <span v-html="formatMoney(variantPrice(product, product.selected_variant)).replace(/\.00(?=<|$)/, '')"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="rebuy-product-actions">
+                                    <button
+                                    class="rebuy-button"
+                                    v-bind:class="{ working: (product.status != 'ready' && product.status != 'selecting') }"
+                                    v-bind:disabled="!(variantAvailable(product.selected_variant)) || (product.status != 'ready' && product.status != 'selecting')"
+                                    v-bind:alt="'Add ' + product.title + ' to Cart'"
+                                    v-on:click="addToCart(product)"
+                                    type="button">
+                                        <!-- Use addToCart (not addUpsellToCart) — cross-sell widget requires this specific method -->
+                                        <span v-html="buttonLabel(product)"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<style>
+    #rebuy-cart button:focus-visible { outline:none !important; }
+    #rebuy-cart .rebuy-cart__flyout { 
+        font-family: 'Sofia Pro', sans-serif;
+        margin:0 0 10px;
+        border-radius:0;
+    }
+    #rebuy-cart .rebuy-cart__flyout [data-rebuy-component="cross-sell-widget"] { margin-top:30px; }
+    #rebuy-cart [data-rebuy-cart-anchor=header] [data-rebuy-cart-header-top] { 
+        position: absolute;
+    }
+    #rebuy-cart #rebuy-cart-close {
+        background: #eeeeee;
+        border-radius: 0;
+        height: 35px;
+        width: 35px;
+        left: -16px;
+        position: relative;
+    }
+    #rebuy-cart [data-rebuy-cart-anchor=header] { padding-top:0;}
+    #rebuy-cart [data-rebuy-component="announcement-bar"] { 
+        background:#000;
+        color:#fff !important;
+        padding: 5px 0 2px;
+    }
+    #rebuy-cart [data-rebuy-component="announcement-bar"] .message { font-size:14px; }
+    #rebuy-cart [data-rebuy-component=progress-bar] .rebuy-cart__progress-bar-meter { background: #000000; }
+    #rebuy-cart [data-rebuy-component=progress-bar] .rebuy-cart__progress-bar-meter, [data-rebuy-component=progress-bar] .rebuy-cart__progress-bar-meter-fill { height:3px; }
+    #rebuy-cart [data-rebuy-cart-anchor=goalBox] {
+        border-bottom: 1px solid #eeeeee;
+        padding-bottom: 12px;
+    }
+    #rebuy-cart .rebuy-cart__checkout-button { border-radius: 0; }
+    #rebuy-cart .rebuy-cart__checkout-button img {
+        position:relative;
+        top: 3px;
+        margin-right: 7px;
+        display: inline-block !important;
+        width: 15px !important;
+        height: 18px !important;
+    }
+    #rebuy-cart .rebuy-cart__checkout-button span.rebuy-cart__flyout-subtotal-compare-amount {
+        display:none !important;
+    }
+    #rebuy-cart .rebuy-cart__flyout-item-product-title { font-weight:600 !important; }
+    #rebuy-cart span.rebuy-money span:not(.sr-only) {
+        font-weight: 700;
+        font-size: 14px; 
+    }
+    #rebuy-cart span.compare-at span:not(.sr-only) { font-weight:500; }
+    #rebuy-cart span.rebuy-money.sale,
+    #rebuy-cart .rebuy-cart__flyout-subtotal-final-amount span { color:#111 !important; }
+    #rebuy-cart .rebuy-cart__flyout-item-product-title { text-decoration:none; }
+    #rebuy-cart [data-rebuy-component="content-block"] .rebuy-cart__content-block-text {
+        flex-direction: row;
+        justify-content: center;
+        align-items: baseline;
+        gap:6px;
+    }
+    #rebuy-cart span.rebuy-cart__content-block-super-title {
+        font-size:17px !important;
+        text-transform: inherit !important;
+        color:#FFC802 !important;
+        letter-spacing: 2px !important;
+    }
+    #rebuy-cart span.rebuy-cart__content-block-title {
+        font-size:15px !important;
+        color:#444444 !important;
+        font-weight: 500 !important;
+        position:relative;
+        top:-1px;
+    }
+    #rebuy-cart .rebuy-cart__checkout-button span {
+        font-weight:700;
+        font-family: 'Sofia Pro', sans-serif;
+    }
+    #rebuy-cart .rebuy-cart__flyout-subtotal { 
+        display: block !important;
+        width:100%;
+        font-weight:700;
+        margin-bottom:5px;
+        {% comment %} font-size:16px; {% endcomment %}
+    }
+    #rebuy-cart .rebuy-cart__applied-discount-total,
+    #rebuy-cart .rebuy-cart__flyout-grosstotal_wrapper,
+    #rebuy-cart .rebuy-cart__flyout-subtotal_wrapper {
+        display: flex;
+        justify-content: space-between;
+    }
+    #rebuy-cart .rebuy-cart__applied-discount-total,
+    #rebuy-cart .rebuy-cart__flyout-grosstotal_wrapper {
+        {% comment %} font-size: 13px; {% endcomment %}
+        font-weight: 400;
+        color: #595959;
+    }
+    #rebuy-cart .rebuy-cart__flyout-subtotal_wrapper .rebuy-cart__flyout-subtotal-compare-amount,
+    #rebuy-cart .rebuy-cart__flyout-grosstotal_wrapper .rebuy-cart__flyout-subtotal-final-amount { display:none; }
+    #rebuy-cart .rebuy-cart__flyout-grosstotal_wrapper .rebuy-cart__flyout-subtotal-compare-amount {
+        {% comment %} font-size: 13px; {% endcomment %}
+        font-weight: 400;
+        {% comment %} color: #232323; {% endcomment %}
+        text-decoration: none;
+        color: #595959;
+        margin-bottom: 2px;
+    }
+    #rebuy-cart.has-items [data-rebuy-cart-anchor=footer] { border-top:1px solid #eee; }
+    #rebuy-cart [data-rebuy-component=cart-subtotal] { padding-top:10px; }
+
+    @media only screen and (max-width:500px) {
+        #rebuy-cart .rebuy-cart__flyout { 
+            width: 100%;
+        }
+    }
+    /* EMPTY STATE */
+    #rebuy-cart .rebuy-cart__flyout-empty-cart h2.ql-align-center + p.ql-align-center  { margin-top:0; }
+    #rebuy-cart .rebuy-cart__flyout-empty-cart a { 
+        border-radius:0; 
+        width: 100%; 
+        margin:0 auto; 
+        max-width:240px; 
+        text-decoration:none;
+    }
+    #rebuy-cart .rebuy-cart__flyout-empty-cart p:has(img) { text-align: center; }
+    #rebuy-cart .rebuy-cart__flyout-empty-cart img {
+        max-width:80px;
+        margin:0 auto;
+        text-align: center;
+    }
+    #rebuy-cart .rebuy-cart__discount-message_wrap {
+        width: 100%;
+        margin-top: 5px;
+        display: inline-flex;
+    }
+    #rebuy-cart .rebuy-cart__discount-message_wrap .rebuy-cart__discount-icon { margin-right: 5px; }
+    #rebuy-cart .rebuy-cart__flyout-item-discount-message { color: #a0a0a0; }
+
+    /* UPSELL */
+    #rebuy-cart div[data-rebuy-component="cross-sell-widget"]:not(:has(.rebuy-product-block)) { display:none; }
+    #rebuy-cart [data-rebuy-component=cross-sell-widget] .rebuy-widget .primary-title {
+        text-align: left;
+        font-size: 20px !important;
+        border-bottom: 1px solid #eeeeee;
+        padding-bottom:5px;
+    }
+    #rebuy-cart .rebuy-widget .rebuy-product-grid.large-carousel { padding-inline:0 !important; }
+    #rebuy-cart .splide__track { 
+        overflow:hidden;
+        max-height:170px;
+    }
+    #rebuy-cart .rebuy-product-media { 
+        width: 120px;
+        position: relative;
+    }
+    #rebuy-cart .rebuy-product-media a { height: auto !important; }
+    #rebuy-cart .rebuy-product-info { 
+        margin-top: 0;
+        width: calc(100% - 120px);
+    }
+    #rebuy-cart .rebuy-widget .rebuy-product-block .rebuy-product-info .rebuy-product-title { margin-top:0; }
+    #rebuy-cart .rebuy-product-actions { 
+        width: calc(100% - 120px);
+    }
+    #rebuy-cart .rebuy-widget .rebuy-variant-title, 
+    #rebuy-cart .rebuy-recommended-products .rebuy-variant-title {
+        color: #535353;
+        font-size: 12px;
+        line-height:105%;
+        margin:0;
+    }
+    #rebuy-cart .rebuy-product-price { margin: 0; }
+    #rebuy-cart .rebuy-cart__flyout-item-price .rebuy-money.compare-at, 
+    #rebuy-cart [data-rebuy-component="cart-items"] .rebuy-cart__flyout-item-price .rebuy-money.compare-at {
+        position: relative;
+        display: inline-flex;
+        width: 100%;
+        justify-content: end;
+    }
+    #rebuy-cart .rebuy-product-actions .rebuy-button { 
+        border-radius: 1px;
+        padding: 7px;
+    }
+    #rebuy-cart [data-rebuy-component=cart-items] .rebuy-cart__flyout-item-quantity { margin-top:5px; }
+    #rebuy-cart .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow { 
+        background: #eeeeee;
+        border-radius: 0;
+    }
+    #rebuy-cart .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow:hover { 
+        background: #000;
+        transition:0.3s all;
+    }
+    #rebuy-cart .rebuy-widget .rebuy-carousel__arrows .rebuy-carousel__arrow:hover svg {
+        fill:#fff;
+    }
+    #rebuy-cart .splide__arrow--prev { left: -66px; }
+    #rebuy-cart .splide__arrow--next { right: -16px; }
+    #rebuy-cart .powered-by-rebuy { display:none !important; }
+    #rebuy-cart .rebuy-widget-content {
+        position: relative;
+    }
+    #rebuy-cart .splide__arrows {
+        position: absolute;
+        top: -30px;
+        right: 15px;
+    }
+    #rebuy-cart .rebuy-carousel__arrows .rebuy-carousel__arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+</style>

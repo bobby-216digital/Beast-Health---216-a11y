@@ -1,0 +1,806 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_V6PEDq": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_XeW6zK": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "background": "shopify://shop_images/Banner-2_1_02a31da0-9f63-4529-9020-b89597a9cfec.webp",
+            "background_mobile": "shopify://shop_images/mobile_fc23aaf6-1f8b-4be5-8a82-557f73ca2052.jpg",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "<p>Your best new bottle just landed</p>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>seamless + elevated hydration</p>",
+            "description_size": "text-lg",
+            "button_label": "shop now",
+            "button_link": "shopify://collections/drinkware",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_XeW6zK"
+      ],
+      "custom_css": [
+        "a.btn--primary {font-weight: 600;}",
+        ".slideshow__description {margin-top: 1rem;}",
+        ".slideshow__description p {font-size: 2.6rem;}"
+      ],
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "shop beast drinkware"
+      }
+    },
+    "multicolumn_rFgTVU": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_bt4iU6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bottle-Feature-6.png",
+            "image_width": "full",
+            "title": "Leak-Proof Straw Cap",
+            "heading_size": "h6",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ABtaxH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bottle-Feature-7.png",
+            "image_width": "full",
+            "title": "Carry Cap",
+            "heading_size": "h6",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_NgDzC4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bottle-Feature-3.png",
+            "image_width": "full",
+            "title": "Built-In Coaster",
+            "heading_size": "h6",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_AzFYkD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bottle-Feature-5.png",
+            "image_width": "full",
+            "title": "Easy-Fill Wide Opening",
+            "heading_size": "h6",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yEBFDe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bottle-Feature-8.png",
+            "image_width": "full",
+            "title": "Dishwasher Safe",
+            "heading_size": "h6",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_bt4iU6",
+        "column_ABtaxH",
+        "column_NgDzC4",
+        "column_AzFYkD",
+        "column_yEBFDe"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "lookbook_cards_cRtMFf": {
+      "type": "lookbook-cards",
+      "blocks": {
+        "product_list_D8pK7L": {
+          "type": "product_list",
+          "settings": {
+            "product_list": [
+              "beast-bottle"
+            ],
+            "image": "shopify://shop_images/steel_e7a5227a-2e5d-45e2-ba03-2516b9213b9b.jpg",
+            "heading": "Shop stainless",
+            "heading_size": "h4"
+          }
+        },
+        "product_list_RXt6h6": {
+          "type": "product_list",
+          "settings": {
+            "product_list": [
+              "beast-bottle-glass"
+            ],
+            "image": "shopify://shop_images/glass_3748e00a-8b52-4b2b-896b-658e3a3bba30.jpg",
+            "heading": "Shop glass",
+            "heading_size": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "product_list_D8pK7L",
+        "product_list_RXt6h6"
+      ],
+      "custom_css": [
+        ".section__description p {font-size: 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Drink YOUR Way",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Whether you prefer glass or steel, our bottles come with two caps to choose from.</p>",
+        "description_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "show_button_on_section_heading": true,
+        "image_width": 148,
+        "columns": 2,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "enable_slider": false,
+        "pcard_image_ratio": "3/4",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_cDqtH3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_pEAPBx": {
+          "type": "heading",
+          "settings": {
+            "heading": "\"Five Stars\" <strong>★★★★★</strong>",
+            "heading_size": "h1"
+          }
+        },
+        "text_ktXpqQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>\"I bring this bottle everywhere. It’s durable and looks amazing. I love having the two different top options. I hydrate more than ever with the straw top!”</p><p><strong>Vincent S. </strong>| Verified Buyer</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pEAPBx",
+        "text_ktXpqQ"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_rzTKyd": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_tFd6ae": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-1.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_3UrtNp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-2.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_QkXDaw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-3.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_3PnzeU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-4.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_XQn3Bh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-5.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_YDwhT4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-6.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_fMdBy3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC-Drinkware-7.heic",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        }
+      },
+      "block_order": [
+        "image_tFd6ae",
+        "image_3UrtNp",
+        "image_QkXDaw",
+        "image_3PnzeU",
+        "image_XQn3Bh",
+        "image_YDwhT4",
+        "image_fMdBy3"
+      ],
+      "settings": {
+        "container": "full",
+        "color_scheme": "",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 0,
+        "border_radius": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "rich_text_GzN8bB": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bwfhVx": {
+          "type": "heading",
+          "settings": {
+            "heading": "Glass or Stainless?",
+            "heading_size": "hd1"
+          }
+        },
+        "text_xF39Fm": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why not </strong><em>both?</em></p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_PYAPYW": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop now",
+            "button_link": "https://thebeast.com/products/beast-bottle",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_bwfhVx",
+        "text_xF39Fm",
+        "button_PYAPYW"
+      ],
+      "custom_css": [
+        "a.btn--secondary {font-weight: 500;}",
+        ".rich-text__text {margin-top: 1rem;}",
+        "motion-element.block:has(.btn) {margin-top: 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 80,
+        "padding_bottom": 10,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_steel_glass_rYTVxU": {
+      "type": "beast_steel_glass",
+      "blocks": {
+        "column_F4zrhj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/before_after_3399b218-c17a-42ad-a38f-ae481a41fd99.jpg",
+            "image_width": "full",
+            "title": "Stainless Steel",
+            "heading_size": "h4",
+            "text": "<p>Insulated to maintain the temperature of its contents</p><h6>durable</h6><h6>Insulated</h6><p><strong>Why we love it:<br/></strong>Made with best-in-class materials and built to last</p><p><strong>Perfect for:<br/></strong>Long days at the office<br/>Hiking adventures</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "https://thebeast.com/products/beast-bottle",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_qRLwGh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/before-after-glass_359ba718-a3fc-4c03-8315-8d77d54a84f5.jpg",
+            "image_width": "full",
+            "title": "Borosilicate Glass",
+            "heading_size": "h4",
+            "text": "<p>Keeps water fresh and safe from odors and unwanted particles</p><h6>Pure</h6><h6>Transparent</h6><p><strong>Why we love it:<br/></strong>Easy to clean and retains clarity with each wash</p><p><strong>Perfect for:<br/></strong>Work from home<br/>Road trips</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "https://thebeast.com/products/beast-bottle-glass",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_F4zrhj",
+        "column_qRLwGh"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-lg",
+        "column_alignment": "left",
+        "columns_desktop": 2,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_iWD74x": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_FhmPft": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_93223f7b-69bf-478f-92d4-24bf894de5ba.png",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"i love this bottle! no leaks, easy quick screw top, perfect mouth size, beautiful design!\"</p><h6>★★★★★ <strong>- Elizabeth W.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_RynCrc": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review-2_9b7b52dc-20d7-49cb-ab48-d797f23a019d.jpg",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"This bottle is great, keeps temperature (either cold or hot), it seals, the straw cap is like no other... there's few I can say compared to the greatness of the product!\"</p><h6>★★★★★ <strong>- Vincent S.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_3ifwW7": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review-3.jpg",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"i love this bottle! no leaks, easy quick screw top, perfect mouth size, beautiful design!\"</p><h6>★★★★★ <strong>- Elizabeth W.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_hADneL": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review-4.png",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"i love this bottle! no leaks, easy quick screw top, perfect mouth size, beautiful design!\"</p><h6>★★★★★ <strong>- Elizabeth W.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_FhmPft",
+        "testimonial_RynCrc",
+        "testimonial_3ifwW7",
+        "testimonial_hADneL"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "container": "fixed",
+        "border_radius": 0,
+        "color_scheme": "scheme-2",
+        "heading": "Well-Hydrated Reviews",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "",
+        "card_layout": "1",
+        "content_size": "text-lg",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "enable_slider": false,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Use daily for best results",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Hydration is health, and good design turns goals into simple habits.</p><p>So, we included options for all your preferences, in a perfect package for repeated daily use.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_rhNAcE": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop now",
+            "button_link": "https://thebeast.com/products/beast-bottle-glass",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U",
+        "button_rhNAcE"
+      ],
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "",
+        "image": "shopify://shop_images/SSB2-941523-611417.png",
+        "image_height": "adapt",
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 20,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "17479325974e002a44": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_M8GygQ": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_M8GygQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "collapsible_tabs_ECLCRD": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_ARCCpV": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How big are Beast Health® Bottles",
+            "content": "<p>Our steel bottles hold 22oz and our glass bottles 25 oz. (660mL and 760mL, respectively). The perfect amount of liquid to take on-the-go or keep by your side at home. No more giant heavy bottles that are a nuisance to lug around with you.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_HyhURq": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What are Beast Health® Bottles made of?",
+            "content": "<p>Our bottles are made with stainless steel, PP, silicone and TPE. Our glass bottles are made of the same materials with the addition of borosilicate glass. All Beast products are BPA-Free and lead-free.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_cHeXL9": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Why Glass? Why Steel?",
+            "content": "<p>Many people prefer glass for its purity and transparency. Our glass bottle design is elegant, sturdy, and the perfect way to show off your vibrant smoothie or hydration infusion. Sometimes, you just want to see what's in your glass. </p><p>Many people prefer stainless steel for its durability and insulation. Pour in your smoothie and sip on something fresh throughout the day, use it to keep your ice water icy, or even pour in your cup of joe in the morning.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_DJLDTa": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Are Beast Health® Bottles insulated?",
+            "content": "<p>Our stainless steel bottles have double-walled stainless steel and will keep your colds cold and your hots hot.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_JRzECH": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Are Beast Health® Bottles dishwasher safe? ( Spoiler: Yes)",
+            "content": "<p>Yes. All bottle components are top-rack dishwasher safe. We recommend having one of our cleaning brushes on hand for in-between washes or for homes without a dishwasher.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_yF6qi6": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How often should I wash my Beast Health® Bottle?",
+            "content": "<p>We recommend washing your Beast Health bottle with your Cleaning Brush after every use and doing a thorough clean on the top-rack of your dishwasher (if applicable) at least twice a week.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_xxebit": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What can I put in my Beast Health® Bottle?",
+            "content": "<p>Anything your heart desires. However, certain bottle products may work better with certain liquids: Our Stainless Steel Bottle works best when you want to maintain the temperatures of contents. Think hot or iced coffee, iced water, frozen cocktails or smoothies. Our Glass Bottle is great for water, infusions, smoothies and other cold beverages. </p><p>We recommend using it with our Infusion Chamber - it’s the perfect way to watch it work its magic due to the transparent glass chamber. </p><p>NOTE: Do refrain from adding scalding hot contents to any of our stainless bottles and prematurely sipping on your beverage. The insulation may prevent cooling to a drinkable temperature.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_UyfwMw": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Do Beast Health® Bottles come with straws?",
+            "content": "<p>Our Dual Cap Bottles come with a Straw Cap + 2 Straws. We recommend stocking up on extra straws with our Beast Straw Kit.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_bMYpbg": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can I blend with my Beast Health® Bottle? (Spoiler: No)",
+            "content": "<p>No, our bottles are not compatible with our Beast Performance Blade and should not be used for blending.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_ARCCpV",
+        "collapsible_item_HyhURq",
+        "collapsible_item_cHeXL9",
+        "collapsible_item_DJLDTa",
+        "collapsible_item_JRzECH",
+        "collapsible_item_yF6qi6",
+        "collapsible_item_xxebit",
+        "collapsible_item_UyfwMw",
+        "collapsible_item_bMYpbg"
+      ],
+      "disabled": true,
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-small",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_V6PEDq",
+    "multicolumn_rFgTVU",
+    "lookbook_cards_cRtMFf",
+    "rich_text_cDqtH3",
+    "scrolling_promotion_rzTKyd",
+    "rich_text_GzN8bB",
+    "beast_steel_glass_rYTVxU",
+    "testimonials_iWD74x",
+    "image_with_text_hwR3yP",
+    "17479325974e002a44",
+    "collapsible_tabs_ECLCRD"
+  ]
+}

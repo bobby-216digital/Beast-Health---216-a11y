@@ -1,0 +1,173 @@
+
+{% if enable_compat and works_with.id == product.id %}
+  <div
+    class="product__block product__block--{{ block_type }}"
+    {{ shopify_attributes }}
+  >
+    <div class="compatibility__check btn--secondary">
+      <input class="comp_check" type="checkbox" disabled>
+      <div class="comp_title">
+        <a class="trigger_accept" aria-controls="PopupModal-{{ block_id }}" aria-haspopup="dialog">{{ compat_title }}</a>
+      </div>
+    </div>
+  </div>
+
+  <basic-modal id="PopupModal-{{ block_id }}" class="compatibility__modal drawer modal" style="--modal-width: 77rem;">
+    <div class="fixed-overlay" aria-controls="PopupModal-{{ block_id }}"></div>
+    <div class="drawer__inner">
+      <button
+        class="drawer__close-btn"
+        aria-controls="PopupModal-{{ block_id }}"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {% render 'icon-close' %}
+      </button>
+      <div class="drawer__body v-scrollable h-full">
+        <h2 class="h2">{{  compat_product.title }} Blade Compatibility</h2>
+        <div class="comp_block">
+          {{ compat_text2 }}
+          <div class="model_comp">
+            <p>Model Number:</p>
+            <input class="model_comp_input" type="text">
+            <button class="model-validate btn btn--secondary">Validate</button>
+          </div>
+          <div class="model__valid">{{ compat_yes }}</div>
+          <div class="model__notvalid">{{ compat_now }}</div>
+        </div>
+        <div class="comp_block multicolumn__items f-grid f-grid-2-cols md:f-grid-2-cols lg:f-grid-2-cols">
+          <div class="f-column"> {{ compat_text1 }} </div>
+          <div class="f-column">
+            {% if compat_img %}
+              <img 
+                src="{{ compat_img | image_url: width: 400 }}"
+                srcset="
+                  {{ compat_img | image_url: width: 400 }} 400w,
+                  {{ compat_img | image_url: width: 800 }} 800w,
+                  {{ compat_img | image_url: width: 1200 }} 1200w
+                "
+                sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px"
+                alt="{{ compat_img.alt | escape }}"
+                loading="lazy"
+                width="auto"
+                height="auto"
+              >
+            {% endif %}
+          </div>
+        </div> 
+      </div>
+    </div>
+  </basic-modal>
+
+  <script>
+    const compatCheck = "{{ compat_check | escape }}";
+
+    // 🔁 Encapsulate your logic in a function to re-run it as needed
+    function initCompatCheckLogic() {
+      const button = document.querySelector('.model-validate');
+      const input = document.querySelector('.model_comp_input');
+      const checkbox = document.querySelector('.comp_check');
+      const triggerAccept = document.querySelector('.trigger_accept');
+
+      function getSubmitButtons() {
+        return document.querySelectorAll('.product-form__submit');
+      }
+
+      function toggleSubmitButtons() {
+        const buttons = getSubmitButtons();
+        if (checkbox && checkbox.checked) {
+          buttons.forEach(btn => btn.removeAttribute('disabled'));
+        } else {
+          buttons.forEach(btn => btn.setAttribute('disabled', 'disabled'));
+        }
+      }
+
+      // Initial disable on load
+      toggleSubmitButtons();
+
+      if (input) {
+        input.addEventListener('input', function () {
+          $('.model__valid').fadeOut();
+          $('.model__notvalid').fadeOut();
+        });
+      }
+
+      if (button) {
+        button.addEventListener('click', function () {
+          const inputValue = input?.value.trim();
+
+          // Split input and compatCheck into arrays
+          const userInputs = inputValue.split(',').map(v => v.trim().toLowerCase()).filter(v => v);
+          const validModels = compatCheck.split(',').map(v => v.trim().toLowerCase());
+
+          // Check if ANY user input matches any valid model
+          const isValid = userInputs.some(userInput => validModels.includes(userInput));
+
+          if (isValid) {
+            $('.model__notvalid').hide();
+            $('.model__valid').fadeIn();
+          } else {
+            $('.model__valid').hide();
+            $('.model__notvalid').fadeIn();
+          }
+        });
+      }
+
+      if (triggerAccept && checkbox) {
+        triggerAccept.addEventListener('click', function () {
+          checkbox.disabled = false;
+          checkbox.checked = true;
+          toggleSubmitButtons();
+
+          // Clear the input field
+          const inputField = document.querySelector('.model_comp_input');
+          if (inputField) {
+            inputField.value = '';
+          }
+
+          // Hide the divs
+          const validDiv = document.querySelector('.model__valid');
+          const notValidDiv = document.querySelector('.model__notvalid');
+
+          if (validDiv) {
+            validDiv.style.display = 'none';
+          }
+          if (notValidDiv) {
+            notValidDiv.style.display = 'none';
+          }
+        });
+      }
+
+      if (checkbox) {
+        checkbox.addEventListener('change', toggleSubmitButtons);
+      }
+    }
+
+    // 🔍 MutationObserver to detect when Shopify reloads product form (e.g. after swatch click)
+    function watchProductFormChanges() {
+      const targetNode = document.querySelector('form[action*="/cart/add"]')?.parentElement;
+
+      if (!targetNode) return;
+
+      const observer = new MutationObserver((mutationsList, observer) => {
+        // Delay slightly to let DOM settle
+        setTimeout(() => {
+          initCompatCheckLogic();
+        }, 100);
+      });
+
+      observer.observe(targetNode, {
+        childList: true,
+        subtree: true,
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // First init
+      initCompatCheckLogic();
+
+      // Watch for changes after AJAX swatch click
+      watchProductFormChanges();
+    });
+  </script>
+
+{% endif %}

@@ -1,0 +1,792 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_TJpMnm": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_jwQkpV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Help and FAQ",
+            "heading_size": "hd1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jwQkpV"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 70,
+        "padding_bottom": 20,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_4HCqiw": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "#gorgias-help {padding: 0 0 40px; background: #f8f2eb;}",
+        "@media only screen and (max-width: 768px) {#gorgias-help {padding: 0 0 40px; }}"
+      ],
+      "settings": {
+        "custom_liquid": "<div id=\"gorgias-help\">\n<script defer src=\"https://help-center.gorgias.help/api/help-centers/loader.js?v=2\" data-gorgias-loader-help-center data-gorgias-help-center-uid=\"am9tw30r\"></script>\n</div>",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 50
+      }
+    },
+    "beast_help_faq_VbqdzW": {
+      "type": "beast-help-faq",
+      "blocks": {
+        "faq_TFDMez": {
+          "type": "faq",
+          "settings": {
+            "title": "About Beast Health",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_Cdcdyq": {
+          "type": "faq",
+          "settings": {
+            "title": "What makes Beast Health™ different?",
+            "content": "<p>At Beast®, we’re dedicated to creating innovative wellness products that make healthy living easier for everyone. With uncompromising quality, each of our designs seamlessly blends function with beauty, empowering you to prioritize your well-being every day. When you invest in Beast®, you’re investing in the tools to become your best self —because feeling strong inside™ is what matters most. <a href=\"http://thebeast.com/pages/about-us\" title=\"http://thebeast.com/pages/about-us\">Learn more about Beast Health™ here.</a></p>",
+            "parent_id": false,
+            "uniq_q": "HJTa"
+          }
+        },
+        "faq_LMFhVt": {
+          "type": "faq",
+          "settings": {
+            "title": "Warranty, Returns & Shipping",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_NU3eqd": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the terms of the 2-year limited warranty?",
+            "content": "<p>We have an <a href=\"https://thebeast.com/pages/warranty-terms\" target=\"_blank\" title=\"Warranty Terms\">entire page</a> dedicated to this very question. Please note that the product warranty does not apply to products purchased from unauthorized resellers. For more information on where Beast® products are sold, please refer to Shopping FAQs below.</p>",
+            "parent_id": false,
+            "uniq_q": "m9MG"
+          }
+        },
+        "faq_EiLfeD": {
+          "type": "faq",
+          "settings": {
+            "title": "Do I need to register my blender to activate my warranty?",
+            "content": "<p>Registering your product helps us communicate important information about your product and speeds up the claim process if you ever face an issue.<br/><br/>To register your product, submit your information in <a href=\"https://thebeast.com/apps/redo/returns-portal/login?register_only=true\" target=\"_blank\" title=\"https://thebeast.com/apps/redo/returns-portal/login?register_only=true\">this form</a>. You will be asked to share your blender's model number, serial number, and the date of purchase.</p>",
+            "parent_id": false,
+            "uniq_q": "on78"
+          }
+        },
+        "faq_Umc7fE": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I find my blender's model number and serial number?",
+            "content": "<p>They're both located on the bottom of the unit. The model number is located under the Beast® logo and the serial number is located on the white sticker under the barcode.</p>",
+            "parent_id": false,
+            "uniq_q": "uO2v"
+          }
+        },
+        "faq_MfmchV": {
+          "type": "faq",
+          "settings": {
+            "title": "What's the shipping policy?",
+            "content": "<p>Once your order is confirmed, it will ship within 48-72 hours, and you will receive an email confirmation once it ships. Orders are processed Monday through Friday, excluding major holidays. Orders placed on Friday, Saturday, and Sunday will be processed on the following Monday or Tuesday. Tracking details will be emailed to you once your order ships.<br/><br/>Standard Shipping: Free standard shipping for all domestic orders over $85+. Standard shipping will cost $12.99 for orders under $85. All orders to Alaska and Hawaii will be charged an additional Destination Fee of $24.99.<br/><br/>Expedited & Priority: Shipping charges will be determined based on destination and package size & weight. We do not offer Priority / Overnight shipping to Alaska, Hawaii, Guam, Puerto Rico, or US Virgin Islands. Expedited and Priority orders will ship out on the same or next business day.<br/><br/>Beast is not responsible for lost, stolen, or damaged packages. Customers can choose to purchase shipping protection when they complete their order. We are unable to provide a replacement or refund for lost, stolen, or damaged items if Package Protection is not purchased.</p>",
+            "parent_id": false,
+            "uniq_q": "zPol"
+          }
+        },
+        "faq_RfECWj": {
+          "type": "faq",
+          "settings": {
+            "title": "What’s the return policy?",
+            "content": "<p>We truly believe you’ll love all of your Beast Health™ products, but if for some reason you’re not completely satisfied with your order, we will offer you a full refund excluding the return shipping cost, as long as you contact us and ship the return back to us within 30 days of the initial delivery. </p><p>When you purchase Redo Hassle-Free Returns at checkout, your return shipping label is included, allowing you to return any item(s) in your order for a refund or exchange for free. </p><p>If you decide not to buy Redo at checkout, you can still return your items, but you will be responsible for the cost of the return shipping label.</p>",
+            "parent_id": false,
+            "uniq_q": "GcVl"
+          }
+        },
+        "faq_E4Kn6U": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I return my product?",
+            "content": "<p>If you purchased your unit from an authorized retail partner, we recommend contacting the retailer directly for guidance on their return policy and process.</p><p></p><p>If you purchased your blender from thebeast.com <a href=\"https://thebeast.com/apps/redo/returns-portal/login\" target=\"_blank\" title=\"https://thebeast.com/apps/redo/returns-portal/login\"><span style=\"text-decoration:underline\"><strong>click here to initiate a return</strong></span></a>. If you purchased Hassle-Free Returns by Redo at checkout, you can return your unit free of charge within 30 days. If you did not purchase Hassle-Free Returns, you can still return your items, but you will be responsible for the cost of the return shipping label.</p>",
+            "parent_id": false,
+            "uniq_q": "Py1E"
+          }
+        },
+        "faq_tCmDKw": {
+          "type": "faq",
+          "settings": {
+            "title": "Do you offer shipping protection?",
+            "content": "<p>Yes. At checkout, you’ll have the option to add <strong>Package Protection</strong> to your order.</p><p>Package Protection covers your shipment in the event it is lost, stolen, or damaged-in-transit. If an issue occurs, you can file a claim <a href=\"https://thebeast.com/apps/redo/returns-portal/login\"><span style=\"text-decoration:underline\">HERE</span></a>, and we will work to resolve it by issuing a replacement or refund where applicable.</p><p>This optional coverage provides added peace of mind from the moment your order ships until it is delivered.</p><p>Per our shipping policy, Beast is not responsible for lost, stolen, or damaged packages. Customers can choose to purchase package protection when they complete their order. We are unable to provide a replacement or refund for lost, stolen, or damaged-in-transit items if Package Protection is not purchased.</p><p>When refunding an item, we will cover the subtotal of the order (excluding shipping costs, taxes, and the Package Protection premium). For re-orders, we will cover the costs of any orders including shipping and taxes. If an item is no longer in-stock or available, we will issue a refund. </p>",
+            "parent_id": false,
+            "uniq_q": "3L2I"
+          }
+        },
+        "faq_CBDWDd": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I track my order?",
+            "content": "<p>Once your order has been fulfilled by our team, you will be sent a shipping confirmation email along with a tracking number.</p>",
+            "parent_id": false,
+            "uniq_q": "nI5K"
+          }
+        },
+        "faq_YXG4ej": {
+          "type": "faq",
+          "settings": {
+            "title": "What if my order never arrives or is stolen?",
+            "content": "<p>If you purchased package protection and your order never arrives, or arrives damaged, please file a claim <a href=\"https://thebeast.com/apps/redo/returns-portal/login\"><span style=\"text-decoration:underline\">HERE</span></a>. </p><p>Per our shipping policy, Beast is not responsible for lost, stolen or damaged packages. Customers can choose to purchase Package Protection when they complete their order. We are unable to provide a replacement or refund for lost, stolen, or damaged items if Redo Shipping Protection is not purchased.</p>",
+            "parent_id": false,
+            "uniq_q": "Zftz"
+          }
+        },
+        "faq_WrRKXG": {
+          "type": "faq",
+          "settings": {
+            "title": "Shopping",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_68JRDx": {
+          "type": "faq",
+          "settings": {
+            "title": "Where can I find Beast® products?",
+            "content": "<p>Beast® products are sold online at thebeast.com, <a href=\"https://amazon.com/beasthealth\" target=\"_blank\" title=\"https://amazon.com/beasthealth\">amazon.com</a>, and various other authorized retailers including Target, Crate & Barrel, Macy's, Kohl's, Bloomingdale's, and more. Beast® products are also available on registry sites like Zola, The Knot, and many other local stores nationwide.</p><p><a href=\"http://thebeast.com/pages/beast-in-stores\" title=\"http://thebeast.com/pages/beast-in-stores\">To find Beast® products near you, please visit this page</a>. Please note that the 2-year warranty will not apply for products purchased from unauthorized resellers.</p>",
+            "parent_id": false,
+            "uniq_q": "WsaK"
+          }
+        },
+        "faq_CJFBVL": {
+          "type": "faq",
+          "settings": {
+            "title": "Which countries do you sell in?",
+            "content": "<p>Beast Health® sells its products in the United States, Canada (beasthealth.ca), and Mexico on MercadoLibre.com</p><p>Beast Health® products are sold through distributors in the following regions:</p><ul><li>United Kingdom: <a href=\"https://www.beasthealth.co.uk\" target=\"_blank\" title=\"https://www.beasthealth.co.uk\">www.beasthealth.co.uk</a></li><li>Japan: <a href=\"https://www.beasthealth.jp\" target=\"_blank\" title=\"https://www.beasthealth.jp\">www.beasthealth.jp</a></li><li>UAE: <a href=\"https://www.beasthealth.me\" target=\"_blank\" title=\"https://www.beasthealth.me\">www.beasthealth.me</a></li><li>Germany: <a href=\"https://www.beasthealth.de\" target=\"_blank\" title=\"https://www.beasthealth.de\">www.beasthealth.de</a></li><li>Netherlands: <a href=\"https://www.beasthealth.nl\" target=\"_blank\" title=\"https://www.beasthealth.nl\">www.beasthealth.nl</a></li><li>Belgium: <a href=\"https://www.beasthealth.be\" target=\"_blank\" title=\"https://www.beasthealth.be\">www.beasthealth.be</a></li><li>Switzerland: <a href=\"https://www.thebeast.ch\" target=\"_blank\" title=\"https://www.thebeast.ch\">www.thebeast.ch</a></li><li>Denmark: <a href=\"https://beasthealth.dk/\" target=\"_blank\" title=\"https://beasthealth.dk/\">www.beasthealth.dk</a></li><li>Norway: <a href=\"http://www.beasthealth.no\" target=\"_blank\" title=\"http://www.beasthealth.no\">www.beasthealth.no</a></li><li>Sweden: <a href=\"https://www.beasthealth.se\" target=\"_blank\" title=\"https://www.beasthealth.se\">www.beasthealth.se</a></li><li>Taiwan: <a href=\"https://m.momoshop.com.tw/goods.momo?i_code=14202290&mdiv=searchEngine&oid=1_1&kw=mini%20plus\" target=\"_blank\" title=\"https://m.momoshop.com.tw/goods.momo?i_code=14202290&mdiv=searchEngine&oid=1_1&kw=mini%20plus\">www.momoshop.com</a></li><li>Poland: <a href=\"https://vivamix.pl/blendery-beast-cat-617\" target=\"_blank\" title=\"https://vivamix.pl/blendery-beast-cat-617\">www.vivamix.pl</a></li></ul><p>Not all products are available in all regions. Please note that if you purchase a 120V Beast® Blender in North America, it should not be used abroad with 220V / 240V outlets.</p><p>We are launching soon in more international markets, so please visit <a href=\"/pages/global\" target=\"_blank\" title=\"Hello, friends from abroad\">this page</a> to sign up to stay notified.</p>",
+            "parent_id": false,
+            "uniq_q": "AJFM"
+          }
+        },
+        "faq_WgPtEN": {
+          "type": "faq",
+          "settings": {
+            "title": "Will I be charged sales tax?",
+            "content": "<p>Orders that ship to the following states will have sales tax applied: California, Colorado, Connecticut, Washington, D.C., Florida, Georgia, Hawaii, Illinois, Indiana, Kentucky, Massachusetts, Maryland, Michigan, Minnesota, North Carolina, New Jersey, New York, Nebraska, Nevada, Ohio, Pennsylvania, Rhode Island, South Carolina, Texas, Utah, Virginia, Vermont, Washington, Wisconsin</p>",
+            "parent_id": false,
+            "uniq_q": "NTla"
+          }
+        },
+        "faq_fFeP3G": {
+          "type": "faq",
+          "settings": {
+            "title": "What if I want to change or cancel my order?",
+            "content": "<p>Our fulfillment centers work very quickly and we are unable to modify or cancel an order once it has been placed. We recommend double-checking your cart and shipping details before placing the order. If you'd like to return the unit once it has been delivered, <a href=\"https://thebeast.com/apps/redo/returns-portal/login\" target=\"_blank\" title=\"https://thebeast.com/apps/redo/returns-portal/login\"><span style=\"text-decoration:underline\"><strong>click here to initiate a return</strong></span></a>.</p><p>Once your order gets returned to our warehouse, we will process your return excluding the cost of the shipping label as long as the return is received within 30 days of your initial delivery. You will be responsible for all return shipping costs associated with your order.</p><p><strong>Q: Why did I only receive part of my order?</strong></p><p><strong>A: </strong>In order to offer free fast shipping on larger orders, some may get split up into multiple shipments. If this is the case, you will have received multiple tracking numbers. If something is still missing, please <a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">contact us</a> for help. </p>",
+            "parent_id": false,
+            "uniq_q": "UiI9"
+          }
+        },
+        "faq_76wppQ": {
+          "type": "faq",
+          "settings": {
+            "title": "Product Care & Troubleshooting FAQs",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_cKghqw": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I clean and care for my Beast® product?",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Blending Vessels, lids, caps, and other accessories are all top-rack dishwashwer safe. Do not put the blender base in the dishwasher.<br/><br/>For more detailed care instructions for each Beast® Blender, please refer to the user manual that came with your product. You can also download the user manual for your respective blender below.</p>",
+            "faq_video": "shopify://files/videos/How To Clean Your Beast Blender - Beast Health (360p, h264, youtube) (1).mp4",
+            "parent_id": false,
+            "uniq_q": "5hIj"
+          }
+        },
+        "faq_8mhaMi": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the Blending Vessels made of?",
+            "content": "<p>Our Blending Vessels are made of BPA-free Tritan™.</p>",
+            "parent_id": false,
+            "uniq_q": "eY3v"
+          }
+        },
+        "faq_Ti8cEU": {
+          "type": "faq",
+          "settings": {
+            "title": "Are all Beast Health products dishwasher safe?",
+            "content": "<p>Blending Vessels, Lids, Caps, and other accessories can be washed on the top rack of the dishwasher. Do not wash the Blender Base in the dishwasher. We recommend cleaning your blender blade with warm soapy water and a brush after every use. All components of the Hydration Bottles can be washed on the top rack of the dishwasher.<br/><br/>For more detailed care instructions, please refer to the user manual that came with your product.  You can also download the user manual for your respective blender below.</p>",
+            "parent_id": false,
+            "uniq_q": "iW1u"
+          }
+        },
+        "faq_K8yT3T": {
+          "type": "faq",
+          "settings": {
+            "title": "Are Blending Vessels microwave safe?",
+            "content": "<p>No, Beast Health™ Vessels and accessories are not intended to be used in the microwave, which may result in damage to the accessories.</p>",
+            "parent_id": false,
+            "uniq_q": "cDhc"
+          }
+        },
+        "faq_VQeDFT": {
+          "type": "faq",
+          "settings": {
+            "title": "How often should I replace the blade?",
+            "content": "<p>We recommend replacing your blade every 6-12 months. To shop the blade compatible with your Beast® Blender, please visit <a href=\"http://thebeast.com/pages/beast-accessories\" title=\"http://thebeast.com/pages/beast-accessories\">this page</a>.</p>",
+            "parent_id": false,
+            "uniq_q": "2mBZ"
+          }
+        },
+        "faq_rWVP9F": {
+          "type": "faq",
+          "settings": {
+            "title": "What do the lights on the front of the unit mean?",
+            "content": "<p>When the indicator light is amber or orange, the unit is on but not properly assembled, and therefore not ready to blend. When the indicator light is white, the unit is properly assembled and ready to blend. When the unit is blending, the indicator light will be green. Do not disassemble the blender while the motor is running. If the indicator light is flashing orange, the motor is likely overloaded.<br/><br/>For more details on the indicator light, please refer to the user manual that came with your product. You can also download the user manual for your respective blender below.</p>",
+            "parent_id": false,
+            "uniq_q": "0kgp"
+          }
+        },
+        "faq_xRcjyF": {
+          "type": "faq",
+          "settings": {
+            "title": "Where can I find the user manual for my blender?",
+            "content": "<p>You should have received a user manual in the packaging your blender came in. Alternatively, you can download your blender's user manual from the links below:<br/><br/><a href=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10_Health_Blender_-_User_Guide_Book_Accessible.pdf?v=1686057197\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10_Health_Blender_-_User_Guide_Book_Accessible.pdf?v=1686057197\">Beast Health® Blender</a><br/><a href=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10_Health_Blender_-_User_Guide_Book_Accessible.pdf?v=1686057197\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10_Health_Blender_-_User_Guide_Book_Accessible.pdf?v=1686057197\">Beast Blender Plus</a><br/><a href=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10S_User_Guide_Book.pdf?v=1702592511\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/BEAST_B10S_User_Guide_Book.pdf?v=1702592511\">Beast Blender Tonal</a><br/><a href=\"https://www.dropbox.com/scl/fi/6h4duazbkphkk3e5vgfe4/Beastmode-by-Beast-Blender-User-Guide.pdf?rlkey=omn4ol03sp45rrkzbbg7r1hn6&dl=0\" title=\"https://www.dropbox.com/scl/fi/6h4duazbkphkk3e5vgfe4/Beastmode-by-Beast-Blender-User-Guide.pdf?rlkey=omn4ol03sp45rrkzbbg7r1hn6&dl=0\">Beastmode Blender</a><br/><a href=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/UserGuide_B6.pdf\" title=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/UserGuide_B6.pdf\">Beast Mini Blender</a><br/><a href=\"https://www.dropbox.com/scl/fi/43ds2wxvm07onj9ht5y5b/B85_UserGuide_9.4.24.pdf?rlkey=m36kpv1jk9846xjutld3mfi2b&st=13qn6b40&dl=0\" target=\"_blank\" title=\"https://www.dropbox.com/scl/fi/43ds2wxvm07onj9ht5y5b/B85_UserGuide_9.4.24.pdf?rlkey=m36kpv1jk9846xjutld3mfi2b&st=13qn6b40&dl=0\">Beast Mighty 850</a><br/><a href=\"https://www.dropbox.com/scl/fi/ksoizdd4wb2yo2j6gs45e/B12_UserGuide_9.24.24.pdf?rlkey=dqu34i6ji1rthxkhyevj2sz67&st=fp42tek0&dl=0\" title=\"https://www.dropbox.com/scl/fi/ksoizdd4wb2yo2j6gs45e/B12_UserGuide_9.24.24.pdf?rlkey=dqu34i6ji1rthxkhyevj2sz67&st=fp42tek0&dl=0\">Beast Mega 1200</a><br/><a href=\"https://www.dropbox.com/scl/fi/khkyqvjajd4jrk6dnr6v9/B3C_UserGuide_11.12.24.pdf?rlkey=ke8heqscskdsysu72a8v6a58c&e=2&st=qu96egx0&dl=0\" title=\"https://www.dropbox.com/scl/fi/khkyqvjajd4jrk6dnr6v9/B3C_UserGuide_11.12.24.pdf?rlkey=ke8heqscskdsysu72a8v6a58c&e=2&st=qu96egx0&dl=0\">Beast GO Cordless</a></p>",
+            "parent_id": false,
+            "uniq_q": "7pSR"
+          }
+        },
+        "faq_xhmqWq": {
+          "type": "faq",
+          "settings": {
+            "title": "Why isn’t my blender blending?",
+            "content": "<p>If the indicator light is off, please ensure the blender is plugged in and use the orange power switch to turn the unit on. If the indicator light is on, the color of the light will reflect the state of the blender. If the indicator light is amber or orange, the blender is detecting that the unit is not properly assembled. </p><p>Please confirm that the Blade is firmly threaded onto the Blending Vessel, and then confirm that the Blade and Vessel are securely connected to the Blender Base by twisting onto the base until it clicks into place. At this point the indicator light should be solid white, which means the unit is ready to blend.</p>",
+            "faq_video": "shopify://files/videos/Beast-How-To-Troubleshooting.mp4",
+            "parent_id": false,
+            "uniq_q": "sGps"
+          }
+        },
+        "faq_ibkdiL": {
+          "type": "faq",
+          "settings": {
+            "title": "Why am I having trouble removing the Blade from the Blending Vessel?",
+            "content": "<p>This can happen because blending creates pressure inside the Blending Vessel, particularly when the Blending Vessel is over-filled. Be careful not to over-fill your Blending Vessel, and mind the max fill line.<br/><br/>If you're having issues removing the blade from the vessel, please set it down, allow your blend to settle, and try a few minutes later. If you are facing this issue repeatedly, please consider purchasing our <a href=\"https://admin.shopify.com/store/the-beast-health/products/7656788721855\" title=\"https://admin.shopify.com/store/the-beast-health/products/7656788721855\">wrench</a> that will give you additional leverage when assembling or dis-assembling the blade and Blending Vessel. If you purchased a Beast Mega 1200 you may have received one with your blender.</p>",
+            "faq_video": "shopify://files/videos/Beast-How-To-Wrench.mp4",
+            "parent_id": false,
+            "uniq_q": "qMjJ"
+          }
+        },
+        "faq_E8DK9P": {
+          "type": "faq",
+          "settings": {
+            "title": "Why does my blender sound like it's laboring?",
+            "content": "<p>Your Blending Vessel may be overfilled, or Blending Vessel contents may be stuck. If your Blending Vessel is overfilled, try taking some ingredients out of your Vessel. If contents are stuck, try adding more liquid and/or giving it a good shake (not while attached to the Blender Base).</p>",
+            "parent_id": false,
+            "uniq_q": "6YW0"
+          }
+        },
+        "faq_KHTNcB": {
+          "type": "faq",
+          "settings": {
+            "title": "Why are my ingredients not fully blended?",
+            "content": "<p>The most common reasons that ingredients may not be fully blended are 1) lack of sufficient liquid and 2) an over-filled Blending Vessel.<br/><br/>For best results, we recommend that at least 1/3 of your ingredients are liquid. When filling your Blending Vessel, be mindful not to fill past the max fill line, and add your ingredients in the following order: 1) liquids 2) ice 3) fresh or frozen produce 4) leafy greens 5) powders, seeds, and nut butters. </p><p>Upon assembling the Blade and flipping the Blending Vessel, the heavy ingredients added first will weigh down the ingredients that were added last, and the ingredients added last will interact with the Blade first. We also recommend pulsing ingredients 2-3 times with fresh ingredients or 3-5 times with frozen ingredients before initiating a blend cycle.</p>",
+            "faq_video": "shopify://files/videos/25-10-27-Amy_How_to_video_V11-horizontal.mp4",
+            "parent_id": false,
+            "uniq_q": "Ac89"
+          }
+        },
+        "faq_yhTyQz": {
+          "type": "faq",
+          "settings": {
+            "title": "My blender is stained, what should I do?",
+            "content": "<p>The Cloud White, Pebble Grey, and Sand colored components are susceptible to staining, and should not come in direct contact with ingredients prone to causing stains, such as turmeric, beets, carrots, or other bright-colored ingredients. If these ingredients do come in contact with your unit, we kindly recommend to immediately follow these cleaning instructions:</p><ol><li>Rinse the accessories under tap water using a soapy brush or sponge to clean.</li><li>For a deeper wash, place Blending Vessels, Beast Performance Blade, and Drinking Lids + Carry Caps on the top rack of the dishwasher only. Dry the Beast Performance Blade on a drying rack.</li></ol>",
+            "parent_id": false,
+            "uniq_q": "1O4O"
+          }
+        },
+        "faq_W7qaJy": {
+          "type": "faq",
+          "settings": {
+            "title": "Beast Blender FAQs",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_7dVGfa": {
+          "type": "faq",
+          "settings": {
+            "title": "What’s the difference between the various blender models?",
+            "content": "<p>The main difference between our various models are the size, motor strength, and blending capacity (largest vessel size). <br/><br/>The original Beast Health® Blender (B10) measures approximately 4.9\" across by 16\" tall, features a 1000-watt motor, and comes with a 1000mL Blending Vessel, perfect for large single-serve blends. </p><p>The Beast Blender Plus (B10H) and Beast Blender Tonal (B10S) are different configurations of the Beast Health® Blender, and come with an additional 500mL Blending Vessel (perfect for dressings, sauces, and dips) and a matching daily Hydration Bottle (glass and steel, respectively).<br/><br/>The Beastmode Blender (B12) is a special edition collaboration with NFL legend, entrepreneur, and philanthropist Marshawn \"Beastmode\" Lynch. It is the same size as our original Beast Health Blender (4.9\" x 16\" with a 1000mL Blending Vessel), but features an extra-strong 1200-watt motor and comes in a special edition Forest Green color. <br/><br/>The Beast® Mini Blender (B6) measures approximately 4.1\" across by 14\" tall, and features a 600-watt motor. The largest Blending Vessel has a capacity of 640mL and is perfect for single-serve blends. The Beast® Mini Blender Plus (B6H) also comes with additional medium (530mL) and small (415mL) Blending Vessels which are well-suited for smaller-batch blends such as dressings, dips, or sauces, or other jobs in the kitchen like chopping and grinding dry ingredients.<br/><br/>The Beast® Mighty 850 (B85) is a compact personal blender, and is like the Beast® Mini on steroids. It is the same compact size (4.1\" x 14\") but features a supercharged 850-watt motor, and comes with an extra-large 785mL Blending Vessel for larger single-serve blends. <br/><br/>The Beast® Mega 1200 (B12M) is our latest full-sized countertop blender, and an upgrade to our original Beast® Health Blender (B10). It features a supercharged 1200-watt motor, as well a supersized 1200mL Blending Vessel which is excellent for family-sized or multi-serving blends. It also comes with our standard large 1000mL Blending Vessel, as well as a small 500mL Blending Vessel perfect for smaller servings or chopping and grinding dry ingredients.</p>",
+            "parent_id": false,
+            "uniq_q": "4CjC"
+          }
+        },
+        "faq_pzVF6D": {
+          "type": "faq",
+          "settings": {
+            "title": "In what order should I fill my Blending Vessel?",
+            "content": "<p>Add your preferred ingredients to the vessel in the following order for the best results:</p><ul><li>Liquids</li><li>Ice</li><li>Produce</li><li>Leafy greens</li><li>Powders, seeds, nuts, nut butters, honey</li></ul><p></p><p>For more information, check out your “B10 Getting Started + The Perfect Blend Card” found in your User Manual that came with your shipped unit.</p>",
+            "parent_id": false,
+            "uniq_q": "5adG"
+          }
+        },
+        "faq_3hpfpj": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I pulse ingredients?",
+            "content": "<p>All of our Beast Blenders are operated with a single button. Press and release the button to pulse ingredients, or hold down the button for longer than one (1) second to initiate a 60-second blending cycle.</p>",
+            "parent_id": false,
+            "uniq_q": "DZ6J"
+          }
+        },
+        "faq_z7LxDF": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I make my blend extra smooth and creamy?",
+            "content": "<p>Certain ingredients will help give your blends a creamier texture, such as using your milk of choice instead of water, or adding ice, avocado, frozen cauliflower, frozen banana, or yogurt.</p><p>For best results, we recommend at least 1/3 of your ingredients should be liquid. When filling your Blending Vessel, be mindful not to fill past the max fill line, and add your ingredients in the following order: </p><ol><li>liquids </li><li>Ice </li><li>Fresh or frozen produce </li><li>Leafy greens</li><li>Powders, seeds, and nut butters. Upon assembling the Blade and flipping the Blending Vessel, the heavy ingredients added first will weigh down the ingredients that were added last, and the ingredients added last will interact with the Blade first. We also recommend pulsing ingredients 2-3 times before initiating a blend cycle.<br/><br/></li></ol>",
+            "parent_id": false,
+            "uniq_q": "BPWx"
+          }
+        },
+        "faq_a7gQKz": {
+          "type": "faq",
+          "settings": {
+            "title": "How should I store my Beast Blender?",
+            "content": "<p>Straight up. On the counter.</p>",
+            "parent_id": false,
+            "uniq_q": "pSIr"
+          }
+        },
+        "faq_EJ8N8y": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I blend hot ingredients, particularly liquids, in my Beast Blender?",
+            "content": "<p><em>NEVER BLEND HOT INGREDIENTS.</em> </p><p>Doing so may cause excessive steam and pressure to build up in the Vessel, resulting in the potential risk of the Vessel and Blender Base separating and thereby possibly resulting in personal injury and/or property damage.<br/><br/>For more details and information on which ingredients are safe to blend, and other safety warnings, please refer to the Safety Warnings in the user manual.</p>",
+            "parent_id": false,
+            "uniq_q": "V63v"
+          }
+        },
+        "faq_aXLeDx": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I blend carbonated ingredients or rising agents in the B10 Health Blender?",
+            "content": "<p><em>NEVER BLEND CARBONATED INGREDIENTS OR RISING AGENTS IN THE BEAST® BLENDER. </em></p><p>These ingredients incorporate air bubbles that produce foam and cause breads and cakes to rise. Blending these ingredients may cause excessive pressure buildup in the container and may cause personal injury to the user or property damage. Common leavening agents such as baking powder, baking soda, cream of tartar, cultured or fermented ingredients, egg whites, salt of hartshorn, whey protein, sesa moss, and yeast should not be blended in the Beast® Blender.<br/><br/>For more details and information on which ingredients are safe to blend, and other safety warnings, please refer to the Safety Warnings in the user manual.</p>",
+            "parent_id": false,
+            "uniq_q": "bQSa"
+          }
+        },
+        "faq_PtAFcJ": {
+          "type": "faq",
+          "settings": {
+            "title": "Why are my ingredients not blending well?",
+            "content": "<p>The most common reasons that ingredients may not be fully blended are 1) lack of sufficient liquid and 2) an over-filled Blending Vessel.<br/><br/>For best results, we recommend that at least 1/3 of your ingredients are liquid. When filling your Blending Vessel, be mindful not to fill past the max fill line, and add your ingredients in the following order: </p><ol><li>liquids</li><li>Ice</li><li>Fresh or frozen produce</li><li>Leafy greens</li><li>Powders, seeds, and nut butters. Upon assembling the Blade and flipping the Blending Vessel, the heavy ingredients added first will weigh down the ingredients that were added last, and the ingredients added last will interact with the Blade first. We also recommend pulsing ingredients 2-3 times with fresh ingredients or 3-5 times with frozen ingredients before initiating a blend cycle.</li></ol>",
+            "parent_id": false,
+            "uniq_q": "6u2cl"
+          }
+        },
+        "faq_F8yQJC": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I fly with my Beast® Blender?",
+            "content": "<p>It is safe to bring your Beast® Blender on the plane with you, but the Blade must go in your checked luggage, as it cannot be packed in your carry-on luggage per TSA regulations.</p>",
+            "parent_id": false,
+            "uniq_q": "s7V70"
+          }
+        },
+        "faq_TqPnET": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I blend in my Stainless Steel or Glass Hydration Bottle?",
+            "content": "<p>No, our Hydration Bottles are not designed to fit with any of our Beast Blender Blades.</p>",
+            "parent_id": false,
+            "uniq_q": "rHuRN"
+          }
+        },
+        "faq_7rhn3p": {
+          "type": "faq",
+          "settings": {
+            "title": "Cordless Blender FAQs",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_ECiqfk": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I turn the GO on + off?",
+            "content": "<p>The Beast GO has a travel lock feature to prevent it from turning on in transit. To turn the unit ON, press and hold the power switch for 2 seconds. When the indicator light is white, your Beast GO Blender is ready to use.</p><p>If the light is orange, the Motor Base and Blending Vessel are not properly connected. The machine will turn OFF after 90 seconds of inactivity. To turn OFF manually, disassemble the blender so the light is orange, and press Power Switch once.</p>",
+            "parent_id": false,
+            "uniq_q": "5e6hfgd"
+          }
+        },
+        "faq_Khn37f": {
+          "type": "faq",
+          "settings": {
+            "title": "How long does the battery last?",
+            "content": "<p>The GO features a rechargeable 3-cell 11.1V battery and comes with a USB-C charging port and cable. The GO takes under 2 hours to charge, and a full charge will last for approximately 13x blending cycles (30-seconds each).</p>",
+            "parent_id": false,
+            "uniq_q": "5e6Xfgd"
+          }
+        },
+        "faq_QT9NW9": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I clean the GO?",
+            "content": "<p>The Blending Vessels, Lids, and Caps are all top-rack dishwasher safe. DO NOT wash the Motor Base in the dishwasher. Cover the charging port and rinse the Motor Base + Blade under running water. Use the Blade Cleaning Brush to clean thoroughly with soap and water.<strong><br/><br/>DO NOT submerge the Motor Base.</strong></p>",
+            "faq_video": "shopify://files/videos/How-To-Clean-Your-Beast-GO-Cordless-Blender.mp4",
+            "parent_id": false,
+            "uniq_q": "59H9fgd"
+          }
+        },
+        "faq_pfNFMw": {
+          "type": "faq",
+          "settings": {
+            "title": "What should I do if the charging port gets wet during cleaning?",
+            "content": "<p>Be careful to cover the charging port when cleaning the unit. The Motor Base can withstand some exposure to water. If it gets wet, pat it dry it with a cloth and then let it air-dry before you plug it in to charge.</p>",
+            "parent_id": false,
+            "uniq_q": "59H8tt"
+          }
+        },
+        "faq_jYQbKa": {
+          "type": "faq",
+          "settings": {
+            "title": "How should I store the GO?",
+            "content": "<p>Ensure the Motor Base + Blade are dry and attach the Blade Cover for safe storage and transport.</p>",
+            "parent_id": false,
+            "uniq_q": "83D6ssX"
+          }
+        },
+        "faq_we6dB6": {
+          "type": "faq",
+          "settings": {
+            "title": "What should I make in the Beast GO?",
+            "content": "<p>The GO is perfect for protein shakes, fresh fruit smoothies, salad dressings, sauces, salsas, dips, baby food, and more. It's also incredibly useful for chopping and grinding jobs in the kitchen, like grating cheese or grinding coffee beans and spices. If you're looking for more inspiration, check out our recipes.</p>",
+            "parent_id": false,
+            "uniq_q": "9Jj23Sx"
+          }
+        },
+        "faq_jLwcfi": {
+          "type": "faq",
+          "settings": {
+            "title": "Can the Beast GO blend ice and frozen ingredients?",
+            "content": "<p>Yes! However we always recommend using enough liquid to help the blending process. Please refer to the User Guide for best blending practices.</p>",
+            "parent_id": false,
+            "uniq_q": "1Jj28dS"
+          }
+        },
+        "faq_ak6HcN": {
+          "type": "faq",
+          "settings": {
+            "title": "Where can you use the Beast GO?",
+            "content": "<p>You can use the go in AND out of the kitchen. Take it poolside, mountainside, to the backyard or on a picnic. Use it to fuel right after a workout at the gym!</p>",
+            "parent_id": false,
+            "uniq_q": "hY7rF63"
+          }
+        },
+        "faq_ELAABh": {
+          "type": "faq",
+          "settings": {
+            "title": "Can you take the GO on an airplane?",
+            "content": "<p>Based on TSA guidelines, we recommend packing your GO in a checked bag. Please ensure the Blade Cover is securely attached to the Motor Base and that the base is not connected to a Blending Vessel to comply with airline safety regulations. We also recommend checking with your specific airline, as security guidelines may vary.</p>",
+            "parent_id": false,
+            "uniq_q": "hY7Oo98"
+          }
+        },
+        "faq_MmmkKT": {
+          "type": "faq",
+          "settings": {
+            "title": "Payment Methods",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_rQpgrR": {
+          "type": "faq",
+          "settings": {
+            "title": "What payment methods do you accept?",
+            "content": "<p>We use Shopify Payments, which allows customers to check out with all major credit cards as well as Apple Pay, Google Pay, PayPal, and Shop Pay. We also offer financing options through Shop Pay Installments (partnership with Affirm) as well as Afterpay.</p>",
+            "parent_id": false,
+            "uniq_q": "ZFYo0"
+          }
+        },
+        "faq_kJk4Br": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I pay over time?",
+            "content": "<p>Yes. Financing options are available through Shop Pay / Affirm, and Afterpay. Both providers offer interest-free six-week payment plans. Shop Pay Installments offers 6- to 12-month payment plans for orders over $150.<br/><br/>For example, an $800 purchase could be split into 12 monthly payments of $72.21 at 15% APR, or 4 interest-free payments of $200 every 2 weeks.<br/><br/>For more information on Shop Pay Installments, please visit <a href=\"https://shoppay.affirm.com/help/s/article/about-sp\" target=\"_blank\" title=\"https://shoppay.affirm.com/help/s/article/about-sp\">this page.</a></p>",
+            "parent_id": false,
+            "uniq_q": "nwb6J"
+          }
+        }
+      },
+      "block_order": [
+        "faq_TFDMez",
+        "faq_Cdcdyq",
+        "faq_LMFhVt",
+        "faq_NU3eqd",
+        "faq_EiLfeD",
+        "faq_Umc7fE",
+        "faq_MfmchV",
+        "faq_RfECWj",
+        "faq_E4Kn6U",
+        "faq_tCmDKw",
+        "faq_CBDWDd",
+        "faq_YXG4ej",
+        "faq_WrRKXG",
+        "faq_68JRDx",
+        "faq_CJFBVL",
+        "faq_WgPtEN",
+        "faq_fFeP3G",
+        "faq_76wppQ",
+        "faq_cKghqw",
+        "faq_8mhaMi",
+        "faq_Ti8cEU",
+        "faq_K8yT3T",
+        "faq_VQeDFT",
+        "faq_rWVP9F",
+        "faq_xRcjyF",
+        "faq_xhmqWq",
+        "faq_ibkdiL",
+        "faq_E8DK9P",
+        "faq_KHTNcB",
+        "faq_yhTyQz",
+        "faq_W7qaJy",
+        "faq_7dVGfa",
+        "faq_pzVF6D",
+        "faq_3hpfpj",
+        "faq_z7LxDF",
+        "faq_a7gQKz",
+        "faq_EJ8N8y",
+        "faq_aXLeDx",
+        "faq_PtAFcJ",
+        "faq_F8yQJC",
+        "faq_TqPnET",
+        "faq_7rhn3p",
+        "faq_ECiqfk",
+        "faq_Khn37f",
+        "faq_QT9NW9",
+        "faq_pfNFMw",
+        "faq_jYQbKa",
+        "faq_we6dB6",
+        "faq_jLwcfi",
+        "faq_ak6HcN",
+        "faq_ELAABh",
+        "faq_MmmkKT",
+        "faq_rQpgrR",
+        "faq_kJk4Br"
+      ],
+      "settings": {}
+    },
+    "multicolumn_video_Y8MLak": {
+      "type": "multicolumn-video",
+      "blocks": {
+        "column_FHhmie": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1166748233",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "How To Clean Your Beast Blender",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_qL3jgY": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1168198782",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "How To Fill For Smooth Results",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_kBA4b9": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1218009836",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "Troubleshooting",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_N4BUyq": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1218009837",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "Beast® Go Cordless Blender Guide",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_FW8c9U": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1218009835",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "Guide: Vessel Spatula",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_4aLkBG": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "vimeo",
+            "youtube_id": "",
+            "vimeo_id": "1218009838",
+            "video_ratio": "16-9",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": false,
+            "video_controls": true,
+            "title": "Guide: Blade Wrench",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_FHhmie",
+        "column_qL3jgY",
+        "column_kBA4b9",
+        "column_N4BUyq",
+        "column_FW8c9U",
+        "column_4aLkBG"
+      ],
+      "name": "Multicolumn Video",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "Tips, Tricks, and More",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 2,
+        "column_gap": "small",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 60,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_TJpMnm",
+    "custom_liquid_4HCqiw",
+    "beast_help_faq_VbqdzW",
+    "multicolumn_video_Y8MLak"
+  ]
+}

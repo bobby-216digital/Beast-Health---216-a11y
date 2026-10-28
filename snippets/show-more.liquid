@@ -1,0 +1,49 @@
+
+ {% comment %} Set defaults {% endcomment %}
+ {% assign option_1 = blank %}
+ {% assign option_2 = blank %} 
+ {% assign option_3 = blank %}
+ {% assign option_4 = blank %} 
+
+{%- if product.handle == 'beast-mighty-850' -%}
+ {% assign option_1 = 'coming-soon' %} {% comment %} Blend in Steel {% endcomment %}
+ {% assign option_2 = 'beast-mighty-850-plus' %} {% comment %} More Vessels {% endcomment %}
+ {% assign option_3 = 'beast-mega-1200' %} {% comment %} More Power {% endcomment %}
+ {% assign option_4 = 'beast-mega-1200' %} {% comment %} Bigger Blender {% endcomment %}
+{%- endif -%}
+
+{% for l in section.settings.product_list %}
+  {{ l.handle }}
+{% endfor %}
+
+<div class="product__blocks product__block--collapsible_more">
+    <details id="Details-collapsible_tab_spec__main" class="accordion-details" is="accordion-group" aria-expanded="false" aria-controls="" style="overflow: visible; height: auto;">
+        <summary class="accordion-details__summary flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <h2 class="h4 inline-richtext"> Want More? Try These! </h2>
+        </div>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-plus-toggle icon--medium" viewBox="0 0 20 20" fill="none">
+            <path class="horizontal" d="M3.125 10H16.875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path class="vertical" d="M10 3.125L10 16.875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        
+        </summary>
+        <div class="accordion-details__content rte product__specifications" style="opacity: 0; transform: translateY(0px);"> 
+            <div class="more_option_grid">
+                <button data-product="{{ option_1 }}" class="shop_more__btn btn btn--blank"> blend in steel </button>
+                <button data-product="{{ option_2 }}" class="shop_more__btn btn btn--blank"> more vessels </button>
+                <button data-product="{{ option_3 }}" class="shop_more__btn btn btn--blank"> more power </button>
+                <button data-product="{{ option_4 }}" class="shop_more__btn btn btn--blank"> bigger blender </button>
+            </div>
+        </div>
+    </details>
+</div>
+
+<style>
+details .more_option_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+</style>

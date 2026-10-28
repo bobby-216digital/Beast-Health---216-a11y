@@ -1,0 +1,176 @@
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+{% assign filter_menu = linklists['plp-filters'] %}
+
+<section class="plp-filters-section">
+
+  {% if filter_menu.links.size > 0 %}
+    <div class="plp-filter-carousel swiper">
+      <div class="swiper-wrapper">
+        {% for link in filter_menu.links %}
+          {% assign filter_value = link.url %}
+          <div class="swiper-slide">
+            <a href="javascript:void(0);"
+               class="btn btn--grey"
+               data-filter="{{ filter_value | escape }}">
+              {{ link.title }}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Swiper pagination -->
+    <div class="plp-filter-dots"></div>
+  {% endif %}
+
+</section>
+
+<style>
+    /* Active Filter bar */
+    .collection-template .collection__content .facets-active {
+        /* display:none; */
+    }
+    .collection-template .collection__content .facets-active .facet-remove:has([data-val*="#"]) {
+      display: none !important;
+    }
+    /* Swiper */
+    .plp-filters-section {
+        overflow: hidden;
+    }
+    .plp-filter-carousel {
+        width: 100%;
+        padding: 10px 0 0;
+        margin: 0 auto 20px;
+    }
+    .plp-filter-carousel.swiper {
+        overflow: hidden;
+    }
+    .plp-filter-carousel .swiper-wrapper {
+        display: flex;
+    }
+    .plp-filter-carousel .swiper-slide {
+        width: -moz-fit-content;
+        width: fit-content;
+        margin:0 5px;
+    }
+    .plp-filter-carousel .btn--grey {
+        white-space: nowrap;
+        padding-inline: 1.6rem;
+        padding-block: .3rem;
+        color: #ccc !important;
+        border-color: #ccc !important;
+        max-height: 38px;
+        width: 160px;
+    }
+    .plp-filter-carousel .btn--grey:hover {
+        border-color: #000 !important;
+        color: #fff !important;
+    }
+    .plp-filter-carousel .btn--grey.active_plp_filter {
+        background: #243e55;
+        color: #fff !important;
+        border-color: #243e55 !important;
+    }
+
+    /* Swiper pagination dots */
+    .plp-filter-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 20px 0;
+    }
+    .plp-filter-dots .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+        background: #ccc;
+        opacity: 1;
+    }
+    .plp-filter-dots .swiper-pagination-bullet-active {
+        background: #243e55;
+    }
+    .plp-filter-dots:not(:has(.swiper-pagination-bullet:not(.swiper-pagination-bullet-active))) {
+        display:none;
+    }
+</style>
+
+<script>
+(function () {
+
+  let swiperInstance = null;
+
+  function initSwiper() {
+    const carousel = document.querySelector('.plp-filter-carousel');
+    if (!carousel || typeof Swiper === 'undefined') return;
+    if (swiperInstance) return;
+
+    swiperInstance = new Swiper(carousel, {
+      slidesPerView: 'auto',
+      freeMode: true,
+      watchOverflow: true,
+      pagination: {
+        el: '.plp-filter-dots',
+        clickable: true
+      }
+    });
+  }
+
+  function initFilterLogic() {
+    const carousel = document.querySelector('.plp-filter-carousel');
+    if (!carousel) return;
+
+    const buttons = carousel.querySelectorAll('.btn.btn--grey');
+
+    /* ✅ ADD DEFAULT ACTIVE CLASS ON LOAD */
+    if (buttons.length > 0) {
+      buttons[0].classList.add('active_plp_filter');
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', function () {
+        const filterValue = this.dataset.filter;
+
+        // Active state
+        buttons.forEach(btn => btn.classList.remove('active_plp_filter'));
+        this.classList.add('active_plp_filter');
+
+        // Shopify size filter sync
+        const sizeFilter = document.querySelector('details[data-filter-type="Size"]');
+        if (!sizeFilter) return;
+
+        const checkboxes = Array.from(
+          sizeFilter.querySelectorAll('li input[type="checkbox"]')
+        );
+
+        /* 🔥 REMOVE FILTER LOGIC */
+        if (filterValue === '#remove') {
+          checkboxes.forEach(cb => {
+            if (cb.checked) {
+              cb.checked = false;
+              cb.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          });
+          return;
+        }
+
+        /* NORMAL FILTER LOGIC */
+        const targetCheckbox = checkboxes.find(cb => cb.value === filterValue);
+        if (!targetCheckbox || targetCheckbox.checked) return;
+
+        checkboxes.forEach(cb => (cb.checked = false));
+        targetCheckbox.checked = true;
+        targetCheckbox.dispatchEvent(
+          new Event('change', { bubbles: true })
+        );
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initSwiper();
+    initFilterLogic();
+  });
+
+})();
+</script>

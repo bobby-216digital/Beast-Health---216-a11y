@@ -1,0 +1,577 @@
+{% if template.name == 'index' %}
+  {{ 'component-multicolumn-card.css' | asset_url | stylesheet_tag: preload: true }}
+{% else %}
+  {{ 'component-multicolumn-card.css' | asset_url | stylesheet_tag}}
+{% endif %}
+
+{% comment %} The JS for this is rendered in the sections/recipes.liquid file at the bottom of the page. {% endcomment %}
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+
+  assign has_richtext = false
+  if section.settings.heading != blank or section.settings.description != blank or section.settings.subheading != blank
+    assign has_richtext = true
+  endif
+
+  assign section_header_alignment = settings.section_header_alignment
+  assign section_header_alignment_mobile = settings.section_header_alignment_mobile
+  if section_header_alignment_mobile == 'inherit'
+    assign section_header_alignment_mobile = section_header_alignment
+  endif
+
+  assign motion_delay = 50
+-%}
+
+{% assign column_block_count = 0 %}
+
+{% for block in section.blocks %}
+  {% if block.type == 'multicolumn' %}
+    {% assign column_block_count = column_block_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section--padding multicolumn color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    {%- if has_richtext -%}
+      <div class="section__header text-{{ section_header_alignment_mobile }} md:text-{{ section_header_alignment }} rich-text spacing--large">
+        {%- if section.settings.subheading != blank -%}
+          <motion-element
+            class="block rich-text__subheading text-subheading"
+            data-motion="fade-up"
+            data-motion-delay="{{ motion_delay }}"
+          >
+            {{- section.settings.subheading -}}
+          </motion-element>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="rich-text__heading inline-richtext overflow-hidden {{ section.settings.heading_size }}">
+            <motion-element data-motion="fade-up" data-motion-delay="{{ motion_delay }}" class="block">
+              {% render 'highlight-text',
+                text: section.settings.heading,
+                style: section.settings.heading_highlight_style
+              %}
+            </motion-element>
+          </h2>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <motion-element
+            class="block rich-text__text rte {{ section.settings.text_size }}"
+            data-motion="fade-up"
+            data-motion-delay="{{ motion_delay }}"
+          >
+            {{- section.settings.description -}}
+          </motion-element>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    
+    <motion-element
+      class="section__content block f-grid--gap-{{ section.settings.column_gap }}"
+      data-motion="fade-up"
+      data-motion-delay="{{ motion_delay }}"
+    >
+      <div class="beast_cat_navigation">
+        <div class="beast_cat_next swiper-button-next"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/> </svg> </div>
+        <div class="beast_cat_prev swiper-button-prev"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/> </svg> </div>
+      </div>
+      <div class="swiper cat_swiper">
+        <div class="swiper-wrapper multicolumn__items">
+          {%- for block in section.blocks -%}
+            <div class="f-column swiper-slide" {{ block.shopify_attributes }}>
+              {%- if block.settings.tag_link != blank -%}
+
+                <div data-special-tag="{{ block.settings.tag_link }}" class="recipe-card special-tag-btn multicolumn-card multicolumn-card-mobile-{{ block.settings.mobile_layout }} multicolumn-card--image-{{ block.settings.image_width }} text-{{ section.settings.column_alignment }}">
+                  {%- if block.settings.image != blank -%}
+                    <div class="multicolumn-card__image media-wrapper{% if block.settings.image_width == 'full' %} hover-wrapper blocks-radius{% endif %}">
+                      <motion-element data-motion="zoom-out-sm" class="block w-full h-full">
+                        {{
+                          block.settings.image
+                          | image_url: width: 1100
+                          | image_tag:
+                            loading: 'lazy',
+                            class: 'motion-reduce hover-scale-up',
+                            widths: '165, 360, 535, 750, 940, 1100',
+                            is: 'image-lazy'
+                        }}
+                      </motion-element>
+                    </div>
+                  {%- endif -%}
+                  <div class="multicolumn-card__info">
+                    {%- if block.settings.title != blank -%}
+                      <h3 class="multicolumn-card__title {{ block.settings.heading_size }}">{{ block.settings.title }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}">
+                        {{ block.settings.text }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+             {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </motion-element>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Recipe Category Carousel",
+  "class": "section recipe-category-carousel",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label"
+        },
+        {
+          "value": "underline",
+          "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        {
+          "value": "text-sm",
+          "label": "t:sections.all.text_size.options__small.label"
+        },
+        {
+          "value": "text-base",
+          "label": "t:sections.all.text_size.options__base.label"
+        },
+        {
+          "value": "text-lg",
+          "label": "t:sections.all.text_size.options__large.label"
+        },
+        {
+          "value": "text-inherit",
+          "label": "t:sections.all.text_size.options__inherit.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.grid.name"
+    },
+    {
+      "type": "select",
+      "id": "column_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.all.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.text_alignment.options__2.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.text_alignment.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 6,
+      "label": "t:sections.all.grid.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.grid.column_gap.options__none.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.all.grid.column_gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.all.grid.column_gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.grid.column_gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.grid.column_gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:sections.all.grid.column_gap.options__xl.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.all.grid.column_gap.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.mobile.name"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.mobile.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.mobile.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "2",
+      "label": "t:sections.all.mobile.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": true,
+      "label": "t:sections.all.mobile.swipe_on_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:sections.all.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container.options__full.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.all.image.label"
+        },
+        {
+          "type": "select",
+          "id": "image_width",
+          "options": [
+            {
+              "value": "full",
+              "label": "t:sections.multicolumn.settings.image_width.options__1.label"
+            },
+            {
+              "value": "extra-large",
+              "label": "t:sections.multicolumn.settings.image_width.options__6.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.multicolumn.settings.image_width.options__2.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.multicolumn.settings.image_width.options__3.label"
+            },
+            {
+              "value": "small",
+              "label": "t:sections.multicolumn.settings.image_width.options__4.label"
+            }
+          ],
+          "default": "full",
+          "label": "t:sections.multicolumn.settings.image_width.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "Recipe Title",
+          "label": "t:sections.all.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "t:sections.all.text_size.heading.label",
+          "default": "h4",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:sections.all.text_size.options__h6.label"
+            },
+            {
+              "value": "h5",
+              "label": "t:sections.all.text_size.options__h5.label"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.all.text_size.options__h4.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.text_size.options__h3.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.all.text_size.options__h2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.text_size.options__h1.label"
+            },
+            {
+              "value": "hd3",
+              "label": "t:sections.all.text_size.options__hd3.label"
+            },
+            {
+              "value": "hd2",
+              "label": "t:sections.all.text_size.options__hd2.label"
+            },
+            {
+              "value": "hd1",
+              "label": "t:sections.all.text_size.options__hd1.label"
+            }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.all.description.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "t:sections.all.text_size.description.label",
+          "default": "text-base",
+          "options": [
+            {
+              "value": "text-sm",
+              "label": "t:sections.all.text_size.options__small.label"
+            },
+            {
+              "value": "text-base",
+              "label": "t:sections.all.text_size.options__base.label"
+            },
+            {
+              "value": "text-lg",
+              "label": "t:sections.all.text_size.options__large.label"
+            },
+            {
+              "value": "text-inherit",
+              "label": "t:sections.all.text_size.options__inherit.label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "tag_link",
+          "label": "Tag",
+          "default":"add tag",
+          "info": "Add a single tag. This is used to filter the recipes grid; the tag should exactly match a recipe(s) tag."
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.mobile_settings.content"
+        },
+        {
+          "type": "select",
+          "id": "mobile_layout",
+          "label": "t:sections.multicolumn.settings.mobile_layout.label",
+          "options": [
+            {
+              "value": "inherit",
+              "label": "t:sections.multicolumn.settings.mobile_layout.options__1.label"
+            },
+            {
+              "value": "horizontal",
+              "label": "t:sections.multicolumn.settings.mobile_layout.options__2.label"
+            }
+          ],
+          "default": "inherit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipe Category Carousel",
+      "category": "Recipes",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

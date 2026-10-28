@@ -1,0 +1,390 @@
+<script>
+(() => {
+  'use strict';
+
+  // --- Config & State ---
+  const storefrontAccessToken = "{{ settings.storefront_api_token }}";
+  const blogHandle = 'recipes';
+  const articlesPerPage = {{ section.settings.post_limit }};
+  const CACHE_KEY = 'beast_recipe_articles';
+
+  let allArticles = [];
+  let filteredArticles = [];
+  let currentPage = 1;
+
+  // --- Cached DOM References (populated in init) ---
+  let containerEl       = null;
+  let paginationEl      = null;
+  let selectedTagsEl    = null;
+  let filterTitleEl     = null;
+  let filterByCountEl   = null;
+  let totalArticlesEl   = null;
+  let allTagCheckboxes  = null; // NodeList — cached once
+
+  // --- DOM Selectors (strings only used for one-time queries) ---
+  const containerSelector   = '.main-blog__items';
+  const filterTitleSelector = '.recipe_filter_wrap .recipe_filter_name h3';
+
+  // --- GraphQL ---
+
+  function getQuery(afterCursor = null) {
+    return {
+      query: `
+        query {
+          blog(handle: "${blogHandle}") {
+            articles(first: 100, sortKey: UPDATED_AT${afterCursor ? `, after: "${afterCursor}"` : ''}) {
+              edges {
+                node {
+                  id
+                  handle
+                  title
+                  tags
+                  image {
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+                cursor
+              }
+              pageInfo {
+                hasNextPage
+              }
+            }
+          }
+        }
+      `
+    };
+  }
+
+  // Recursive fetch — collects all pages into allArticles.
+  // On the very first call we check sessionStorage so repeat visits are instant.
+  async function fetchAllArticles(after = null) {
+    // First call only: attempt cache hit
+    if (after === null) {
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+          allArticles = JSON.parse(cached);
+          return;
+        }
+      } catch (_) {
+        // sessionStorage unavailable (private browsing quota, etc.) — continue to fetch
+      }
+    }
+
+    const res = await fetch('/api/2023-04/graphql.json', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Shopify-Storefront-Access-Token': storefrontAccessToken,
+      },
+      body: JSON.stringify(getQuery(after))
+    });
+
+    const data = await res.json();
+
+    if (!data.data) {
+      console.error('Recipe fetch: no data returned', data);
+      return;
+    }
+
+    const edges = data.data.blog.articles.edges;
+    allArticles.push(...edges.map(e => e.node));
+
+    if (data.data.blog.articles.pageInfo.hasNextPage) {
+      const lastCursor = edges[edges.length - 1].cursor;
+      return fetchAllArticles(lastCursor);
+    }
+
+    // All pages collected — reverse once here, then persist to cache
+    allArticles.reverse();
+
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify(allArticles));
+    } catch (_) {
+      // Quota exceeded or unavailable — non-fatal
+    }
+  }
+
+  // --- Rendering ---
+
+  function buildArticleHTML(article) {
+    const articleUrl = `/blogs/${blogHandle}/${article.handle}`;
+    const imgHTML = article.image ? `
+      <div class="article-card__media blocks-radius">
+        <a href="${articleUrl}" target="_blank" class="block media-wrapper hover-wrapper">
+          <motion-element class="block" data-motion="zoom-out-sm" style="--aspect-ratio:1;">
+            <img
+              src="${article.image.url}"
+              alt="${article.image.altText || article.title}"
+              width="${article.image.width}"
+              height="${article.image.height}"
+              loading="lazy"
+              class="motion-reduce hover-scale-up"
+            />
+          </motion-element>
+        </a>
+      </div>
+    ` : '';
+
+    return `
+      <div class="f-column">
+        <div class="article-card">
+          ${imgHTML}
+          <div class="article-card__content">
+            <h3 class="article-card__title h5 text-center">
+              <a class="reversed-link" href="${articleUrl}">${article.title}</a>
+            </h3>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderArticles(articlesToRender) {
+    if (!containerEl) return;
+
+    const start = (currentPage - 1) * articlesPerPage;
+    const pageArticles = articlesToRender.slice(start, start + articlesPerPage);
+
+    // Single DOM write — avoids repeated re-parsing from innerHTML +=
+    containerEl.innerHTML = pageArticles.map(buildArticleHTML).join('');
+
+    renderPagination(articlesToRender.length);
+  }
+
+  function renderPagination(totalArticles) {
+    if (!paginationEl) return;
+
+    const totalPages = Math.ceil(totalArticles / articlesPerPage);
+
+    if (totalPages <= 1) {
+      paginationEl.style.display = 'none';
+      paginationEl.innerHTML = '';
+      return;
+    }
+
+    paginationEl.style.display = '';
+
+    const firstDisabled = currentPage === 1;
+    const lastDisabled  = currentPage === totalPages;
+
+    const btn = (label, page, disabled) =>
+      `<button class="page-btn${disabled ? ' disabled' : ''}" data-page="${page}"${disabled ? ' disabled' : ''}>${label}</button>`;
+
+    // Single DOM write
+    paginationEl.innerHTML =
+      btn('First',    1,               firstDisabled) +
+      btn('Previous', currentPage - 1, firstDisabled) +
+      `<span class="current-page-label">Page ${currentPage} of ${totalPages}</span>` +
+      btn('Next',     currentPage + 1, lastDisabled)  +
+      btn('Last',     totalPages,      lastDisabled);
+
+    paginationEl.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = parseInt(btn.dataset.page);
+        if (!isNaN(page)) {
+          currentPage = page;
+          renderArticles(filteredArticles);
+          smoothScrollToElementById('recipe__grid');
+        }
+      });
+    });
+  }
+
+  // --- Filtering ---
+
+  // Single function owns the full filter → render → update-counts cycle.
+  // Nothing outside should call renderArticles or updateCounts separately.
+  function applyFilters(selectedTags = [], metafieldFilter = {}) {
+    const categoryTags = selectedTags.filter(t => t.startsWith('Category_'));
+    const benefitTags  = selectedTags.filter(t => t.startsWith('Benefit_'));
+    const prepTags     = selectedTags.filter(t => t.startsWith('Prep-Time_'));
+    const featuredTags = selectedTags.filter(t => t.startsWith('Featured_'));
+
+    filteredArticles = allArticles.filter(article => {
+      const hasCategoryMatch =
+        categoryTags.length === 0 || categoryTags.some(t => article.tags.includes(t));
+      const hasAllBenefits  = benefitTags.every(t  => article.tags.includes(t));
+      const hasAllPrepTimes = prepTags.every(t     => article.tags.includes(t));
+      const hasAllFeatured  = featuredTags.every(t => article.tags.includes(t));
+      const matchesMetafields = Object.entries(metafieldFilter).every(([key, val]) => {
+        const field = article.metafields?.find(f => f.key === key);
+        return field && field.value === val;
+      });
+
+      return hasCategoryMatch && hasAllBenefits && hasAllPrepTimes && hasAllFeatured && matchesMetafields;
+    });
+
+    currentPage = 1;
+    renderArticles(filteredArticles);
+    updateCounts(); // single call — no duplicates
+  }
+
+  // --- UI Updates ---
+
+  function updateCounts() {
+    const count = filteredArticles.length;
+    const plural = count !== 1 ? 's' : '';
+    if (totalArticlesEl) totalArticlesEl.textContent = `Total recipe${plural}: ${count}`;
+    if (filterByCountEl) filterByCountEl.textContent = `Filtering ${count} recipe${plural} by:`;
+  }
+
+  function updateFilterTitle() {
+    if (!filterTitleEl) return;
+    // Use cached NodeList — no re-query on every change
+    const firstChecked = Array.from(allTagCheckboxes).find(
+      cb => cb.checked && cb.closest('.filter-group[data-name="categories"]')
+    );
+    filterTitleEl.textContent = firstChecked
+      ? (firstChecked.getAttribute('name') || 'Filtered Recipes')
+      : 'All Recipes';
+  }
+
+  function smoothScrollToElementById(id, offset = 100) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    window.scrollTo({
+      top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+      behavior: 'smooth'
+    });
+  }
+
+  // --- Reset ---
+
+  function resetFilters() {
+    allTagCheckboxes.forEach(cb => {
+      cb.checked = false;
+      cb.removeAttribute('checked');
+    });
+
+    if (selectedTagsEl) selectedTagsEl.innerHTML = '';
+    if (filterTitleEl)  filterTitleEl.textContent = 'All Recipes';
+
+    filteredArticles = allArticles;
+    currentPage = 1;
+    renderArticles(filteredArticles);
+    updateCounts();
+  }
+
+  // --- Event Binding ---
+
+  function bindFilterCheckboxes() {
+    allTagCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', () => {
+        checkbox.checked
+          ? checkbox.setAttribute('checked', '')
+          : checkbox.removeAttribute('checked');
+
+        // Use cached NodeList — no re-query
+        const selectedTags = Array.from(allTagCheckboxes)
+          .filter(cb => cb.checked)
+          .map(cb => cb.getAttribute('data-tag'));
+
+        applyFilters(selectedTags); // owns render + counts
+
+        // Update selected tags display
+        if (selectedTagsEl) {
+          selectedTagsEl.innerHTML = Array.from(allTagCheckboxes)
+            .filter(cb => cb.checked)
+            .map(cb => `<p class="recipe__tags">${cb.getAttribute('name')}</p>`)
+            .join('');
+        }
+
+        updateFilterTitle(); // title is separate from counts — keep here
+      });
+    });
+  }
+
+  function bindSpecialTagButtons() {
+    document.querySelectorAll('.special-tag-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const specialTag = button.getAttribute('data-special-tag');
+
+        // Clear all category checkboxes silently first
+        const categoryCheckboxes = document.querySelectorAll(
+          '.filter-group[data-name="categories"] input[type="checkbox"][data-tag]'
+        );
+        categoryCheckboxes.forEach(cb => {
+          if (cb.checked) {
+            cb.checked = false;
+            cb.removeAttribute('checked');
+            cb.dispatchEvent(new Event('change'));
+          }
+        });
+
+        // Activate the matching checkbox, or fall back to a direct filter
+        const matchingCheckbox = document.querySelector(
+          `.filter-group[data-name="categories"] input[type="checkbox"][data-tag="${specialTag}"]`
+        );
+        if (matchingCheckbox) {
+          matchingCheckbox.checked = true;
+          matchingCheckbox.setAttribute('checked', '');
+          matchingCheckbox.dispatchEvent(new Event('change'));
+        } else {
+          applyFilters([specialTag]);
+        }
+
+        // Update title from the parent card if available
+        const parent = button.closest('.multicolumn-card');
+        if (parent && filterTitleEl) {
+          const titleDiv = parent.querySelector('.multicolumn-card__title');
+          if (titleDiv) filterTitleEl.textContent = titleDiv.textContent.trim();
+        }
+
+        smoothScrollToElementById('recipe__grid');
+        // Note: updateCounts() is already called inside applyFilters via the change event
+      });
+    });
+  }
+
+  function bindResetButtons() {
+    document.querySelectorAll('.recipe_filter_reset').forEach(btn => {
+      btn.addEventListener('click', resetFilters);
+    });
+  }
+
+  // --- Init ---
+
+  const FilterModule = {
+    init: async function () {
+      // Cache all DOM references once
+      containerEl      = document.querySelector(containerSelector);
+      paginationEl     = document.getElementById('pagination');
+      selectedTagsEl   = document.getElementById('selectedTagsDisplay');
+      filterTitleEl    = document.querySelector(filterTitleSelector);
+      filterByCountEl  = document.getElementById('filter_by_count');
+      totalArticlesEl  = document.getElementById('total-articles');
+      allTagCheckboxes = document.querySelectorAll('input[type="checkbox"][data-tag]');
+
+      await fetchAllArticles();
+
+      filteredArticles = allArticles;
+
+      renderArticles(filteredArticles);
+      updateCounts();
+
+      bindFilterCheckboxes();
+      bindSpecialTagButtons();
+      bindResetButtons();
+
+      if (filterTitleEl) filterTitleEl.textContent = 'All Recipes';
+    },
+
+    // Public API — kept identical for any external callers
+    applyFilters,
+    resetFilters,
+    updateFilteredArticleCount: updateCounts,
+    renderArticles
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    FilterModule.init();
+  });
+
+  window.FilterModule = FilterModule;
+
+})();
+</script>

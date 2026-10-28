@@ -1,0 +1,683 @@
+{% if template.name == 'index' %}
+  {{ 'component-multicolumn-card.css' | asset_url | stylesheet_tag: preload: true }}
+{% else %}
+  {{ 'component-multicolumn-card.css' | asset_url | stylesheet_tag}}
+{% endif %}
+
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign enable_swipe_mobile = false
+  if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
+    assign enable_swipe_mobile = true
+  endif
+
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+
+  assign has_richtext = false
+  if section.settings.heading != blank or section.settings.description != blank or section.settings.subheading != blank
+    assign has_richtext = true
+  endif
+
+  assign section_header_alignment = settings.section_header_alignment
+  assign section_header_alignment_mobile = settings.section_header_alignment_mobile
+  if section_header_alignment_mobile == 'inherit'
+    assign section_header_alignment_mobile = section_header_alignment
+  endif
+
+  assign motion_delay = 50
+
+  assign enable_desktop_carousel = section.settings.enable_desktop_carousel
+  assign pagination_style = section.settings.pagination_style
+
+  assign space_between = 20
+  case section.settings.column_gap
+    when 'none'
+      assign space_between = 0
+    when 'extra-small'
+      assign space_between = 8
+    when 'small'
+      assign space_between = 12
+    when 'medium'
+      assign space_between = 20
+    when 'large'
+      assign space_between = 30
+    when 'extra-large'
+      assign space_between = 48
+  endcase
+-%}
+
+{% assign column_block_count = 0 %}
+
+{% for block in section.blocks %}
+  {% if block.type == 'multicolumn' %}
+    {% assign column_block_count = column_block_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+{%- if enable_desktop_carousel -%}
+<style>
+  /* ── Equal-height slides ──────────────────────────────────────────────── */
+  #shopify-section-{{ section.id }} .multicolumn-carousel .swiper-slide {
+    height: auto;
+  }
+
+  /* ── Dots pagination ──────────────────────────────────────────────────── */
+  #shopify-section-{{ section.id }} .multicolumn-carousel__pagination--dots {
+    position: static !important;
+    margin-top: 1.5rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  /*
+    ── Bar pagination ─────────────────────────────────────────────────────
+    The container MUST be position:relative (not static) because Swiper's
+    progressbar fill child uses position:absolute within it.
+    We place the element outside the swiper's overflow:hidden so it flows
+    below the slides in the normal document — the relative positioning is
+    local to the bar container, not the page.
+  */
+  #shopify-section-{{ section.id }} .multicolumn-carousel__pagination--bar {
+    position: relative !important;
+    width: 100%;
+    height: 6px;
+    margin-top: 2rem;
+    {% comment %} background: rgba(var(--color-foreground), 0.15); {% endcomment %}
+    background:rgb(247 247 247);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .multicolumn-carousel__pagination--bar .swiper-pagination-progressbar-fill {
+    {% comment %} background: rgb(var(--color-foreground)); {% endcomment %}
+    background: rgb(0 0 0 / 19%);
+    border-radius: 99px;
+    transition:0.3s all;
+  }
+  #shopify-section-{{ section.id }} .multicolumn-carousel__pagination--bar:hover .swiper-pagination-progressbar-fill {
+    background: rgb(0 0 0 / 100%);
+    transition:0.3s all;
+  }
+</style>
+{%- endif -%}
+
+<div
+  class="section section--padding multicolumn color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    {%- if has_richtext -%}
+      <div class="section__header text-center md:text-center rich-text spacing--large">
+        {%- if section.settings.subheading != blank -%}
+          <motion-element
+            class="block rich-text__subheading text-subheading"
+            data-motion="fade-up"
+            data-motion-delay="{{ motion_delay }}"
+          >
+            {{- section.settings.subheading -}}
+          </motion-element>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="rich-text__heading inline-richtext overflow-hidden {{ section.settings.heading_size }}">
+            <motion-element data-motion="fade-up" data-motion-delay="{{ motion_delay }}" class="block">
+              {% render 'highlight-text',
+                text: section.settings.heading,
+                style: section.settings.heading_highlight_style
+              %}
+            </motion-element>
+          </h2>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <motion-element
+            class="block rich-text__text rte {{ section.settings.text_size }}"
+            data-motion="fade-up"
+            data-motion-delay="{{ motion_delay }}"
+          >
+            {{- section.settings.description -}}
+          </motion-element>
+          {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <motion-element
+      class="section__content block{% unless enable_desktop_carousel %} f-grid--gap-{{ section.settings.column_gap }}{% if enable_swipe_mobile %} swipe-mobile swipe-mobile--{{ section.settings.columns_mobile }}-cols{% endif %}{% endunless %}"
+      data-motion="fade-up"
+      data-motion-delay="{{ motion_delay }}"
+    >
+
+      {%- if enable_desktop_carousel -%}
+        <div
+          class="multicolumn__items multicolumn-carousel swiper"
+          data-mc-cols="{{ columns_desktop }}.2"
+          data-mc-tablet-cols="{{ columns_tablet }}.2"
+          data-mc-mobile-cols="{{ columns_mobile_int }}"
+          data-mc-space="{{ space_between }}"
+          data-mc-pagination-style="{{ pagination_style }}"
+        >
+          <div class="swiper-wrapper">
+      {%- else -%}
+        <div class="multicolumn__items f-grid f-grid-{{ columns_mobile_int }}-cols md:f-grid-{{ columns_tablet }}-cols lg:f-grid-{{ columns_desktop }}-cols{% if enable_swipe_mobile %} swipe-mobile__inner{% endif %}">
+      {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- assign link_check = block.settings.link_check -%}
+          <div
+            class="{% if enable_desktop_carousel %}swiper-slide{% else %}f-column{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="multicolumn-card multicolumn-card-mobile-{{ block.settings.mobile_layout }} multicolumn-card--image-{{ block.settings.image_width }} text-{{ section.settings.column_alignment }}">
+              {% if link_check %}<a href="{{ block.settings.button_link }}" target="_self">{% endif %}
+              {%- if block.settings.image != blank -%}
+                <div class="multicolumn-card__image media-wrapper{% if block.settings.image_width == 'full' %} hover-wrapper blocks-radius{% endif %}">
+                  <motion-element data-motion="zoom-out-sm" class="block w-full h-full">
+                    {{
+                      block.settings.image
+                      | image_url: width: 1100
+                      | image_tag:
+                        loading: 'lazy',
+                        fetchpriority: 'high',
+                        class: 'motion-reduce hover-scale-up',
+                        widths: '165, 360, 535, 750, 940, 1100',
+                        is: 'image-lazy'
+                    }}
+                  </motion-element>
+                </div>
+              {%- endif -%}
+              <div class="multicolumn-card__info">
+                {%- if block.settings.title != blank -%}
+                  <h3 class="multicolumn-card__title {{ block.settings.heading_size }}">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}">
+                    {{ block.settings.text }}
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    {% if block.settings.button_link != blank %}
+                      href="{{ block.settings.button_link }}"
+                    {% else %}
+                      role="link" aria-disabled="true"
+                    {% endif %}
+                    class="btn {{ block.settings.button_style }}"
+                  >
+                    {{- block.settings.button_label -}}
+                  </a>
+                {%- endif -%}
+              </div>
+              {% if link_check %}</a>{% endif %}
+            </div>
+          </div>
+        {%- endfor -%}
+
+      {%- if enable_desktop_carousel -%}
+          </div>{%- comment -%} /swiper-wrapper {%- endcomment -%}
+        </div>{%- comment -%} /swiper {%- endcomment -%}
+
+        {%- comment -%}
+          Pagination sits OUTSIDE the swiper div so overflow:hidden cannot
+          clip it. The modifier class drives which CSS rules apply and tells
+          JS which Swiper pagination type to use.
+        {%- endcomment -%}
+        <div
+          class="multicolumn-carousel__pagination multicolumn-carousel__pagination--{{ pagination_style }}"
+          data-mc-pagination
+        ></div>
+
+      {%- else -%}
+        </div>{%- comment -%} /f-grid {%- endcomment -%}
+      {%- endif -%}
+
+    </motion-element>
+  </div>
+</div>
+
+{%- if enable_desktop_carousel -%}
+<script>
+(function () {
+  function initMulticolumnCarousel(sectionEl) {
+    if (!window.FoxTheme?.Carousel) return;
+
+    const swiperEl  = sectionEl.querySelector('.multicolumn-carousel');
+    const pagEl     = sectionEl.querySelector('[data-mc-pagination]');
+
+    if (!swiperEl) return;
+
+    const cols           = parseFloat(swiperEl.dataset.mcCols, 10)         || 4;
+    const tabletCols     = parseFloat(swiperEl.dataset.mcTabletCols, 10)   || 2;
+    const mobileCols     = parseFloat(swiperEl.dataset.mcMobileCols, 10)   || 1;
+    const space          = parseInt(swiperEl.dataset.mcSpace, 10)          || 20;
+    const paginationStyle = swiperEl.dataset.mcPaginationStyle             || 'dots';
+
+    /*
+      Swiper pagination type:
+        'dots' → 'bullets'      (individual clickable dot per slide)
+        'bar'  → 'progressbar'  (a single bar that fills as you advance)
+    */
+    const swiperPaginationType = paginationStyle === 'bar' ? 'progressbar' : 'bullets';
+
+    const carousel = new window.FoxTheme.Carousel(swiperEl, {
+      slidesPerView: mobileCols,
+      spaceBetween: space,
+      navigation: false,
+      pagination: pagEl
+        ? {
+            el: pagEl,
+            type: swiperPaginationType,
+            clickable: swiperPaginationType === 'bullets',
+          }
+        : false,
+      loop: false,
+      threshold: 2,
+      breakpoints: {
+        768: {
+          slidesPerView: tabletCols,
+          spaceBetween: space,
+        },
+        1024: {
+          slidesPerView: cols,
+          spaceBetween: space,
+        },
+      },
+    });
+
+    carousel.init();
+
+    /* Drag-to-seek on progress bar */
+    if (paginationStyle === 'bar' && pagEl) {
+      pagEl.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        pagEl.setPointerCapture(e.pointerId);
+        pagEl.style.cursor = 'grabbing';
+
+        function seek(e) {
+          const swiper = carousel.slider;
+          if (!swiper) return;
+          const rect = pagEl.getBoundingClientRect();
+          const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const maxIndex = swiper.slides.length - Math.round(swiper.params.slidesPerView);
+          swiper.slideTo(Math.round(fraction * maxIndex));
+        }
+
+        seek(e);
+
+        pagEl.addEventListener('pointermove', seek);
+
+        pagEl.addEventListener('pointerup', function cleanup() {
+          pagEl.style.cursor = 'grab';
+          pagEl.removeEventListener('pointermove', seek);
+          pagEl.removeEventListener('pointerup', cleanup);
+        }, { once: true });
+      });
+    }
+
+    /* Theme Editor: selecting a block scrolls to that slide */
+    if (Shopify.designMode) {
+      document.addEventListener('shopify:block:select', function (e) {
+        if (!sectionEl.contains(e.target)) return;
+        const slide = e.target.closest('.swiper-slide');
+        if (!slide || !carousel.slider) return;
+        const idx = Array.from(swiperEl.querySelectorAll('.swiper-slide')).indexOf(slide);
+        if (idx > -1) carousel.slider.slideTo(idx);
+      });
+    }
+  }
+
+  const sectionEl = document.querySelector('#shopify-section-{{ section.id }}');
+  if (!sectionEl) return;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initMulticolumnCarousel(sectionEl);
+    });
+  } else {
+    initMulticolumnCarousel(sectionEl);
+  }
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.name",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "[Read How-to](https://foxecom.link/CzjKNd0)"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Multicolumn",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "options": [
+        { "value": "none",      "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label" },
+        { "value": "underline", "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+        { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+        { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+        { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.grid.name"
+    },
+    {
+      "type": "select",
+      "id": "column_alignment",
+      "options": [
+        { "value": "left",   "label": "t:sections.all.text_alignment.options__1.label" },
+        { "value": "center", "label": "t:sections.all.text_alignment.options__2.label" }
+      ],
+      "default": "left",
+      "label": "t:sections.all.text_alignment.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.all.grid.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        { "value": "none",        "label": "t:sections.all.grid.column_gap.options__none.label" },
+        { "value": "extra-small", "label": "t:sections.all.grid.column_gap.options__xs.label" },
+        { "value": "small",       "label": "t:sections.all.grid.column_gap.options__sm.label" },
+        { "value": "medium",      "label": "t:sections.all.grid.column_gap.options__md.label" },
+        { "value": "large",       "label": "t:sections.all.grid.column_gap.options__lg.label" },
+        { "value": "extra-large", "label": "t:sections.all.grid.column_gap.options__xl.label" }
+      ],
+      "default": "large",
+      "label": "t:sections.all.grid.column_gap.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_desktop_carousel",
+      "default": false,
+      "label": "Enable desktop carousel",
+      "info": "Slides columns as a carousel on desktop. The columns desktop setting controls how many slides are visible at once."
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "Carousel pagination style",
+      "default": "dots",
+      "info": "Only applies when desktop carousel is enabled.",
+      "options": [
+        { "value": "dots", "label": "Dots" },
+        { "value": "bar",  "label": "Progress bar" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.mobile.name"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "1", "label": "t:sections.all.mobile.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.all.mobile.columns_mobile.options__2.label" }
+      ],
+      "default": "1",
+      "label": "t:sections.all.mobile.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": true,
+      "label": "t:sections.all.mobile.swipe_on_mobile.label",
+      "info": "Not used when desktop carousel is enabled — swiping is handled by the carousel on all screen sizes."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.all.image.label"
+        },
+        {
+          "type": "select",
+          "id": "image_width",
+          "options": [
+            { "value": "full",        "label": "t:sections.multicolumn.settings.image_width.options__1.label" },
+            { "value": "extra-large", "label": "t:sections.multicolumn.settings.image_width.options__6.label" },
+            { "value": "large",       "label": "t:sections.multicolumn.settings.image_width.options__2.label" },
+            { "value": "medium",      "label": "t:sections.multicolumn.settings.image_width.options__3.label" },
+            { "value": "small",       "label": "t:sections.multicolumn.settings.image_width.options__4.label" }
+          ],
+          "default": "medium",
+          "label": "t:sections.multicolumn.settings.image_width.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "Column",
+          "label": "t:sections.all.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "t:sections.all.text_size.heading.label",
+          "default": "h4",
+          "options": [
+            { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+            { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+            { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+            { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+            { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+            { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+            { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+            { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+            { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+          "label": "t:sections.all.description.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "t:sections.all.text_size.description.label",
+          "default": "text-base",
+          "options": [
+            { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+            { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+            { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+            { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.all.button.button_label.label",
+          "default": "Button label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.all.button.button_style.label",
+          "options": [
+            { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+            { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+            { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+          ],
+          "default": "btn--underline"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.all.button.button_link.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "link_check",
+          "default": false,
+          "label": "Clickable Card",
+          "info": "Use this to set the full card as clickable."
+        },
+        {
+          "type": "header",
+          "content": "t:sections.all.mobile_settings.content"
+        },
+        {
+          "type": "select",
+          "id": "mobile_layout",
+          "label": "t:sections.multicolumn.settings.mobile_layout.label",
+          "options": [
+            { "value": "inherit",    "label": "t:sections.multicolumn.settings.mobile_layout.options__1.label" },
+            { "value": "horizontal", "label": "t:sections.multicolumn.settings.mobile_layout.options__2.label" }
+          ],
+          "default": "inherit"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.presets.name",
+      "blocks": [
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" }
+      ]
+    }
+  ]
+}
+{% endschema %}

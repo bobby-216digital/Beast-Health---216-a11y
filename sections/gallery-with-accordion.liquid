@@ -1,0 +1,1021 @@
+{%- comment -%}
+  sections/gallery-with-accordion.liquid
+
+  Two-column section: a dot-navigated image gallery (Column A) synced with a
+  stacked accordion (Column B). Opening accordion item N navigates the gallery
+  to slide N; clicking a dot opens accordion item N.
+
+  Based on image-with-accordion.liquid. Key differences:
+    - Single slider track replaces per-item cross-fade media
+    - Dot navigation rendered below the gallery
+    - Radio-style accordion (one item open at a time, tied to the active slide)
+    - `use_video` toggle per block — default is image
+{%- endcomment -%}
+
+{%- liquid
+  assign reverse_layout = section.settings.reverse_layout
+
+  case section.settings.column_gap
+    when 'none'
+      assign gap_val = '0px'
+    when 'extra-small'
+      assign gap_val = '1rem'
+    when 'small'
+      assign gap_val = '2rem'
+    when 'medium'
+      assign gap_val = '3rem'
+    when 'large'
+      assign gap_val = '5rem'
+    when 'extra-large'
+      assign gap_val = '8rem'
+    else
+      assign gap_val = '5rem'
+  endcase
+-%}
+
+{%- comment -%} ── Resolve initial active slide / accordion item ── {%- endcomment -%}
+{%- liquid
+  assign initial_active_index = 0
+  assign first_open_found     = false
+  for block in section.blocks
+    if block.settings.open_by_default and first_open_found == false
+      assign initial_active_index = forloop.index0
+      assign first_open_found     = true
+    endif
+  endfor
+-%}
+
+{%- comment -%} ── Scoped styles ── {%- endcomment -%}
+<style>
+  /* ══ Layout ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ gap_val }};
+    align-items: {{ section.settings.column_vertical_align }};
+  }
+  #shopify-section-{{ section.id }} .gwa-gallery-col,
+  #shopify-section-{{ section.id }} .gwa-accordion-col {
+    width: 100%;
+  }
+  @media (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .gwa-layout {
+      flex-wrap: nowrap;
+      flex-direction: {% if reverse_layout %}row-reverse{% else %}row{% endif %};
+    }
+    #shopify-section-{{ section.id }} .gwa-gallery-col {
+      flex: 0 0 {{ section.settings.media_width }};
+      max-width: {{ section.settings.media_width }};
+    }
+    #shopify-section-{{ section.id }} .gwa-accordion-col {
+      flex: 1 1 {{ section.settings.accordion_width }};
+      min-width: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    #shopify-section-{{ section.id }} .gwa-layout {
+        gap: calc({{ gap_val }} / 2);
+    }
+  }
+
+  /* ══ Sticky gallery (opt-in) ════════════════════════════════════════════ */
+  {% if section.settings.enable_sticky_media %}
+  @media (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .gwa-gallery-col {
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+    }
+  }
+  {% endif %}
+
+  /* ══ Gallery container ══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-gallery-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--media-radius, 0);
+    {% case section.settings.media_ratio %}
+      {% when '1/1'  %}aspect-ratio: 1 / 1;
+      {% when '3/4'  %}aspect-ratio: 3 / 4;
+      {% when '4/3'  %}aspect-ratio: 4 / 3;
+      {% when '16/9' %}aspect-ratio: 16 / 9;
+      {% when '9/16' %}aspect-ratio: 9 / 16;
+      {% else        %}aspect-ratio: 1 / 1;
+    {% endcase %}
+  }
+
+  /* ══ Slider track ═══════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s ease;
+    will-change: transform;
+  }
+
+  /* ══ Individual slides ══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Force any child media wrapper (from {% render 'video' %}) to fill the slide */
+  #shopify-section-{{ section.id }} .gwa-slide > .media,
+  #shopify-section-{{ section.id }} .gwa-slide > .media-wrapper,
+  #shopify-section-{{ section.id }} .gwa-slide > .media--adapt {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-bottom: 0 !important;
+    aspect-ratio: unset !important;
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .gwa-slide img,
+  #shopify-section-{{ section.id }} .gwa-slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+  }
+  #shopify-section-{{ section.id }} .gwa-slide iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  #shopify-section-{{ section.id }} .gwa-slide .placeholder-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ══ Dot navigation ═════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1rem;
+  }
+  #shopify-section-{{ section.id }} .gwa-dot {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.35;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  #shopify-section-{{ section.id }} .gwa-dot.is-active {
+    background: currentColor;
+    opacity: 1;
+  }
+  #shopify-section-{{ section.id }} .gwa-dot:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* ══ Accordion dividers ══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-divider {
+    display: block;
+    width: 100%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.15;
+  }
+  /* No border above the first item */
+  #shopify-section-{{ section.id }} .gwa-accordion-col > .gwa-divider:first-child {
+    display: none;
+  }
+
+  /* ══ Accordion trigger ═══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-trigger {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  #shopify-section-{{ section.id }} .gwa-trigger:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ══ Trigger icon ════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-trigger-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+  #shopify-section-{{ section.id }} .gwa-trigger[aria-expanded="true"] .gwa-trigger-icon {
+    transform: rotate(45deg);
+  }
+
+  /* ══ Accordion content (grid-row animation) ══════════════════════════════ */
+  #shopify-section-{{ section.id }} .gwa-content-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  #shopify-section-{{ section.id }} .gwa-content-wrap.is-open {
+    grid-template-rows: 1fr;
+  }
+  #shopify-section-{{ section.id }} .gwa-content-inner {
+    overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .gwa-content-body {
+    padding-bottom: 1.5rem;
+  }
+  /* Prevent .rte link styles bleeding onto buttons (keep btn--underline intentional) */
+  #shopify-section-{{ section.id }} .gwa-content-body .btn:not(.btn--underline) {
+    text-decoration: none;
+  }
+</style>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section-{{ section.id }} section--padding{% if section.settings.container != 'full' %} page-width{% endif %} color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-type="gallery-with-accordion"
+  data-section-id="{{ section.id }}"
+>
+
+  {% render 'section-heading', section_settings: section.settings %}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="gwa-layout">
+
+      {%- comment -%}
+        ══════════════════════════════════════════════
+        COLUMN A — Gallery slider
+        All slides live in a single scrolling track.
+        JS translates the track to reveal the active slide.
+        Dots below the image provide direct navigation.
+        ══════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="gwa-gallery-col">
+        <div class="gwa-gallery-wrapper">
+
+          <div class="gwa-gallery-container blocks-radius">
+            <div class="gwa-track" data-gwa-track>
+
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign blk_idx      = forloop.index0
+                  assign use_video    = block.settings.use_video
+                  assign has_hosted_video = false
+                  assign has_ext_video    = false
+                  if use_video
+                    if block.settings.video != blank
+                      assign has_hosted_video = true
+                    endif
+                    if block.settings.video_url != blank
+                      assign has_ext_video = true
+                    endif
+                  endif
+
+                  assign loading       = 'lazy'
+                  assign fetchpriority = 'auto'
+                  if section.index < 2 and blk_idx == initial_active_index
+                    assign loading       = 'eager'
+                    assign fetchpriority = 'high'
+                  endif
+
+                  assign img_alt = block.settings.image.alt | default: block.settings.title | escape
+                -%}
+
+                <div
+                  class="gwa-slide"
+                  data-gwa-slide="{{ blk_idx }}"
+                  role="tabpanel"
+                  aria-label="{{ block.settings.title | default: 'Slide' | escape }}"
+                  {% unless blk_idx == initial_active_index %}aria-hidden="true"{% endunless %}
+                >
+                  {%- if has_hosted_video or has_ext_video -%}
+                    {%- render 'video',
+                      video:            block.settings.video,
+                      video_url:        block.settings.video_url,
+                      muted:            block.settings.enable_video_autoplay,
+                      autoplay:         block.settings.enable_video_autoplay,
+                      controls:         block.settings.show_video_controls,
+                      loop:             block.settings.enable_video_looping,
+                      description:      block.settings.title,
+                      cover_image:      block.settings.cover_image,
+                      show_play_button: true
+                    -%}
+                  {%- elsif block.settings.image != blank -%}
+                    <motion-element class="block" data-motion="zoom-out-sm">
+                      {{
+                        block.settings.image
+                        | image_url: width: 1500
+                        | image_tag:
+                          loading: loading,
+                          fetchpriority: fetchpriority,
+                          class: 'motion-reduce',
+                          widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+                          is: 'image-lazy',
+                          alt: img_alt
+                      }}
+                    </motion-element>
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+
+              {%- endfor -%}
+            </div>
+          </div>
+
+          {%- comment -%} Dot navigation — only shown when there is more than one slide {%- endcomment -%}
+          {%- if section.blocks.size > 1 and section.settings.show_dots -%}
+            <div class="gwa-dots" role="tablist" aria-label="Gallery navigation">
+              {%- for block in section.blocks -%}
+                <button
+                  class="gwa-dot{% if forloop.index0 == initial_active_index %} is-active{% endif %}"
+                  data-gwa-dot="{{ forloop.index0 }}"
+                  role="tab"
+                  aria-selected="{% if forloop.index0 == initial_active_index %}true{% else %}false{% endif %}"
+                  aria-label="Slide {{ forloop.index }}{% if block.settings.title != blank %}: {{ block.settings.title | escape }}{% endif %}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+
+      {%- comment -%}
+        ══════════════════════════════════════════════
+        COLUMN B — Accordion
+        One item open at a time (radio), synced to gallery slide.
+        ══════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="gwa-accordion-col">
+
+        {%- for block in section.blocks -%}
+          {%- assign blk_idx = forloop.index0 -%}
+          {%- assign is_open = false -%}
+          {%- if blk_idx == initial_active_index -%}{%- assign is_open = true -%}{%- endif -%}
+
+          <span class="gwa-divider" role="separator" aria-hidden="true"></span>
+
+          <div
+            class="gwa-accordion-item"
+            data-gwa-item="{{ blk_idx }}"
+            {{ block.shopify_attributes }}
+          >
+            <button
+              class="gwa-trigger"
+              id="gwa-btn-{{ section.id }}-{{ blk_idx }}"
+              aria-controls="gwa-panel-{{ section.id }}-{{ blk_idx }}"
+              aria-expanded="{{ is_open }}"
+              data-gwa-trigger="{{ blk_idx }}"
+            >
+              <span class="font-heading {{ block.settings.title_size }}">
+                {{- block.settings.title | default: 'Accordion item' -}}
+              </span>
+              <span class="gwa-trigger-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5"  y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+
+            <div
+              class="gwa-content-wrap{% if is_open %} is-open{% endif %}"
+              id="gwa-panel-{{ section.id }}-{{ blk_idx }}"
+              role="region"
+              aria-labelledby="gwa-btn-{{ section.id }}-{{ blk_idx }}"
+            >
+              <div class="gwa-content-inner">
+                <div class="gwa-content-body rte {{ section.settings.text_size }}">
+                  {%- if block.settings.description != blank -%}
+                    {{ block.settings.description }}
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label != blank -%}
+                    <div class="rich-text__button">
+                      <a
+                        class="btn {{ block.settings.button_style }}"
+                        {% if block.settings.button_link != blank %}
+                          href="{{ block.settings.button_link }}"
+                        {% else %}
+                          aria-disabled="true"
+                        {% endif %}
+                      >
+                        {{- block.settings.button_label -}}
+                      </a>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        {%- endfor -%}
+
+        <span class="gwa-divider" role="separator" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  {%- endif -%}
+
+</div>
+
+{%- comment -%} ══ JavaScript ══════════════════════════════════════════════════ {%- endcomment -%}
+<script>
+(function () {
+  'use strict';
+
+  var sectionEl = document.querySelector('[data-section-id="{{ section.id }}"]');
+  if (!sectionEl) return;
+
+  var track      = sectionEl.querySelector('[data-gwa-track]');
+  var slides     = Array.from(sectionEl.querySelectorAll('[data-gwa-slide]'));
+  var dots       = Array.from(sectionEl.querySelectorAll('[data-gwa-dot]'));
+  var triggers   = Array.from(sectionEl.querySelectorAll('[data-gwa-trigger]'));
+  var panels     = Array.from(sectionEl.querySelectorAll('[id^="gwa-panel-{{ section.id }}-"]'));
+  var currentIdx = {{ initial_active_index }};
+
+  /* ── Gallery: translate track to the target slide ────────────────────── */
+  function goToSlide(idx) {
+    if (track) {
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    }
+
+    /* Update dots */
+    dots.forEach(function (dot, i) {
+      var active = i === idx;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    /* Update slide aria-hidden + handle video state */
+    slides.forEach(function (slide, i) {
+      var active = i === idx;
+      if (active) {
+        slide.removeAttribute('aria-hidden');
+        /* Resume autoplay video on the entering slide */
+        var vid = slide.querySelector('video');
+        if (vid && vid.autoplay) vid.play().catch(function () {});
+      } else {
+        slide.setAttribute('aria-hidden', 'true');
+        /* Pause hosted video on leaving slides */
+        var vid = slide.querySelector('video');
+        if (vid) vid.pause();
+        /* Pause YouTube / Vimeo */
+        var iframe = slide.querySelector('iframe');
+        if (iframe && iframe.contentWindow) {
+          try {
+            iframe.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }),
+              '*'
+            );
+            iframe.contentWindow.postMessage(
+              JSON.stringify({ method: 'pause' }),
+              '*'
+            );
+          } catch (e) { /* cross-origin: silently ignore */ }
+        }
+      }
+    });
+  }
+
+  /* ── Accordion helpers ───────────────────────────────────────────────── */
+  function openAccordion(idx) {
+    var trigger = triggers[idx];
+    var panel   = panels[idx];
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', 'true');
+    panel.classList.add('is-open');
+  }
+
+  function closeAccordion(idx) {
+    var trigger = triggers[idx];
+    var panel   = panels[idx];
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('is-open');
+  }
+
+  /* ── Core: open an item, close all others, go to its slide ──────────── */
+  function activateItem(idx) {
+    triggers.forEach(function (_, i) {
+      if (i === idx) {
+        openAccordion(i);
+      } else {
+        closeAccordion(i);
+      }
+    });
+    currentIdx = idx;
+    goToSlide(currentIdx);
+  }
+
+  /* ── Accordion trigger clicks ────────────────────────────────────────── */
+  triggers.forEach(function (trigger) {
+
+    trigger.addEventListener('click', function () {
+      var idx = parseInt(this.getAttribute('data-gwa-trigger'), 10);
+      /* If already open: still navigate to its slide (idempotent), keep open */
+      activateItem(idx);
+    });
+
+    /* Arrow-key navigation (WAI-ARIA accordion pattern) */
+    trigger.addEventListener('keydown', function (e) {
+      var idx     = parseInt(this.getAttribute('data-gwa-trigger'), 10);
+      var lastIdx = triggers.length - 1;
+      var target  = null;
+
+      switch (e.key) {
+        case 'ArrowDown': target = triggers[Math.min(idx + 1, lastIdx)]; break;
+        case 'ArrowUp':   target = triggers[Math.max(idx - 1, 0)];       break;
+        case 'Home':      target = triggers[0];                           break;
+        case 'End':       target = triggers[lastIdx];                     break;
+      }
+
+      if (target) {
+        e.preventDefault();
+        target.focus();
+      }
+    });
+
+  });
+
+  /* ── Dot clicks ──────────────────────────────────────────────────────── */
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      var idx = parseInt(this.getAttribute('data-gwa-dot'), 10);
+      activateItem(idx);
+    });
+  });
+
+  /* ── Shopify Theme Editor support ────────────────────────────────────── */
+  document.addEventListener('shopify:block:select', function (e) {
+    var item = e.target.closest('[data-gwa-item]');
+    if (item && item.closest('[data-section-id="{{ section.id }}"]')) {
+      activateItem(parseInt(item.getAttribute('data-gwa-item'), 10));
+    }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Gallery with Accordion",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.container.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Gallery with accordion"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "default": "none",
+      "options": [
+        { "value": "none",      "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label" },
+        { "value": "underline", "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.description.label"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_layout",
+      "default": false,
+      "label": "Reverse layout",
+      "info": "Places the accordion on the left and gallery on the right."
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "Gallery column width",
+      "default": "50%",
+      "options": [
+        { "value": "16%", "label": "16%" },
+        { "value": "20%", "label": "20%" },
+        { "value": "25%", "label": "25%" },
+        { "value": "33%", "label": "33%" },
+        { "value": "41%", "label": "41%" },
+        { "value": "50%", "label": "50%" },
+        { "value": "58%", "label": "58%" },
+        { "value": "66%", "label": "66%" },
+        { "value": "75%", "label": "75%" },
+        { "value": "80%", "label": "80%" },
+        { "value": "83%", "label": "83%" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "accordion_width",
+      "label": "Accordion column width",
+      "default": "50%",
+      "options": [
+        { "value": "16%", "label": "16%" },
+        { "value": "20%", "label": "20%" },
+        { "value": "25%", "label": "25%" },
+        { "value": "33%", "label": "33%" },
+        { "value": "41%", "label": "41%" },
+        { "value": "50%", "label": "50%" },
+        { "value": "58%", "label": "58%" },
+        { "value": "66%", "label": "66%" },
+        { "value": "75%", "label": "75%" },
+        { "value": "80%", "label": "80%" },
+        { "value": "83%", "label": "83%" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "column_vertical_align",
+      "label": "Column vertical alignment",
+      "default": "center",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center",     "label": "Center" },
+        { "value": "flex-end",   "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_media",
+      "default": false,
+      "label": "Sticky gallery column",
+      "info": "Keeps the gallery in view while scrolling through a long accordion on desktop."
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "label": "t:sections.all.grid.column_gap.label",
+      "default": "large",
+      "options": [
+        { "value": "none",        "label": "t:sections.all.grid.column_gap.options__none.label" },
+        { "value": "extra-small", "label": "t:sections.all.grid.column_gap.options__xs.label" },
+        { "value": "small",       "label": "t:sections.all.grid.column_gap.options__sm.label" },
+        { "value": "medium",      "label": "t:sections.all.grid.column_gap.options__md.label" },
+        { "value": "large",       "label": "t:sections.all.grid.column_gap.options__lg.label" },
+        { "value": "extra-large", "label": "t:sections.all.grid.column_gap.options__xl.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Gallery"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Slide aspect ratio",
+      "default": "1/1",
+      "info": "All slides share this ratio — prevents layout shift when advancing slides.",
+      "options": [
+        { "value": "1/1",  "label": "Square (1:1)" },
+        { "value": "3/4",  "label": "Portrait (3:4)" },
+        { "value": "4/3",  "label": "Landscape (4:3)" },
+        { "value": "16/9", "label": "Widescreen (16:9)" },
+        { "value": "9/16", "label": "Vertical (9:16)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "default": true,
+      "label": "Show dot navigation"
+    },
+    {
+      "type": "header",
+      "content": "Accordion"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+        { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+        { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+        { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Accordion item"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "Title size",
+          "default": "h4",
+          "options": [
+            { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+            { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+            { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+            { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+            { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+            { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+            { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+            { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+            { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.all.description.label",
+          "default": "<p>Add details about this item here. Use this space to explain features, answer questions, or tell a story.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.all.button.button_label.label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.all.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.all.button.button_style.label",
+          "default": "btn--primary",
+          "options": [
+            { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+            { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+            { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "default": false,
+          "label": "Open by default",
+          "info": "Only one item can be active at a time. If multiple are checked, the first one wins."
+        },
+        {
+          "type": "header",
+          "content": "Media"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_video",
+          "default": false,
+          "label": "Use video instead of image",
+          "info": "When enabled, the video below is shown in the gallery slide. When disabled, the image is used."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.all.image.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.video.settings.header__1.content",
+          "info": "A hosted video overrides the embed URL below."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.video.settings.video.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.video.settings.header__2.content",
+          "info": "t:sections.video.settings.paragraph.content"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "t:sections.video.settings.video_url.label",
+          "info": "t:sections.video.settings.video_url.info"
+        },
+        {
+          "type": "header",
+          "content": "Cover image"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "t:sections.video.settings.cover_image.label"
+        },
+        {
+          "type": "header",
+          "content": "Video options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_video_controls",
+          "default": true,
+          "label": "Show video controls"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_autoplay",
+          "default": false,
+          "label": "t:sections.video.settings.enable_video_autoplay.label",
+          "info": "t:sections.video.settings.enable_video_autoplay.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_looping",
+          "default": false,
+          "label": "t:sections.video.settings.enable_video_looping.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gallery with Accordion",
+      "blocks": [
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step one",
+            "description": "<p>Describe the first step or feature here.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step two",
+            "description": "<p>Describe the second step or feature here.</p>"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step three",
+            "description": "<p>Describe the third step or feature here.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,385 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_8RyYkq": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "compatibility_r4Ap8d": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mighty-stainless-blade",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B6M,B6MS,B85M,B85MS",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible only with the Beast® Mini 600 Blender and Beast® Mighty 850 Blender. If you own an early version of the Beast Mini Blender, this may not work with your blender. Please check + confirm compatibility above.</p><p>*The Mini + Mighty Stainless Steel Blade is not compatible with the original Beast Mini (B6) Blender, original 1000W Beast Health Blender, the 1200W Beastmode Blender, or the Beast Mega 1200 Blender.</p><p></p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-mini-blender-blade\" title=\"Beast Mini Performance Blade\">this blade</a>. </p><p>If there's no sensor on your blade, you're in the right place.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_nAp6Kz": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mighty-blade",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B6M,B6MS,B85M,B85MS",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible only with the Beast® Mini 600 Blender and Beast® Mighty 850 Blender. If you own an early version of the Beast Mini Blender, this may not work with your blender. Please check + confirm compatibility above.</p><p>*The Mini + Mighty Blade is not compatible with the original Beast Mini (B6) Blender, original 1000W Beast Health Blender, the 1200W Beastmode Blender, or the Beast Mega 1200 Blender.</p><p></p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-mini-blender-blade\" title=\"Beast Mini Performance Blade\">this blade</a>. </p><p>If there's no sensor on your blade, you're in the right place.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_jcAam7": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mighty-850-refresh-kit",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B6M,B6MS,B85M,B85MS",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible only with the Beast® Mini 600 Blender and Beast® Mighty 850 Blender. If you own an early version of the Beast Mini Blender, this may not work with your blender. Please check + confirm compatibility above.</p><p>*The Mini + Mighty Blade is not compatible with the original Beast Mini (B6) Blender, original 1000W Beast Health Blender, the 1200W Beastmode Blender, or the Beast Mega 1200 Blender.</p><p></p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-mini-blender-blade\" title=\"Beast Mini Performance Blade\">this blade</a>. </p><p>If there's no sensor on your blade, you're in the right place.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_j4cpBx": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "mini-mighty-stainless-essentials-kit",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B6M,B6MS,B85M,B85MS",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible with the Beast® Mini 600 and Mighty 850 Blender. If you own an early version of the Beast Mini Blender, please check compatibility before purchasing.</p><p>It is not compatible with the original 1000W Beast Health Blender, the 1200W Beastmode Blender, or the Beast Mega 1200 Blender.</p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-mini-blender-blade\" title=\"Beast Mini Performance Blade\">this blade</a> instead. This product likely won't work with your blender.</p><p>If there's no sensor on your blade, you're in the right place, all good.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_wHfTmp": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mega-performance-blade",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B12M, B12MSH, B12MS, B12MSR",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible with the Beast® Mega 1200 Blender.</p><p>It is not compatible with the original 1000W Beast Health Blender, the 1200W Beastmode Blender, the Beast Mini 600, or the Beast Mighty 850</p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-performance-blade\" target=\"_blank\" title=\"B10 Performance Blade\">this blade</a> instead. This product likely won't work with your blender.</p><p>If there's no sensor on your blade, you're in the right place, all good.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_NJWMLg": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mega-stainless-blade",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B12M, B12MSH, B12MS, B12MSR",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible with the Beast® Mega 1200 Blender.</p><p>It is not compatible with the original 1000W Beast Health Blender, the 1200W Beastmode Blender, the Beast Mini 600, or the Beast Mighty 850</p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-performance-blade\" target=\"_blank\" title=\"B10 Performance Blade\">this blade</a> instead. This product likely won't work with your blender.</p><p>If there's no sensor on your blade, you're in the right place, all good.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_bpUDGj": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast®-mega-1200-essentials-kit",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B12M, B12MSH, B12MS, B12MSR",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible with the Beast® Mega 1200 Blender.</p><p>It is not compatible with the original 1000W Beast Health Blender, the 1200W Beastmode Blender, the Beast Mini 600, or the Beast Mighty 850</p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-performance-blade\" target=\"_blank\" title=\"B10 Performance Blade\">this blade</a> instead. This product likely won't work with your blender.</p><p>If there's no sensor on your blade, you're in the right place, all good.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "compatibility_BmX7yG": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": true,
+            "works_with": "beast-mega-1200-refresh-kit",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B12M, B12MSH, B12MS, B12MSR",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p>Compatible with the Beast® Mega 1200 Blender.</p><p>It is not compatible with the original 1000W Beast Health Blender, the 1200W Beastmode Blender, the Beast Mini 600, or the Beast Mighty 850</p><h6><strong>Option 1:</strong></h6><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/collections/accessories?view=accessories\" target=\"_blank\" title=\"https://thebeast.com/collections/accessories?view=accessories\">on this page.</a></p>",
+            "compat_text1": "<h6><strong>Option 2:</strong></h6><p>If you are looking to replace a blender blade that features a little round silver sensor on the inner bottom surface (see image), you're probably looking for <a href=\"/products/beast-performance-blade\" target=\"_blank\" title=\"B10 Performance Blade\">this blade</a> instead. This product likely won't work with your blender.</p><p>If there's no sensor on your blade, you're in the right place, all good.</p>",
+            "compat_img1": "shopify://shop_images/BEAST_B10-Top-Ortho.webp"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "",
+            "custom_btn_text": "",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_a6rhRt": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "icon_with_text_bfNaCt": {
+          "type": "icon-with-text",
+          "disabled": true,
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "body",
+            "title_size": "h6",
+            "icon_1": "gift",
+            "heading_1": "Fast + Free Shipping",
+            "icon_2": "seal-check",
+            "heading_2": "2 Year Warranty",
+            "icon_3": "package",
+            "heading_3": "30 Day Returns"
+          }
+        },
+        "upsell_by_amp_embedded_product_8qxKTr": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_qteBAB": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "<p>https://www.youtube.com/embed/1znh-KdhWcw</p>",
+            "video_content": "",
+            "page": "",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_8RyYkq",
+        "title",
+        "price",
+        "variant_picker",
+        "compatibility_r4Ap8d",
+        "compatibility_nAp6Kz",
+        "compatibility_jcAam7",
+        "compatibility_j4cpBx",
+        "compatibility_wHfTmp",
+        "compatibility_NJWMLg",
+        "compatibility_bpUDGj",
+        "compatibility_BmX7yG",
+        "buy_buttons",
+        "back_in_stock_a6rhRt",
+        "icon_with_text_bfNaCt",
+        "upsell_by_amp_embedded_product_8qxKTr",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_qteBAB"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": false,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "image_with_text_pHzEXV": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_4wtQED": {
+          "type": "heading",
+          "settings": {
+            "heading": "Need Something Else?",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_8jNV9q": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Looking for other replacement parts and accessories for you Beast™ Blender?</p><p>Click below to shop for extra Blending Vessels, Drinking Lids, Straw Caps, and even replacement Blades.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_PwcNWy": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop accessories",
+            "button_link": "shopify://pages/beast-accessories",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_4wtQED",
+        "text_8jNV9q",
+        "button_PwcNWy"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Beast_Accessories.webp",
+        "image_height": "adapt",
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_tNgtPj": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_G9WDEH": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "accessories-original"
+          }
+        }
+      },
+      "block_order": [
+        "tab_G9WDEH"
+      ],
+      "disabled": true,
+      "name": "t:sections.product-tabs.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Best-Sellers",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "small",
+        "row_gap": "inherit",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "174618673726a108c0": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_3etrNQ": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_3etrNQ"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "image_with_text_pHzEXV",
+    "product_tabs_tNgtPj",
+    "174618673726a108c0"
+  ]
+}

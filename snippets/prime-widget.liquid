@@ -1,0 +1,53 @@
+<style>
+.bwp-widget-and-separator-container {
+      display: flex;
+      flex-direction: column-reverse;
+   }
+    .or-separator {
+      text-align: center;
+      display: none;
+   }
+   .bwp-widget-loaded ~ .or-separator {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin-top:15px;
+      color: #c6c2bf;
+      font-weight: 600;
+   }
+   .bwp-widget-loaded ~ .or-separator::before {
+      margin-right:.5em;
+  }
+  .bwp-widget-loaded ~ .or-separator::after {
+      margin-left:.5em;
+  }
+  .bwp-widget-loaded ~ .or-separator::after, .bwp-widget-loaded ~ .or-separator::before {
+      content: "";
+      border-bottom: 1px solid #ededed;
+      flex: 1;
+}
+</style>
+<div class="bwp-widget-and-separator-container">
+
+<!-- Beginning of Buy With Prime Widget -->
+<script async fetchpriority='high' src='https://code.buywithprime.amazon.com/bwp.js'></script>
+<script defer src="https://code.buywithprime.amazon.com/default.variant.selector.shopify.js"></script>
+  {% if product.sku %}
+      <div
+          id="amzn-buy-now"
+          data-site-id="kvfic2labe"
+          data-widget-id="w-spIUDaiYEsa3KxmkNcWLz4"
+          data-sku="{{product.sku}}"
+      ></div>
+  {% else %}
+      <div
+          id="amzn-buy-now"
+          data-site-id="kvfic2labe"
+          data-widget-id="w-spIUDaiYEsa3KxmkNcWLz4"
+          data-sku="{{product.selected_or_first_available_variant.sku}}"
+      ></div>
+  {% endif %}
+<!-- End of Buy With Prime Widget -->
+
+<span class="or-separator">OR</span>
+</div>

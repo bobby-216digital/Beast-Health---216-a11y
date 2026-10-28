@@ -1,0 +1,46 @@
+
+<div id="accessories_hero">
+  {% if section.settings.hb_content != blank %}
+    <div class="hero-banner">
+      {{ section.settings.hb_content }}
+    </div>
+  {% endif %}
+  
+  <select id="acc_select">
+    <option selected> Select your Beast<sup>®</sup> Blender </option>
+    <optgroup label="New">
+      <option data-tag="acc_mega" value="beast-mega-1200"> Beast<sup>®</sup> Mega 1200 (B12M) </option>
+      <option data-tag="acc_mighty" value="beast-mighty-850"> Beast<sup>®</sup> Mighty 850 (B85M) </option>
+      <option data-tag="acc_mighty" value="the-mini-by-beast"> Beast<sup>®</sup> Mini 600 (B6M) </option>
+      <option data-tag="acc_go" value="beast-go-cordless"> Beast<sup>®</sup> GO Cordless (B3C) </option>
+    </optgroup>
+    <optgroup label="Original">
+      <option data-tag="acc_original" value="b10-health-blender"> Beast<sup>®</sup> Blender, Original (B10) </option>
+      <option data-tag="acc_mini" value="the-mini-by-beast"> Beast<sup>®</sup> Mini Blender (B6) </option>
+      <option data-tag="acc_original" value="beastmode-blender"> Beastmode by Beast<sup>®</sup> (B12) </option>
+    </optgroup>
+  </select>
+</div>
+<div class="accessories_title"><h3></h3></div>
+
+{% schema %}
+  {
+    "name": "Accessories Filter",
+    "settings": [
+      {
+      "type": "header",
+      "content": "Hero Banner"
+      },
+      {
+        "type": "richtext",
+        "id": "hb_content",
+        "label": "Hero banner content"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Accessories Filter"
+      }
+    ]
+  }
+{% endschema %}

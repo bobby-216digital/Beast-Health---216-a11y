@@ -1,0 +1,197 @@
+{% liquid 
+  assign vid = section.settings.video_url 
+  assign vidm = section.settings.video_url_mobile
+  assign v_offset = section.settings.v_offset 
+  assign h_offset = section.settings.h_offset 
+  assign v_offset_m = section.settings.v_offset_m
+  assign h_offset_m = section.settings.h_offset_m 
+%}
+
+<div id="beast_video_wrap">
+  <div class="content-box color-scheme-1 page-width
+    {{ section.settings.content_valign }}
+    {{ section.settings.content_halign }}
+    {{ section.settings.content_valign_m }}
+    {{ section.settings.content_halign_m }}
+    {% if v_offset != 0 or v_offset_m != 0 %}v_offset{% endif %}
+    {% if h_offset != 0 or h_offset_m != 0 %}h_offset{% endif %}
+  ">
+    <div class="video-hero__content-wrapper relative z-1 rich-text text-left">
+
+      {% if section.settings.hero_title %}
+        <h2 class="rich-text__heading hd2" {% if section.settings.text_color %}style="color:{{ section.settings.text_color }}"{% endif %}>
+          <motion-element data-motion="fade-up" data-motion-delay="100" class="block">
+            {{ section.settings.hero_title }}
+          </motion-element>
+        </h2>
+      {% endif %}
+
+      {% if section.settings.hero_copy %}
+        <motion-element data-motion="fade-up" data-motion-delay="150" class="block rich-text__text rte text-lg">
+          <span {% if section.settings.text_color %}style="color:{{ section.settings.text_color }}"{% endif %}>
+            {{ section.settings.hero_copy }}
+          </span>
+        </motion-element>
+      {% endif %}
+
+      {% if section.settings.button_link %}
+        <motion-element class="block" data-motion="fade-up" data-motion-delay="200">
+          <a href="{{ section.settings.button_link }}" class="btn {{ section.settings.button_style }}">
+            {{ section.settings.button_label }}
+          </a>
+        </motion-element>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <video
+    id="beast-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+  >
+  </video>
+</div>
+
+<script>
+  (function() {
+    var video = document.getElementById('beast-video');
+    var desktopSrc = {{ vid | json }};
+    var mobileSrc = {{ vidm | default: vid | json }};
+    var src = window.innerWidth >= 768 ? desktopSrc : mobileSrc;
+    if (src) {
+      var source = document.createElement('source');
+      source.src = src;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+      video.load();
+    }
+  })();
+</script>
+
+<style>
+.beast_video_hero #beast_video_wrap { 
+  position: relative;
+  width: 100%;
+}
+
+/* ================= CONTENT BOX ================= */
+.beast_video_hero #beast_video_wrap .content-box {
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  height: fit-content;
+  color: rgb(var(--color-foreground));
+  padding: var(--padding-y, 3.2rem) var(--padding-x, 3.2rem);
+  background-color: transparent;
+}
+
+/* ================= DESKTOP ALIGNMENT ================= */
+.top_valign { top: 0; }
+.middle_valign { align-self: center; top: 0; bottom: 0; }
+.bottom_valign { bottom: 0; }
+
+.left_halign { left: 0; align-items: flex-start; }
+.center_halign { left: 0; right: 0; align-items: center; }
+.right_halign { right: 0; align-items: flex-end; }
+
+/* ================= VIDEO — desktop uses stable vh only ================= */
+.beast_video_hero #beast_video_wrap video {
+  height: calc(100vh - 104px);
+  width: 100vw;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 0;
+}
+
+/* ================= DESKTOP OFFSETS ================= */
+@media (min-width: 601px) {
+  .top_valign.v_offset { top: {{ v_offset }}px !important; }
+  .bottom_valign.v_offset { bottom: {{ v_offset }}px !important; }
+
+  .left_halign.h_offset { left: {{ h_offset }}px !important; }
+  .right_halign.h_offset { right: {{ h_offset }}px !important; }
+}
+
+/* ================= TABLET OFFSETS ================= */
+@media (min-width: 601px) and (max-width: 820px) {
+  .left_halign.h_offset { left: {{ h_offset | divided_by: 3 }}px !important; }
+  .right_halign.h_offset { right: {{ h_offset | divided_by: 3 }}px !important; }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+
+  /* Mobile uses dvh where browser chrome shift is relevant */
+  {% if section.settings.mobile_video_square %}
+    .beast_video_hero #beast_video_wrap video {
+      height: 100vw;
+    }
+  {% else %}
+    .beast_video_hero #beast_video_wrap video {
+      height: calc(80dvh - 81px);
+    }
+  {% endif %}
+
+  .beast_video_hero #beast_video_wrap .content-box {
+    width: 100%;
+    align-items: normal !important;
+  }
+  /* Mobile vertical alignment */
+  .m_top_valign { top: 0; bottom: auto; }
+  .m_middle_valign { align-self: center; top: 0; bottom: 0; }
+  .m_bottom_valign { bottom: 0; top: auto; }
+
+  /* Mobile horizontal alignment */
+  .m_left_halign { left: 0; align-items: flex-start; text-align: left; }
+  .m_center_halign { left: 0; right: 0; align-items: center; text-align: center; }
+  .m_right_halign { right: 0; align-items: flex-end; text-align: right; }
+
+  /* Mobile offsets */
+  .m_top_valign.v_offset { top: {{ v_offset_m }}px !important; }
+  .m_bottom_valign.v_offset { bottom: {{ v_offset_m }}px !important; }
+
+  .m_left_halign.h_offset { left: {{ h_offset_m }}px !important; }
+  .m_right_halign.h_offset { right: {{ h_offset_m }}px !important; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Beast Video Hero",
+  "tag": "section",
+  "class": "section beast_video_hero",
+  "settings": [
+    { "type": "header", "content": "t:sections.all.padding.section_padding_heading" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 0 },
+    { "type": "header", "content": "Video" },
+    { "type": "url", "id": "video_url", "label": "Desktop Video URL" },
+    { "type": "url", "id": "video_url_mobile", "label": "Mobile Video URL" },
+    { "type": "header", "content": "Content" },
+    { "type": "richtext", "id": "hero_title", "label": "Title" },
+    { "type": "richtext", "id": "hero_copy", "label": "Copy" },
+    { "type": "color", "id": "text_color", "label": "Text Color" },
+    { "type": "select", "id": "content_valign", "label": "Vertical Alignment", "options": [ { "value": "top_valign", "label": "Top" }, { "value": "middle_valign", "label": "Middle" }, { "value": "bottom_valign", "label": "Bottom" } ], "default": "middle_valign" },
+    { "type": "select", "id": "content_valign_m", "label": "Mobile vertical Alignment", "options": [ { "value": "m_top_valign", "label": "Top" }, { "value": "m_middle_valign", "label": "Middle" }, { "value": "m_bottom_valign", "label": "Bottom" } ], "default": "m_middle_valign" },
+    { "type": "number", "id": "v_offset", "label": "Vertical Offset (px)", "default": 0 },
+    { "type": "number", "id": "v_offset_m", "label": "Mobile vertical Offset (px)", "default": 0 },
+    { "type": "select", "id": "content_halign", "label": "Horizontal Alignment", "options": [ { "value": "left_halign", "label": "Left" }, { "value": "center_halign", "label": "Center" }, { "value": "right_halign", "label": "Right" } ], "default": "left_halign" },
+    { "type": "select", "id": "content_halign_m", "label": "Mobile horizontal Alignment", "options": [ { "value": "m_left_halign", "label": "Left" }, { "value": "m_center_halign", "label": "Center" }, { "value": "m_right_halign", "label": "Right" } ], "default": "m_left_halign" },
+    { "type": "number", "id": "h_offset", "label": "Horizontal Offset (px)", "default": 0 },
+    { "type": "number", "id": "h_offset_m", "label": "Mobile horizontal Offset (px)", "default": 0 },
+    { "type": "checkbox", "id": "mobile_video_square", "label": "Mobile video 1:1 ratio", "default": false },
+    { "type": "text", "id": "button_label", "label": "t:sections.all.button.button_label.label" },
+    { "type": "select", "id": "button_style", "label": "t:sections.all.button.button_style.label", "options": [ { "value": "btn--primary", "label": "t:sections.all.button.button_style.options__1.label" }, { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" }, { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" } ], "default": "btn--primary" },
+    { "type": "url", "id": "button_link", "label": "t:sections.all.button.button_link.label" }
+  ],
+  "presets": [
+    { "name": "Beast Video Hero" }
+  ]
+}
+{% endschema %}

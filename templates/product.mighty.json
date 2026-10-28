@@ -1,0 +1,695 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_8RyYkq": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "beast-mighty-850-plus",
+            "custom_btn_title": "Buy at Target",
+            "custom_btn_class": "",
+            "custom_btn_link": "https://www.target.com/p/the-beast-850-plus-mighty-blender/-/A-94687967?preselect=94612644#lnk=sametab",
+            "custom_btn_bg": "#cc0100",
+            "custom_btn_text": "#ffffff",
+            "custom_btn_img": "shopify://shop_images/Target_btn_icon_8c47a492-f9ff-405d-9355-1f54a1850073.png",
+            "custom_btn_target": true
+          }
+        },
+        "custom_liquid_XmDPUj": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<a href=\"https://www.target.com/p/the-beast-850-plus-mighty-blender/-/A-94687967\" id=\"target__buynow\" class=\"btn\"> <span>Buy with Target</span><img src=\"https://cdn.shopify.com/s/files/1/0489/8376/9247/files/Target_Bullseye-Logo_Red.jpg?v=1752662851\">\n</a>"
+          }
+        },
+        "back_in_stock_Q4H3tc": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "icon_with_text_bfNaCt": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h6",
+            "icon_1": "truck",
+            "image_1": "shopify://shop_images/Truck_1.png",
+            "icon_img_width_1": 40,
+            "heading_1": "Fast + Free Shipping",
+            "copy_1": "On all orders over $85",
+            "icon_2": "check-circle",
+            "image_2": "shopify://shop_images/Guarantee.png",
+            "icon_img_width_2": 40,
+            "heading_2": "2-Year Warranty",
+            "copy_2": "Quality, guaranteed",
+            "icon_3": "package",
+            "image_3": "shopify://shop_images/Package.png",
+            "icon_img_width_3": 40,
+            "heading_3": "30-Day Returns",
+            "copy_3": "No strings attached"
+          }
+        },
+        "upsell_by_amp_embedded_product_U4CN6Y": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_qteBAB": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Mighty Blade, Blending Vessels, lids, caps, and other accessories are all top-rack dishwasher safe. Do not put the blender base in the dishwasher.</p>",
+            "video_content": "https://www.youtube.com/watch?v=8PFIymLbC7k",
+            "page": "",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_8RyYkq",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "custom_liquid_XmDPUj",
+        "back_in_stock_Q4H3tc",
+        "icon_with_text_bfNaCt",
+        "upsell_by_amp_embedded_product_U4CN6Y",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_qteBAB"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": false,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "beast_product_features_w9rUM3": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_dG4UBX": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_nMcMmQ": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_XXnQWM": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_YdYN4W": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_dG4UBX",
+        "column_nMcMmQ",
+        "column_XXnQWM",
+        "column_YdYN4W"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "beast-mighty-850",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_e7PNYt": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_xteR8x": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your Choice of Premium Materials",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_Nx7UEp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Whether you prefer pure medical-grade Stainless Steel, or reinforced Tritan™ plastic, all Beast Blenders come with premium Blending Vessels and drinking accessories.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xteR8x",
+        "text_Nx7UEp"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "image": "shopify://shop_images/GifCompress.gif",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 26,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_with_text_PerwJL": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_TxJc4d": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Mighty Can Do It All",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_XTP78C": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>So much more than smoothies!</strong></p><p>Unlock thousands of delicious and healthy recipes at the touch of a button, including dips, sauces, dressings, desserts, cocktails, and more!</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_TxJc4d",
+        "text_XTP78C"
+      ],
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "video": "shopify://files/videos/Beast_clock_Feed_V2_textless.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "1/1",
+        "description": "The Beast Mighty 850 Blender Can Do It All",
+        "small_video": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": true,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 26,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_vs_other_A8daft": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_m6cfqE": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Smoother Blends",
+            "feature_description": "Handle heavy duty blending with no bits or chunks",
+            "col1_result": "yes",
+            "col2_result": "yes",
+            "col3_result": "no"
+          }
+        },
+        "row_LDDiKL": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Premium Materials",
+            "feature_description": "Built to last, with high-quality vessels and components",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_iGdX8X": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Compact + Convenient",
+            "feature_description": "Takes up less space without compromising performance",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "yes"
+          }
+        },
+        "row_gwrPDw": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Designed to Keep Up",
+            "feature_description": "Blend, sip, and go from premium blending vessels",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_3pCGPD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Doubles as Decor",
+            "feature_description": "Designed to display proudly on your counter",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_JPyyYB": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless Cleanup",
+            "feature_description": "No mess. Dishwasher safe",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_m6cfqE",
+        "row_LDDiKL",
+        "row_iGdX8X",
+        "row_gwrPDw",
+        "row_3pCGPD",
+        "row_JPyyYB"
+      ],
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "How We Compare",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "",
+        "col1_image": "shopify://shop_images/Comp-MegaBeast.png",
+        "col1_img_width": 180,
+        "col1_name": "Your Brand",
+        "brand_logo": "shopify://shop_images/Logo.png",
+        "col1_bg_color": "#ece9e6",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop beast",
+        "col1_btn_link": "#",
+        "col1_btn_style": "btn--primary",
+        "col2_image": "shopify://shop_images/Comp-Countertop.png",
+        "col2_img_width": 180,
+        "col2_name": "Bulky Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comp-Personal.png",
+        "col3_img_width": 180,
+        "col3_name": "Cheap Personal Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#e8eaea",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 40,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_tNwAYF": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_ct4QKF": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "cs_mini_base"
+          }
+        }
+      },
+      "block_order": [
+        "tab_ct4QKF"
+      ],
+      "name": "t:sections.product-tabs.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "header_layout": "horizontal",
+        "heading": "Parts & Accessories",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "small",
+        "row_gap": "small",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "1/1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 50,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "17459274957941a13c": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_BRHjGG": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{ product }}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_BRHjGG"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_tabs_EgJhtx": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_H38ciB": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Why should I get the Mighty?",
+            "content": "<p>The Beast Mighty 850 is a powerful, compact personal blender perfect for daily use, blending smoothies, dressings, dips, and more. With its supercharged motor, NEW XL blending vessel, and sleek design, it’s built for performance and style, making healthy living and fun kitchen creations more accessible and enjoyable.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_rPVTtp": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Are all Beast Blenders \"personal\" blenders?",
+            "content": "<p>We're glad you asked. Beast is proud to share a lineup of blenders that take up minimal space with maximum power. Some of our blenders fall into the personal, single-serve category (Hint: Mini + Mighty). While others can be considered a super-sized personal blender that make larger servings (Hint: Mega, BeastMode, Beast Blender) with the smallest countertop footprint possible.&nbsp;</p><p>Ultimately, beauty standards and optimal blending capacity is in the eye of the beholder, but all of our blenders are undeniably beautiful.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_mdRCMf": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the return policy?",
+            "content": "<p>We truly believe you'll love all of your Beast Health® products, but if for some reason you're not completely satisfied with your order, we will offer you a full refund excluding the return shipping cost, as long as you contact us and ship the return back to us within 30 days of the initial delivery.</p><p>When you opt-in for Redo Hassle-Free Returns at checkout, your return shipping label is included, allowing you to return any item(s) in your order for a refund or exchange, free of charge. If you decide not to buy Redo, you can still return your items, but you will be responsible for the cost of the return shipping label.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_dJcEEd": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the warranty on the Mighty 850?",
+            "content": "<p>The Mighty 850 comes with a 2-year limited warranty covering defects in materials and workmanship. For full terms, coverage details, and how to file a claim, visit our <a href=\"/pages/warranty-terms\" target=\"_blank\" title=\"Warranty Terms\">Warranty Terms page</a> or <a href=\"/pages/faq\" target=\"_blank\" title=\"FAQs\">Help + FAQ page</a>.</p><p>Please note that this warranty only applies to products purchased through thebeast.com or another authorized retailer — see our Shopping FAQs for the full list of authorized sellers.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_CedWf6": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I clean and care for the Mighty 850?",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Blending Vessels, lids, caps, and other accessories are all top-rack dishwasher safe. Do not put the blender base in the dishwasher.</p><p>For more detailed care instructions, please refer to the user manual that came with your product. You can also download the user manual for your respective blender above, or on our <a href=\"/pages/faq\" target=\"_blank\" title=\"FAQs\">Help + FAQ page</a>.</p>",
+            "faq_video": "shopify://files/videos/How To Clean Your Beast Blender - Beast Health (360p, h264, youtube) (1).mp4",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_9CpW4y": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can the Mighty 850 blend ice and frozen ingredients?",
+            "content": "<p>Absolutely — the Mighty 850's 850-watt motor is built to power through ice and frozen ingredients with ease. Our patented ribbed blending vessels are engineered to increase turbulence, pulling ingredients back down into the blade path for a smooth, consistent blend, even with tough frozen fruits, nuts, and ice. Just be sure to add enough liquid to help everything move freely, and you're good to go.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_nt3rJY": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the difference between the Blending Vessels?",
+            "content": "<p>The Mighty 850 comes with three vessels to cover all your blending needs:</p><ul><li><strong>XL Vessel — 785mL / 26oz:</strong> your ultimate daily smoothie cup — perfect for large smoothies and batch-prepping dressings, marinades, or cocktails</li><li><strong>Large Vessel — 640mL / 22oz:</strong> your everyday workhorse — big enough for a 16oz smoothie, compact enough for quick chopping and pulsing jobs</li><li><strong>Small Vessel — 415mL / 14oz:</strong> built for specialized textures like grinding coffee, puréeing baby food, or emulsifying dressings</li><li><strong>*NEW* Stainless Steel — 700mL / 24oz:</strong> a pure blending environment that keeps blends cold up to 12 hours — perfect for single-serve smoothies to-go.</li></ul><p>All Beast Blending Vessels double as drinking cups or storage containers.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_pDr3tR": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the difference between the Mini and the Mighty?",
+            "content": "<p>The Beast Mini and the Mighty both bring powerful performance to your kitchen, but they differ in a few key ways.</p><p>The Mighty is equipped with a supercharged 850-watt motor, making it ideal for tougher ingredients and faster, smoother blends, while the Mini features a 600-watt motor that still delivers impressive power in a compact form.</p><p>The Mighty also offers a larger 785mL / 26oz XL vessel for bigger servings, whereas the Mini's largest vessel is 640mL / 22oz — better suited to single-serve portions.</p><p>Both models are designed with sleek, space-saving builds, perfect for tighter spaces or on-the-go use. Whether you're looking for powerhouse blending or a more portable option, there's a Beast blender to match your needs.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Fbfk4H": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the difference between the Mighty and the Mega?",
+            "content": "<p>The Mighty and the Mega are both built for serious performance, but they're designed for different blending needs.</p><p>The Mighty 850 is our compact personal blender, with an 850-watt motor and a 785mL / 26oz XL vessel — perfect for daily single-serve smoothies, shakes, and on-the-go blending in a smaller footprint.</p><p><a href=\"/products/beast-mega-1200-plus\" target=\"_blank\" title=\"Beast® Mega 1200 Plus\">The Mega 1200</a> is our full-sized countertop powerhouse, with a supercharged 1200-watt motor and a 1200mL / 40oz vessel built for heavy-duty blending, family-sized smoothies, batch prep, and multi-serving blends.</p><p>If you're blending mostly for yourself and want something compact, the Mighty is your best fit. If you're blending for the family or want maximum capacity and power, the Mega is built for you.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_zi333b": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's included with the Mighty 850?",
+            "content": "<p><strong>The Beast® Mighty 850 Plus</strong> includes:</p><ul><li>850W Blender Base</li><li>Beast Mighty Blade</li><li>785mL Blending Vessel</li><li>640mL Blending Vessel</li><li>415mL Blending Vessel</li><li>Storage Lids (2)</li><li>Drinking Lid</li><li>Straw Cap</li><li>Straws (2)</li><li>Carry Cap</li><li>Blade Cleaning Brush</li></ul><p></p><p><strong>*NEW* The Beast® Mighty 850 Stainless Steel</strong> comes with: </p><ul><li>850W Blender Base</li><li>Stainless Steel Mighty Blade</li><li>785mL Blending Vessel</li><li>700mL Stainless Steel Blending Vessel</li><li>415mL Blending Vessel</li><li>Storage Lids (2)</li><li>Drinking Lid</li><li>Straw Cap</li><li>Straws (2)</li><li>Carry Cap</li><li>Blade Cleaning Brush</li></ul>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_7BTKgi": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What can I make with the Mighty 850?",
+            "content": "<p>The Mighty 850 is perfect for daily smoothies, protein shakes, dressings, dips, and sauces. It's also great for smaller kitchen jobs like grinding coffee beans or mincing garlic.</p><p>Looking for inspiration? Check out our <a href=\"/blogs/recipes\" target=\"_blank\" title=\"Beast Blender Recipes\">Recipes</a> blog for hundreds of ideas from our community of blending enthusiasts.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_H38ciB",
+        "collapsible_item_rPVTtp",
+        "collapsible_item_mdRCMf",
+        "collapsible_item_dJcEEd",
+        "collapsible_item_CedWf6",
+        "collapsible_item_9CpW4y",
+        "collapsible_item_nt3rJY",
+        "collapsible_item_pDr3tR",
+        "collapsible_item_Fbfk4H",
+        "collapsible_item_zi333b",
+        "collapsible_item_7BTKgi"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-small",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "1788791444e53d32ae": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "beast_product_features_w9rUM3",
+    "image_with_text_e7PNYt",
+    "video_with_text_PerwJL",
+    "beast_vs_other_A8daft",
+    "product_tabs_tNwAYF",
+    "17459274957941a13c",
+    "collapsible_tabs_EgJhtx",
+    "1788791444e53d32ae"
+  ]
+}

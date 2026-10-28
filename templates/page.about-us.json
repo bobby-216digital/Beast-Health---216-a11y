@@ -1,0 +1,616 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_YhGR3Q": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_MR6g6Y": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/About_Beast_Hero_Desk.webp",
+            "background_mobile": "shopify://shop_images/About_Beast_Hero_Mob.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MR6g6Y"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Beast Blenders, premium blending performance to make you strong inside."
+      }
+    },
+    "multicolumn_RmhnL8": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_4PghLg": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS5353_copy.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>Just <strong>10% of Americans </strong>eat enough vegetables to fully fuel themselves.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_njzGKj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS4926-PAPAYA_copy.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>Just <strong>12% of Americans </strong>eat enough fruits to get all the nutrients they need.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_z4axcT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS4803_1-CAULIFOWER-BURNED_IN-HIGHLIGHTS_copy_e03e9fa2-7da8-4f1a-879d-cbbb71f3d00a.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>Just <strong>1 in 20 Americans </strong>get the amount of fiber their bodies require.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_4PghLg",
+        "column_njzGKj",
+        "column_z4axcT"
+      ],
+      "custom_css": [
+        ".rich-text__text {max-width: 768px; margin: 2.4rem auto 0;}",
+        ".multicolumn-card__text p {max-width: 320px; margin: 0 auto;}"
+      ],
+      "name": "Nourishing Natural Ingredients",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Nourishing Natural Ingredients",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>With the rise in factory-processed foods, most people don't get the fuel their bodies need to thrive. We believe blending nature's food is the best way to change that.</p>",
+        "text_size": "text-lg",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Our Founder",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Colin Sapire has <strong>spent over 25 years transforming how people nourish their bodies.</strong> He revolutionized the personal blender and made them a staple in homes worldwide.</p><p>Colin’s passion for health stems from his prior struggle with nutrition; once he found a way to make healthier choices easier for himself, he became driven to help others do the same. </p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U"
+      ],
+      "custom_css": [],
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "",
+        "image": "shopify://shop_images/IMG_0528_55fa86f1-3aa0-4e83-97de-a053c770816a.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_Y6PqCT": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Jd6B8B": {
+          "type": "heading",
+          "settings": {
+            "heading": "Award-Winning Design + Technology",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_hAyQAV": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We meticulously designed a premium machine, engineered to perfection, to make fruits + veggies go down <em>smooth</em>, and make you into the healthiest version of yourself.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_XLtHd6": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop all blenders",
+            "button_link": "shopify://collections/blenders",
+            "button_style": "btn--primary"
+          }
+        },
+        "button_Rgp4BJ": {
+          "type": "button",
+          "settings": {
+            "button_label": "explore our tech",
+            "button_link": "shopify://pages/technology",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Jd6B8B",
+        "text_hAyQAV",
+        "button_XLtHd6",
+        "button_Rgp4BJ"
+      ],
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "",
+        "image": "shopify://shop_images/BladeNEW.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 0,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_gCqnK8": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_eMpUpN": {
+          "type": "heading",
+          "settings": {
+            "heading": "Supporting Nutrition Globally",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_nFtpKh": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe proper nourishment is a foundation for possibility - that's why for nearly two decades, our Founder & CEO has supported Zara’s Center.</p><p>Located in Bulawayo, Zimbabwe, Zara’s Center serves more than 130 children ages 5–18 daily, providing consistent access to education, healthcare, and hands-on learning. </p><p>To date, Zara’s Center has invested over $1.5M in school fees, provided over 1M meals, and facilitated over 5,000 medical appointments. </p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_Lr4jiT": {
+          "type": "button",
+          "settings": {
+            "button_label": "learn more",
+            "button_link": "https://www.zarascenter.org/",
+            "button_style": "btn--primary"
+          }
+        },
+        "button_zVErpq": {
+          "type": "button",
+          "settings": {
+            "button_label": "donate",
+            "button_link": "https://www.zarascenter.org/donate",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_eMpUpN",
+        "text_nFtpKh",
+        "button_Lr4jiT",
+        "button_zVErpq"
+      ],
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "",
+        "image": "shopify://shop_images/ZarasCenter.png",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 0,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_blog_carousel_J848Em": {
+      "type": "beast-blog-carousel",
+      "blocks": {
+        "recipe_article_LHQF6p": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/romesco-dip"
+          }
+        },
+        "recipe_article_TQTV6d": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/lemon-blueberry-yogurt-dip"
+          }
+        },
+        "recipe_article_DAYDpr": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/tangy-cilantro-citrus-sauce"
+          }
+        },
+        "recipe_article_AnkzHa": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/miami-heat"
+          }
+        },
+        "recipe_article_NfMF3P": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/colins-dessert-blend"
+          }
+        },
+        "recipe_article_GPGtnJ": {
+          "type": "recipe_article",
+          "settings": {
+            "recipe_article": "recipes/green-refresh-smoothie"
+          }
+        }
+      },
+      "block_order": [
+        "recipe_article_LHQF6p",
+        "recipe_article_TQTV6d",
+        "recipe_article_DAYDpr",
+        "recipe_article_AnkzHa",
+        "recipe_article_NfMF3P",
+        "recipe_article_GPGtnJ"
+      ],
+      "custom_css": [
+        ".rich-text__text a {color: #f50;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "So Much More Than Smoothies",
+        "heading_alignment": "center",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Not sure where to start? <a href=\"/blogs/recipes\" title=\"Beast Blender Recipes\">Check out our blog</a> for hundreds of simple, delicious, healthy recipes.</p>",
+        "text_size": "text-lg",
+        "card_color_scheme": "scheme-1",
+        "columns_desktop": 5,
+        "column_gap": "none",
+        "enable_slider": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_featured_product_LPmhbJ": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_GF6mid": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "text_jVUwga": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A Fast Track to Healthy Habits</p>",
+            "text_style": "body"
+          }
+        },
+        "title_HfxjdK": {
+          "type": "title",
+          "settings": {
+            "heading_size": "hd1"
+          }
+        },
+        "text_WDJ8qG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A game changing new book from our Founder, Colin Sapire, written with best-selling author and integrative physician Dr. Dana Cohen.</p><ul><li> 100+ Nutrient-rich recipes</li><li> Weekly programs</li><li> Science-backed guidance</li><li> Daily health hacks</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_hBUCNt": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_Lb6yQW": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_4xbMcq": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_GF6mid",
+        "text_jVUwga",
+        "title_HfxjdK",
+        "text_WDJ8qG",
+        "price_hBUCNt",
+        "variant_picker_Lb6yQW",
+        "buy_buttons_4xbMcq"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "fuel-up",
+        "color_scheme": "scheme-2",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 70,
+        "padding_bottom": 70
+      }
+    },
+    "rich_text_bMxd9y": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_CfqLDC": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Want to work together? </strong><em>Get in touch.</em>",
+            "heading_size": "hd1"
+          }
+        },
+        "button_4rBmYk": {
+          "type": "button",
+          "settings": {
+            "button_label": "contact us",
+            "button_link": "shopify://pages/contact-us",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_CfqLDC",
+        "button_4rBmYk"
+      ],
+      "custom_css": [
+        ".rich-text__heading em {color: #ff5701; font-style: normal;}",
+        ".rich-text-section {background: #fcfaf8;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 100,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_PR7g9j": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_QPpcHD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1_Blenders.png",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "shop blenders",
+            "button_style": "btn--secondary",
+            "button_link": "shopify://collections/blenders",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_RmtfxF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2_Hydration-Bottles.png",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "shop hydration bottles",
+            "button_style": "btn--secondary",
+            "button_link": "shopify://collections/drinkware",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yEpW9m": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3_Accessories.png",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "shop accessories",
+            "button_style": "btn--secondary",
+            "button_link": "https://thebeast.com/collections/accessories?view=accessories",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_4wRjQx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4_Book.png",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "shop books",
+            "button_style": "btn--secondary",
+            "button_link": "shopify://products/fuel-up",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_QPpcHD",
+        "column_RmtfxF",
+        "column_yEpW9m",
+        "column_4wRjQx"
+      ],
+      "custom_css": [
+        ".rich-text__heading {text-align: center;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Shop By Category",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_YhGR3Q",
+    "multicolumn_RmhnL8",
+    "image_with_text_hwR3yP",
+    "image_with_text_Y6PqCT",
+    "image_with_text_gCqnK8",
+    "beast_blog_carousel_J848Em",
+    "beast_featured_product_LPmhbJ",
+    "rich_text_bMxd9y",
+    "multicolumn_PR7g9j"
+  ]
+}

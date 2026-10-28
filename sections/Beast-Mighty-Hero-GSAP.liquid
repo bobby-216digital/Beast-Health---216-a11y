@@ -1,0 +1,187 @@
+{% schema %}
+{
+  "name": "GSAP Scroll Sections",
+  "class": "section-gsap",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg-image-1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg-image-2",
+      "label": "Image 2"
+    },
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+     {
+      "type": "richtext",
+      "id": "subtitle_1",
+      "default": "<h5>Slide Subtitle 1</h5>",
+      "label": "Content Subtitle 1"
+    },
+    {
+      "type": "richtext",
+      "id": "title_1",
+      "default": "<h2>Slide Title 1</h2>",
+      "label": "Content title 1"
+    },
+    {
+      "type": "richtext",
+      "id": "title_2",
+      "default": "<h3>Slide Title 2</h3>",
+      "label": "Content title 2"
+    },
+    {
+      "type": "richtext",
+      "id": "content_3_left",
+      "default": "<p>Slide Content Left</p>",
+      "label": "Slide Content Left"
+    },
+    {
+      "type": "richtext",
+      "id": "content_3_right",
+      "default": "<p>Slide Content Right</p>",
+      "label": "Slide Content Right"
+    }
+  ],
+  "presets": [{
+    "name": "GSAP Scroll Sections"
+  }]
+}
+{% endschema %}
+
+<style>
+  .section-gsap { 
+    position:relative;
+    overflow:hidden;
+    display:block;
+    z-index:-1;
+  }
+  .section-gsap .gsap-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    opacity: 0;
+  }
+  .section-gsap .gsap-section-1 {
+    position: relative;
+    overflow: hidden;
+  }
+  .section-gsap .gsap-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .section-gsap .gsap-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center center;
+    will-change: transform;
+    transition: opacity 0.5s ease-out;
+  }
+  .section-gsap .img1 {
+    opacity: 1;
+    z-index: 1;
+  }
+  .section-gsap .img2 {
+    opacity: 0;
+    z-index: 2;
+  }
+</style>
+
+<div id="shopify-section-{{ section.id }}">
+  <div class="gsap-section gsap-section-1">
+    <div class="gsap-background">
+      <img src="{{ section.settings.bg-image-1 | image_url: width: 2000 }}" class="gsap-bg-img img1" />
+      <img src="{{ section.settings.bg-image-2 | image_url: width: 2000 }}" class="gsap-bg-img img2" />
+    </div>
+    <div class="section-1-content">
+      <h5> {{ section.settings.subtitle_1 | remove:'<p>' | remove:'</p>'}} </h5>
+      <h2> {{ section.settings.title_1 | remove:'<p>' | remove:'</p>' }} </h2>
+      {% if page.handle == 'beastmode' %}
+        <div class="beastmode_sig"> <img src="{{ 'sig.png' | asset_url }}" /> </div>
+      {% endif %}
+    </div>
+  </div>
+  
+  <div class="gsap-section gsap-section-2">
+    <div class="section-2-content">
+      <h2> {{ section.settings.title_2 | remove:'<p>' | remove:'</p>' }} </h2>
+    </div>
+  </div>
+  
+  <div class="gsap-section gsap-section-3">
+    <div class="section-3-content f-grid f-grid-1-cols md:f-grid-2-cols">
+      <div class="section-3-content-left"> {{ section.settings.content_3_left | remove:'<p>' | remove:'</p>' }} </div>
+      <div class="section-3-content-right"> {{ section.settings.content_3_right | remove:'<p>' | remove:'</p>' }} </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+<script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const sectionId = '#shopify-section-{{ section.id }}'; 
+
+    // Fade in sections
+    gsap.utils.toArray(`${sectionId} .gsap-section`).forEach((section) => {
+      gsap.to(section, {
+        opacity: 1,
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: "top center+=100",
+          toggleActions: "play none none reverse"
+        }
+      });
+    });
+
+    // Crossfade from image 1 to image 2
+    gsap.to(`${sectionId} .img2`, {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: `${sectionId} .gsap-section-1`,
+        start: "top top",
+        endTrigger: `${sectionId} .gsap-section-3`,
+        end: "top top",
+        scrub: true
+      }
+    });
+
+    // Smooth zoom on both images from section 1 to section 3
+    gsap.to([`${sectionId} .img1`, `${sectionId} .img2`], {
+      scale: 1.5,
+      scrollTrigger: {
+        trigger: `${sectionId} .gsap-section-1`,
+        start: "top top",
+        endTrigger: `${sectionId} .gsap-section-3`,
+        end: "bottom top",
+        scrub: true
+      }
+    });
+  });
+</script>

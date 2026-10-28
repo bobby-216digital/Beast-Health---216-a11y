@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_DEKGYP": {
+          "type": "menu",
+          "settings": {
+            "block_width": 20,
+            "heading": "Beast Products",
+            "heading_size": "h6",
+            "menu": "products",
+            "open_default": false,
+            "show_divider": false
+          }
+        },
+        "menu_4eCrBB": {
+          "type": "menu",
+          "settings": {
+            "block_width": 20,
+            "heading": "Support",
+            "heading_size": "h6",
+            "menu": "support-new",
+            "open_default": false,
+            "show_divider": false
+          }
+        },
+        "menu_aNFmq8": {
+          "type": "menu",
+          "settings": {
+            "block_width": 20,
+            "heading": "Company",
+            "heading_size": "h6",
+            "menu": "company",
+            "open_default": false,
+            "show_divider": false
+          }
+        },
+        "custom_YkctAJ": {
+          "type": "custom",
+          "settings": {
+            "block_width": 40,
+            "custom_text_alignment": "center",
+            "custom_liquid": "<div class=\"klaviyo-form-Rm9nS6\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "menu_DEKGYP",
+        "menu_4eCrBB",
+        "menu_aNFmq8",
+        "custom_YkctAJ"
+      ],
+      "custom_css": [
+        ".form-control {--color-border: var(--color-field);}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "footer_bottom_menu": "",
+        "show_section_divider": true,
+        "divider_width": "full"
+      }
+    },
+    "mobile_sticky_bar_aYhgJK": {
+      "type": "mobile-sticky-bar",
+      "blocks": {
+        "home_AP8mmy": {
+          "type": "home",
+          "settings": {
+            "text": "Home"
+          }
+        },
+        "search_n3h4zT": {
+          "type": "search",
+          "settings": {
+            "text": "Search"
+          }
+        },
+        "cart_gnnwxQ": {
+          "type": "cart",
+          "settings": {
+            "text": "Cart"
+          }
+        },
+        "products_eYYkE8": {
+          "type": "products",
+          "settings": {
+            "text": "Products",
+            "collection": ""
+          }
+        },
+        "link_mJ6QMc": {
+          "type": "link",
+          "settings": {
+            "text": "About",
+            "url": "shopify://pages/about",
+            "icon": "map-pin"
+          }
+        }
+      },
+      "block_order": [
+        "home_AP8mmy",
+        "search_n3h4zT",
+        "cart_gnnwxQ",
+        "products_eYYkE8",
+        "link_mJ6QMc"
+      ],
+      "settings": {
+        "enable_sticky_bar": true,
+        "show_text": true
+      }
+    },
+    "cookie_consent_fcE83n": {
+      "type": "cookie-consent",
+      "disabled": true,
+      "name": "Cookie Bar",
+      "settings": {
+        "enable_consent": true,
+        "cookie_title": "",
+        "cookie_text": "<p>Beast Health and our vendors use cookies and other technologies to collect data, in order to improve user experience and assist in marketing. For more information, including how you to adjust your consent choices, please view our <a href=\"/policies/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a>.</p>",
+        "cookiebg": "#000000",
+        "cookietext": "#fffdfc"
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "mobile_sticky_bar_aYhgJK",
+    "cookie_consent_fcE83n"
+  ]
+}

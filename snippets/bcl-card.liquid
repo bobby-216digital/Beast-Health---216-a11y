@@ -1,0 +1,221 @@
+{%- comment -%}
+  snippets/bcl-card.liquid
+
+  Renders a single Beast Compare Lite product card.
+  Called from sections/beast-compare-lite.liquid for both
+  the desktop grid and the mobile slider.
+
+  @param {object} b              - block.settings alias
+  @param {object} block          - the block object (for shopify_attributes)
+  @param {string} loading        - image loading attribute ('eager' or 'lazy')
+  @param {string} fetchpriority  - image fetchpriority attribute
+  @param {boolean} compressed    - mobile compressed/collapsible layout (optional)
+{%- endcomment -%}
+
+<div class="bcl-card color-{{ b.color_scheme }}{% if compressed %} bcl-card--collapsible{% endif %}" {{ block.shopify_attributes }}>
+
+  {%- if b.card_title != blank -%}
+    <p class="bcl-card__title">{{ b.card_title | escape }}</p>
+  {%- endif -%}
+
+  {%- comment -%}
+    When compressed: image + product-header are grouped into a single
+    toggle trigger (header left, image right on mobile). A <div> with
+    role="button" is used instead of a <button> so global .btn / native
+    button styles don't leak in and break the layout. JS handles click +
+    keyboard (Enter/Space) and flips aria-expanded.
+  {%- endcomment -%}
+  {%- if compressed -%}
+    <div
+      class="bcl-card__toggle"
+      role="button"
+      tabindex="0"
+      aria-expanded="false"
+      data-bcl-toggle
+    >
+  {%- endif -%}
+
+  {%- if compressed -%}
+    <div class="bcl-card__toggler"> 
+      <div class="bcl-card__toggle_wrap">
+        <span class="bcl-card__toggle-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- unless compressed -%}
+    <div class="bcl-card__image"> 
+    {{
+      b.image
+      | image_url: width: 800
+      | image_tag:
+        loading: loading,
+        fetchpriority: fetchpriority,
+        widths: '375, 550, 800',
+        is: 'image-lazy',
+        alt: b.image.alt | default: b.product_title | escape
+    }}
+    </div>
+  {%- endunless -%}
+
+    <div class="bcl-card__product-header">
+        {%- if b.product_title != blank -%}
+            <h3 class="bcl-card__product-title {{ b.heading_size }}">{{ b.product_title | escape }}</h3>
+        {%- endif -%}
+
+        {%- if b.product_description != blank -%}
+            <div class="bcl-card__description rte">{{ b.product_description }}</div>
+        {%- endif -%}
+    </div>
+
+  {%- if compressed -%}
+    </div>{%- comment -%} /.bcl-card__toggle {%- endcomment -%}
+    <div class="bcl-card__collapse" data-bcl-collapse>
+      <div class="bcl-card__collapse-inner">
+
+      <div class="bcl-card__image"> 
+      {{
+        b.image
+        | image_url: width: 800
+        | image_tag:
+          loading: loading,
+          fetchpriority: fetchpriority,
+          widths: '375, 550, 800',
+          is: 'image-lazy',
+          alt: b.image.alt | default: b.product_title | escape
+      }}
+      </div>
+
+  {%- endif -%}
+
+  {%- comment -%} ── Bar graphs ── {%- endcomment -%}
+  {%- liquid
+    assign has_bars = false
+    if b.bar1_title != blank or b.bar1_text != blank
+      assign has_bars = true
+    endif
+    if b.bar2_title != blank or b.bar2_text != blank
+      assign has_bars = true
+    endif
+    if b.bar3_title != blank or b.bar3_text != blank
+      assign has_bars = true
+    endif
+  -%}
+
+  {%- if has_bars -%}
+    <div class="bcl-bars">
+
+      {%- if b.bar1_title != blank or b.bar1_text != blank -%}
+        <div class="bcl-bar-row">
+          <div class="bcl-bar-labels">
+            <span>{{ b.bar1_title | escape }}</span>
+            <span>{{ b.bar1_text | escape }}</span>
+          </div>
+          <div class="bcl-bar-track">
+            <div class="bcl-bar-fill" style="width: {{ b.bar1_value }}%;"></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if b.bar2_title != blank or b.bar2_text != blank -%}
+        <div class="bcl-bar-row">
+          <div class="bcl-bar-labels">
+            <span>{{ b.bar2_title | escape }}</span>
+            <span>{{ b.bar2_text | escape }}</span>
+          </div>
+          <div class="bcl-bar-track">
+            <div class="bcl-bar-fill" style="width: {{ b.bar2_value }}%;"></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if b.bar3_title != blank or b.bar3_text != blank -%}
+        <div class="bcl-bar-row">
+          <div class="bcl-bar-labels">
+            <span>{{ b.bar3_title | escape }}</span>
+            <span>{{ b.bar3_text | escape }}</span>
+          </div>
+          <div class="bcl-bar-track">
+            <div class="bcl-bar-fill" style="width: {{ b.bar3_value }}%;"></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ── Icons ── {%- endcomment -%}
+  {%- liquid
+    assign has_icons = false
+    if b.icon_1 != blank or b.icon_title_1 != blank
+      assign has_icons = true
+    endif
+    if b.icon_2 != blank or b.icon_title_2 != blank
+      assign has_icons = true
+    endif
+    if b.icon_3 != blank or b.icon_title_3 != blank
+      assign has_icons = true
+    endif
+  -%}
+
+  {%- if has_icons -%}
+    <div class="bcl-icons">
+
+      {%- if b.icon_1 != blank or b.icon_title_1 != blank -%}
+        <div class="bcl-icon-item">
+          {%- if b.icon_1 != blank -%}
+            {{ b.icon_1 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_1 | escape }}
+          {%- endif -%}
+          {%- if b.icon_title_1 != blank -%}
+            <span class="bcl-icon-item__title">{{ b.icon_title_1 | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if b.icon_2 != blank or b.icon_title_2 != blank -%}
+        <div class="bcl-icon-item">
+          {%- if b.icon_2 != blank -%}
+            {{ b.icon_2 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_2 | escape }}
+          {%- endif -%}
+          {%- if b.icon_title_2 != blank -%}
+            <span class="bcl-icon-item__title">{{ b.icon_title_2 | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if b.icon_3 != blank or b.icon_title_3 != blank -%}
+        <div class="bcl-icon-item">
+          {%- if b.icon_3 != blank -%}
+            {{ b.icon_3 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_3 | escape }}
+          {%- endif -%}
+          {%- if b.icon_title_3 != blank -%}
+            <span class="bcl-icon-item__title">{{ b.icon_title_3 | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ── Button ── {%- endcomment -%}
+  {%- if b.button_label != blank -%}
+    <div class="bcl-card__btn-wrap">
+      <a
+        class="btn {{ b.button_style }}"
+        {% if b.button_link != blank %}
+          href="{{ b.button_link }}"
+        {% else %}
+          aria-disabled="true"
+        {% endif %}
+      >
+        {{- b.button_label -}}
+      </a>
+    </div>
+  {%- endif -%}
+
+  {%- if compressed -%}
+      </div>{%- comment -%} /.bcl-card__collapse-inner {%- endcomment -%}
+    </div>{%- comment -%} /.bcl-card__collapse {%- endcomment -%}
+  {%- endif -%}
+
+</div>

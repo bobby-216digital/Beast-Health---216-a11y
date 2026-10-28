@@ -1,0 +1,529 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_yHcEb8": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "",
+            "custom_btn_text": "",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_TqTmge": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "upsell_by_amp_embedded_product_W4YJNq": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_yHcEb8",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "back_in_stock_TqTmge",
+        "upsell_by_amp_embedded_product_W4YJNq",
+        "collapsible_tab_79xWhQ"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 100
+      }
+    },
+    "multicolumn_pRykHD": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_tRdxzM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/100_icon_716d20c0-c6be-4c37-b52d-0ff97a10fa20.webp",
+            "image_width": "medium",
+            "title": "Nutrient-rich recipes",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_4VTyAA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Weekly_Schedule_icon_dec699db-07a8-46cf-bf8d-8f3491abd25d.webp",
+            "image_width": "small",
+            "title": "Weekly programs",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_khiwRR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/scientific-research-icon.webp",
+            "image_width": "small",
+            "title": "Science-backed guidance",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_eMPzyG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Health_Hacks_icon_55f3f761-6b26-4cd1-bae2-d1fa8953bb66.webp",
+            "image_width": "small",
+            "title": "Daily health hacks",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_tRdxzM",
+        "column_4VTyAA",
+        "column_khiwRR",
+        "column_eMPzyG"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Healthy Habit Helpers",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_width_text_columns_wyri3i": {
+      "type": "image-width-text-columns",
+      "blocks": {
+        "column_HDKRdA": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "★★★★★",
+            "heading_size": "h6",
+            "text": "<p>I have to say ‘Fuel Up’ is a must read for everyone. It is not only informative, educational and interesting but has simple, easy, non judgmental ways to change the way we eat. Delicious, easy and Healthy Recipes included too!!</p><h6>Verified Buyer</h6>",
+            "text_size": "text-base"
+          }
+        },
+        "column_EJnB6c": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "★★★★★",
+            "heading_size": "h6",
+            "text": "<p>Words to live by. As usual, the recipes are my favorite part but please don’t skip past the content. It’s so informative and eye opening. In an era where a pill is prescribed for everything, Fuel Up offers the tools and information to stay on top of (or return to) your own good health.</p><h6>Verified Buyer</h6>",
+            "text_size": "text-base"
+          }
+        },
+        "column_qQpyb7": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "★★★★★",
+            "heading_size": "h6",
+            "text": "<p>If you're over 50 and tired of being overwhelmed by complicated diets and conflicting health advice, Fuel Up is your shortcut to real, practical results. Dr. Dana Cohen and Colin Sapire hit it out of the park with this one—it's simple, smart, and totally doable.</p><h6>Verified Buyer</h6>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "column_HDKRdA",
+        "column_EJnB6c",
+        "column_qQpyb7"
+      ],
+      "name": "t:sections.image-with-text-columns.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout_gap": "large",
+        "content_alignment": "center",
+        "image": "shopify://shop_images/About_Fuel-up.webp",
+        "image_position": "image_first",
+        "heading": "Five Stars for Fuel Up",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "column_alignment": "left",
+        "columns_desktop": 1,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_TTne9A": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_dPxTEY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS4698-BROCCOLI_LEAVES_copy.png",
+            "image_width": "large",
+            "title": "",
+            "heading_size": "h5",
+            "text": "<p>Just <strong>10% of Americans </strong>eat enough vegetables to fully fuel themselves.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_E647nW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS4903-STRAWBERRY_LEAF_copy.png",
+            "image_width": "large",
+            "title": "",
+            "heading_size": "h5",
+            "text": "<p>Just <strong>12% of Americans </strong>eat enough fruits to get all the nutrients they need.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_bCxPA7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/220509-BEAST_INGREDIENTS4715-BROCCOLI_copy_1a6fac82-d37f-4929-95f3-7e117eccf8a6.png",
+            "image_width": "large",
+            "title": "",
+            "heading_size": "h5",
+            "text": "<p>Just <strong>1 in 20 Americans </strong>get the amount of fiber their bodies require.</p>",
+            "text_size": "text-lg",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_dPxTEY",
+        "column_E647nW",
+        "column_bCxPA7"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "More Fruits + Veggies?",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Blend your way to better health</p>",
+        "text_size": "text-lg",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "extra-large",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "meet_the_authors_nbDqNt": {
+      "type": "meet-the-authors",
+      "blocks": {
+        "column_RFEq79": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Author_Colin_Sapire.webp",
+            "image_width": "full",
+            "title": "Colin Sapire is the founder and CEO of Beast Health®, and a blending pioneer",
+            "heading_size": "h5",
+            "text": "<p>Driven by a passion for nutrition, Sapire turned the personal blender into a kitchen staple in millions of homes.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_VUQtU3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Author_Dr_Dana_Cohen.webp",
+            "image_width": "full",
+            "title": "Dr. Dana Cohen is an integrative medicine specialist and best-selling author.",
+            "heading_size": "h4",
+            "text": "<p>Her multidisciplinary approach has helped successfully treat thousands of patients over her 25-year career.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_RFEq79",
+        "column_VUQtU3"
+      ],
+      "name": "Meet the Authors",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Meet the Authors",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 2,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_jyjye3": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_cLQk4R": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>This book is packed with simple and practical tips to ensure that every meal is both nutrient-dense and delicious. Every family needs to have this book on their bookshelf, or better yet, on their kitchen counter!</p>",
+            "author": "Dr. Rani Banik, MD, IFMCP,",
+            "bio": "Integrative Neuro-Ophthalmologist & Author",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_PcW7QA": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Encourages self-acceptance as the basis for becoming a “good-enough eater” who recognizes that healthier choices, rather than perfection, are worth feeling good about… It is a book that everyone wanting to be a healthier eater will wish they had found sooner.</p>",
+            "author": "Andrew Tatarsky, Ph.D.",
+            "bio": "Director of Clinical Programming at the Freedom Institute",
+            "product": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_cLQk4R",
+        "testimonial_PcW7QA"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "container": "fixed",
+        "border_radius": 0,
+        "color_scheme": "scheme-2",
+        "heading": "Editorial Reviews",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "",
+        "card_layout": "1",
+        "content_size": "text-lg",
+        "columns_desktop": 2,
+        "column_gap": "medium",
+        "enable_slider": true,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_WccJHB": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QTTL9a": {
+          "type": "heading",
+          "settings": {
+            "heading": "Unlock The Benefits of Nature's Food",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QTTL9a"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 70,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_rH6knV": {
+      "type": "video",
+      "custom_css": [
+        ".section-video {max-width: 840px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "full",
+        "video_url": "https://vimeo.com/1105914540?share=copy#t=0",
+        "cover_image": "shopify://shop_images/Fuel_Up_Video_Cover.jpg",
+        "video_ratio": "adapt",
+        "description": "Unlock The Benefits of Nature's Food",
+        "enable_video_autoplay": false,
+        "enable_video_looping": true,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 30,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "multicolumn_pRykHD",
+    "image_width_text_columns_wyri3i",
+    "multicolumn_TTne9A",
+    "meet_the_authors_nbDqNt",
+    "testimonials_jyjye3",
+    "rich_text_WccJHB",
+    "video_rH6knV"
+  ]
+}

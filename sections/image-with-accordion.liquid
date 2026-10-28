@@ -1,0 +1,993 @@
+{%- comment -%}
+  sections/image-with-accordion.liquid
+
+  A two-column section pairing a sticky media panel with a stacked accordion.
+  When an accordion item opens, its associated media (image or video) cross-fades
+  into the media column — with no page reload and no layout shift.
+
+  Follows the existing theme's architecture and reuses:
+    - {% render 'section-heading' %}
+    - {% render 'divider' %}
+    - {% render 'video' %}
+    - {% render 'highlight-text' %}
+    - btn--* button classes
+    - color-scheme system
+    - motion-element / image-lazy patterns
+    - f-grid--gap-* spacing utilities
+{%- endcomment -%}
+
+{%- liquid
+  assign reverse_layout = section.settings.reverse_layout
+
+  case section.settings.column_gap
+    when 'none'
+      assign gap_val = '0px'
+    when 'extra-small'
+      assign gap_val = '1rem'
+    when 'small'
+      assign gap_val = '2rem'
+    when 'medium'
+      assign gap_val = '3rem'
+    when 'large'
+      assign gap_val = '5rem'
+    when 'extra-large'
+      assign gap_val = '8rem'
+    else
+      assign gap_val = '5rem'
+  endcase
+-%}
+
+{%- comment -%} ── Resolve initial active block ── {%- endcomment -%}
+{%- liquid
+  assign initial_active_index = 0
+  assign first_open_found     = false
+  for block in section.blocks
+    if block.settings.open_by_default and first_open_found == false
+      assign initial_active_index = forloop.index0
+      assign first_open_found     = true
+    endif
+  endfor
+-%}
+
+{%- comment -%} ── Scoped styles ── {%- endcomment -%}
+<style>
+  /* ══ Layout ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ gap_val }};
+    align-items: {{ section.settings.column_vertical_align }};
+  }
+  #shopify-section-{{ section.id }} .iwa-media-col,
+  #shopify-section-{{ section.id }} .iwa-accordion-col {
+    width: 100%;
+  }
+  @media (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .iwa-layout {
+      flex-wrap: nowrap;
+      flex-direction: {% if reverse_layout %}row-reverse{% else %}row{% endif %};
+    }
+    #shopify-section-{{ section.id }} .iwa-media-col {
+      /* Never grow or shrink beyond the chosen width */
+      flex: 0 0 {{ section.settings.media_width }};
+      max-width: {{ section.settings.media_width }};
+    }
+    #shopify-section-{{ section.id }} .iwa-accordion-col {
+      /* Prefers accordion_width but yields to the gap + media col — prevents overflow */
+      flex: 1 1 {{ section.settings.accordion_width }};
+      min-width: 0;
+    }
+  }
+
+  /* ══ Sticky media (opt-in) ═══════════════════════════════════════════════ */
+  {% if section.settings.enable_sticky_media %}
+  @media (min-width: 1024px) {
+    #shopify-section-{{ section.id }} .iwa-media-col {
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+    }
+  }
+  {% endif %}
+
+  /* ══ Media container ═════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-media-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--media-radius, 0);
+    {% case section.settings.media_ratio %}
+      {% when '1/1'  %}aspect-ratio: 1 / 1;
+      {% when '3/4'  %}aspect-ratio: 3 / 4;
+      {% when '4/3'  %}aspect-ratio: 4 / 3;
+      {% when '16/9' %}aspect-ratio: 16 / 9;
+      {% when '9/16' %}aspect-ratio: 9 / 16;
+      {% else        %}aspect-ratio: 1 / 1;
+    {% endcase %}
+  }
+
+  /* ══ Media items (cross-fade) ════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-media-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .iwa-media-item.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Force any child media/wrapper (from {% render 'video' %}) to fill the slot */
+  #shopify-section-{{ section.id }} .iwa-media-item > .media,
+  #shopify-section-{{ section.id }} .iwa-media-item > .media-wrapper,
+  #shopify-section-{{ section.id }} .iwa-media-item > .media--adapt {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-bottom: 0 !important;
+    aspect-ratio: unset !important;
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .iwa-media-item img,
+  #shopify-section-{{ section.id }} .iwa-media-item video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+  }
+  #shopify-section-{{ section.id }} .iwa-media-item iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  #shopify-section-{{ section.id }} .iwa-media-item .placeholder-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ══ Accordion dividers ══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-divider {
+    display: block;
+    width: 100%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.15;
+  }
+  /* No border above the first item */
+  #shopify-section-{{ section.id }} .iwa-accordion-col > .iwa-divider:first-child {
+    display: none;
+  }
+
+  /* ══ Accordion trigger ═══════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-trigger {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 3rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  #shopify-section-{{ section.id }} .iwa-trigger:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ══ Trigger Header ════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-trigger[aria-expanded="true"] .font-heading {
+    padding-top:1rem;
+    transition:0.3s all;
+  }
+
+  /* ══ Trigger icon ════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .iwa-trigger-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+  #shopify-section-{{ section.id }} .iwa-trigger[aria-expanded="true"] .iwa-trigger-icon {
+    transform: rotate(45deg);
+  }
+
+  /* ══ Accordion content (grid-row animation — no fixed max-height hack) ═══ */
+  #shopify-section-{{ section.id }} .iwa-content-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  #shopify-section-{{ section.id }} .iwa-content-wrap.is-open {
+    grid-template-rows: 1fr;
+  }
+  #shopify-section-{{ section.id }} .iwa-content-inner {
+    overflow: hidden;
+  }
+  #shopify-section-{{ section.id }} .iwa-content-body {
+    padding-bottom: 1.5rem;
+  }
+  /* Prevent .rte link styles bleeding onto buttons (keep btn--underline intentional) */
+  #shopify-section-{{ section.id }} .iwa-content-body .btn:not(.btn--underline) {
+    text-decoration: none;
+  }
+</style>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section-{{ section.id }} section--padding{% if section.settings.container != 'full' %} page-width{% endif %} color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-type="image-with-accordion"
+  data-section-id="{{ section.id }}"
+>
+{% comment %} {% render 'section-heading', section_settings: section.settings %} {% endcomment %}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="iwa-layout">
+
+      {%- comment -%}
+        ══════════════════════════════════════════════
+        COLUMN A — Dynamic Media Panel
+        All media items stack in this container.
+        JS toggles `.is-active` to cross-fade between them.
+        ══════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="iwa-media-col">
+        <div class="iwa-media-container blocks-radius">
+
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign blk_idx   = forloop.index0
+              assign is_active = false
+              if blk_idx == initial_active_index
+                assign is_active = true
+              endif
+
+              assign use_video        = block.settings.use_video
+              assign has_hosted_video = false
+              assign has_ext_video    = false
+              if use_video
+                if block.settings.video != blank
+                  assign has_hosted_video = true
+                endif
+                if block.settings.video_url != blank
+                  assign has_ext_video = true
+                endif
+              endif
+
+              assign loading       = 'lazy'
+              assign fetchpriority = 'auto'
+              if section.index < 2 and is_active
+                assign loading       = 'eager'
+                assign fetchpriority = 'high'
+              endif
+
+              assign img_alt = block.settings.image.alt | default: block.settings.title | escape
+            -%}
+
+            <div
+              class="iwa-media-item{% if is_active %} is-active{% endif %}"
+              data-iwa-media="{{ blk_idx }}"
+              {% unless is_active %}aria-hidden="true"{% endunless %}
+            >
+              {%- if has_hosted_video or has_ext_video -%}
+                {%- render 'video',
+                  video:            block.settings.video,
+                  video_url:        block.settings.video_url,
+                  muted:            block.settings.enable_video_autoplay,
+                  autoplay:         block.settings.enable_video_autoplay,
+                  controls:         block.settings.show_video_controls,
+                  loop:             block.settings.enable_video_looping,
+                  description:      block.settings.title,
+                  cover_image:      block.settings.cover_image,
+                  show_play_button: true
+                -%}
+              {%- elsif block.settings.image != blank -%}
+                <motion-element class="block" data-motion="zoom-out-sm">
+                  {{
+                    block.settings.image
+                    | image_url: width: 1500
+                    | image_tag:
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      class: 'motion-reduce',
+                      widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+                      is: 'image-lazy',
+                      alt: img_alt
+                  }}
+                </motion-element>
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%}
+        ══════════════════════════════════════════════
+        COLUMN B — Accordion
+        Each item triggers media swap via JS.
+        ══════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="iwa-accordion-col">
+
+        {% render 'section-heading', section_settings: section.settings %}
+
+        {%- for block in section.blocks -%}
+          {%- assign blk_idx = forloop.index0 -%}
+          {%- assign is_open = block.settings.open_by_default -%}
+
+          <span class="iwa-divider" role="separator" aria-hidden="true"></span>
+
+          <div
+            class="iwa-accordion-item"
+            data-iwa-item="{{ blk_idx }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- comment -%} ── Trigger ── {%- endcomment -%}
+            <button
+              class="iwa-trigger"
+              id="iwa-btn-{{ section.id }}-{{ blk_idx }}"
+              aria-controls="iwa-panel-{{ section.id }}-{{ blk_idx }}"
+              aria-expanded="{{ is_open }}"
+              data-iwa-trigger="{{ blk_idx }}"
+            >
+              <span class="font-heading {{ block.settings.title_size }}">
+                {{- block.settings.title | default: 'Accordion item' -}}
+              </span>
+              <span class="iwa-trigger-icon" aria-hidden="true">
+                {%- comment -%} Plus icon — rotates to × when open {%- endcomment -%}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5"  y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </button>
+
+            {%- comment -%} ── Panel ── {%- endcomment -%}
+            <div
+              class="iwa-content-wrap{% if is_open %} is-open{% endif %}"
+              id="iwa-panel-{{ section.id }}-{{ blk_idx }}"
+              role="region"
+              aria-labelledby="iwa-btn-{{ section.id }}-{{ blk_idx }}"
+            >
+              <div class="iwa-content-inner">
+                <div class="iwa-content-body rte {{ section.settings.text_size }}">
+                  {%- if block.settings.description != blank -%}
+                    {{ block.settings.description }}
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label != blank -%}
+                    <div class="rich-text__button">
+                      <a
+                        class="btn {{ block.settings.button_style }}"
+                        {% if block.settings.button_link != blank %}
+                          href="{{ block.settings.button_link }}"
+                        {% else %}
+                          aria-disabled="true"
+                        {% endif %}
+                      >
+                        {{- block.settings.button_label -}}
+                      </a>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        {%- endfor -%}
+
+        <span class="iwa-divider" role="separator" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  {%- endif -%}
+
+</div>
+
+{%- comment -%} ══ JavaScript ══════════════════════════════════════════════════ {%- endcomment -%}
+<script>
+(function () {
+  'use strict';
+
+  var sectionEl = document.querySelector('[data-section-id="{{ section.id }}"]');
+  if (!sectionEl) return;
+
+  var triggers   = Array.from(sectionEl.querySelectorAll('[data-iwa-trigger]'));
+  var panels     = Array.from(sectionEl.querySelectorAll('[id^="iwa-panel-{{ section.id }}-"]'));
+  var mediaItems = Array.from(sectionEl.querySelectorAll('[data-iwa-media]'));
+  var activeMediaIdx = {{ initial_active_index }};
+
+  /* ── Core: toggle clicked item; always close all others ─────────────── */
+  function toggle(idx) {
+    var isOpen = triggers[idx].getAttribute('aria-expanded') === 'true';
+
+    if (isOpen) {
+      /* Clicked item is already open — just close it, media stays */
+      closeAccordion(idx);
+    } else {
+      /* Close every other open item first */
+      triggers.forEach(function (_, i) {
+        if (i !== idx) closeAccordion(i);
+      });
+      /* Open clicked item and switch media to it */
+      openAccordion(idx);
+      deactivateMedia(activeMediaIdx);
+      activeMediaIdx = idx;
+      activateMedia(activeMediaIdx);
+    }
+  }
+
+  /* ── Accordion helpers ───────────────────────────────────────────────── */
+  function openAccordion(idx) {
+    var trigger = triggers[idx];
+    var panel   = panels[idx];
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', 'true');
+    panel.classList.add('is-open');
+  }
+
+  function closeAccordion(idx) {
+    var trigger = triggers[idx];
+    var panel   = panels[idx];
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('is-open');
+  }
+
+  /* ── Media helpers ───────────────────────────────────────────────────── */
+  function activateMedia(idx) {
+    var item = mediaItems[idx];
+    if (!item) return;
+
+    item.classList.add('is-active');
+    item.removeAttribute('aria-hidden');
+
+    /* Resume autoplay hosted video if the browser allows it */
+    var vid = item.querySelector('video');
+    if (vid && vid.autoplay) {
+      vid.play().catch(function () { /* silently ignore */ });
+    }
+  }
+
+  function deactivateMedia(idx) {
+    var item = mediaItems[idx];
+    if (!item) return;
+
+    item.classList.remove('is-active');
+    item.setAttribute('aria-hidden', 'true');
+
+    /* Pause hosted video */
+    var vid = item.querySelector('video');
+    if (vid) vid.pause();
+
+    /* Pause YouTube / Vimeo iframes via postMessage */
+    var iframe = item.querySelector('iframe');
+    if (iframe && iframe.contentWindow) {
+      try {
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }),
+          '*'
+        );
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ method: 'pause' }),
+          '*'
+        );
+      } catch (e) { /* cross-origin: silently ignore */ }
+    }
+  }
+
+  /* ── Click & keyboard events ─────────────────────────────────────────── */
+  triggers.forEach(function (trigger) {
+
+    trigger.addEventListener('click', function () {
+      var idx = parseInt(this.getAttribute('data-iwa-trigger'), 10);
+      toggle(idx);
+    });
+
+    /* Arrow-key navigation (WAI-ARIA accordion pattern) */
+    trigger.addEventListener('keydown', function (e) {
+      var idx     = parseInt(this.getAttribute('data-iwa-trigger'), 10);
+      var lastIdx = triggers.length - 1;
+      var target  = null;
+
+      switch (e.key) {
+        case 'ArrowDown': target = triggers[Math.min(idx + 1, lastIdx)]; break;
+        case 'ArrowUp':   target = triggers[Math.max(idx - 1, 0)];       break;
+        case 'Home':      target = triggers[0];                           break;
+        case 'End':       target = triggers[lastIdx];                     break;
+      }
+
+      if (target) {
+        e.preventDefault();
+        target.focus();
+      }
+    });
+
+  });
+
+  /* ── Shopify Theme Editor support ────────────────────────────────────── */
+  document.addEventListener('shopify:block:select', function (e) {
+    var item = e.target.closest('[data-iwa-item]');
+    if (item && item.closest('[data-section-id="{{ section.id }}"]')) {
+      toggle(parseInt(item.getAttribute('data-iwa-item'), 10));
+    }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Image with Accordion",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.container.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Image with accordion"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Accordion header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_accordion",
+      "label": "t:sections.all.heading.label",
+      "default": "Image with accordion"
+    },
+    {
+      "type": "select",
+      "id": "heading_size_accordion",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "default": "none",
+      "options": [
+        { "value": "none",      "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label" },
+        { "value": "underline", "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.description.label"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_layout",
+      "default": false,
+      "label": "Reverse layout",
+      "info": "Places the accordion on the left and media on the right."
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "Media column width",
+      "default": "50%",
+      "options": [
+        { "value": "16%", "label": "16%" },
+        { "value": "20%", "label": "20%" },
+        { "value": "25%", "label": "25%" },
+        { "value": "33%", "label": "33%" },
+        { "value": "41%", "label": "41%" },
+        { "value": "50%", "label": "50%" },
+        { "value": "58%", "label": "58%" },
+        { "value": "66%", "label": "66%" },
+        { "value": "75%", "label": "75%" },
+        { "value": "80%", "label": "80%" },
+        { "value": "83%", "label": "83%" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "accordion_width",
+      "label": "Accordion column width",
+      "default": "50%",
+      "options": [
+        { "value": "16%", "label": "16%" },
+        { "value": "20%", "label": "20%" },
+        { "value": "25%", "label": "25%" },
+        { "value": "33%", "label": "33%" },
+        { "value": "41%", "label": "41%" },
+        { "value": "50%", "label": "50%" },
+        { "value": "58%", "label": "58%" },
+        { "value": "66%", "label": "66%" },
+        { "value": "75%", "label": "75%" },
+        { "value": "80%", "label": "80%" },
+        { "value": "83%", "label": "83%" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "column_vertical_align",
+      "label": "Column vertical alignment",
+      "default": "center",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center",     "label": "Center" },
+        { "value": "flex-end",   "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_media",
+      "default": false,
+      "label": "Sticky media column",
+      "info": "Keeps the media panel in view while scrolling through a long accordion on desktop."
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "label": "t:sections.all.grid.column_gap.label",
+      "default": "large",
+      "options": [
+        { "value": "none",        "label": "t:sections.all.grid.column_gap.options__none.label" },
+        { "value": "extra-small", "label": "t:sections.all.grid.column_gap.options__xs.label" },
+        { "value": "small",       "label": "t:sections.all.grid.column_gap.options__sm.label" },
+        { "value": "medium",      "label": "t:sections.all.grid.column_gap.options__md.label" },
+        { "value": "large",       "label": "t:sections.all.grid.column_gap.options__lg.label" },
+        { "value": "extra-large", "label": "t:sections.all.grid.column_gap.options__xl.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media aspect ratio",
+      "default": "1/1",
+      "info": "All accordion items share this ratio, preventing layout shift when media switches.",
+      "options": [
+        { "value": "1/1",  "label": "Square (1:1)" },
+        { "value": "3/4",  "label": "Portrait (3:4)" },
+        { "value": "4/3",  "label": "Landscape (4:3)" },
+        { "value": "16/9", "label": "Widescreen (16:9)" },
+        { "value": "9/16", "label": "Vertical (9:16)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Accordion"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+        { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+        { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+        { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Accordion item"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "Title size",
+          "default": "h4",
+          "options": [
+            { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+            { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+            { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+            { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+            { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+            { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+            { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+            { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+            { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.all.description.label",
+          "default": "<p>Add details about this item here. Use this space to explain features, answer questions, or tell a story.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.all.button.button_label.label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.all.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.all.button.button_style.label",
+          "default": "btn--primary",
+          "options": [
+            { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+            { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+            { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "default": false,
+          "label": "Open by default",
+          "info": "Multiple items can start open on page load. Clicking any item will collapse the others."
+        },
+        {
+          "type": "header",
+          "content": "Media"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_video",
+          "default": false,
+          "label": "Use video instead of image",
+          "info": "When enabled, the video below is shown in the media panel. When disabled, the image above is used."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.all.image.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.video.settings.header__1.content",
+          "info": "A hosted video overrides the embed URL below."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.video.settings.video.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.video.settings.header__2.content",
+          "info": "t:sections.video.settings.paragraph.content"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "t:sections.video.settings.video_url.label",
+          "info": "t:sections.video.settings.video_url.info"
+        },
+        {
+          "type": "header",
+          "content": "Cover image"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "t:sections.video.settings.cover_image.label"
+        },
+        {
+          "type": "header",
+          "content": "Video options"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_video_controls",
+          "default": true,
+          "label": "Show video controls"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_autoplay",
+          "default": false,
+          "label": "t:sections.video.settings.enable_video_autoplay.label",
+          "info": "t:sections.video.settings.enable_video_autoplay.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_looping",
+          "default": false,
+          "label": "t:sections.video.settings.enable_video_looping.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Accordion",
+      "blocks": [
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Why choose us?",
+            "description": "<p>Share the highlights of your brand or product here. Give customers a clear reason to trust you.</p>",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "How it works",
+            "description": "<p>Walk your customers through the process step by step. Make it easy to understand.</p>"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Get started today",
+            "description": "<p>Add a clear call to action here and encourage visitors to take the next step.</p>",
+            "button_label": "Shop now"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

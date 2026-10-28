@@ -1,0 +1,90 @@
+{% comment %}
+  Section: Recipe URL Handler
+  Purpose: Reads ?recipe= param from URL, finds the matching .recipe-card
+           by data-special-tag, simulates a click, then cleans the URL.
+  File: sections/recipe-url-handler.liquid
+{% endcomment %}
+
+{% if section.settings.enabled %}
+  <script>
+    (function () {
+      'use strict';
+
+      var recipeTag = new URLSearchParams(window.location.search).get('recipe');
+      if (!recipeTag) return;
+
+      // Clean the URL immediately — no reload, preserves other params
+      (function cleanUrl() {
+        var remaining = new URLSearchParams(window.location.search);
+        remaining.delete('recipe');
+        var clean = window.location.pathname;
+        if (remaining.toString()) clean += '?' + remaining.toString();
+        window.history.replaceState(null, '', clean + window.location.hash);
+      })();
+
+      // Find the matching special-tag button and click it via FilterModule's
+      // bindSpecialTagButtons logic. This is the same path a user click takes.
+      function triggerSpecialTag(tag) {
+        var btn = document.querySelector(
+          '.special-tag-btn[data-special-tag="' + CSS.escape(tag) + '"]'
+        );
+        if (btn) {
+          btn.click();
+          return true;
+        }
+        return false;
+      }
+
+      // FilterModule.init() is async — it resolves after fetchAllArticles()
+      // and renderArticles() complete. We poll for FilterModule.init to have
+      // finished by waiting until the article container has been populated,
+      // then trigger the special-tag click.
+      function waitForRenderThenTrigger() {
+        // If FilterModule hasn't been defined yet, wait for it
+        if (typeof window.FilterModule === 'undefined') {
+          setTimeout(waitForRenderThenTrigger, 50);
+          return;
+        }
+
+        // Patch init to run our trigger after it resolves
+        var originalInit = window.FilterModule.init;
+        window.FilterModule.init = async function () {
+          await originalInit.apply(this, arguments);
+          triggerSpecialTag(recipeTag);
+        };
+      }
+
+      // Run before DOMContentLoaded so we patch init() before it's called
+      waitForRenderThenTrigger();
+
+      // Fallback: if FilterModule was already initialised before this script
+      // ran (e.g. script load order), try directly once the DOM is ready
+      document.addEventListener('DOMContentLoaded', function () {
+        // Small delay to let the first renderArticles() paint finish
+        setTimeout(function () {
+          triggerSpecialTag(recipeTag);
+        }, 300);
+      });
+
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Recipe URL Handler",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable recipe URL handler",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipe URL Handler"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,869 @@
+{%- liquid
+  assign col1_check_color = section.settings.col1_check_color
+  assign col2_check_color = section.settings.col2_check_color
+  assign col3_check_color = section.settings.col3_check_color
+  assign has_col3 = false
+  if section.settings.col3_name != blank or section.settings.col3_image != blank
+    assign has_col3 = true
+  endif
+-%}
+
+<style>
+  #section-{{ section.id }} {
+    --compare-padding-top:    {{ section.settings.padding_top }}px;
+    --compare-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --col-feature: 130px;
+    --col-brand:   120px;
+  }
+
+  #section-{{ section.id }} .compare-table__outer {
+    padding-top:    var(--compare-padding-top);
+    padding-bottom: var(--compare-padding-bottom);
+  }
+
+  /* ── Scroll wrapper ─────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Grid layout ────────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__grid {
+    display: grid;
+    {% if has_col3 %}
+      grid-template-columns: auto 20% 20% 20%;
+    {% else %}
+      grid-template-columns: auto 20% 20%;
+    {% endif %}
+    width: 100%;
+  }
+
+  #section-{{ section.id }} .compare-table__grid div {
+    max-width: 100%;
+    overflow: hidden;
+    position: sticky;
+  }
+
+  /* ── All cells base ─────────────────────────────────────────────────── */
+  #section-{{ section.id }} .ct-cell {
+    padding: 16px 12px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #section-{{ section.id }} .ct-cell--feature {
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+
+  /* Header row cells have no top border */
+  #section-{{ section.id }} .ct-cell--header {
+    border-top: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 20px;
+    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  #section-{{ section.id }} .ct-cell--header.ct-cell--feature {
+    align-items: flex-start;
+  }
+
+  /* ── Column 1 highlight ─────────────────────────────────────────────── */
+  #section-{{ section.id }} .ct-cell--col1 {
+    background-color: {{ section.settings.col1_bg_color }};
+  }
+
+  /* ── Brand image ────────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__brand-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 8px;
+    object-fit: contain;
+  }
+  #section-{{ section.id }} .ct-cell--col1 .compare-table__brand-img { max-width: {{ section.settings.col1_img_width }}px; }
+  #section-{{ section.id }} .ct-cell--col2 .compare-table__brand-img { max-width: {{ section.settings.col2_img_width }}px; }
+  #section-{{ section.id }} .ct-cell--col3 .compare-table__brand-img { max-width: {{ section.settings.col3_img_width }}px; }
+
+  #section-{{ section.id }} .compare-table__brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+    text-align: center;
+    width:100%;
+  }
+  #section-{{ section.id }} .compare-table__brand-logo {
+    max-width: 70px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* ── Feature cell content ───────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__feature-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 3px;
+    width: 100%;
+    line-height: 130%;
+    max-width: 110px;
+  }
+  #section-{{ section.id }} .compare-table__feature-desc {
+    font-size: 13px;
+    opacity: 0.6;
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* ── Header section ─────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__header { margin: 20px 0 80px; }
+  #section-{{ section.id }} .compare-table__heading { margin-bottom: 20px; }
+  #section-{{ section.id }} .compare-table__header p {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ── SVG icons ──────────────────────────────────────────────────────── */
+  #section-{{ section.id }} .ct-cell svg {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* ── CTA row ────────────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    gap: 0;
+  }
+  #section-{{ section.id }} .compare-table__cta-spacer { flex: 1 1 0; min-width: 0; }
+  #section-{{ section.id }} .compare-table__cta-col {
+    flex: 0 0 26%;
+    text-align: center;
+    padding: 0 12px;
+  }
+  #section-{{ section.id }} .compare-table__cta-col .btn { width: 100%; white-space: nowrap; }
+
+  /* ── Dot navigation ─────────────────────────────────────────────────── */
+  #section-{{ section.id }} .compare-table__dots { display: none; }
+
+  /* ── Desktop CTA / mobile CTA visibility ───────────────────────────── */
+  @media (min-width: 768px) {
+    #section-{{ section.id }} .btn.btn--primary,
+    #section-{{ section.id }} .btn.btn--secondary,
+    #section-{{ section.id }} .btn.add-to-cart { min-width: auto; }
+    #section-{{ section.id }} .desktop_cta { display: flex; }
+    #section-{{ section.id }} .mobile_cta  { display: none; }
+  }
+
+  @media (min-width: 581px) and (max-width: 767px) {
+    /* Fixed pixel columns — no viewport units, no min-width calculation */
+      #section-{{ section.id }} .compare-table__grid {
+      display: grid;
+      {% if has_col3 %}
+        grid-template-columns: auto 20% 20% 20%;
+      {% else %}
+        grid-template-columns: auto 20% 20%;
+      {% endif %}
+      width: 100%;
+    }
+  }
+  /* ── Mobile ─────────────────────────────────────────────────────────── */
+  @media (max-width: 580px) {
+    #section-{{ section.id }} {
+      margin-top: 20px;
+    }
+
+    #section-{{ section.id }} .compare-table__outer {
+      padding-top: calc(var(--compare-padding-top) / 2);
+    }
+
+    #section-{{ section.id }} .compare-table__header { margin-bottom: 40px; }
+
+    /* Fixed pixel columns — no viewport units, no min-width calculation */
+    #section-{{ section.id }} .compare-table__grid {
+      {% if has_col3 %}
+        grid-template-columns: var(--col-feature) var(--col-brand) var(--col-brand) var(--col-brand);
+      {% else %}
+        grid-template-columns: var(--col-feature) var(--col-brand) var(--col-brand);
+      {% endif %}
+      width: max-content; /* grid is exactly as wide as its columns — no overflow */
+    }
+
+    /* Feature column — sticky at left edge */
+    #section-{{ section.id }} .ct-cell--feature {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background-color: var(--color-background, #fff);
+    }
+
+    /* Header feature cell needs same sticky bg */
+    #section-{{ section.id }} .ct-cell--header.ct-cell--feature {
+      background-color: var(--color-background, #fff);
+    }
+
+    /* Col1 — sticky just right of the feature column */
+    #section-{{ section.id }} .ct-cell--col1 {
+      position: sticky;
+      left: var(--col-feature);
+      z-index: 2;
+      background-color: {{ section.settings.col1_bg_color }};
+      box-shadow: 3px 0 6px -2px rgba(0,0,0,0.12);
+    }
+
+    #section-{{ section.id }} .compare-table__feature-desc { display: none; }
+    #section-{{ section.id }} .compare-table__feature-title { 
+      font-size: 12px;
+      max-width:100%;
+    }
+    #section-{{ section.id }} .compare-table__brand-name    { font-size: 11px; }
+
+    /* Dots */
+    #section-{{ section.id }} .compare-table__dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #section-{{ section.id }} .compare-table__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0.25;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    #section-{{ section.id }} .compare-table__dot.is-active {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    /* CTA */
+    #section-{{ section.id }} .compare-table__cta-row { flex-wrap: wrap; gap: 10px; justify-content: center; }
+    #section-{{ section.id }} .compare-table__cta-spacer { display: none; }
+    #section-{{ section.id }} .compare-table__cta-col { flex: 0 0 auto; padding: 0; }
+    #section-{{ section.id }} .compare-table__cta-col .btn { width: auto; }
+    #section-{{ section.id }} .desktop_cta { display: none !important; }
+    #section-{{ section.id }} .mobile_cta  { display: block; margin-top: 40px; }
+  }
+</style>
+
+{%- comment -%} ── SVG icon captures ─────────────────────────────────── {%- endcomment -%}
+
+{%- capture svg_check_col1 -%}
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="14" fill="{{ col1_check_color }}"/>
+    <path d="M7.72461 14.0005L11.8413 18.6426L21.0415 9.38672" stroke="#1f3438" stroke-width="1.5"/>
+  </svg>
+{%- endcapture -%}
+
+{%- capture svg_check_col2 -%}
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="14" fill="{{ col2_check_color }}"/>
+    <path d="M7.72461 14.0005L11.8413 18.6426L21.0415 9.38672" stroke="#FCFCFA" stroke-width="1.5"/>
+  </svg>
+{%- endcapture -%}
+
+{%- capture svg_check_col3 -%}
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="14" fill="{{ col3_check_color }}"/>
+    <path d="M7.72461 14.0005L11.8413 18.6426L21.0415 9.38672" stroke="#FCFCFA" stroke-width="1.5"/>
+  </svg>
+{%- endcapture -%}
+
+{%- capture svg_partial -%}
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <defs>
+      <clipPath id="clip-left-{{ section.id }}"><rect x="0" y="0" width="14" height="28"/></clipPath>
+      <clipPath id="clip-right-{{ section.id }}"><rect x="14" y="0" width="14" height="28"/></clipPath>
+    </defs>
+    <circle cx="14" cy="14" r="14" fill="{{ section.settings.partial_empty_color }}" clip-path="url(#clip-left-{{ section.id }})"/>
+    <circle cx="14" cy="14" r="14" fill="{{ section.settings.partial_fill_color }}" clip-path="url(#clip-right-{{ section.id }})"/>
+    <path d="M7.72461 14.0005L11.8413 18.6426L21.0415 9.38672" stroke="#FCFCFA" stroke-width="1.5"/>
+  </svg>
+{%- endcapture -%}
+
+{%- capture svg_cross -%}
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+    <circle cx="14" cy="14" r="13.5" stroke="{{ section.settings.cross_color }}" stroke-width="1"/>
+    <line x1="8.5" y1="8.5" x2="19.5" y2="19.5" stroke="{{ section.settings.cross_color }}" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19.5" y1="8.5" x2="8.5" y2="19.5" stroke="{{ section.settings.cross_color }}" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+{%- endcapture -%}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  id="section-{{ section.id }}"
+  class="section color-{{ section.settings.color_scheme }}"
+>
+  <div class="page-width compare-table__outer">
+
+    <div class="compare-table__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="compare-table__heading {{ section.settings.heading_size }} text-{{ section.settings.heading_alignment }}">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="rte text-lg">{{ section.settings.description }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="compare-table__scroll" role="region" aria-label="{{ section.settings.heading | escape }}">
+      <div class="compare-table__grid" role="table">
+
+        {%- comment -%} ── Header row ───────────────────────────────── {%- endcomment -%}
+        <div role="row" style="display: contents;">
+          <div class="ct-cell ct-cell--header ct-cell--feature" role="columnheader"></div>
+
+          <div class="ct-cell ct-cell--header ct-cell--col1" role="columnheader">
+            {%- if section.settings.col1_image != blank -%}
+              <img src="{{ section.settings.col1_image | image_url: width: 400 }}"
+                   alt="{{ section.settings.col1_image.alt | default: section.settings.col1_name | escape }}"
+                   class="compare-table__brand-img" loading="lazy" width="212" height="145">
+            {%- endif -%}
+            {%- if section.settings.brand_logo != blank -%}
+              <img src="{{ section.settings.brand_logo | image_url: width: 400 }}" class="compare-table__brand-logo" loading="lazy">
+            {%- elsif section.settings.col1_name != blank -%}
+              <p class="compare-table__brand-name">{{ section.settings.col1_name }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="ct-cell ct-cell--header ct-cell--col2" role="columnheader">
+            {%- if section.settings.col2_image != blank -%}
+              <img src="{{ section.settings.col2_image | image_url: width: 400 }}"
+                   alt="{{ section.settings.col2_image.alt | default: section.settings.col2_name | escape }}"
+                   class="compare-table__brand-img" loading="lazy" width="212" height="145">
+            {%- endif -%}
+            {%- if section.settings.col2_name != blank -%}
+              <p class="compare-table__brand-name">{{ section.settings.col2_name }}</p>
+            {%- endif -%}
+          </div>
+
+          {%- if has_col3 -%}
+            <div class="ct-cell ct-cell--header ct-cell--col3" role="columnheader">
+              {%- if section.settings.col3_image != blank -%}
+                <img src="{{ section.settings.col3_image | image_url: width: 400 }}"
+                     alt="{{ section.settings.col3_image.alt | default: section.settings.col3_name | escape }}"
+                     class="compare-table__brand-img" loading="lazy" width="212" height="145">
+              {%- endif -%}
+              {%- if section.settings.col3_name != blank -%}
+                <p class="compare-table__brand-name">{{ section.settings.col3_name }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} ── Data rows ────────────────────────────────── {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'row' -%}
+            <div role="row" style="display: contents;" {{ block.shopify_attributes }}>
+
+              <div class="ct-cell ct-cell--feature" role="rowheader">
+                {%- if block.settings.feature_title != blank -%}
+                  <p class="compare-table__feature-title">{{ block.settings.feature_title }}</p>
+                {%- endif -%}
+                {%- if block.settings.feature_description != blank -%}
+                  <span class="compare-table__feature-desc">{{ block.settings.feature_description }}</span>
+                {%- endif -%}
+              </div>
+
+              <div class="ct-cell ct-cell--col1" role="cell">
+                {%- case block.settings.col1_result -%}
+                  {%- when 'yes' -%}<span class="visually-hidden">Yes</span>{{ svg_check_col1 }}
+                  {%- when 'no' -%}<span class="visually-hidden">No</span>{{ svg_cross }}
+                  {%- when 'partial' -%}<span class="visually-hidden">Partial</span>{{ svg_partial }}
+                  {%- else -%}&mdash;
+                {%- endcase -%}
+              </div>
+
+              <div class="ct-cell ct-cell--col2" role="cell">
+                {%- case block.settings.col2_result -%}
+                  {%- when 'yes' -%}<span class="visually-hidden">Yes</span>{{ svg_check_col2 }}
+                  {%- when 'no' -%}<span class="visually-hidden">No</span>{{ svg_cross }}
+                  {%- when 'partial' -%}<span class="visually-hidden">Partial</span>{{ svg_partial }}
+                  {%- else -%}&mdash;
+                {%- endcase -%}
+              </div>
+
+              {%- if has_col3 -%}
+                <div class="ct-cell ct-cell--col3" role="cell">
+                  {%- case block.settings.col3_result -%}
+                    {%- when 'yes' -%}<span class="visually-hidden">Yes</span>{{ svg_check_col3 }}
+                    {%- when 'no' -%}<span class="visually-hidden">No</span>{{ svg_cross }}
+                    {%- when 'partial' -%}<span class="visually-hidden">Partial</span>{{ svg_partial }}
+                    {%- else -%}&mdash;
+                  {%- endcase -%}
+                </div>
+              {%- endif -%}
+
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- comment -%} ── CTA row ──────────────────────────────────── {%- endcomment -%}
+        {%- if section.settings.col1_btn_label != blank -%}
+          <div role="row" style="display: contents;">
+            <div class="ct-cell ct-cell--feature" role="cell"></div>
+            <div class="ct-cell ct-cell--col1 desktop_cta" role="cell">
+              <a href="{{ section.settings.col1_btn_link | default: '#' }}" class="btn {{ section.settings.col1_btn_style }}">
+                {{- section.settings.col1_btn_label -}}
+              </a>
+            </div>
+            <div class="ct-cell ct-cell--col2 desktop_cta" role="cell"></div>
+            {%- if has_col3 -%}
+              <div class="ct-cell ct-cell--col3 desktop_cta" role="cell"></div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      </div>{%- comment -%} .compare-table__grid {%- endcomment -%}
+    </div>{%- comment -%} .compare-table__scroll {%- endcomment -%}
+
+    {%- comment -%} ── Dot navigation — mobile only ─────────────────── {%- endcomment -%}
+    {%- assign dot_count = 2 -%}
+    {%- unless has_col3 -%}{%- assign dot_count = 1 -%}{%- endunless -%}
+    <div class="compare-table__dots" id="compare-dots-{{ section.id }}" aria-label="Scroll indicator" role="tablist">
+      {%- for i in (1..dot_count) -%}
+        <button
+          class="compare-table__dot{% if forloop.first %} is-active{% endif %}"
+          data-dot="{{ forloop.index0 }}"
+          aria-label="Competitor {{ forloop.index }}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+        ></button>
+      {%- endfor -%}
+    </div>
+
+    <div class="mobile_cta">
+      {%- if section.settings.col1_btn_label != blank -%}
+        <a href="{{ section.settings.col1_btn_link | default: '#' }}" class="btn {{ section.settings.col1_btn_style }}">
+          {{- section.settings.col1_btn_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <script>
+    (function() {
+      var sectionId = {{ section.id | json }};
+      var brandColW = 120; /* matches --col-brand on mobile */
+      var dotCount  = {{ dot_count }};
+
+      document.addEventListener('DOMContentLoaded', function() {
+        var scroll = document.querySelector('#section-' + sectionId + ' .compare-table__scroll');
+        var dots   = document.querySelectorAll('#compare-dots-' + sectionId + ' .compare-table__dot');
+        if (!scroll || !dots.length) return;
+
+        function scrollToCompetitor(idx) {
+          scroll.scrollTo({ left: idx * brandColW, behavior: 'smooth' });
+        }
+
+        function updateDots() {
+          var active = dotCount > 1 && scroll.scrollLeft >= brandColW * 0.5 ? 1 : 0;
+          dots.forEach(function(dot, i) {
+            dot.classList.toggle('is-active', i === active);
+            dot.setAttribute('aria-selected', i === active ? 'true' : 'false');
+          });
+        }
+
+        dots.forEach(function(dot) {
+          dot.addEventListener('click', function() {
+            scrollToCompetitor(parseInt(dot.dataset.dot, 10));
+          });
+        });
+
+        scroll.addEventListener('scroll', updateDots, { passive: true });
+        updateDots();
+      });
+    })();
+    </script>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Compare Table",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How We Compare"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "center",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Column 1 — Your Brand"
+    },
+    {
+      "type": "image_picker",
+      "id": "col1_image",
+      "label": "Brand image"
+    },
+    {
+      "type": "range",
+      "id": "col1_img_width",
+      "label": "Image width",
+      "min": 40, "max": 250, "step": 10, "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "text",
+      "id": "col1_name",
+      "label": "Brand name",
+      "default": "Your Brand"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Brand logo"
+    },
+    {
+      "type": "color",
+      "id": "col1_bg_color",
+      "label": "Column background colour",
+      "default": "#FDF5EF"
+    },
+    {
+      "type": "color",
+      "id": "col1_check_color",
+      "label": "Checkmark colour",
+      "default": "#D47555"
+    },
+    {
+      "type": "text",
+      "id": "col1_btn_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "col1_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "col1_btn_style",
+      "label": "Button style",
+      "default": "btn--primary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Column 2 — Competitor"
+    },
+    {
+      "type": "image_picker",
+      "id": "col2_image",
+      "label": "Brand image"
+    },
+    {
+      "type": "range",
+      "id": "col2_img_width",
+      "label": "Image width",
+      "min": 40, "max": 250, "step": 10, "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "text",
+      "id": "col2_name",
+      "label": "Brand name",
+      "default": "Competitor"
+    },
+    {
+      "type": "color",
+      "id": "col2_check_color",
+      "label": "Checkmark colour",
+      "default": "#1F3438"
+    },
+    {
+      "type": "text",
+      "id": "col2_btn_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "col2_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "col2_btn_style",
+      "label": "Button style",
+      "default": "btn--secondary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Column 3 — Competitor 2",
+      "info": "Leave name and image blank to hide this column entirely."
+    },
+    {
+      "type": "image_picker",
+      "id": "col3_image",
+      "label": "Brand image"
+    },
+    {
+      "type": "range",
+      "id": "col3_img_width",
+      "label": "Image width",
+      "min": 40, "max": 250, "step": 10, "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "text",
+      "id": "col3_name",
+      "label": "Brand name",
+      "default": "Competitor 2"
+    },
+    {
+      "type": "color",
+      "id": "col3_check_color",
+      "label": "Checkmark colour",
+      "default": "#1F3438"
+    },
+    {
+      "type": "text",
+      "id": "col3_btn_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "col3_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "col3_btn_style",
+      "label": "Button style",
+      "default": "btn--secondary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "color",
+      "id": "cross_color",
+      "label": "Cross / partial colour",
+      "default": "#1F3438"
+    },
+    {
+      "type": "color",
+      "id": "partial_empty_color",
+      "label": "Partial — empty half colour",
+      "default": "#1F3438"
+    },
+    {
+      "type": "color",
+      "id": "partial_fill_color",
+      "label": "Partial — filled half colour",
+      "default": "#1F3438"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0, "max": 100, "step": 2, "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "feature_title", "label": "Feature title", "default": "Feature Name" },
+        { "type": "text", "id": "feature_description", "label": "Feature description", "default": "A short description of what this feature means." },
+        {
+          "type": "select", "id": "col1_result", "label": "Your Brand result", "default": "yes",
+          "options": [
+            { "value": "yes", "label": "Yes (checkmark)" }, { "value": "no", "label": "No (cross)" },
+            { "value": "partial", "label": "Partial (half)" }, { "value": "none", "label": "None (—)" }
+          ]
+        },
+        {
+          "type": "select", "id": "col2_result", "label": "Competitor result", "default": "no",
+          "options": [
+            { "value": "yes", "label": "Yes (checkmark)" }, { "value": "no", "label": "No (cross)" },
+            { "value": "partial", "label": "Partial (half)" }, { "value": "none", "label": "None (—)" }
+          ]
+        },
+        {
+          "type": "select", "id": "col3_result", "label": "Competitor 2 result", "default": "no",
+          "options": [
+            { "value": "yes", "label": "Yes (checkmark)" }, { "value": "no", "label": "No (cross)" },
+            { "value": "partial", "label": "Partial (half)" }, { "value": "none", "label": "None (—)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare Table",
+      "blocks": [
+        { "type": "row", "settings": { "feature_title": "Non-Toxic Coating", "feature_description": "Are the materials crafted without toxins like PTFE, PFOA, and PFAS?", "col1_result": "yes", "col2_result": "no", "col3_result": "no" } },
+        { "type": "row", "settings": { "feature_title": "Non-Stick Surface", "feature_description": "Does food glide easily with minimal oil or butter?", "col1_result": "yes", "col2_result": "yes", "col3_result": "partial" } },
+        { "type": "row", "settings": { "feature_title": "Heat Conductivity", "feature_description": "Does the surface heat evenly, avoiding hot or cold spots?", "col1_result": "yes", "col2_result": "partial", "col3_result": "no" } },
+        { "type": "row", "settings": { "feature_title": "Easy to Clean", "feature_description": "Does the cookware clean quickly with minimal effort?", "col1_result": "yes", "col2_result": "no", "col3_result": "no" } },
+        { "type": "row", "settings": { "feature_title": "Storage Included", "feature_description": "Does the set include organizers for clutter-free storage?", "col1_result": "yes", "col2_result": "no", "col3_result": "no" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const section = document.getElementById('section-{{ section.id }}');
+  if (!section) return;
+
+  const OFFSET = 100;
+
+  function cleanUrl() {
+    history.replaceState(
+      null,
+      document.title,
+      window.location.pathname + window.location.search
+    );
+  }
+
+  section.addEventListener('click', function (e) {
+    const button = e.target.closest('a.btn[href]');
+    if (!button) return;
+
+    const href = button.getAttribute('href') || '';
+
+    // Ignore normal links
+    if (href && href.charAt(0) !== '#') return;
+
+    e.preventDefault();
+
+    let top = 0;
+
+    // Anchor link
+    if (href.length > 1) {
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      top = target.getBoundingClientRect().top + window.scrollY - OFFSET;
+    }
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: 'smooth'
+    });
+
+    // Remove any hash from the URL
+    requestAnimationFrame(cleanUrl);
+  });
+});
+</script>

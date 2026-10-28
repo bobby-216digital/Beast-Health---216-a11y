@@ -1,0 +1,1446 @@
+{%- liquid
+  # Collect every mapping tag used by tip blocks, as |tag|tag| for exact contains-matching
+  assign mapped_tip_keys = '|'
+  for tip_check_block in section.blocks
+    if tip_check_block.type == 'tip'
+      assign tip_check_key = tip_check_block.settings.category_tag | handleize
+      if tip_check_key != blank
+        assign mapped_tip_keys = mapped_tip_keys | append: tip_check_key | append: '|'
+      endif
+    endif
+  endfor
+
+  # Collect category tags (first occurrence wins if duplicated)
+  assign category_keys = '|'
+  assign nav_category_count = 0
+  for category_check_block in section.blocks
+    if category_check_block.type == 'category'
+      assign category_check_key = category_check_block.settings.category_tag | handleize
+      assign category_check_needle = '|' | append: category_check_key | append: '|'
+      if category_check_key != blank
+        unless category_keys contains category_check_needle
+          assign category_keys = category_keys | append: category_check_key | append: '|'
+          if mapped_tip_keys contains category_check_needle
+            assign nav_category_count = nav_category_count | plus: 1
+          endif
+        endunless
+      endif
+    endif
+  endfor
+
+  assign tip_image_px = section.settings.content_width | times: section.settings.image_width | divided_by: 100
+  if section.settings.mobile_layout == 'side'
+    assign tip_image_sizes = '(min-width: 768px) ' | append: tip_image_px | append: 'px, 120px'
+  else
+    assign tip_image_sizes = '(min-width: 768px) ' | append: tip_image_px | append: 'px, calc(100vw - 40px)'
+  endif
+
+  assign tip_image_px_double = section.settings.content_width | times: section.settings.image_width_double | divided_by: 200
+  if section.settings.mobile_layout == 'side'
+    assign tip_image_sizes_double = '(min-width: 768px) ' | append: tip_image_px_double | append: 'px, 90px'
+  else
+    assign tip_image_sizes_double = '(min-width: 768px) ' | append: tip_image_px_double | append: 'px, calc(50vw - 30px)'
+  endif
+
+  case section.settings.image_ratio
+    when 'portrait'
+      assign tip_image_ratio = '4 / 5'
+    when 'landscape'
+      assign tip_image_ratio = '4 / 3'
+    else
+      assign tip_image_ratio = '1 / 1'
+  endcase
+
+  assign show_tips_nav = false
+  if section.settings.show_nav and nav_category_count > 0
+    assign show_tips_nav = true
+  endif
+
+  assign initial_scroll_offset = section.settings.sticky_top | plus: 72
+
+  # Only the first two tips of a section near the top of the page load eagerly
+  assign tips_section_index = section.index | default: 1
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --bt-bg: {{ section.settings.background_color }};
+    --bt-text: {{ section.settings.text_color }};
+    --bt-accent: {{ section.settings.accent_color }};
+    --bt-eyebrow: var(--bt-accent);
+    --bt-btn-text: {{ section.settings.button_text_color }};
+    --bt-card-bg: {{ section.settings.card_background }};
+    --bt-callout-bg: {{ section.settings.callout_background }};
+    --bt-nav-bg: {{ section.settings.nav_background }};
+    --bt-nav-text: {{ section.settings.nav_text_color }};
+    --bt-nav-active: {{ section.settings.nav_active_color }};
+    --bt-pt: {{ section.settings.padding_top_mobile }}px;
+    --bt-pb: {{ section.settings.padding_bottom_mobile }}px;
+    --bt-group-gap: {{ section.settings.category_gap_mobile }}px;
+    --bt-width: {{ section.settings.content_width }}px;
+    --bt-gap: {{ section.settings.card_gap }}px;
+    --bt-card-pad: {{ section.settings.card_padding }}px;
+    --bt-radius: {{ section.settings.card_radius }}px;
+    --bt-img-col: {{ section.settings.image_width }}%;
+    --bt-img-col-double: {{ section.settings.image_width_double }}%;
+    --bt-img-gap: {{ section.settings.image_gap }}px;
+    --bt-img-ratio: {{ tip_image_ratio }};
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} {
+      --bt-pt: {{ section.settings.padding_top }}px;
+      --bt-pb: {{ section.settings.padding_bottom }}px;
+      --bt-group-gap: {{ section.settings.category_gap }}px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} beast-tips {
+    --bt-offset: {{ initial_scroll_offset }}px;
+    display: block;
+    background: var(--bt-bg);
+    color: var(--bt-text);
+  }
+
+  /* Nav */
+  #shopify-section-{{ section.id }} .beast-tips__nav {
+    background: var(--bt-nav-bg);
+    color: var(--bt-nav-text);
+    {%- if section.settings.enable_sticky %}
+    position: sticky;
+    top: {{ section.settings.sticky_top }}px;
+    z-index: 3;
+    {%- endif %}
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-list {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0 12px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-list::-webkit-scrollbar { display: none; }
+  #shopify-section-{{ section.id }} .beast-tips__nav-item { flex: 0 0 auto; }
+
+  /* Centres tabs when they fit, scrolls from the left when they don't */
+  #shopify-section-{{ section.id }} .beast-tips__nav--center .beast-tips__nav-item:first-child { margin-left: auto; }
+  #shopify-section-{{ section.id }} .beast-tips__nav--center .beast-tips__nav-item:last-child { margin-right: auto; }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-link {
+    display: block;
+    padding: {{ section.settings.nav_vertical_padding }}px 14px;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0.75;
+    box-shadow: inset 0 -3px 0 transparent;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-link:hover { opacity: 1; }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-link[aria-current="location"] {
+    opacity: 1;
+    color: var(--bt-nav-active);
+    box-shadow: inset 0 -3px 0 var(--bt-nav-active);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__nav-link:focus-visible {
+    outline: 2px solid var(--bt-nav-active);
+    outline-offset: -2px;
+    opacity: 1;
+  }
+
+  /* Body + category groups */
+  #shopify-section-{{ section.id }} .beast-tips__body {
+    padding-block: var(--bt-pt) var(--bt-pb);
+    padding-inline: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__inner {
+    display: grid;
+    gap: var(--bt-group-gap);
+    max-width: var(--bt-width);
+    margin-inline: auto;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__group { scroll-margin-top: var(--bt-offset); }
+
+  /* Groups take focus from the nav so keyboard and screen reader users land on the content */
+  #shopify-section-{{ section.id }} .beast-tips__group:focus:not(:focus-visible) { outline: none; }
+
+  #shopify-section-{{ section.id }} .beast-tips__header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 40px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__eyebrow,
+  #shopify-section-{{ section.id }} .beast-tip__eyebrow {
+    margin: 0 0 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bt-eyebrow);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__heading {
+    margin: 0 0 12px;
+    color: var(--bt-text);
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__intro {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__intro > :first-child,
+  #shopify-section-{{ section.id }} .beast-tip__body > :first-child,
+  #shopify-section-{{ section.id }} .beast-tip__callout > :first-child { margin-top: 0; }
+
+  #shopify-section-{{ section.id }} .beast-tips__intro > :last-child,
+  #shopify-section-{{ section.id }} .beast-tip__body > :last-child,
+  #shopify-section-{{ section.id }} .beast-tip__callout > :last-child { margin-bottom: 0; }
+
+  #shopify-section-{{ section.id }} .beast-tips__button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--bt-accent);
+    color: var(--bt-btn-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__button:hover { opacity: 0.85; }
+
+  #shopify-section-{{ section.id }} .beast-tips__button:focus-visible {
+    outline: 2px solid var(--bt-accent);
+    outline-offset: 3px;
+  }
+
+  /* Tip cards */
+  #shopify-section-{{ section.id }} .beast-tips__list {
+    display: grid;
+    gap: var(--bt-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: var(--bt-card-pad);
+    background: var(--bt-card-bg);
+    border-radius: var(--bt-radius);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip--two-images {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bt-img-gap);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip--two-images .beast-tip__media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--bt-img-ratio);
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__image,
+  #shopify-section-{{ section.id }} .beast-tip__placeholder,
+  #shopify-section-{{ section.id }} .beast-tip__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Video sits over its lazy-loaded poster image; it stays transparent until it plays */
+  #shopify-section-{{ section.id }} .beast-tip__video {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Video play / pause */
+  #shopify-section-{{ section.id }} .beast-tip__video-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__video-toggle:hover { background: rgba(0, 0, 0, 0.8); }
+
+  /* White ring with a dark halo stays visible over light and dark video frames */
+  #shopify-section-{{ section.id }} .beast-tip__video-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.75);
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__video-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__video-icon--pause { display: none; }
+  #shopify-section-{{ section.id }} beast-tip-video[data-playing] .beast-tip__video-icon--pause { display: block; }
+  #shopify-section-{{ section.id }} beast-tip-video[data-playing] .beast-tip__video-icon--play { display: none; }
+
+  #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip__video-toggle {
+    right: 6px;
+    bottom: 6px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip__video-icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__meta .beast-tip__eyebrow { margin: 0; }
+
+  #shopify-section-{{ section.id }} .beast-tip__badge {
+    display: inline-block;
+    padding: 4px 8px 2px;
+    border: 1px solid var(--bt-accent);
+    color: var(--bt-accent);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__title {
+    margin: 0 0 10px;
+    color: var(--bt-text);
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.25;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__body ul,
+  #shopify-section-{{ section.id }} .beast-tip__body ol {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tip__body ul { list-style: disc; }
+  #shopify-section-{{ section.id }} .beast-tip__body ol { list-style: decimal; }
+  #shopify-section-{{ section.id }} .beast-tip__body li { margin: 2px 0; }
+
+  #shopify-section-{{ section.id }} .beast-tip__callout {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--bt-callout-bg);
+    border-left: 3px solid var(--bt-accent);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* Theme editor notices only */
+  #shopify-section-{{ section.id }} .beast-tips__editor-note {
+    padding: 12px 16px;
+    border: 1px dashed currentColor;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  #shopify-section-{{ section.id }} .beast-tips__editor-note ul { margin: 6px 0 0; padding-left: 18px; }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .beast-tips__nav-list { padding: 0 32px; gap: 12px; }
+    #shopify-section-{{ section.id }} .beast-tips__nav-link { padding-inline: 18px; }
+    #shopify-section-{{ section.id }} .beast-tips__body { padding-inline: 40px; }
+    #shopify-section-{{ section.id }} .beast-tips__header { margin-bottom: 48px; }
+
+    #shopify-section-{{ section.id }} .beast-tip,
+    #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip {
+      grid-template-columns: var(--bt-img-col) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .beast-tip--two-images,
+    #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip--two-images {
+      grid-template-columns: var(--bt-img-col-double) minmax(0, 1fr);
+    }
+
+    #shopify-section-{{ section.id }} .beast-tips--image-right .beast-tip {
+      grid-template-columns: minmax(0, 1fr) var(--bt-img-col);
+    }
+
+    #shopify-section-{{ section.id }} .beast-tips--image-right .beast-tip--two-images {
+      grid-template-columns: minmax(0, 1fr) var(--bt-img-col-double);
+    }
+
+    #shopify-section-{{ section.id }} .beast-tips--image-right .beast-tip__media { order: 2; }
+
+    #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip__video-toggle {
+      right: 10px;
+      bottom: 10px;
+      width: 36px;
+      height: 36px;
+    }
+
+    #shopify-section-{{ section.id }} .beast-tips--mobile-side .beast-tip__video-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .beast-tips__nav-link,
+    #shopify-section-{{ section.id }} .beast-tips__button,
+    #shopify-section-{{ section.id }} .beast-tip__video-toggle { transition: none; }
+  }
+
+  /* Windows high contrast drops box-shadows, so mark the active tab another way */
+  @media (forced-colors: active) {
+    #shopify-section-{{ section.id }} .beast-tips__nav-link[aria-current="location"] {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+</style>
+
+<beast-tips
+  class="beast-tips beast-tips--image-{{ section.settings.image_position }} beast-tips--mobile-{{ section.settings.mobile_layout }}"
+  data-sticky="{{ section.settings.enable_sticky }}"
+  data-sticky-top="{{ section.settings.sticky_top }}"
+>
+  {%- if show_tips_nav -%}
+    <nav class="beast-tips__nav beast-tips__nav--{{ section.settings.nav_alignment }}" aria-label="{{ section.settings.nav_label | escape }}">
+      <ul class="beast-tips__nav-list" role="list">
+        {%- assign nav_rendered_keys = '|' -%}
+        {%- for nav_category_block in section.blocks -%}
+          {%- if nav_category_block.type == 'category' -%}
+            {%- liquid
+              assign nav_category_key = nav_category_block.settings.category_tag | handleize
+              assign nav_category_needle = '|' | append: nav_category_key | append: '|'
+              assign nav_category_label = nav_category_block.settings.nav_label | default: nav_category_block.settings.heading | default: nav_category_block.settings.category_tag
+            -%}
+            {%- if nav_category_key != blank and mapped_tip_keys contains nav_category_needle -%}
+              {%- unless nav_rendered_keys contains nav_category_needle -%}
+                {%- assign nav_rendered_keys = nav_rendered_keys | append: nav_category_key | append: '|' -%}
+                <li class="beast-tips__nav-item">
+                  <a class="beast-tips__nav-link" href="#{{ nav_category_key }}" data-target="{{ nav_category_key }}">
+                    {{- nav_category_label | escape -}}
+                  </a>
+                </li>
+              {%- endunless -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  <div class="beast-tips__body">
+    <div class="beast-tips__inner">
+      {%- assign group_rendered_keys = '|' -%}
+      {%- assign tip_render_count = 0 -%}
+
+      {%- for category_block in section.blocks -%}
+        {%- if category_block.type == 'category' -%}
+          {%- liquid
+            assign category_key = category_block.settings.category_tag | handleize
+            assign category_needle = '|' | append: category_key | append: '|'
+            assign category_has_tips = false
+            if mapped_tip_keys contains category_needle
+              assign category_has_tips = true
+            endif
+            assign category_is_duplicate = false
+            if group_rendered_keys contains category_needle
+              assign category_is_duplicate = true
+            endif
+          -%}
+
+          {%- if category_key == blank or category_is_duplicate -%}
+            {%- if request.design_mode -%}
+              <div class="beast-tips__editor-note" {{ category_block.shopify_attributes }}>
+                {%- if category_key == blank -%}
+                  This category block has no mapping tag, so it's hidden.
+                {%- else -%}
+                  Another category already uses the mapping tag "{{ category_key }}", so this one is hidden.
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- continue -%}
+          {%- endif -%}
+
+          {%- assign group_rendered_keys = group_rendered_keys | append: category_key | append: '|' -%}
+
+          {%- if category_has_tips or request.design_mode -%}
+            <div id="{{ category_key }}" class="beast-tips__group" tabindex="-1">
+              <header class="beast-tips__header" {{ category_block.shopify_attributes }}>
+                {%- if category_block.settings.eyebrow != blank -%}
+                  <p class="beast-tips__eyebrow"
+                    {%- if category_block.settings.eyebrow_color != blank %} style="color: {{ category_block.settings.eyebrow_color }};"{% endif -%}
+                  >{{ category_block.settings.eyebrow | escape }}</p>
+                {%- endif -%}
+
+                {%- if category_block.settings.heading != blank -%}
+                  <h2 class="beast-tips__heading">{{ category_block.settings.heading | escape }}</h2>
+                {%- endif -%}
+
+                {%- if category_block.settings.intro != blank -%}
+                  <div class="beast-tips__intro rte">{{ category_block.settings.intro }}</div>
+                {%- endif -%}
+
+                {%- if category_block.settings.button_label != blank and category_block.settings.button_link != blank -%}
+                  <a class="beast-tips__button" href="{{ category_block.settings.button_link }}">
+                    {{- category_block.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+              </header>
+
+              {%- if category_has_tips -%}
+                <ul class="beast-tips__list" role="list">
+                  {%- for tip_block in section.blocks -%}
+                    {%- if tip_block.type == 'tip' -%}
+                      {%- assign tip_key = tip_block.settings.category_tag | handleize -%}
+                      {%- if tip_key == category_key -%}
+                        {%- liquid
+                          assign tip_settings = tip_block.settings
+                          assign tip_render_count = tip_render_count | plus: 1
+                          if tips_section_index <= 2 and tip_render_count <= 2
+                            assign tip_image_loading = 'eager'
+                          else
+                            assign tip_image_loading = 'lazy'
+                          endif
+
+                          # Media order: video, image, second image. Max two shown.
+                          assign tip_media_count = 0
+                          if tip_settings.video != blank
+                            assign tip_media_count = tip_media_count | plus: 1
+                          endif
+                          if tip_settings.image != blank
+                            assign tip_media_count = tip_media_count | plus: 1
+                          endif
+                          if tip_settings.image_2 != blank
+                            assign tip_media_count = tip_media_count | plus: 1
+                          endif
+
+                          if tip_media_count >= 2
+                            assign tip_card_class = 'beast-tip beast-tip--two-images'
+                            assign tip_card_sizes = tip_image_sizes_double
+                          else
+                            assign tip_card_class = 'beast-tip'
+                            assign tip_card_sizes = tip_image_sizes
+                          endif
+
+                          assign tip_eyebrow_color = tip_settings.eyebrow_color | default: category_block.settings.eyebrow_color
+                          assign tip_eyebrow = tip_settings.eyebrow
+                        -%}
+                        <li class="{{ tip_card_class }}" {{ tip_block.shopify_attributes }}>
+                          <div class="beast-tip__media">
+                            {%- if tip_media_count == 0 -%}
+                              <div class="beast-tip__frame" aria-hidden="true">
+                                {{- 'image' | placeholder_svg_tag: 'beast-tip__placeholder' -}}
+                              </div>
+                            {%- else -%}
+                              {%- assign tip_media_rendered = 0 -%}
+                              {%- for tip_media_slot in (1..3) -%}
+                                {%- if tip_media_rendered >= 2 -%}
+                                  {%- break -%}
+                                {%- endif -%}
+
+                                {%- if tip_media_slot == 1 -%}
+                                  {%- if tip_settings.video != blank -%}
+                                    {%- liquid
+                                      assign tip_video = tip_settings.video
+                                      assign tip_media_rendered = tip_media_rendered | plus: 1
+
+                                      # Pick the largest MP4 rendition up to 720p (frames are small)
+                                      assign tip_video_source = nil
+                                      for tip_video_candidate in tip_video.sources
+                                        if tip_video_candidate.format == 'mp4'
+                                          if tip_video_source == nil
+                                            assign tip_video_source = tip_video_candidate
+                                          elsif tip_video_source.height > 720 and tip_video_candidate.height < tip_video_source.height
+                                            assign tip_video_source = tip_video_candidate
+                                          elsif tip_video_candidate.height <= 720 and tip_video_candidate.height > tip_video_source.height
+                                            assign tip_video_source = tip_video_candidate
+                                          endif
+                                        endif
+                                      endfor
+                                      if tip_video_source == nil
+                                        assign tip_video_source = tip_video.sources | first
+                                      endif
+
+                                      assign tip_video_label = tip_video.alt | default: tip_settings.title | default: 'Tip video'
+                                    -%}
+                                    <beast-tip-video
+                                      class="beast-tip__frame beast-tip__frame--video"
+                                      data-play-label="Play video: {{ tip_video_label | escape }}"
+                                      data-pause-label="Pause video: {{ tip_video_label | escape }}"
+                                      {%- if tip_settings.video_autoplay %} data-autoplay{% endif -%}
+                                    >
+                                      {%- if tip_video.preview_image != blank -%}
+                                        {{-
+                                          tip_video.preview_image
+                                          | image_url: width: 1000
+                                          | image_tag:
+                                            loading: tip_image_loading,
+                                            widths: '180, 240, 360, 480, 640, 800, 1000',
+                                            sizes: tip_card_sizes,
+                                            alt: '',
+                                            class: 'beast-tip__image beast-tip__video-poster'
+                                        -}}
+                                      {%- endif -%}
+                                      <video
+                                        class="beast-tip__video"
+                                        muted
+                                        loop
+                                        playsinline
+                                        preload="none"
+                                        aria-label="{{ tip_video_label | escape }}"
+                                      >
+                                        <source src="{{ tip_video_source.url }}" type="{{ tip_video_source.mime_type }}">
+                                      </video>
+                                      <button type="button" class="beast-tip__video-toggle" aria-label="Play video: {{ tip_video_label | escape }}">
+                                        <svg class="beast-tip__video-icon beast-tip__video-icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                          <path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/>
+                                        </svg>
+                                        <svg class="beast-tip__video-icon beast-tip__video-icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                          <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" fill="currentColor"/>
+                                        </svg>
+                                      </button>
+                                    </beast-tip-video>
+                                  {%- endif -%}
+                                {%- else -%}
+                                  {%- if tip_media_slot == 2 -%}
+                                    {%- assign tip_slot_image = tip_settings.image -%}
+                                  {%- else -%}
+                                    {%- assign tip_slot_image = tip_settings.image_2 -%}
+                                  {%- endif -%}
+
+                                  {%- if tip_slot_image != blank -%}
+                                    {%- assign tip_media_rendered = tip_media_rendered | plus: 1 -%}
+                                    <div class="beast-tip__frame">
+                                      {{-
+                                        tip_slot_image
+                                        | image_url: width: 1000
+                                        | image_tag:
+                                          loading: tip_image_loading,
+                                          widths: '180, 240, 360, 480, 640, 800, 1000',
+                                          sizes: tip_card_sizes,
+                                          class: 'beast-tip__image'
+                                      -}}
+                                    </div>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            {%- endif -%}
+                          </div>
+
+                          <div class="beast-tip__content">
+                            {%- if tip_eyebrow != blank or tip_settings.badge != blank -%}
+                              <div class="beast-tip__meta">
+                                {%- if tip_eyebrow != blank -%}
+                                  <p class="beast-tip__eyebrow"
+                                    {%- if tip_eyebrow_color != blank %} style="color: {{ tip_eyebrow_color }};"{% endif -%}
+                                  >{{ tip_eyebrow | escape }}</p>
+                                {%- endif -%}
+                                {%- if tip_settings.badge != blank -%}
+                                  <span class="beast-tip__badge"
+                                    {%- if tip_settings.badge_color != blank %} style="color: {{ tip_settings.badge_color }}; border-color: {{ tip_settings.badge_color }};"{% endif -%}
+                                  >{{ tip_settings.badge | escape }}</span>
+                                {%- endif -%}
+                              </div>
+                            {%- endif -%}
+
+                            {%- if tip_settings.title != blank -%}
+                              <h3 class="beast-tip__title">{{ tip_settings.title | escape }}</h3>
+                            {%- endif -%}
+
+                            {%- if tip_settings.body != blank -%}
+                              <div class="beast-tip__body rte">{{ tip_settings.body }}</div>
+                            {%- endif -%}
+
+                            {%- if tip_settings.callout != blank -%}
+                              <div class="beast-tip__callout rte">{{ tip_settings.callout }}</div>
+                            {%- endif -%}
+                          </div>
+                        </li>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <p class="beast-tips__editor-note">
+                  No tips use the mapping tag "{{ category_key }}" yet. This heading is hidden on the live store until one does.
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if request.design_mode -%}
+        {%- capture unmapped_tips_list -%}
+          {%- for orphan_tip_block in section.blocks -%}
+            {%- if orphan_tip_block.type == 'tip' -%}
+              {%- assign orphan_tip_key = orphan_tip_block.settings.category_tag | handleize -%}
+              {%- assign orphan_tip_needle = '|' | append: orphan_tip_key | append: '|' -%}
+              {%- if orphan_tip_key == blank or category_keys contains orphan_tip_needle -%}
+                {%- if orphan_tip_key == blank -%}
+                  <li {{ orphan_tip_block.shopify_attributes }}>{{ orphan_tip_block.settings.title | default: 'Untitled tip' | escape }}: no mapping tag</li>
+                {%- endif -%}
+              {%- else -%}
+                <li {{ orphan_tip_block.shopify_attributes }}>{{ orphan_tip_block.settings.title | default: 'Untitled tip' | escape }}: "{{ orphan_tip_key }}" has no matching category</li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- if unmapped_tips_list != blank -%}
+          <div class="beast-tips__editor-note">
+            These tips are hidden on the live store because their mapping tag doesn't match a category:
+            <ul>{{ unmapped_tips_list }}</ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</beast-tips>
+
+<script>
+  if (!customElements.get('beast-tips')) {
+    class BeastTips extends HTMLElement {
+      connectedCallback() {
+        this.nav = this.querySelector('.beast-tips__nav');
+        if (!this.nav) return;
+
+        this.list = this.nav.querySelector('.beast-tips__nav-list');
+        this.links = Array.from(this.nav.querySelectorAll('.beast-tips__nav-link'));
+        this.targets = this.links.map((link) => document.getElementById(link.getAttribute('data-target')));
+        this.isSticky = this.getAttribute('data-sticky') === 'true';
+        this.stickyTop = parseInt(this.getAttribute('data-sticky-top'), 10) || 0;
+        this.activeIndex = -1;
+        this.ticking = false;
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        this.handleScroll = this.handleScroll.bind(this);
+        this.handleResize = this.handleResize.bind(this);
+        this.handleClick = this.handleClick.bind(this);
+
+        this.list.addEventListener('click', this.handleClick);
+        window.addEventListener('scroll', this.handleScroll, { passive: true });
+        window.addEventListener('resize', this.handleResize, { passive: true });
+
+        this.setOffset();
+        this.updateActive();
+      }
+
+      disconnectedCallback() {
+        window.removeEventListener('scroll', this.handleScroll);
+        window.removeEventListener('resize', this.handleResize);
+      }
+
+      getOffset() {
+        const navHeight = this.isSticky ? this.nav.offsetHeight : 0;
+        return this.stickyTop + navHeight + 16;
+      }
+
+      setOffset() {
+        // Category groups use this as scroll-margin-top so anchors land below the sticky bars
+        this.style.setProperty('--bt-offset', this.getOffset() + 'px');
+      }
+
+      handleClick(event) {
+        const link = event.target.closest('.beast-tips__nav-link');
+        if (!link) return;
+
+        const targetId = link.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: this.reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        // Move focus with the scroll so keyboard and screen reader users continue from the category
+        target.focus({ preventScroll: true });
+        history.replaceState(null, '', '#' + targetId);
+      }
+
+      handleScroll() {
+        if (this.ticking) return;
+        this.ticking = true;
+        requestAnimationFrame(() => {
+          this.updateActive();
+          this.ticking = false;
+        });
+      }
+
+      handleResize() {
+        this.setOffset();
+        this.handleScroll();
+      }
+
+      updateActive() {
+        const activationLine = this.getOffset() + 1;
+        let currentIndex = -1;
+
+        this.targets.forEach((target, index) => {
+          if (target && target.getBoundingClientRect().top <= activationLine) currentIndex = index;
+        });
+
+        if (currentIndex === this.activeIndex) return;
+        this.activeIndex = currentIndex;
+
+        this.links.forEach((link, index) => {
+          if (index === currentIndex) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (currentIndex > -1) this.scrollTabIntoView(this.links[currentIndex]);
+      }
+
+      scrollTabIntoView(link) {
+        if (this.list.scrollWidth <= this.list.clientWidth) return;
+        const left = link.offsetLeft - (this.list.clientWidth - link.offsetWidth) / 2;
+        this.list.scrollTo({ left: left, behavior: this.reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    customElements.define('beast-tips', BeastTips);
+  }
+
+  if (!customElements.get('beast-tip-video')) {
+    // Shared across every tip video on the page so only one plays at a time
+    const tipVideos = new Set();
+    const tipVideoReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let tipVideoObserver = null;
+
+    const isAnyTipVideoPlaying = () => Array.from(tipVideos).some((tipVideo) => !tipVideo.video.paused);
+
+    const playNextVisibleTipVideo = () => {
+      for (const tipVideo of tipVideos) {
+        if (tipVideo.canAutoplay()) {
+          tipVideo.play();
+          return;
+        }
+      }
+    };
+
+    const getTipVideoObserver = () => {
+      if (!tipVideoObserver && 'IntersectionObserver' in window) {
+        tipVideoObserver = new IntersectionObserver(
+          (entries) => entries.forEach((entry) => entry.target.setInView(entry.isIntersecting)),
+          { threshold: 0.5 }
+        );
+      }
+      return tipVideoObserver;
+    };
+
+    class BeastTipVideo extends HTMLElement {
+      connectedCallback() {
+        this.video = this.querySelector('video');
+        this.toggleButton = this.querySelector('.beast-tip__video-toggle');
+        if (!this.video || !this.toggleButton) return;
+
+        this.isInView = false;
+        this.isUserPaused = false;
+        this.wantsAutoplay = this.hasAttribute('data-autoplay');
+        this.video.muted = true;
+
+        this.handleToggle = this.handleToggle.bind(this);
+        this.handlePlay = this.handlePlay.bind(this);
+        this.syncState = this.syncState.bind(this);
+
+        this.toggleButton.addEventListener('click', this.handleToggle);
+        this.video.addEventListener('play', this.handlePlay);
+        this.video.addEventListener('pause', this.syncState);
+
+        tipVideos.add(this);
+
+        // Nothing downloads (preload="none") until the video is half on screen and starts playing
+        const observer = getTipVideoObserver();
+        if (observer) {
+          observer.observe(this);
+        } else {
+          this.setInView(true);
+        }
+
+        this.syncState();
+      }
+
+      disconnectedCallback() {
+        tipVideos.delete(this);
+        if (tipVideoObserver) tipVideoObserver.unobserve(this);
+      }
+
+      canAutoplay() {
+        return this.wantsAutoplay && this.isInView && !this.isUserPaused && !tipVideoReduceMotion.matches;
+      }
+
+      play() {
+        const playAttempt = this.video.play();
+        if (playAttempt) playAttempt.catch(this.syncState);
+      }
+
+      setInView(isInView) {
+        this.isInView = isInView;
+
+        if (!isInView) {
+          // Stop off-screen playback and hand over to the next visible autoplay video
+          if (!this.video.paused) {
+            this.video.pause();
+            playNextVisibleTipVideo();
+          }
+          return;
+        }
+
+        if (this.canAutoplay() && !isAnyTipVideoPlaying()) this.play();
+      }
+
+      handleToggle() {
+        if (this.video.paused) {
+          this.isUserPaused = false;
+          this.play();
+        } else {
+          this.isUserPaused = true;
+          this.video.pause();
+        }
+      }
+
+      handlePlay() {
+        tipVideos.forEach((tipVideo) => {
+          if (tipVideo !== this && !tipVideo.video.paused) tipVideo.video.pause();
+        });
+        this.syncState();
+      }
+
+      syncState() {
+        const isPaused = this.video.paused;
+        this.toggleAttribute('data-playing', !isPaused);
+        this.toggleButton.setAttribute(
+          'aria-label',
+          isPaused ? this.getAttribute('data-play-label') : this.getAttribute('data-pause-label')
+        );
+      }
+    }
+
+    customElements.define('beast-tip-video', BeastTipVideo);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Beast tips",
+  "tag": "section",
+  "class": "beast-tips-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add a Category block per heading, then Tip blocks with the same mapping tag. Nav tabs and headings only show for categories that have tips."
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_nav",
+      "label": "Show category nav",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Nav accessible label",
+      "info": "Read out by screen readers to describe the tab bar",
+      "default": "Tip categories"
+    },
+    {
+      "type": "select",
+      "id": "nav_alignment",
+      "label": "Tab alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "nav_vertical_padding",
+      "label": "Tab height padding",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Stick nav to top on scroll",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "sticky_top",
+      "label": "Sticky header height",
+      "info": "Set to your sticky site header height so the tabs sit just below it",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "fallback_card_eyebrow",
+      "label": "Use category heading as card eyebrow when empty",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image column width (desktop)",
+      "min": 15,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "image_width_double",
+      "label": "Image column width with 2 images (desktop)",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 38
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "label": "Gap between 2 images",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "side", "label": "Thumbnail beside text" },
+        { "value": "stack", "label": "Image above text" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card padding",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "category_gap",
+      "label": "Space between categories (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "category_gap_mobile",
+      "label": "Space between categories (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "info": "Badges, buttons, callout border, and eyebrows without their own colour",
+      "default": "#c8102e"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#efefef"
+    },
+    {
+      "type": "color",
+      "id": "callout_background",
+      "label": "Callout background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_background",
+      "label": "Nav background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "nav_text_color",
+      "label": "Nav text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_active_color",
+      "label": "Nav active tab",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_tag",
+          "label": "Mapping tag",
+          "info": "Tips with the same mapping tag show under this heading. Also used as the anchor, e.g. #techniques",
+          "default": "tips"
+        },
+        {
+          "type": "text",
+          "id": "nav_label",
+          "label": "Nav label",
+          "info": "Defaults to the heading"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "color",
+          "id": "eyebrow_color",
+          "label": "Eyebrow text color",
+          "info": "Also used by this category's tips unless a tip sets its own. Leave empty to use the section accent"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Blending Basics"
+        },
+        {
+          "type": "richtext",
+          "id": "intro",
+          "label": "Intro"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "name": "Tip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_tag",
+          "label": "Mapping tag",
+          "info": "Must match a Category block's mapping tag, e.g. tips",
+          "default": "tips"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Optional. Shopify-hosted, plays muted. Add alt text to the video in Files for screen readers. Shows first; up to 2 media show per tip"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_autoplay",
+          "label": "Autoplay video",
+          "info": "Plays when on screen, one video at a time. Skipped for visitors who prefer reduced motion",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Second image",
+          "info": "Optional. Shows side by side with the first image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "color",
+          "id": "eyebrow_color",
+          "label": "Eyebrow text color",
+          "info": "Leave empty to use the category's eyebrow color"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "info": "Optional, e.g. New"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge color",
+          "info": "Text and border. Leave empty to use the section accent"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tip title"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Content",
+          "default": "<p>Describe the tip here. Use bullet lists for steps or ingredient order.</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "callout",
+          "label": "Callout",
+          "info": "Optional highlighted box, e.g. a pro tip"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beast tips",
+      "blocks": [
+        { "type": "category", "settings": { "category_tag": "tips", "heading": "Blending Basics", "nav_label": "Blending basics" } },
+        { "type": "category", "settings": { "category_tag": "techniques", "heading": "Techniques for Blending", "nav_label": "Techniques" } },
+        { "type": "category", "settings": { "category_tag": "food-processing", "heading": "Food Processing", "nav_label": "Food processing" } },
+        { "type": "category", "settings": { "category_tag": "immersion-blending", "heading": "Immersion Blending", "nav_label": "Immersion blending" } },
+        { "type": "category", "settings": { "category_tag": "personal-blending", "heading": "Personal Blending", "nav_label": "Personal blending" } },
+        { "type": "tip", "settings": { "category_tag": "tips", "title": "Loading your container" } },
+        { "type": "tip", "settings": { "category_tag": "techniques", "title": "Master the tamper" } },
+        { "type": "tip", "settings": { "category_tag": "food-processing", "title": "Chop, dice and mince in seconds" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

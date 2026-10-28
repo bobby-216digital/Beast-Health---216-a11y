@@ -1,0 +1,572 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_RkT4Ng": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RPwAK9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Partner with us!",
+            "heading_size": "hd1"
+          }
+        },
+        "text_7C34yi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We're looking for creators who love to share what actually works, products that fit effortlessly into their life, content and daily routine.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RPwAK9",
+        "text_7C34yi"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_kmjRJi": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_bE93Pr": {
+          "type": "heading",
+          "settings": {
+            "heading": "You may be a fit if you:",
+            "heading_size": "h2",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_VDXPW6": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Love recommending products you personally use and trust.</li></ul><p></p><ul><li>Care about your audience's trust and foster strong community.</li></ul><p></p><ul><li>Create content around nutrition, lifestyle, home, wellness, or anywhere you use a blender!</li></ul><p></p><ul><li>Have at least 10k social followers (We're not always counting, so if you think you're a great fit, apply!)</li></ul><p></p><ul><li>Are a US or Canadian resident (18+) (Product availability may differ by region)</li></ul>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_Pza3Fp": {
+          "type": "button",
+          "settings": {
+            "button_label": "Apply Now",
+            "button_link": "https://beasthealth.aspireiq.com/join/pro-affiliate-offering-20-commission?clientId=44C5S9gNJmC2Ni0rHMOBtlDFA8IHO83Q",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bE93Pr",
+        "text_VDXPW6",
+        "button_Pza3Fp"
+      ],
+      "custom_css": [],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/LP_mobile_28.png",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_wiybaK": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_TEf7mf": {
+          "type": "heading",
+          "settings": {
+            "heading": "What you'll get:",
+            "heading_size": "h2",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_pNeznM": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Commission on every eligible sale</li></ul><p></p><ul><li>Personalized referral links + tracking dashboard</li></ul><p></p><ul><li>Opportunities for features, collaborations and campaigns</li></ul><p></p><ul><li>Ongoing support from our team</li></ul><p></p><ul><li>Beast® product</li></ul>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_ti36A4": {
+          "type": "button",
+          "settings": {
+            "button_label": "Apply Now",
+            "button_link": "https://beasthealth.aspireiq.com/join/pro-affiliate-offering-20-commission?clientId=44C5S9gNJmC2Ni0rHMOBtlDFA8IHO83Q",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_TEf7mf",
+        "text_pNeznM",
+        "button_ti36A4"
+      ],
+      "custom_css": [],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Stainless-Kids-Tiny.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_qKpkdP": {
+      "type": "rich-text",
+      "blocks": {
+        "button_MVUN8f": {
+          "type": "button",
+          "settings": {
+            "button_label": "Apply now",
+            "button_link": "https://beasthealth.aspireiq.com/join/pro-affiliate-offering-20-commission?clientId=44C5S9gNJmC2Ni0rHMOBtlDFA8IHO83Q",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_MVUN8f"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_DCkfx9": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_H8YXmG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Affiliate_carousel_1.webp",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_FwC8i9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Affiliate_carousel_7.webp",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_bzNbpB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Affiliate_carousel_5.webp",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_pjEyzr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Affiliate_carousel_3.webp",
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_H8YXmG",
+        "column_FwC8i9",
+        "column_bzNbpB",
+        "column_pjEyzr"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Built with creators",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Join a growing community of creators earning, sharing, and building alongside us.</p>",
+        "text_size": "text-lg",
+        "column_alignment": "left",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_DBrA9Y": {
+      "type": "rich-text",
+      "blocks": {
+        "button_bnPzCX": {
+          "type": "button",
+          "settings": {
+            "button_label": "Apply now",
+            "button_link": "https://beasthealth.aspireiq.com/join/pro-affiliate-offering-20-commission?clientId=44C5S9gNJmC2Ni0rHMOBtlDFA8IHO83Q",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_bnPzCX"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collapsible_tabs_eLN6mA": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_E6DxHM": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What are the perks?",
+            "content": "<p>Free product, early access to new launches, commission on eligible sales.</p><p>Plus: potential promotion on social, email, blog, and in-person events!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_D8rpU3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I earn commission?",
+            "content": "<p>Once you are accepted into the program, you'll be given a unique referral link. When you share it with your community and they shop using yor link, you'll earn commission on each sale.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_74kC7d": {
+          "type": "collapsible_item",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "heading": "3. Will I notice a difference in my blends?",
+            "content": "<p>Fill in the text content of the collapsible item here. You can provide details and explanation for the question here.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_g8DAKR": {
+          "type": "collapsible_item",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "heading": "4. Is stainless steel safe for all ingredients?",
+            "content": "<p>Fill in the text content of the collapsible item here. You can provide details and explanation for the question here.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_HqXGDr": {
+          "type": "collapsible_item",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "heading": "5. Who is the Nutrient Vault™ best suited for?",
+            "content": "<p>Fill in the text content of the collapsible item here. You can provide details and explanation for the question here.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_E6DxHM",
+        "collapsible_item_D8rpU3",
+        "collapsible_item_74kC7d",
+        "collapsible_item_g8DAKR",
+        "collapsible_item_HqXGDr"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "FAQ's",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "",
+        "item_heading_font": "heading",
+        "item_heading_size": "h4",
+        "item_icon_size": "extra-large",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_TjpAif": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_CYzCpj": {
+          "type": "heading",
+          "settings": {
+            "heading": "What people are saying about Beast",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CYzCpj"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_Lebcro": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_HrD7gN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC10.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_rLALXg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-4_9d0d411e-31ae-4c3c-a582-3d28afa243ae.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_wMW3t7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC19.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_KqfKmj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-5.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_yRX4Qb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_1267.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_g7LEzh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-1.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_xPHfRr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_9122.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_yN34D9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-2.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        }
+      },
+      "block_order": [
+        "image_HrD7gN",
+        "image_rLALXg",
+        "image_wMW3t7",
+        "image_KqfKmj",
+        "image_yRX4Qb",
+        "image_g7LEzh",
+        "image_xPHfRr",
+        "image_yN34D9"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-1",
+        "main-heading": "What people are saying about Beast",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 20,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 30,
+        "padding_bottom": 70,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_RkT4Ng",
+    "image_with_text_kmjRJi",
+    "image_with_text_wiybaK",
+    "rich_text_qKpkdP",
+    "multicolumn_DCkfx9",
+    "rich_text_DBrA9Y",
+    "collapsible_tabs_eLN6mA",
+    "rich_text_TjpAif",
+    "scrolling_promotion_Lebcro"
+  ]
+}

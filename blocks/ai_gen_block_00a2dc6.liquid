@@ -1,0 +1,299 @@
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-cta-landing-{{ ai_gen_id }} {
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+    display: block;
+  }
+
+  .ai-cta-landing-container-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .ai-cta-landing-content-{{ ai_gen_id }} {
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-cta-landing-richtext-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.text_size }}px;
+    line-height: 1.6;
+  }
+
+  .ai-cta-landing-richtext-{{ ai_gen_id }} p {
+    margin: 0 0 1em;
+  }
+
+  .ai-cta-landing-richtext-{{ ai_gen_id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h1,
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h2,
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h3,
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h4,
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h5,
+  .ai-cta-landing-richtext-{{ ai_gen_id }} h6 {
+    margin: 0 0 0.5em;
+  }
+
+  .ai-cta-landing-button-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: {{ block.settings.text_alignment }};
+  }
+
+  .ai-cta-landing-button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: {{ block.settings.button_background_color }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    font-size: {{ block.settings.button_font_size }}px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .ai-cta-landing-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background_color }};
+    color: {{ block.settings.button_hover_text_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-cta-landing-content-{{ ai_gen_id }} {
+      text-align: {{ block.settings.text_alignment_mobile }};
+    }
+
+    .ai-cta-landing-button-wrapper-{{ ai_gen_id }} {
+      justify-content: {{ block.settings.text_alignment_mobile }};
+    }
+
+    .ai-cta-landing-richtext-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size | times: 0.9 }}px;
+    }
+
+    .ai-cta-landing-button-{{ ai_gen_id }} {
+      font-size: {{ block.settings.button_font_size | times: 0.9 }}px;
+      padding: 12px 30px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-cta-landing-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-cta-landing-container-{{ ai_gen_id }}">
+    <div class="ai-cta-landing-content-{{ ai_gen_id }}">
+      {% if block.settings.richtext != blank %}
+        <div class="ai-cta-landing-richtext-{{ ai_gen_id }}">
+          {{ block.settings.richtext }}
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_button and block.settings.button_text != blank %}
+        <div class="ai-cta-landing-button-wrapper-{{ ai_gen_id }}">
+          <a
+            href="{{ block.settings.button_url }}"
+            class="ai-cta-landing-button-{{ ai_gen_id }}"
+            {% if block.settings.button_target == 'new_tab' %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            {{ block.settings.button_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CTA - Landing Page",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext",
+      "label": "Text",
+      "default": "<p>Create compelling call-to-action content here. You can change colors of specific text using the rich text editor.</p>"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_mobile",
+      "label": "Text alignment on mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_target",
+      "label": "Button link target",
+      "options": [
+        {
+          "value": "same_tab",
+          "label": "Same tab"
+        },
+        {
+          "value": "new_tab",
+          "label": "New tab"
+        }
+      ],
+      "default": "same_tab"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background_color",
+      "label": "Button hover background color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA - Landing Page"
+    }
+  ]
+}
+{% endschema %}

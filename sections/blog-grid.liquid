@@ -1,0 +1,635 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign motion_delay = 50
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign enable_swipe_mobile = false
+  if section.settings.swipe_on_mobile
+    assign enable_swipe_mobile = true
+  endif
+
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+  
+  assign section_header_alignment = settings.section_header_alignment
+  assign section_header_alignment_mobile = settings.section_header_alignment_mobile
+  if section_header_alignment_mobile == 'inherit'
+    assign section_header_alignment_mobile = section_header_alignment
+  endif
+
+  assign featured_tags = ''
+
+  for tag in blog.all_tags
+    if tag contains 'Featured_'
+      assign featured_tags = featured_tags | append: tag | append: ',' 
+    endif 
+  endfor 
+
+  assign featured_tags = featured_tags | split: ',' 
+%}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section--padding featured-blog color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+
+    <div id="article__filter" class="article__filter">
+      <div class="article_filter_block block text-left">
+        <p class="accordion-toggle filter__by">Browse by subject: </p>
+        {% if featured_tags.size > 0 %}
+            <div class="filter-group" data-name="categories">
+              <ul class="accordion-content">
+                <li class="article__mobile_select"><label>Browse by subject</label></li>
+                {% for tag in featured_tags %}
+                  {% if tag != '' %}
+                    <li><label><input type="checkbox" name="{{ tag | remove:'Featured_' | replace:'-',' ' }}" data-tag="{{ tag }}">{{ tag | remove:'Featured_' | replace:'-',' ' }}</label></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        <div class="filter-actions">
+          <button id="clear-filters" class="btn btn--underline">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <p id="article-count">Total articles: 0</p>
+    </div>
+
+    {% render 'section-heading', section_settings: section.settings %}
+    <motion-element
+      class="featured-blog__wrapper block f-grid--gap-{{ section.settings.column_gap }}{% if enable_swipe_mobile %} swipe-mobile swipe-mobile--{{ section.settings.columns_mobile }}-cols{% endif %}"
+      data-motion-delay="{{ motion_delay }}"
+    >
+      <!-- Article Container -->
+      <grid-list id="featured-blog-items" class="featured-blog__items f-grid f-grid-{{ columns_mobile_int }}-cols md:f-grid-{{ columns_tablet }}-cols lg:f-grid-{{ columns_desktop }}-cols{% if enable_swipe_mobile %} swipe-mobile__inner{% endif %}">
+        <!-- JS will insert .f-column article cards here -->
+      </grid-list>
+    </motion-element>
+
+    <!-- Pagination Buttons -->
+    <nav id="article-pagination" class="pagination">
+      <!-- JS will dynamically insert numbered buttons here -->
+    </nav>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const shop = "{{ shop.domain }}";
+    const token = "{{ settings.storefront_api_token }}";
+    const blogHandle = "{{ section.settings.blog.handle }}";
+    const pageSize = {{ section.settings.paginate_by }};
+
+    let totalPages = 0;
+    let currentPage = 0;
+    let allSortedArticles = [];
+    let activeTags = [];
+
+    async function fetchPage(afterCursor) {
+      const query = `
+        query($handle: String!, $first: Int!, $after: String) {
+          blog(handle: $handle) {
+            articles(first: $first, after: $after) {
+              edges { node { id author { name } title handle excerpt tags publishedAt metafield(namespace: "custom", key: "beastliving_url") { value type } image { url altText } } cursor }
+              pageInfo { hasNextPage endCursor }
+            }
+          }
+        }
+      `;
+      const resp = await fetch(`https://${shop}/api/2025-07/graphql.json`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': token
+        },
+        body: JSON.stringify({ query, variables: { handle: blogHandle, first: pageSize, after: afterCursor } })
+      });
+      const data = await resp.json();
+      // Log for debugging
+      //console.log("fetchPage response:", data);
+      return data.data.blog.articles;
+    }
+
+    async function fetchAllArticles() {
+      let allArticles = [];
+      let afterCursor = null;
+      let hasNextPage = true;
+
+      while (hasNextPage) {
+        const result = await fetchPage(afterCursor);
+        const edges = result.edges || [];
+        allArticles = allArticles.concat(edges.map(edge => edge.node));
+        hasNextPage = result.pageInfo.hasNextPage;
+        afterCursor = result.pageInfo.endCursor;
+      }
+
+      allArticles.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+
+      console.log("All articles fetched, count:", allArticles.length);
+      return allArticles;
+    }
+
+    function renderArticles(edges, totalCount) {
+      const container = document.getElementById('featured-blog-items');
+      container.innerHTML = '';
+      edges.forEach((edge) => {
+        const node = edge.node;
+        const authorTag = node.tags.find(tag => tag.startsWith('author_'));
+        let authorName = '';
+        if (authorTag) {
+          authorName = authorTag
+            .replace('author_', '')
+            .replace(/-/g, ' ')
+            .replace(/\b\w/g, c => c.toUpperCase());
+        }
+        const imageUrl = node.image?.url || 'https://placehold.co/600x400?text=No+Image';
+        const imageAlt = node.image?.altText || node.title;
+        const publishedDate = new Date(node.publishedAt).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        const articleUrl = node.metafield?.value || `/blogs/${blogHandle}/${node.handle}`;
+        const col = document.createElement('div');
+        col.className = 'f-column';
+        col.innerHTML = `
+          <article-card>
+            <div class="article-card__media blocks-radius">
+              <a href="${articleUrl}" class="block media-wrapper hover-wrapper">
+                <motion-element class="block" data-motion="zoom-out-sm" style="--aspect-ratio:1.0; transform: scale(1);">
+                  <img src="${imageUrl}" alt="${imageAlt}" style="width: 100%; height: auto;" loading="lazy" fetchpriority="auto" class="motion-reduce hover-scale-up" is="image-lazy" />
+                </motion-element>
+              </a>
+            </div>
+            {% if section.settings.show_date %}<div class="article-card__date text-sm"><time>${publishedDate}</time></div>{% endif %}
+            <h2 class="{{ section.settings.card_title_size }}"><a href="${articleUrl}">${node.title}</a></h2>
+            {% if section.settings.show_excerpt %}<p class="article-card__excerpt text-limit-2-lines">${node.excerpt}</p>{% endif %}
+            {% if section.settings.show_author %} ${authorName ? `<p class="article-card__author text-limit-1-lines">By ${authorName}</p>` : ''}{% endif %}
+          </article-card>`;
+        container.appendChild(col);
+      });
+
+      // ✅ Update total count, not just current page count
+      updateArticleCount(totalCount);
+    }
+
+    function renderPagination() {
+      const nav = document.getElementById('article-pagination');
+      nav.innerHTML = '';
+
+      const firstBtn = document.createElement('button');
+      firstBtn.innerText = 'First';
+      firstBtn.disabled = currentPage === 0;
+      firstBtn.onclick = () => loadPage(0);
+      nav.appendChild(firstBtn);
+
+      const prevBtn = document.createElement('button');
+      prevBtn.innerText = 'Previous';
+      prevBtn.classList.add('pagi__prev');
+      prevBtn.disabled = currentPage === 0;
+      prevBtn.onclick = () => loadPage(currentPage - 1);
+      nav.appendChild(prevBtn);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.innerText = 'Next';
+      nextBtn.classList.add('pagi__next');
+      nextBtn.disabled = currentPage >= totalPages - 1;
+      nextBtn.onclick = () => loadPage(currentPage + 1);
+      nav.appendChild(nextBtn);
+
+      const lastBtn = document.createElement('button');
+      lastBtn.innerText = 'Last';
+      lastBtn.disabled = currentPage >= totalPages - 1;
+      lastBtn.onclick = () => loadPage(totalPages - 1);
+      nav.appendChild(lastBtn);
+    }
+
+    function loadPage(pageIndex) {
+      currentPage = pageIndex;
+      const filtered = filterArticlesByTags();
+      console.log("Filtering with tags:", activeTags, " -> filtered count:", filtered.length);
+      totalPages = Math.ceil(filtered.length / pageSize) || 1;
+
+      const start = pageIndex * pageSize;
+      const end = start + pageSize;
+      const pageArticles = filtered.slice(start, end).map(article => ({ node: article }));
+      renderArticles(pageArticles, filtered.length);
+      renderPagination();
+    }
+
+    function filterArticlesByTags() {
+      if (activeTags.length === 0) {
+        return allSortedArticles;
+      }
+      return allSortedArticles.filter(article => {
+        // For debugging:
+        // console.log("Checking article:", article.title, "tags:", article.tags);
+        return activeTags.every(tag => article.tags.includes(tag));
+      });
+    }
+
+    function updateArticleCount(count) {
+      const countDisplay = document.getElementById('article-count');
+      const pagination = document.getElementById('article-pagination');
+
+      if (countDisplay) {
+        countDisplay.innerText = `Total articles: ${count}`;
+      }
+
+      if (pagination) {
+        if (count > pageSize) {
+          pagination.style.display = 'flex';
+        } else {
+          pagination.style.display = 'none';
+        }
+      }
+    }
+    
+    function handleCheckboxChange(evt) {
+      const checkbox = evt.target;
+      const tag = checkbox.getAttribute('data-tag');
+      if (!tag) return;
+
+      // Recompute the activeTags list
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-tag]');
+      activeTags = Array.from(checkboxes)
+        .filter(cb => cb.checked)
+        .map(cb => cb.getAttribute('data-tag'));
+
+      console.log("Checkbox changed, activeTags now:", activeTags);
+      loadPage(0);
+    }
+
+    function clearAllFilters() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-tag]');
+      checkboxes.forEach(checkbox => (checkbox.checked = false));
+      activeTags = [];
+      console.log("Cleared filters");
+      loadPage(0);
+    }
+
+    async function init() {
+      allSortedArticles = await fetchAllArticles();
+      totalPages = Math.ceil(allSortedArticles.length / pageSize) || 1;
+      console.log("Init: total articles:", allSortedArticles.length, "totalPages:", totalPages);
+      loadPage(0);
+
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-tag]');
+      checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', handleCheckboxChange);
+      });
+
+      const clearButton = document.getElementById('clear-filters');
+      if (clearButton) {
+        clearButton.addEventListener('click', clearAllFilters);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const accordion = document.querySelector(".accordion-content");
+    const toggleItem = accordion.querySelector(".article__mobile_select");
+
+    if (accordion && toggleItem) {
+      toggleItem.addEventListener("click", function () {
+        accordion.classList.toggle("open");
+      });
+    }
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "Blog Grid",
+  "class": "beast_living_blogs",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Blog posts",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label"
+        },
+        {
+          "value": "underline",
+          "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.text.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-blog.settings.blog_setting_header"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.all.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "paginate_by",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 8,
+      "label": "Paginate"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.grid.name"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.all.grid.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.grid.column_gap.options__none.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.all.grid.column_gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.all.grid.column_gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.grid.column_gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.grid.column_gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:sections.all.grid.column_gap.options__xl.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.all.grid.column_gap.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.mobile.name"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.mobile.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.mobile.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "1",
+      "label": "t:sections.all.mobile.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": true,
+      "label": "t:sections.all.mobile.swipe_on_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.card_settings.name"
+    },
+    {
+      "type": "select",
+      "id": "card_title_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h3",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": false,
+      "label": "t:sections.featured-blog.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "default": false,
+      "label": "t:sections.featured-blog.settings.show_excerpt.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": false,
+      "label": "Show author"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:sections.all.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.container.options__full.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Grid"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  }
+}
+{% endschema %}

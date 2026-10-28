@@ -1,0 +1,651 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_JHCdfD": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_PNnaaK": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Fuel-Up-Sand-Desktop.jpg",
+            "background_mobile": "shopify://shop_images/Fuel-Up-Sand-Mobile_1296x_d65683dd-ba9b-4c99-9b5d-9f5c59cc59af.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-right",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "<p>Read. Blend. Thrive.</p>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>The blueprint for healthy habits<br/><strong>Buy both and get $50 off</strong></p>",
+            "description_size": "text-lg",
+            "button_label": "learn more",
+            "button_link": "#",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_PNnaaK"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Fuel Up, The blueprint for healthy habits. Get the book"
+      }
+    },
+    "multicolumn_JBXV3p": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_EMdYtN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/FuelUp_Book_d25b09a6-90aa-480f-811d-100d06c0e63e.webp",
+            "image_width": "full",
+            "title": "The Blueprint",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_xkF6Aj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Blender_Mighty_850.webp",
+            "image_width": "full",
+            "title": "The Blender",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_cQmdTR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SAMPLE-_Do_not_use.webp",
+            "image_width": "full",
+            "title": "Nature's Food",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_EMdYtN",
+        "column_xkF6Aj",
+        "column_cQmdTR"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Healthy Habit Formula",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_GEzYT3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_A46tJQ": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Blender That Takes Your Health Seriously",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_A46tJQ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 70,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_tfe879": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_9dM9nw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Tile1.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_AtQwAd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-1_be3fcd2a-791e-4701-b825-86c30dd27609.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_6WzEAa": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Tile2.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_ci8AFL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-2_621962e0-6706-47ba-9de6-ce55ab7ea625.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_V6rQjw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Tile3.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_zh6cLm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-3_15f10814-53a8-4555-b56a-1ba74582ffb8.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_wjzye4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Tile4.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_jCzDq7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-4_66778a3f-4ebc-43c8-8cf1-d681e3ac063a.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_mc39W7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Tile5.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_9dhHnx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-5_1eedd56c-2b67-4c24-919c-a7a522e39c8f.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_GRgJzm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC10.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_9hziqi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-6.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        }
+      },
+      "block_order": [
+        "image_9dM9nw",
+        "image_AtQwAd",
+        "image_6WzEAa",
+        "image_ci8AFL",
+        "image_V6rQjw",
+        "image_zh6cLm",
+        "image_wjzye4",
+        "image_jCzDq7",
+        "image_mc39W7",
+        "image_9dhHnx",
+        "image_GRgJzm",
+        "image_9hziqi"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 16,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "beast_product_features_qnmafV": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_ig4zCf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Premium_Components.gif",
+            "image_width": "full",
+            "title": "Premium Materials",
+            "heading_size": "h4",
+            "text": "<p>Built with stainless steel gearing and blades, and ultra-thick Tritan™ Blending Vessels for durability and performance</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_mbETCw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendCycle.gif",
+            "image_width": "full",
+            "title": "Simple To Use",
+            "heading_size": "h4",
+            "text": "<p>With a single button and a timed blending cycle, you get consistently smooth results with less guesswork</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_hWcrWq": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendSipGoShort.gif",
+            "image_width": "full",
+            "title": "Conveniently Portable",
+            "heading_size": "h4",
+            "text": "<p>With the drinking lid and straw system, your blending cup becomes your drinking cup for spill-proof satisfaction on-the-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ye9MzY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SmoothBlendsNew.gif",
+            "image_width": "full",
+            "title": "Smooth Blends",
+            "heading_size": "h4",
+            "text": "<p>Ribbed vessels produce more turbulence and smoother blends: say goodbye to bits and chunks in your smoothies</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_ig4zCf",
+        "column_mbETCw",
+        "column_hWcrWq",
+        "column_ye9MzY"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_JgmraA": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_jF6EyB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Unlock The Benefits of Nature's Food",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jF6EyB"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_JrkbwQ": {
+      "type": "video",
+      "custom_css": [
+        ".section-video {max-width: 960px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "full",
+        "video_url": "https://www.youtube.com/watch?v=-63JcFOEFb8",
+        "cover_image": "shopify://shop_images/Fuel_Up_Video_Cover.jpg",
+        "video_ratio": "adapt",
+        "description": "Fuel Up, Unlock The Benefits of Nature's Food. Get the book",
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_bCN7F7": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_jFEcaf": {
+          "type": "testimonial",
+          "settings": {
+            "text": "<p>I have to say ‘Fuel Up’ is a must read for everyone. It is not only informative, educational and interesting but has simple, easy, non judgmental ways to change the way we eat. Delicious, easy and Healthy Recipes included too!!</p><h6>Verified Buyer</h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "5-stars"
+          }
+        },
+        "testimonial_GftRcB": {
+          "type": "testimonial",
+          "settings": {
+            "text": "<p>Words to live by. As usual, the recipes are my favorite part but please don’t skip past the content. It’s so informative and eye opening. In an era where a pill is prescribed for everything, Fuel Up offers the tools and information to stay on top of (or return to) your own good health.</p><h6>Verified Buyer</h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "5-stars"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_jFEcaf",
+        "testimonial_GftRcB"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Testimonials",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "",
+        "card_layout": "1",
+        "columns_desktop": 2,
+        "column_gap": "small",
+        "enable_slider": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_cdF9Li": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_6e6yzG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Author_Colin_Sapire.webp",
+            "image_width": "full",
+            "title": "Colin Sapire is the founder and CEO of Beast Health®, and a blending pioneer",
+            "heading_size": "h4",
+            "text": "<p>Driven by a passion for nutrition, Sapire turned the personal blender into a kitchen staple in millions of homes.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_UpaXcF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Author_Dr_Dana_Cohen.webp",
+            "image_width": "full",
+            "title": "Dr. Dana Cohen is an integrative medicine specialist and best-selling author.",
+            "heading_size": "h4",
+            "text": "<p>Her multidisciplinary approach has helped successfully treat thousands of patients over her 25-year career.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_6e6yzG",
+        "column_UpaXcF"
+      ],
+      "custom_css": [
+        ".multicolumn__items {max-width: 860px; margin: 0 auto;}",
+        ".f-column:after {display: none;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Meet the Authors",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 2,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_featured_product_qL6W7W": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_LAAqGb": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_b4aLX9": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_gjz8aX": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_Q44c3F": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Don't wait! Get your copy today</strong></p><ul><li>100+ easy healthy recipes</li><li>Weekly blending plans</li><li>Science-backed guidance</li><li>Daily health hacks</li></ul><p>Harness the power of your blender and<br/><em>cheat </em>your way to good health.<br/></p>",
+            "text_style": "body"
+          }
+        },
+        "price_3dmQYP": {
+          "type": "price",
+          "settings": {}
+        },
+        "buy_buttons_4kMAzz": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_LAAqGb",
+        "okendo_star_rating_b4aLX9",
+        "title_gjz8aX",
+        "text_Q44c3F",
+        "price_3dmQYP",
+        "buy_buttons_4kMAzz"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "fuel-up",
+        "color_scheme": "scheme-2",
+        "enable_sticky_info": false,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 70,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_JHCdfD",
+    "multicolumn_JBXV3p",
+    "rich_text_GEzYT3",
+    "scrolling_promotion_tfe879",
+    "beast_product_features_qnmafV",
+    "rich_text_JgmraA",
+    "video_JrkbwQ",
+    "testimonials_bCN7F7",
+    "multicolumn_cdF9Li",
+    "beast_featured_product_qL6W7W"
+  ]
+}

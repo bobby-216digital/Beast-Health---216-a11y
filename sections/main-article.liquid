@@ -1,0 +1,594 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'low'
+  if section.index < 3
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign current_id = article.id
+  assign related_posts_size = 0
+
+  for article in blog.articles limit: 4
+    if related_posts_size > 2
+      break
+    endif
+
+    if article.id == current_id
+      continue
+    endif
+    assign related_posts_size = related_posts_size | plus: 1
+  endfor
+%}  
+<article
+  class="article{% if article.image %} article--has-media{% endif %}"
+  itemscope
+  itemtype="http://schema.org/BlogPosting"
+>
+  <div class="article__main-info section--padding" style="--section-padding-bottom: 10rem;">
+    <div class="article__wrapper">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            <div class="article__block article__app-block">
+              {% render block %}
+            </div>
+          {%- when 'title' -%}
+            <header class="article__block article__header text-center" {{ block.shopify_attributes }}>
+              {% comment %}
+                {% if block.settings.show_date %}
+                  <div class="article__date text-subheading">{{ article.published_at | time_tag: format: 'date' }}</div>
+                {% endif %}
+              {% endcomment %}
+              <h1 class="article__title {{ block.settings.heading_size }}">{{ article.title }}</h1>
+              {% if block.settings.show_author or block.settings.show_blog %}
+                <div class="article__metas inline-flex items-center justify-center">
+                  {% if block.settings.show_author %}
+                    <span class="article__meta article__auto">
+                      {{ 'blogs.article.by' | t }}
+                      {{ article.author -}}
+                    </span>
+                  {% endif %}
+                  {% if block.settings.show_blog %}
+                    <span class="article__meta article__blog">
+                      {{ 'blogs.article.in' | t }}
+                      <a href="{{ blog.url }}" class="btn--link">{{ blog.title }}</a>
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </header>
+          {%- when 'content' -%}
+            <div class="article__block article__content rte" {{ block.shopify_attributes }}>
+              
+            {%- if article.image -%}
+              {% liquid
+                assign image_alt = article.image.alt | escape
+                assign image_ratio = article.image.aspect_ratio
+              %}
+              <div class="hero hero--{{ section.settings.image_height }} overflow-hidden">
+                <motion-element
+                  class="hero__media block"
+                  {% if section.settings.image_height == 'adapt' %}
+                    style="--aspect-ratio: {{ image_ratio }};"
+                  {% endif %}
+                >
+                  {%- capture sizes -%}min({{ settings.page_width }}, 100vw){%- endcapture -%}
+                  {{-
+                    article.image
+                    | image_url: width: article.image.width
+                    | image_tag:
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      sizes: sizes,
+                      width: article.image.width,
+                      height: article.image.height,
+                      widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200',
+                      alt: image_alt
+                  -}}
+                </motion-element>
+              </div>
+            {%- endif -%}
+            
+            {{ article.content | remove: '<meta charset="utf-8">' | remove:'role="presentation"' | remove:'dir="ltr"' | remove:'aria-level="1"' }}
+
+          </div>
+
+
+          {%- when 'share' -%}
+            <div
+              class="article__block article__footer flex flex-col md:flex-row md:items-center justify-between gap-4"
+              {{ block.shopify_attributes }}
+            >
+              {%- if article.tags.size > 0 and block.settings.show_tags -%}
+                <div class="article-tags article-tags flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span class="article-tags__heading">{{ 'blogs.article.tags' | t }}</span>
+                  {%- for tag in article.tags -%}
+                    <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="text-sm">
+                      {{ tag }}
+                    </a>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.show_share -%}
+                <div class="article__share">
+                  {% assign share_modal_id = 'PopupModal-Sharing-' | append: section.id %}
+                  {% assign share_url = request.origin | append: article.url %}
+                  <script src="{{ 'product-share.js' | asset_url }}" defer="defer"></script>
+                  <button
+                    class="btn btn--with-icon btn--plain"
+                    aria-controls="{{ share_modal_id }}"
+                    aria-haspopup="dialog"
+                  >
+                    {% render 'icon-share' %}
+                    <span class="font-body text-normal tracking-normal">
+                      {{- 'products.product.share_label' | t -}}
+                    </span>
+                  </button>
+                  <basic-modal id="{{ share_modal_id }}" class="drawer modal">
+                    <div class="fixed-overlay" aria-controls="{{ share_modal_id }}"></div>
+                    <div class="drawer__inner">
+                      <button
+                        class="drawer__close-btn"
+                        aria-controls="{{ share_modal_id }}"
+                        aria-label="{{ 'accessibility.close' | t }}"
+                      >
+                        {% render 'icon-close' %}
+                      </button>
+                      <div class="drawer__body v-scrollable h-full">
+                        <div class="product__sharing">
+                          <h3 class="product__sharing--title h5">{{ 'blogs.article.share' | t }}</h3>
+                          <product-share class="product__sharing--inputs">
+                            <input
+                              type="text"
+                              class="form-control"
+                              value="{{ share_url }}"
+                              readonly
+                            >
+                            <button class="btn btn-copy" data-copied-text="{{ 'general.share.copied' | t }}">
+                              {{ 'general.share.copy' | t }}
+                            </button>
+                          </product-share>
+                          {% render 'social-sharing',
+                            url: article.url,
+                            share_image: article.featured_media.preview_image
+                          %}
+                        </div>
+                      </div>
+                    </div>
+                  </basic-modal>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- when 'navigation' -%}
+            {%- if blog.previous_article != null and blog.next_article != null -%}
+              <div
+                class="article__block article-navigation f-grid f-grid-2-cols f-grid--gap-medium"
+                {{ block.shopify_attributes }}
+              >
+                {%- if blog.previous_article != null -%}
+                  <a href="{{ blog.previous_article.url }}" class="article-navigation__prev f-column">
+                    <span class="inline-flex items-center gap-1">
+                      {% render 'icon-caret', size: 'extra-small' %}
+                      <span>Previous Article</span>
+                    </span>
+                    <div class="article-navigation__heading h5 hidden md:block">{{ blog.previous_article.title }}</div>
+                  </a>
+                {%- endif -%}
+                {%- if blog.next_article != null -%}
+                  <a href="{{ blog.next_article.url }}" class="article-navigation__next f-column text-right">
+                    <span class="inline-flex items-center gap-1">
+                      <span> Next Article </span>
+                      {% render 'icon-caret', size: 'extra-small' %}
+                    </span>
+                    <div class="article-navigation__heading h5 hidden md:block">{{ blog.next_article.title }}</div>
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+        {%- endcase -%}
+      {%- endfor -%}
+
+        {% assign product_handles = article.metafields.product.product %}
+        {% if product_handles[0] != '' %}
+        <div id="journal_featured_products">
+          <div class="section__header text-center">
+            <h2 class="hd2">Featured Products</h2>
+          </div>
+          <div class="product_wrap gap-6 grid lg:f-grid-3-cols md:f-grid-3-cols sm:f-grid-1-cols xl:f-grid-3-cols">
+          {% for handle in product_handles %}
+            {% assign product = all_products[handle] %}
+            {% if product != nil %}
+              <div class="product-card-wrapper">
+                {% render 'card-product', product: product %}
+              </div>
+            {% endif %}
+          {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+  {%- if section.settings.show_related_posts and related_posts_size > 0 -%}
+    {%- liquid
+      assign show_date = section.settings.show_date
+      assign show_excerpt = section.settings.show_excerpt
+      assign show_button = section.settings.show_button
+      assign title_size = section.settings.related_heading_size
+    -%}
+    <div class="related-posts section section--padding" style="--section-padding-bottom: 6rem;">
+      <div class="page-width">
+        <div class="section__header text-center">
+          <h2 class="hd2"> Related Articles </h2>
+        </div>
+        <div class="related-posts__wrapper f-grid--gap-{{ section.settings.column_gap }}">
+          <grid-list class="related-posts__items f-grid f-grid-1-cols md:f-grid-3-cols">
+            {%- liquid
+              assign counter = 0
+
+              for article in blog.articles limit: 4
+                if counter > 2
+                  break
+                endif
+
+                if article.id == current_id
+                  continue
+                endif
+
+                echo '<div class="f-column">'
+                render 'card-article', article: article, show_date: show_date, show_excerpt: show_excerpt, show_button: show_button, title_size: title_size, index: forloop.index
+                echo '</div>'
+                assign counter = counter | plus: 1
+              endfor
+            -%}
+          </grid-list>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if blog.comments_enabled? -%}
+    {% render 'comments' %}
+  {%- endif -%}
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title | json }},
+  "author": {
+    "@type": "Person",
+    "name": {{ article.author | json }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+      "width": 500,
+      "height": 60
+    }
+  },
+  "url": {{ shop.url | append: article.url | json }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ shop.url | append: article.url | json }}
+  },
+  "datePublished": "{{ article.published_at | date: "%Y-%m-%dT%H:%M:%S%:z" }}",
+  "dateModified": "{{ article.updated_at | date: "%Y-%m-%dT%H:%M:%S%:z" }}",
+  {% if article.image %}
+  "image": [
+    {{ article.image | image_url: width: 1200 | prepend: "https:" | json }}
+  ],
+  {% endif %}
+  "description": {{ article.excerpt | default: article.content | strip_html | truncate: 160 | json }}
+}
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.main-article.settings.featured_image.name"
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.hero.settings.image_height.options__1.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.hero.settings.image_height.options__2.label"
+        },
+        {
+          "value": "extra-medium",
+          "label": "t:sections.hero.settings.image_height.options__3.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.hero.settings.image_height.options__4.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.hero.settings.image_height.options__5.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.hero.settings.image_height.options__6.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.hero.settings.image_height.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-article.settings.related_posts.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_posts",
+      "default": true,
+      "label": "t:sections.main-article.settings.related_posts.show_related_posts.label"
+    },
+    {
+      "type": "select",
+      "id": "related_heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.grid.column_gap.options__none.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.all.grid.column_gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.all.grid.column_gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.grid.column_gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.grid.column_gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:sections.all.grid.column_gap.options__xl.label"
+        }
+      ],
+      "default": "extra-large",
+      "label": "t:sections.all.grid.column_gap.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "t:sections.featured-blog.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "default": true,
+      "label": "t:sections.featured-blog.settings.show_excerpt.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "default": true,
+      "label": "t:sections.featured-blog.settings.show_button.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-article.settings.comments.label"
+    },
+    {
+      "type": "select",
+      "id": "comments_heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-article.blocks.title.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_date",
+          "default": true,
+          "label": "t:sections.main-article.blocks.title.settings.show_date.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_author",
+          "default": true,
+          "label": "t:sections.main-article.blocks.title.settings.show_author.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_blog",
+          "default": true,
+          "label": "t:sections.main-article.blocks.title.settings.show_blog.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "t:sections.all.text_size.heading.label",
+          "default": "hd2",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:sections.all.text_size.options__h6.label"
+            },
+            {
+              "value": "h5",
+              "label": "t:sections.all.text_size.options__h5.label"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.all.text_size.options__h4.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.all.text_size.options__h3.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.all.text_size.options__h2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.text_size.options__h1.label"
+            },
+            {
+              "value": "hd3",
+              "label": "t:sections.all.text_size.options__hd3.label"
+            },
+            {
+              "value": "hd2",
+              "label": "t:sections.all.text_size.options__hd2.label"
+            },
+            {
+              "value": "hd1",
+              "label": "t:sections.all.text_size.options__hd1.label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "t:sections.main-article.blocks.content.name",
+      "limit": 1
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-article.blocks.share.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_tags",
+          "default": true,
+          "label": "t:sections.main-article.blocks.share.settings.show_tags.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_share",
+          "default": true,
+          "label": "t:sections.main-article.blocks.share.settings.show_share.label"
+        }
+      ]
+    },
+    {
+      "type": "navigation",
+      "name": "t:sections.main-article.blocks.navigation.name",
+      "limit": 1
+    }
+  ]
+}
+{% endschema %}

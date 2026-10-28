@@ -1,0 +1,502 @@
+{% liquid
+  assign hero = page.metafields.health.hero
+  assign mobile_hero = page.metafields.health.hero_mobile
+  assign video = page.metafields.health.video
+  assign video_aspect = page.metafields.health.video_aspect
+  if video_aspect == '4/3'
+    assign video_ratio = 'video4_3'
+  elsif video_aspect == '9/16'
+    assign video_ratio = 'video9_16'
+  elsif video_aspect == '16/9'
+    assign video_ratio = 'video16_9'
+  endif
+  assign expert_name = page.metafields.health.expert_name
+  assign expert_copy = page.metafields.health.expert_copy
+  assign expert_img = page.metafields.health.expert_image
+  assign journal = page.metafields.health.journal
+  assign journal_handle = journal | split: "/" | last
+  assign journal_blog = journal | split: "/" | first
+  assign recipe = page.metafields.health.recipe
+  assign recipe_handle = recipe | split: "/" | last
+  assign recipe_blog = recipe | split: "/" | first
+  assign product = page.metafields.health.product
+  assign sub_heading = page.metafields.custom.sub_heading
+  assign sub_heading_overlay = page.metafields.custom.sub_heading_overlay_color
+  assign sub_heading_color = page.metafields.custom.sub_heading_color
+  assign promo = page.metafields.custom.show_promotion
+  assign promo_title = page.metafields.custom.promotion_title
+  assign promo_copy = page.metafields.custom.promotion_copy | metafield_tag
+  assign promo_link = page.metafields.custom.promotion_button_url | metafield_tag
+%}
+<div id="health-hub-wrap">
+  {% if hero %}
+    <div class="health-hub_hero hh_hero_desktop">
+      <div class="media-wrapper blocks-radius">
+        <motion-element class="block" data-motion="zoom-out-sm">
+          <div class="hero_copy">
+            <h1 style="color:{{ sub_heading_color }}" class="health_title hd1"> {{ page.title }} </h1>
+            <div style="color:{{ sub_heading_color }}" class="health_copy h5"> {{ sub_heading | metafield_text }}</div>
+          </div>
+          <div style="background-color:{{ sub_heading_overlay }}" class="health_hero_overlay"></div>
+          <img 
+            src="{{ hero }}" 
+            fetchpriority="high"
+            class="motion-reduce"
+            height=""
+            width="1500"
+            alt="Experts on {{ page.title }}"
+          />
+        </motion-element>
+      </div>
+    </div>
+  {% endif %}
+  
+  {% if mobile_hero %}
+    <div class="health-hub_hero hh_hero_mobile">
+      <div class="media-wrapper blocks-radius">
+        <motion-element class="block" data-motion="zoom-out-sm">
+          {% # TA: I added the hero copy here in mobile, was missing %}
+          <div class="hero_copy">
+            <h1 style="color:{{ sub_heading_color }}" class="health_title hd1"> {{ page.title }} </h1>
+            <div style="color:{{ sub_heading_color }}" class="health_copy h5"> {{ sub_heading | metafield_text }}</div>
+          </div>
+          <div style="background-color:{{ sub_heading_overlay }}" class="health_hero_overlay"></div>
+          {% # TA: This marks the end of the lines of code that I added %}
+          <img 
+            src="{{ mobile_hero }}" 
+            fetchpriority="high"
+            class="motion-reduce"
+            height=""
+            width="900"
+            alt="Experts on {{ page.title }}"
+          />
+        </motion-element>
+      </div>
+    </div>
+  {% endif %}
+  
+  <div class="health__content">
+    <div class="hub-nav">
+      <ul>
+        {% if video %}<li> <a class="btn" href="#the_video">Watch the Video</a> </li>{% endif %}
+        <li> <a class="btn" href="#the_article">Read the Article</a> </li>
+        <li> <a class="btn" href="#the_recipe">Make the Recipe</a> </li>
+      </ul>
+    </div>
+    <div class="health__page page-width">
+      <div class="health__page_wrap text-center">
+        <div class="health_copy text-base"> {{ page.content }}</div>
+          <div class="article__share_link"> Share {{ page.title }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-share" viewBox="0 0 16 16"> <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/> </svg>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="health__expert page-width">
+      <div class="health__expert_wrap text-center">
+        {% if expert_img %}
+        <div class="media-wrapper blocks-radius">
+          <motion-element class="block" data-motion="zoom-out-sm">
+            <img 
+              src="{{ expert_img }}" 
+              loading="lazy"
+              fetchpriority="high"
+              class="motion-reduce"
+              height=""
+              width="600"
+              is="image-lazy"
+              alt="our expert {{ expert_name }}"
+            />
+          </motion-element>
+        </div>
+        {% endif %}
+        <div class="expert_subtitle"> our Expert </div>
+        <div class="expert_name h2"> {{ expert_name }} </div>
+        <div class="expert_copy text-base"> {{ expert_copy }} </div>
+      </div>
+    </div>
+
+    {% if video %}
+      <div class="hh__break page-width" id='the_video'><span>The Video</span></div>
+      <div class="expert-video">
+        <div class="video-wrap {{ video_ratio }}">
+          {% if video contains 'youtube' %}
+            
+          {% assign vid_idy = video | split:'/' | last | split:'?' | first %}
+          <iframe id="ytplayer" type="text/html" width="854" height="480"
+            src="https://www.youtube.com/embed/{{ vid_idy }}?autoplay=0&fs=1&mute=1&loop=1&playlist={{ vid_idy }}&controls=1"
+            title="Our health expert's video on {{ page.title }}" frameborder="0" allow="autoplay">
+          </iframe>
+        
+          {% elsif video contains 'vimeo' %}
+            
+            {% assign vid_idv = video | split:'/' | last | split:'?' | first %}
+            <iframe src="https://player.vimeo.com/video/{{ vid_idv }}?autoplay=0&muted=1&loop=1"
+              frameborder="0"
+              allow="autoplay"
+              title="Our health expert's video on {{ page.title }}">
+            </iframe>
+        
+          {% endif %}
+        </div>
+      </div>
+    
+    {% endif %}
+
+    <div class="hh__break page-width" id='the_article'><span>The Article</span></div>
+    <div class="health__articles">
+      <div class="health-hub_journal text-center"></div>
+
+      <div class="hh__break page-width" id='the_recipe'><span>The Recipe</span></div>
+      <div class="health-hub_recipe text-center"></div>
+    </div>
+  </div>
+</div>
+
+<div id="hh_disclaimer">
+  {% section 'rich-text' %}
+</div> 
+
+  {% if promo %}
+    <div class="health_promo_block">
+      <div class="block h2"> {{ promo_title }}</div>
+      <p class="block text-base" style="margin-top: 0;">{{promo_copy }}</p>
+        {% assign promo_link = page.metafields.custom.promotion_button_url %}
+        {% if promo_link and promo_link.value.url %}
+          <a href="{{ promo_link.value.url }}" class="btn btn--primary">
+            {{ promo_link.value.text | default: 'Click Here' }}
+          </a>
+        {% endif %}
+    </div>
+  {% endif %}
+              
+<div id="hh_best-seller">
+  {% section 'product-tabs' %}
+</div>
+
+{% assign blog = blogs[recipe_blog] %}
+{% for a in blog.articles %}
+  {% assign zz = a.handle | split: "/" | last %}
+  {% if zz == recipe_handle %}
+    {% render 'comments', article: a %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<script>
+  const journalBlogHandle = "{{ journal_blog }}";
+  const journalArticleHandle = "{{ journal_handle }}";
+  const recipeBlogHandle = "{{ recipe_blog }}";
+  const recipeArticleHandle = "{{ recipe_handle }}";
+  const product = "{{ product }}";
+  const storefrontAccessToken = "{{ settings.storefront_api_token }}";
+
+  fetch('/api/2023-04/graphql.json', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Shopify-Storefront-Access-Token': storefrontAccessToken,
+    },
+    body: JSON.stringify({
+      query: `
+        {
+          journalBlog: blog(handle: "${journalBlogHandle}") {
+            articleByHandle(handle: "${journalArticleHandle}") {
+              title
+              contentHtml
+              image {
+                url
+                altText
+              }
+              onlineStoreUrl
+            }
+          }
+          recipeBlog: blog(handle: "${recipeBlogHandle}") {
+            articleByHandle(handle: "${recipeArticleHandle}") {
+              title
+              excerptHtml
+              content
+              image {
+                url
+                altText
+              }
+              onlineStoreUrl
+              ingredients: metafield(namespace: "custom", key: "recipe_ingredient") {
+                value
+                type
+              }
+              preparation: metafield(namespace: "custom", key: "recipe_instructions") {
+                value
+                type
+              }
+              nutrition: metafield(namespace: "custom", key: "recipe_nutrition") {
+                value
+                type
+              }
+            }
+          }
+        }
+      `,
+    }),
+  })
+  .then(res => res.json())
+  .then(data => {
+    // Journal
+    const journal = data?.data?.journalBlog?.articleByHandle;
+    const journalTarget = document.querySelector('.health-hub_journal');
+
+    if (journal && journalTarget) {
+      journalTarget.innerHTML = `
+        <div class="journal__content">
+          <div class="journal__image">
+            <div class="media-wrapper blocks-radius">
+              <motion-element class="block" data-motion="zoom-out-sm">
+                <img 
+                  src="${journal.image.url}" 
+                  loading="lazy"
+                  fetchpriority="high"
+                  class="motion-reduce"
+                  width="1000"
+                  is="image-lazy"
+                  alt="${journal.image.altText}"
+                />
+              </motion-element>
+            </div>
+          </div>
+          <div class="journal__title h3">${journal.title}</div>
+          <div class="journal__excerpt text-base show__less"> <div class="excerpt_overlay"></div>${journal.contentHtml}</div>
+          <div class="journal__button btn btn--secondary">Read the full article</div>
+        </div>
+      `;
+    }
+
+    // Recipe
+    const recipe = data?.data?.recipeBlog?.articleByHandle;
+    const recipeTarget = document.querySelector('.health-hub_recipe');
+
+    if (recipe && recipeTarget) {
+
+      // Ingredients
+      const ingredientsRaw = JSON.parse(recipe.ingredients?.value || '[]');
+      const ingredientListItems = ingredientsRaw.map(item => {
+        const [ingredient] = item.split('>');
+        return `<li>${ingredient}</li>`;
+      }).join('');
+    
+      const quantityListItems = ingredientsRaw.map(item => {
+        const [, quantity] = item.split('>');
+        return `<li>${quantity}</li>`;
+      }).join('');
+
+      //Prep
+      const preparationJson = recipe.preparation?.value;
+      const preparationAst = JSON.parse(preparationJson);
+      const preparationHtml = renderRichText(preparationAst);
+
+      // Nutrition
+      const nutriRaw = JSON.parse(recipe.nutrition?.value || '[]');
+      const nutriListItems = nutriRaw.map(item => {
+        const [nutrif] = item.split('>');
+        return `<li>${nutrif}:</li>`;
+      }).join('');
+    
+      const nutriQListItems = nutriRaw.map(item => {
+        const [, nutriq] = item.split('>');
+        return `<li>${nutriq}</li>`;
+      }).join('');
+      
+      recipeTarget.innerHTML =`
+        <div class="health-hub_details">
+          <div class="recipe__wrap">
+            <div class="recipe__title hd1">${recipe.title}</div>
+            <div class="recipe__excerpt text-sm">${recipe.content}</div>
+          </div>
+          <div class="recipe__image">
+            <div class="media-wrapper blocks-radius">
+              <motion-element class="block" data-motion="zoom-out-sm">
+                <img 
+                  src="${recipe.image.url}" 
+                  loading="lazy"
+                  fetchpriority="high"
+                  class="motion-reduce"
+                  width="1000"
+                  is="image-lazy"
+                  alt="${recipe.image.altText}"
+                />
+              </motion-element>
+            </div>
+          </div>
+        </div>
+        <div class="recipe__data page-width">
+          <div class="recipe_ingredients">
+            <h4>Ingredients</h4>
+            <div class="ingredients_wrap">
+              <ul>${quantityListItems}</ul>
+              <ul>${ingredientListItems}</ul>
+            </div>
+          </div>
+          <div class="recipe_prep">
+            <h4>Preparation</h4>
+            <div class="prep_wrap"> ${preparationHtml} </div>
+          </div>
+          <div class="recipe_nutrition">
+            <h4>Nutritional Facts</h4>
+            <div class="nutri_serves"><div>per single serving</div></div>
+            <div class="nutri_wrap">
+              <ul>${nutriListItems}</ul>
+              <ul>${nutriQListItems}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+  })
+  .catch(error => {
+    console.error('Error fetching articles:', error);
+  });
+
+  function renderRichText(node) {
+    if (!node) return '';
+  
+    switch (node.type) {
+      case 'root':
+        return node.children.map(renderRichText).join('');
+  
+      case 'paragraph':
+        return `<p>${node.children.map(renderRichText).join('')}</p>`;
+  
+      case 'list':
+        const tag = node.listType === 'ordered' ? 'ol' : 'ul';
+        return `<${tag}>${node.children.map(renderRichText).join('')}</${tag}>`;
+  
+      case 'list-item':
+        return `<li>${node.children.map(renderRichText).join('')}</li>`;
+  
+      case 'text':
+        let text = node.value;
+  
+        if (Array.isArray(node.marks)) {
+          node.marks.forEach(mark => {
+            if (mark.type === 'bold') {
+              text = `<strong>${text}</strong>`;
+            } else if (mark.type === 'italic') {
+              text = `<em>${text}</em>`;
+            } else if (mark.type === 'underline') {
+              text = `<u>${text}</u>`;
+            }
+          });
+        }
+  
+        return text;
+  
+      default:
+        return '';
+    }
+  }
+
+// Journal button
+document.addEventListener('click', function (event) {
+  if (!event.target.closest('.journal__button')) return;
+
+  const excerpt = document.querySelector('.journal__excerpt');
+  const button = event.target.closest('.journal__button');
+  const isExpanded = excerpt.classList.contains('show__more');
+
+  button.style.display = 'none';
+  excerpt.classList.toggle('show__more');
+  excerpt.classList.toggle('show__less');
+
+  let transitionHandled = false;
+
+  const handleDone = () => {
+    if (transitionHandled) return;
+    transitionHandled = true;
+
+    // Native smooth scroll after transition completes
+    if (isExpanded) {
+      const target = document.getElementById('the_article');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    button.textContent = isExpanded
+      ? 'Read the full article'
+      : 'Minimize the article';
+    button.style.display = '';
+  };
+
+  const onTransitionEnd = (e) => {
+    if (e.propertyName === 'max-height') {
+      handleDone();
+      excerpt.removeEventListener('transitionend', onTransitionEnd);
+    }
+  };
+
+  excerpt.addEventListener('transitionend', onTransitionEnd);
+});
+
+
+//Share button
+const shareBtn = document.querySelector('.article__share_link');
+if (shareBtn) {
+  shareBtn.addEventListener('click', function () {
+    const shareData = {
+      title: '{{ page.title | escape }}',
+      text: '{{ page.content | strip_html | strip_newlines | escape }}',
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      navigator.share(shareData).catch(console.error);
+    } else {
+      // Fallback: Copy link to clipboard
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('Copied to clipboard!');
+      }).catch(() => {
+        alert('Sharing not supported. You can copy the link manually: ' + window.location.href);
+      });
+    }
+  });
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": {{ request.origin | append: page.url | json }},
+  "description": {{ page.metafields.global.description_tag | escape | json }},
+  "name": {{ page.metafields.global.title_tag | default: page.title | escape | json }},
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }}
+    {% if settings.logo %},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }}
+    }
+    {% endif %}
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ expert_name | json }},
+  {% assign expert_bio = expert_copy | strip_newlines | strip %}
+  "description": {{ expert_bio | json }},
+  {% if expert_img %}
+  "image": {
+    "@type": "ImageObject",
+    "url": "{{ expert_img | image_url: 'master' }}"
+  },
+  {% endif %}
+  "url": "{{ shop.url }}{{ page.url }}"
+}
+</script>

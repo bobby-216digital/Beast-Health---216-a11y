@@ -1,0 +1,1041 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_overlay_Krkc4f": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_NRPqJc": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Beast Mini™</h2>",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_zBJVXq": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Compact, colorful, and convenient.</p><p>★★★★★ <strong>Trusted in over 600,000 homes</strong></p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_APpVHm": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the mini blender",
+            "button_link": "shopify://products/the-mini-by-beast-plus",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_NRPqJc",
+        "text_zBJVXq",
+        "button_APpVHm"
+      ],
+      "custom_css": [
+        "a.btn--primary {font-weight: 500;}"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/Landing-Page-Desktop-Banner.jpg",
+        "desktop_height": "extra-medium",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-1",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "image_mobile": "shopify://shop_images/Landing-Page-Moble-Banner.jpg",
+        "mobile_height": "adapt",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 100,
+        "offset_right": 0,
+        "content_split": true,
+        "content_alignment_m": "center",
+        "content_position_m": "m_top-center",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_content_PYn9WB": {
+      "type": "custom-content",
+      "blocks": {
+        "video_naMXXN": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://vimeo.com/1137756823",
+            "video_ratio": "1/1",
+            "description": "",
+            "enable_video_autoplay": true,
+            "enable_video_looping": true,
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "text_XWDnTa": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<h2>Compact + Convenient</h2><p>The Mini's 600-watt motor base takes up a modest 4\" footprint on your countertop. No space? No problem. The Mini™ lives on your counter and becomes a daily ritual.</p><h2>Ridiculously Useful</h2><p>From smoothies to dressings, sauces, desserts, cocktails, spreads, and more... The Mini™ is a highly capable culinary companion.</p><h2>Portable: Blend-Sip-Go</h2><p>The Mini's spill-proof drinking lids and caps make busy mornings a breeze. Bring your blends and enjoy them on the go.</p><h2>Premium + High Quality</h2><p>We’re more than just our looks: premium materials and precise engineering make the Mini as effective as blenders triple its size.</p>",
+            "text_accordion": true,
+            "text_size": "text-inherit",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "content_alignment": "left",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": "mighty-50"
+          }
+        }
+      },
+      "block_order": [
+        "video_naMXXN",
+        "text_XWDnTa"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_7wGdDM": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_9wM8Xj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1_Grind.png",
+            "image_width": "full",
+            "title": "grind coffee",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yBDWxa": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3_Whip.png",
+            "image_width": "full",
+            "title": "whip cream",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_3t7w6J": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4_Juice.png",
+            "image_width": "full",
+            "title": "make juices",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_fjfb7p": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Puree.png",
+            "image_width": "full",
+            "title": "puree veggies",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_qVd37A": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6_Blend.png",
+            "image_width": "full",
+            "title": "perfect smoothies",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_9wM8Xj",
+        "column_yBDWxa",
+        "column_3t7w6J",
+        "column_fjfb7p",
+        "column_qVd37A"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "The Mini can do it all",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 30,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_fwEnXA": {
+      "type": "rich-text",
+      "blocks": {
+        "button_NT74mV": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the mini",
+            "button_link": "shopify://products/the-mini-by-beast-plus",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_NT74mV"
+      ],
+      "custom_css": [
+        "a.btn__secondary {font-weight: 500;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_with_text_E6YM36": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_xPxBAW": {
+          "type": "heading",
+          "settings": {
+            "heading": "Blend-Sip-Go",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_c6fYty": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Your new daily drinking cup.</li><li>Leak-resistant straw cap</li><li>Attaches directly to blending vessels</li></ul>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xPxBAW",
+        "text_c6fYty"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "ul {list-style-position: outside;}"
+      ],
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/Beast_onthego_Feed_v2_textless.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "1/1",
+        "description": "",
+        "small_video": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": true,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_overlay_gnhDKm": {
+      "type": "image-with-text-overlay",
+      "custom_css": [
+        "parallax-element {max-width: 1020px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "fixed",
+        "image": "shopify://shop_images/Mini_Compare.webp",
+        "desktop_height": "extra-medium",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-2",
+        "content_position": "middle-center",
+        "content_alignment": "center",
+        "image_mobile": "shopify://shop_images/25-11-17-Comparaison_table_for_mobile_V1.webp",
+        "mobile_height": "adapt",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 0,
+        "offset_right": 0,
+        "content_split": false,
+        "content_alignment_m": "center",
+        "content_position_m": "m_middle-center",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": false,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "multicolumn_7YHJ3D": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_RDbXbn": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Feature1.png",
+            "image_width": "full",
+            "title": "one simple button to pulse and blend",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_mCnjbH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Feature2.png",
+            "image_width": "full",
+            "title": "extra-thick blending vessels",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Tn3wUY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Feature3.png",
+            "image_width": "full",
+            "title": "durable stainless steel gears",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_GJmqgk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Feature4.png",
+            "image_width": "full",
+            "title": "powerful, 600-watt Beast motor",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_RDbXbn",
+        "column_mCnjbH",
+        "column_Tn3wUY",
+        "column_GJmqgk"
+      ],
+      "custom_css": [
+        ".multicolumn__items {max-width: 1080px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Signature Beast Quality, Smaller",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_Dgfdyb": {
+      "type": "rich-text",
+      "blocks": {
+        "button_jDDkeR": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the mini",
+            "button_link": "shopify://products/the-mini-by-beast-plus",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_jDDkeR"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mighty Blends To-Go",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Mighty's Blending Vessels are all compatible with the new Beast GO Cordless Blender, meaning your corded countertop blender can go with you beyond the kitchen: to the beach, the gym, on a hike, to a tailgate, and more... Cut the cord and bring your health on the go.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_rhNAcE": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the GO motor base",
+            "button_link": "shopify://products/beast-go-motor-base",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U",
+        "button_rhNAcE"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+        "image_height": "adapt",
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_6cy9Hn": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_kxpf9g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vice-logo-transparent.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        },
+        "image_7MMGLj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TheStrategistTrans.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        },
+        "image_m3gMmJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/usa-today-logo-black-transparent.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        },
+        "image_8hP9my": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Forbes_Logo.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        },
+        "image_aVQBHX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ThingTestingTrans.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        },
+        "image_A9QytF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/daily_beast_logo_-_black.png",
+            "image_height": 48,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 40
+          }
+        }
+      },
+      "block_order": [
+        "image_kxpf9g",
+        "image_7MMGLj",
+        "image_m3gMmJ",
+        "image_8hP9my",
+        "image_aVQBHX",
+        "image_A9QytF"
+      ],
+      "name": "Logo scroller",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-2",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 50,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "beast_featured_product_e8Fd8p": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_kXYGn8": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_aRDgnQ": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_xyzP49": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_YErepY": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>600W Blender Base + Mini Blade</li><li>640mL Blending Vessel</li><li>Storage Lids + Drinking Lid</li><li>2 Straws + Straw Cap</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_d6xDxp": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_6bDK6f": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_jcgm4N": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_kXYGn8",
+        "okendo_star_rating_aRDgnQ",
+        "title_xyzP49",
+        "text_YErepY",
+        "price_d6xDxp",
+        "variant_picker_6bDK6f",
+        "buy_buttons_jcgm4N"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "the-mini-by-beast",
+        "color_scheme": "scheme-2",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 80
+      }
+    },
+    "beast_featured_product_JJf4XC": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_Jqd9xP": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_FDBUU4": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_gHcN4B": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_BYW6k8": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>600W Blender Base + Mini Blade</li><li>3 Blending Vessels</li><li>2 Storage Lids + Drinking Lid + Carry Cap</li><li>2 Straws + Straw Cap</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_QiTNgm": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_PjCRGx": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_g7BRMz": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_Jqd9xP",
+        "okendo_star_rating_FDBUU4",
+        "title_gHcN4B",
+        "text_BYW6k8",
+        "price_QiTNgm",
+        "variant_picker_PjCRGx",
+        "buy_buttons_g7BRMz"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "the-mini-by-beast-plus",
+        "color_scheme": "scheme-2",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 80
+      }
+    },
+    "beast_vs_other_I2LiaB": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_m6cfqE": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Best-In-Class Blending",
+            "feature_description": "Handle heavy duty blending with no bits or chunks",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_LDDiKL": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Premium Materials",
+            "feature_description": "Built to last, with high-quality vessels and components",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_iGdX8X": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Compact + Convenient",
+            "feature_description": "Takes up less space without compromising performance",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_gwrPDw": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Designed to Keep Up",
+            "feature_description": "Blend, sip, and go from premium blending vessels",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_3pCGPD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Doubles as Decor",
+            "feature_description": "Designed to display proudly on your counter",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_JPyyYB": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless Cleanup",
+            "feature_description": "No mess. Dishwasher safe",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_m6cfqE",
+        "row_LDDiKL",
+        "row_iGdX8X",
+        "row_gwrPDw",
+        "row_3pCGPD",
+        "row_JPyyYB"
+      ],
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "How We Compare",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "",
+        "col1_image": "shopify://shop_images/Comp-MegaBeast.png",
+        "col1_img_width": 180,
+        "col1_name": "Your Brand",
+        "brand_logo": "shopify://shop_images/Logo.png",
+        "col1_bg_color": "#ece9e6",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop beast",
+        "col1_btn_link": "#shopify-section-template--20731781808319__beast_featured_product_e8Fd8p",
+        "col1_btn_style": "btn--primary",
+        "col2_image": "shopify://shop_images/Comp-Countertop.png",
+        "col2_img_width": 180,
+        "col2_name": "Bulky Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comp-Personal.png",
+        "col3_img_width": 180,
+        "col3_name": "Cheap Personal Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#e8eaea",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 40,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_gallery_P6zm46": {
+      "type": "image-gallery",
+      "blocks": {
+        "image_D3QNhB": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Mini_Terra.png",
+            "link": ""
+          }
+        },
+        "image_74xNqH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Mini_Mist.jpg",
+            "link": ""
+          }
+        },
+        "image_jPYHaf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Mini_Terra_TA.jpg",
+            "link": ""
+          }
+        },
+        "image_qYDD9X": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC08259.jpg",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_D3QNhB",
+        "image_74xNqH",
+        "image_jPYHaf",
+        "image_qYDD9X"
+      ],
+      "custom_css": [
+        ".section__heading {text-align: center;}"
+      ],
+      "name": "t:sections.image-gallery.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Beast In The Wild",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "social_media": "none",
+        "columns": 4,
+        "column_gap": "small",
+        "row_gap": "inherit",
+        "image_ratio": "3/4",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_qXwc3i": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_4UBjga": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ready to blend? <a href=\"https://thebeast.com/products/the-mini-by-beast\">shop now</a>",
+            "heading_size": "h1"
+          }
+        },
+        "button_RBnzJx": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop now",
+            "button_link": "shopify://collections/blenders",
+            "button_style": "btn--secondary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_4UBjga",
+        "button_RBnzJx"
+      ],
+      "custom_css": [
+        "a.btn__secondary {font-weight: 500;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 100,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_Krkc4f",
+    "custom_content_PYn9WB",
+    "multicolumn_7wGdDM",
+    "rich_text_fwEnXA",
+    "video_with_text_E6YM36",
+    "image_with_text_overlay_gnhDKm",
+    "multicolumn_7YHJ3D",
+    "rich_text_Dgfdyb",
+    "image_with_text_hwR3yP",
+    "scrolling_promotion_6cy9Hn",
+    "beast_featured_product_e8Fd8p",
+    "beast_featured_product_JJf4XC",
+    "beast_vs_other_I2LiaB",
+    "image_gallery_P6zm46",
+    "rich_text_qXwc3i"
+  ]
+}

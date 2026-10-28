@@ -1,0 +1,941 @@
+{%- comment -%}
+  sections/beast-compare-lite.liquid
+
+  Desktop: equal-column grid of product compare cards (one per block)
+  Mobile (default):    Swiper carousel with dot pagination (FoxTheme.Carousel pattern)
+  Mobile (compressed): cards stacked vertically, each collapsible. Collapsed shows
+                       only the image + product header (header left, image right).
+                       Expanding reveals bars / icons / button.
+
+  Block type: compare-item
+{%- endcomment -%}
+
+{%- liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index < 2
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign block_count = section.blocks.size
+  if block_count == 0
+    assign block_count = 3
+  endif
+
+  assign compressed = section.settings.mobile_compressed
+-%}
+
+<style>
+  /* ══ Section ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} {
+    --section-padding-top:    {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bcl-bar-color: {{ section.settings.bar_color }};
+  }
+
+  #shopify-section-{{ section.id }} div:empty:not(.fixed-overlay, .empty-space, .drawer__body, .no-empty) { display:block; } 
+
+  /* ══ Desktop grid ═════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-grid {
+    display: grid;
+    grid-template-columns: repeat({{ block_count }}, 1fr);
+    gap: 2rem;
+    align-items: start;
+    justify-self: center;
+    max-width:1000px;
+  }
+
+  /* ══ Card ═════════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    border: 1px solid color-mix(in srgb, rgb(var(--color-background)), black 100%);
+    border-radius: 10px;
+    padding-bottom: 2rem;
+    overflow:hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__title {
+    width:100%;
+    text-align: center;
+    margin: 0;
+    background:#FBF2E8;
+    color:#000;
+    padding:2rem;
+    min-height:86px;
+    font-weight: 700;
+    line-height: 130%;
+    font-size: 17px;
+    border-bottom: 1px solid color-mix(in srgb, rgb(var(--color-background)), black 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__toggler {
+    width: 50px;
+    background: var(--color-background, #fff);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline-start: 2rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__image {
+    width: 100%;
+    background: var(--color-background, #fff);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 2rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__image img {
+    width: 100%;
+    height: auto;
+    max-height:250px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__product-header {
+    padding-inline: 2rem;
+  } 
+
+  #shopify-section-{{ section.id }} .bcl-card__product-title {
+    text-align: center;
+    margin: 0;
+    border-bottom: 1px solid #e6e6e6;
+    padding-bottom: 7px;
+    font-weight:700;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__description {
+    text-align: center;
+    margin: 20px 0 0;
+    line-height: 125%;
+    color: #5E5E5E;
+    max-width: 240px;
+  }
+
+  /* ══ Bar graphs ═══════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-bars {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    gap: 0.5rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-bar-labels span:nth-of-type(2) {
+    color:#ABABAB;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-bar-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--bcl-bar-color, currentColor);
+    transition: width 0.6s ease;
+  }
+
+  /* ══ Icons ════════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 2rem 2rem 3rem;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+    flex: 1;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-icon-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-icon-item__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-top: 5px;
+  }
+
+  /* ══ Button ═══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-card__btn-wrap {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    padding: 1rem 2rem 0;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__btn-wrap a.btn {
+    width: 100%;
+    text-decoration: none;
+    border-radius:6px;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-card__btn-wrap a {
+    --buttons-transform-default: capitalize;
+    --buttons-padding: 4rem;
+    font-size: 100%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 var(--buttons-gap, 0.6rem);
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    font-family: var(--font-button-family);
+    font-weight: var(--font-button-weight);
+    letter-spacing: var(--buttons-letter-spacing, 0);
+    text-transform: var(--buttons-transform, var(--buttons-transform-default));
+    box-sizing: border-box;
+  }
+
+  /* ══ Toggle trigger (compressed only) — neutral by default ════════════════ */
+  #shopify-section-{{ section.id }} .bcl-card__toggle {
+    display: contents; /* on desktop / non-compressed contexts, behave as if absent */
+  }
+  #shopify-section-{{ section.id }} .bcl-card__toggle-icon { display: none; }
+
+  /* ══ Mobile: hide grid, show slider ══════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-mobile-wrap {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bcl-grid       { display: none; }
+    #shopify-section-{{ section.id }} .bcl-mobile-wrap { display: block; }
+    #shopify-section-{{ section.id }} .bcl-bars { width: calc(100% - 4rem); }
+    #shopify-section-{{ section.id }} .bcl-card {
+        padding-bottom: 0;
+        height: calc(100% - 5px);
+    }
+    #shopify-section-{{ section.id }} .bcl-card__description { max-width: 100%; }
+    #shopify-section-{{ section.id }} .bcl-card__btn-wrap {
+        padding-bottom: 2rem;
+        padding-top: 0;
+        width: calc(100% - 4rem);
+    }
+    #shopify-section-{{ section.id }} .bcl-icons { width: calc(100% - 4rem); }
+    {%- for block in section.blocks -%}
+    #shopify-section-{{ section.id }} .{{- block.settings.heading_size -}} { font-size: var(--font-{{- block.settings.heading_size -}}-size); }
+    {% endfor %}
+  }
+
+  /* ══ Mobile slider ════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-slider {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-slider .swiper-slide {
+    height: auto;
+  }
+
+  /*
+    Pagination sits OUTSIDE overflow:hidden, so bullets are never clipped.
+    Same pattern as bento-grid.
+  */
+  #shopify-section-{{ section.id }} .bcl-pagination {
+    position: relative !important;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .bcl-pagination .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+    background: none;
+    border: 1px solid currentColor;
+    opacity: 0.35;
+    overflow: hidden;
+  }
+
+  {%- if compressed -%}
+  /* ══════════════════════════════════════════════════════════════════════════
+     MOBILE COMPRESSED VIEW
+     Stacked, collapsible cards. Desktop layout is untouched (rules are
+     mobile-scoped). The compressed stack itself is hidden on desktop.
+  ══════════════════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bcl-compressed-wrap { display: none; }
+
+  @media (max-width: 767px) {
+    /* In compressed mode the carousel wrap is suppressed; the stack shows */
+    #shopify-section-{{ section.id }} beast-compare-lite.bcl--compressed .bcl-mobile-wrap { display: none; }
+    #shopify-section-{{ section.id }} beast-compare-lite.bcl--compressed .bcl-compressed-wrap { display: flex; }
+
+    #shopify-section-{{ section.id }} .bcl-compressed-wrap {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Collapsible card resets the default centered/column flow */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible {
+      height: auto;
+      padding-bottom: 0;
+      padding-top: 1rem;
+      gap: 0;
+    }
+
+    /* Hide the quote/title in compressed mode */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__title {
+      display: none;
+    }
+
+    /* role="button" div trigger — strip any inherited interactive styling */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle {
+      outline: none;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    /* ── Toggle trigger: header (left) + image (right) row ── */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle {
+      display: flex;
+      flex-direction: row-reverse; /* image on the right, header on the left */
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      padding: 1.5rem;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Image shrinks to a thumbnail on the right */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__image {
+      width: 100%;
+      justify-content: end;
+      padding-inline: 0;
+      background: transparent;
+    }
+    
+    /* Header takes the remaining width, left-aligned */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__product-header {
+      flex: 1 1 auto;
+      padding-inline: 0;
+      text-align: left;
+      position: relative;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__product-title {
+      text-align: left;
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__description {
+      text-align: left;
+      margin-top: 8px;
+    }
+
+    /* ── Chevron indicator ── */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle_wrap {
+      background: #000000;
+      width: fit-content;
+      margin: 0;
+      padding: 6px;
+      border-radius: 100%;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle-icon {
+      display: block;
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      margin: 0 2px 3.5px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+      transition: transform 0.25s ease;
+      transform-origin: center;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__toggle[aria-expanded="true"] .bcl-card__toggle-icon {
+      transform: rotate(-135deg);
+      margin: 3.5px 2px 0;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__btn-wrap {
+          padding-bottom: 1rem;
+      }
+
+    /* ── Collapsible region ── */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__collapse {
+      display:none;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__collapse > * {
+      overflow: hidden;
+      min-height: 0;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible.is-open .bcl-card__collapse {
+      display:grid;
+      grid-template-rows: 1fr;
+      width: 100%;
+    }
+
+    /* Inner wrapper is the single grid child the rows transition acts on */
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__collapse-inner {
+      min-height: 0;
+      padding-bottom: 2rem;
+    }
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-bars,
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-icons,
+    #shopify-section-{{ section.id }} .bcl-card--collapsible .bcl-card__btn-wrap {
+      width: auto;
+    }
+  }
+  {%- endif -%}
+</style>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  data-action="compare-blenders"
+  class="section section--padding color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="{% if section.settings.container == 'fixed' %}page-width{% endif %}">
+
+    <beast-compare-lite
+      data-section-id="{{ section.id }}"
+      class="{% if compressed %}bcl--compressed{% endif %}"
+      {% if compressed %}data-compressed{% endif %}
+    >
+
+      {%- comment -%}═══════════════════════════════════════════════════════
+        DESKTOP GRID — hidden on mobile
+      ═══════════════════════════════════════════════════════{%- endcomment -%}
+
+      <div class="bcl-grid">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- render 'bcl-card',
+            b: b,
+            block: block,
+            loading: loading,
+            fetchpriority: fetchpriority
+          -%}
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%}═══════════════════════════════════════════════════════
+        MOBILE SLIDER — hidden on desktop (and hidden when compressed)
+      ═══════════════════════════════════════════════════════{%- endcomment -%}
+
+      <div class="bcl-mobile-wrap">
+
+        <div class="bcl-slider swiper" data-compare-slider>
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {%- assign b = block.settings -%}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                {%- render 'bcl-card',
+                  b: b,
+                  block: block,
+                  loading: 'lazy',
+                  fetchpriority: 'auto'
+                -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {%- comment -%}
+          Pagination is OUTSIDE .bcl-slider so overflow:hidden cannot clip it.
+        {%- endcomment -%}
+        <div class="bcl-pagination"></div>
+
+      </div>
+
+      {%- comment -%}═══════════════════════════════════════════════════════
+        MOBILE COMPRESSED STACK — only rendered when the option is enabled.
+        Shown on mobile, hidden on desktop. No carousel.
+      ═══════════════════════════════════════════════════════{%- endcomment -%}
+
+      {%- if compressed -%}
+        <div class="bcl-compressed-wrap">
+          {%- for block in section.blocks -%}
+            {%- assign b = block.settings -%}
+            {%- render 'bcl-card',
+              b: b,
+              block: block,
+              loading: 'lazy',
+              fetchpriority: 'auto',
+              compressed: true
+            -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </beast-compare-lite>
+
+  </div>
+</div>
+
+<script>
+if (!customElements.get('beast-compare-lite')) {
+  class BeastCompareLite extends HTMLElement {
+    connectedCallback() {
+      this._compressed = this.hasAttribute('data-compressed');
+
+      if (this._compressed) {
+        this._initCollapsibles();
+        /* In compressed mode there is no carousel to initialise. */
+        return;
+      }
+
+      this._sliderEl = this.querySelector('[data-compare-slider]');
+      if (!this._sliderEl) return;
+
+      /*
+        Defer until DOMContentLoaded so FoxTheme.Carousel (deferred script)
+        is guaranteed to exist — same pattern as bento-grid.
+      */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this._initSlider());
+      } else {
+        this._initSlider();
+      }
+    }
+
+    /* ── Compressed: collapsible cards ── */
+    _initCollapsibles() {
+      const toggles = this.querySelectorAll('[data-bcl-toggle]');
+      toggles.forEach((toggle) => {
+        const toggleCard = () => {
+          const card = toggle.closest('.bcl-card--collapsible');
+          if (!card) return;
+          const open = card.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        toggle.addEventListener('click', toggleCard);
+
+        /* role="button" div doesn't fire on Enter/Space natively */
+        toggle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      /* Theme Editor: selecting a block opens that card */
+      if (window.Shopify && Shopify.designMode) {
+        document.addEventListener('shopify:block:select', (e) => {
+          if (!this.contains(e.target)) return;
+          const card = e.target.closest('.bcl-card--collapsible');
+          if (!card) return;
+          card.classList.add('is-open');
+          const t = card.querySelector('[data-bcl-toggle]');
+          if (t) t.setAttribute('aria-expanded', 'true');
+        });
+      }
+    }
+
+    _initSlider() {
+      if (!window.FoxTheme?.Carousel) return;
+
+      const paginationEl = this.querySelector('.bcl-pagination');
+
+      this._sliderInstance = new window.FoxTheme.Carousel(this._sliderEl, {
+        slidesPerView: 1.1,
+        spaceBetween: 20,
+        pagination: {
+          el: paginationEl,
+          clickable: true,
+        },
+        navigation: false,
+        loop: false,
+        threshold: 2,
+      });
+
+      this._sliderInstance.init();
+
+      /* Theme Editor: selecting a block scrolls to that slide */
+      if (Shopify.designMode) {
+        document.addEventListener('shopify:block:select', (e) => {
+          if (!this.contains(e.target)) return;
+          const slide = e.target.closest('.swiper-slide');
+          if (!slide || !this._sliderInstance?.slider) return;
+          const idx = Array.from(
+            this._sliderEl.querySelectorAll('.swiper-slide')
+          ).indexOf(slide);
+          if (idx > -1) this._sliderInstance.slider.slideTo(idx);
+        });
+      }
+    }
+  }
+
+  customElements.define('beast-compare-lite', BeastCompareLite);
+}
+</script>
+
+{% schema %}
+{
+  "name": "Beast Compare Lite",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:sections.all.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_compressed",
+      "label": "Mobile condensed view",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Bar style"
+    },
+    {
+      "type": "color",
+      "id": "bar_color",
+      "label": "Bar fill color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "compare-item",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.all.colors.label",
+          "default": "scheme-1"
+        },
+        {
+          "type": "header",
+          "content": "Card"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card title",
+          "info": "Displays as italic quote text above the image.",
+          "default": "\"I make smoothies occasionally, and mostly for myself\""
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product title",
+          "default": "Beast Mini"
+        },
+        {
+        "type": "select",
+        "id": "heading_size",
+        "label": "t:sections.all.text_size.heading.label",
+        "default": "h1",
+        "options": [
+            { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+            { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+            { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+            { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+            { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+            { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+            { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+            { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+            { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+        ]
+        },
+        {
+          "type": "richtext",
+          "id": "product_description",
+          "label": "Product description"
+        },
+        {
+          "type": "header",
+          "content": "Bar 1"
+        },
+        {
+          "type": "text",
+          "id": "bar1_title",
+          "label": "Label (left)"
+        },
+        {
+          "type": "text",
+          "id": "bar1_text",
+          "label": "Text (right)"
+        },
+        {
+          "type": "range",
+          "id": "bar1_value",
+          "label": "Bar fill %",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "header",
+          "content": "Bar 2"
+        },
+        {
+          "type": "text",
+          "id": "bar2_title",
+          "label": "Label (left)"
+        },
+        {
+          "type": "text",
+          "id": "bar2_text",
+          "label": "Text (right)"
+        },
+        {
+          "type": "range",
+          "id": "bar2_value",
+          "label": "Bar fill %",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 60
+        },
+        {
+          "type": "header",
+          "content": "Bar 3"
+        },
+        {
+          "type": "text",
+          "id": "bar3_title",
+          "label": "Label (left)"
+        },
+        {
+          "type": "text",
+          "id": "bar3_text",
+          "label": "Text (right)"
+        },
+        {
+          "type": "range",
+          "id": "bar3_value",
+          "label": "Bar fill %",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 80
+        },
+        {
+          "type": "header",
+          "content": "Icons"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1 image"
+        },
+        {
+          "type": "text",
+          "id": "icon_title_1",
+          "label": "Icon 1 title"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2 image"
+        },
+        {
+          "type": "text",
+          "id": "icon_title_2",
+          "label": "Icon 2 title"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3 image"
+        },
+        {
+          "type": "text",
+          "id": "icon_title_3",
+          "label": "Icon 3 title"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "default": "btn--primary",
+          "options": [
+            { "value": "btn--primary",   "label": "Primary" },
+            { "value": "btn--secondary", "label": "Secondary" },
+            { "value": "btn--underline", "label": "Underline" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beast Compare Lite",
+      "blocks": [
+        {
+          "type": "compare-item",
+          "settings": {
+            "card_title": "\"I make smoothies occasionally, and mostly for myself\"",
+            "product_title": "Beast Mini",
+            "button_label": "shop mini"
+          }
+        },
+        {
+          "type": "compare-item",
+          "settings": {
+            "card_title": "\"I blend daily and want a blender that can do everything\"",
+            "product_title": "Beast Mighty",
+            "button_label": "shop mighty"
+          }
+        },
+        {
+          "type": "compare-item",
+          "settings": {
+            "card_title": "\"I regularly blend and often for multiple people\"",
+            "product_title": "Beast Mega",
+            "button_label": "shop mega"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

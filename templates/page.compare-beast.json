@@ -1,0 +1,1254 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_overlay_ijxr9a": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_tbThMg": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Find The Perfect Blender</h2>",
+            "heading_size": "hd2",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_nzDKyW": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every Beast blender is built for daily use.</p><p>Which one is best for you?</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_3aKq6X": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "compare blenders",
+            "button_link": "#",
+            "button_style": "btn--underline"
+          }
+        }
+      },
+      "block_order": [
+        "heading_tbThMg",
+        "text_nzDKyW",
+        "button_3aKq6X"
+      ],
+      "custom_css": [],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/Compare-Desktop-Banner.png",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-2",
+        "content_position": "middle-center",
+        "content_alignment": "center",
+        "image_mobile": "shopify://shop_images/Compare-Mobile-Short.png",
+        "mobile_height": "adapt",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 0,
+        "offset_right": 0,
+        "content_split": false,
+        "content_alignment_m": "center",
+        "content_position_m": "m_top-center",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "slideshow_8taYji": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_qVFmdd": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Compare-Desktop-Banner.png",
+            "background_mobile": "shopify://shop_images/Compare-Beast-Mobile.png",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "<h1>Find your perfect blender.</h1>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>Every Beast blender is built for daily use. Pick the one that best suits you.</p>",
+            "description_size": "text-lg",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_qVFmdd"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (min-width: 1024px) {.slideshow__text {max-width: 365px; }}",
+        "@media only screen and (max-width: 1023px) {.slideshow__text {width: 280px; }}",
+        "@media only screen and (max-width: 767px) {.slideshow__text {background-image: linear-gradient( to right, #e2d8ce, #e4dad0, #e6dbd2, #e8ddd5, #eadfd7, #ebe0d8, #ebe0d8, #ece1d9, #ece1d8, #ebe0d7, #ebe0d7, #eae0d6 ); width: 85%; padding-inline: 7.5%; } .slideshow__item-wrap {flex-direction: column-reverse; } slideshow-component .slideshow__item-wrap .slideshow__content {padding: 0; }}"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 2,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Find your perfect blender"
+      }
+    },
+    "beast_split_hero_fEYMJX": {
+      "type": "beast-split-hero",
+      "blocks": {
+        "heading_3dqRj7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Find your perfect blender.",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_gdQhqn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every Beast blender is built for daily use. Pick the one that best fits your life.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_mirUCD": {
+          "type": "button",
+          "settings": {
+            "button_label": "learn more",
+            "button_link": "#",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3dqRj7",
+        "text_gdQhqn",
+        "button_mirUCD"
+      ],
+      "disabled": true,
+      "name": "Beast Split Hero",
+      "settings": {
+        "container": "full",
+        "section_bg_color": "#f6f2ee",
+        "content_bg_color": "",
+        "reverse_layout": false,
+        "image_width": "50%",
+        "content_width": "100%",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "image": "shopify://shop_images/Beast_compare_hero.webp",
+        "image_height": "adapt",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_image_height": "adapt",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_compare_lite_rCPGFT": {
+      "type": "beast-compare-lite",
+      "blocks": {
+        "compare_item_a8Prce": {
+          "type": "compare-item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "card_title": "\"I mostly blend for myself\"",
+            "image": "shopify://shop_images/B6M-Comp.png",
+            "product_title": "Beast Mini 600",
+            "heading_size": "h4",
+            "product_description": "<p>Single-serve smoothies, small households</p>",
+            "bar1_title": "Power",
+            "bar1_text": "600W",
+            "bar1_value": 50,
+            "bar2_title": "Household Size",
+            "bar2_text": "1",
+            "bar2_value": 30,
+            "bar3_title": "",
+            "bar3_text": "",
+            "bar3_value": 80,
+            "icon_1": "shopify://shop_images/Most-Compact-Icon.png",
+            "icon_title_1": "Most Compact",
+            "icon_2": "shopify://shop_images/One-Person-Icon.png",
+            "icon_title_2": "Perfect for One",
+            "icon_3": "shopify://shop_images/Easy-to-clean-Icon.png",
+            "icon_title_3": "Easy to Clean",
+            "button_label": "shop mini",
+            "button_link": "shopify://products/the-mini-by-beast-plus",
+            "button_style": "btn--primary"
+          }
+        },
+        "compare_item_UdxPwh": {
+          "type": "compare-item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "card_title": "“I blend daily and want more flexibility”",
+            "image": "shopify://shop_images/B85M-Comp.png",
+            "product_title": "Beast Mighty 850",
+            "heading_size": "h4",
+            "product_description": "<p>Every day family smoothies, great all-rounder</p>",
+            "bar1_title": "Power",
+            "bar1_text": "850W",
+            "bar1_value": 70,
+            "bar2_title": "Household Size",
+            "bar2_text": "1-2",
+            "bar2_value": 50,
+            "bar3_title": "",
+            "bar3_text": "",
+            "bar3_value": 80,
+            "icon_1": "shopify://shop_images/Best-Selling-Icon.png",
+            "icon_title_1": "Best-Seller",
+            "icon_2": "shopify://shop_images/Most-Versatile-Icon.png",
+            "icon_title_2": "Most Versatile",
+            "icon_3": "shopify://shop_images/Easy-to-clean-Icon.png",
+            "icon_title_3": "Easy to Clean",
+            "button_label": "shop mighty",
+            "button_link": "shopify://products/beast-mighty-850-plus",
+            "button_style": "btn--primary"
+          }
+        },
+        "compare_item_L8pVRz": {
+          "type": "compare-item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "card_title": "“I blend for multiple people or batch prep”",
+            "image": "shopify://shop_images/B12M-Comp.png",
+            "product_title": "Beast Mega 1200",
+            "heading_size": "h4",
+            "product_description": "<p>Heavy daily use, meal prep, for the whole family.</p>",
+            "bar1_title": "Power",
+            "bar1_text": "1200W",
+            "bar1_value": 100,
+            "bar2_title": "Household Size",
+            "bar2_text": "3-4",
+            "bar2_value": 90,
+            "bar3_title": "",
+            "bar3_text": "",
+            "bar3_value": 80,
+            "icon_1": "shopify://shop_images/Most-Powerful-Icon.png",
+            "icon_title_1": "Most Powerful",
+            "icon_2": "shopify://shop_images/Multi-Serving-Icon.png",
+            "icon_title_2": "Multi-Serving",
+            "icon_3": "shopify://shop_images/Easy-to-clean-Icon.png",
+            "icon_title_3": "Easy to Clean",
+            "button_label": "shop mega",
+            "button_link": "shopify://products/beast-mega-1200-plus",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "compare_item_a8Prce",
+        "compare_item_UdxPwh",
+        "compare_item_L8pVRz"
+      ],
+      "name": "Beast Compare Lite",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "mobile_compressed": true,
+        "bar_color": "#000000",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_steel_glass_bcJd8k": {
+      "type": "beast_steel_glass",
+      "blocks": {
+        "column_Y4NgWb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_compare_stainless.webp",
+            "image_width": "full",
+            "title": "Pure blending environment that keeps blends cold for up to 12 hours",
+            "heading_size": "h4",
+            "text": "<h6>DOUBLE-WALL INSULATION</h6><h6>NON-REACTIVE</h6><h6>TOTAL BLACKOUT</h6><h6>FREE OF PFAS/ BPAS / BPS</h6><h6>SLEEK, ELEVATED AND ULTRA-PREMIUM</h6>",
+            "text_size": "text-base",
+            "button_label": "shop Stainless",
+            "button_style": "btn--primary",
+            "button_link": "shopify://collections/blended-in-steel",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_KKrmBJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_compare_tritan.webp",
+            "image_width": "full",
+            "title": "American-made Tritan™, lightweight and transparent",
+            "heading_size": "h4",
+            "text": "<h6>SOFT TOUCH BASE</h6><h6>REINFORCED 12-RIB WALLS</h6><h6>LIGHTWEIGHT</h6><h6>FREE OF PFAS/ BPAS / BPS</h6><h6>CLEAN, MODERN AND MINIMAL</h6>",
+            "text_size": "text-base",
+            "button_label": "shop Tritan®",
+            "button_style": "btn--primary",
+            "button_link": "shopify://collections/blenders",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_Y4NgWb",
+        "column_KKrmBJ"
+      ],
+      "custom_css": [
+        ".section__header {padding-bottom: 2rem;}",
+        "h6 {color: #454545; border-color: #454545; padding: 8px 20px 5px; margin: 6px;}",
+        "h6:last-child {background: #000; color: #fff; width: 90%; max-width: 350px; padding: 10px 20px 7px; justify-content: center;}",
+        ".multicolumn-card__title {border-bottom: 1px solid #cfcfcf; padding-bottom: 15px; margin-bottom: 15px; max-width: 90%; margin-inline: auto;}",
+        ".btn {margin-top: 4.5rem;}"
+      ],
+      "name": "Beast Steel or Glass",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Tritan or Stainless?",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Choose the vessel material that suits your lifestyle.</p>",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 2,
+        "column_gap": "none",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_ekdEBr": {
+      "type": "rich-text",
+      "blocks": {
+        "text_cULPWL": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Still not sure which Beast is right for you?</h2>",
+            "text_size": "text-inherit"
+          }
+        },
+        "button_gjJNTa": {
+          "type": "button",
+          "settings": {
+            "button_label": "Take the quiz",
+            "button_link": "shopify://pages/take-the-quiz",
+            "button_style": "btn--grey",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_cULPWL",
+        "button_gjJNTa"
+      ],
+      "custom_css": [
+        "h2 {margin-bottom: 0;}",
+        "p {margin-top: 0.5rem;}",
+        ".btn--grey {color: #000; border-color: #000;}",
+        ".btn--grey:hover {color: #fff;}",
+        "@media (max-width: 600px) {.rich-text {max-width: 85%; margin: 0 auto; }}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_izb7fg": {
+      "type": "rich-text",
+      "blocks": {
+        "text_8YFAmk": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Blend, Sip, Go™</h2>",
+            "text_size": "text-inherit"
+          }
+        },
+        "button_tVdNcM": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop the Beast™ Go Cordless Blender",
+            "button_link": "shopify://products/beast-go-cordless",
+            "button_style": "btn--primary",
+            "is_full-width": false,
+            "is_filter": false,
+            "filter_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_8YFAmk",
+        "button_tVdNcM"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "h2 {margin-bottom: 0;}",
+        "p {margin-top: 0.5rem;}",
+        ".btn--grey {color: #000; border-color: #000;}",
+        ".btn--grey:hover {color: #fff;}",
+        "@media (max-width: 600px) {.rich-text {max-width: 85%; margin: 0 auto; }}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_accordion_fqkAHx": {
+      "type": "image-with-accordion",
+      "blocks": {
+        "accordion_item_q7yHdM": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Blend Beyond The Kitchen",
+            "title_size": "h5",
+            "description": "<p>Whether it's the gym, office, beach, or campsite, Beast GO delivers premium blending performance without being tied to a countertop.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": true,
+            "use_video": false,
+            "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_WUXimb": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Powerful + Robust",
+            "title_size": "h5",
+            "description": "<p>A USB-C rechargeable 3-cell battery delivers up to 50% more power than the average portable blender, helping you blend frozen fruit, shakes, sauces, and more with confidence.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "image": "shopify://shop_images/Beach_Picnic_Feature_13.jpg",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_AK4cPK": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Blend. Sip. Go.",
+            "title_size": "h5",
+            "description": "<p>Blend directly in the vessel, swap on a drinking lid or straw cap, and head out the door. No transferring, no extra washing up.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "image": "shopify://shop_images/Beast_Go_Terra_Feature_5.jpg",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_VkRNXA": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Works With Your Beast Ecosystem",
+            "title_size": "h5",
+            "description": "<p>Compatible with Mini and Mighty blending vessels, giving you even more flexibility wherever you blend. (Like a wireless hotspot for your corded kitchen companion)</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "image": "shopify://shop_images/B3CH-LI.png",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_q7yHdM",
+        "accordion_item_WUXimb",
+        "accordion_item_AK4cPK",
+        "accordion_item_VkRNXA"
+      ],
+      "custom_css": [
+        ".iwa-trigger {margin-bottom: 6px; padding: 1.25rem; background: #f8f3ec !important; border: none; border-radius: 3px; overflow: hidden;}",
+        ".iwa-trigger[aria-expanded=\"true\"] {margin-bottom: 0; border-radius: 3px 3px 0 0;}",
+        ".iwa-divider {display: none;}",
+        ".iwa-content-body {background: #fcfbf8; border-radius: 0 0 3px 3px; padding: 1.25rem;}",
+        ".is-open {margin-bottom: 6px;}",
+        ".section__header--text .text-base {margin: 1rem 0;}"
+      ],
+      "name": "Image with Accordion",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "heading": "Always on-the-go?",
+        "heading_size": "h2",
+        "heading_accordion": "",
+        "heading_size_accordion": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Meet the Beast GO: Your powerful, rechargeable and cordless on-the-go blender.</p><p><a href=\"/products/beast-go-cordless\" target=\"_blank\" title=\"Beast® GO Cordless\">Shop the Beast GO Cordless</a></p>",
+        "reverse_layout": false,
+        "media_width": "41%",
+        "accordion_width": "50%",
+        "column_vertical_align": "center",
+        "enable_sticky_media": false,
+        "column_gap": "large",
+        "media_ratio": "1/1",
+        "text_size": "text-base",
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_rzTKyR": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_tFd6ae": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1-Kitchen.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_3UrtNp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/5-Hike.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_QkXDaw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2-Gym.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_3PnzeU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/3-Pool.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_XQn3Bh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6-Salsa.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_YDwhT4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/4-Picnic.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_fMdBy3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beast-Go-Camping.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        }
+      },
+      "block_order": [
+        "image_tFd6ae",
+        "image_3UrtNp",
+        "image_QkXDaw",
+        "image_3PnzeU",
+        "image_XQn3Bh",
+        "image_YDwhT4",
+        "image_fMdBy3"
+      ],
+      "settings": {
+        "container": "full",
+        "color_scheme": "",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 0,
+        "padding_bottom": 20,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "beast_product_group_EiPH7r": {
+      "type": "beast-product-group",
+      "blocks": {
+        "tab_edPQj7": {
+          "type": "tab",
+          "settings": {
+            "title": "Mini",
+            "tag": "mini"
+          }
+        },
+        "tab_xrdaFT": {
+          "type": "tab",
+          "settings": {
+            "title": "Mighty",
+            "tag": "mighty"
+          }
+        },
+        "tab_6LTwtG": {
+          "type": "tab",
+          "settings": {
+            "title": "Mega",
+            "tag": "mega"
+          }
+        },
+        "card_KWcQNb": {
+          "type": "card",
+          "settings": {
+            "tag": "mini",
+            "color_scheme": "scheme-7",
+            "subheading": "BASE",
+            "heading": "Beast® Mini 600 Blender",
+            "heading_size": "h4",
+            "price": "$99",
+            "pill": "",
+            "image": "shopify://shop_images/Frame-B6R-BL.png",
+            "feature_1": "600W Blender Base + Blade",
+            "feature_2": "640mL Vessel + Storage Lid",
+            "feature_3": "Drinking Lid, Straw Cap + Straws",
+            "feature_4": "",
+            "feature_5": "",
+            "description": "<p>Good if you already own accessories, or just want to try Beast first.<br/></p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/the-mini-by-beast",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_rBBGNq": {
+          "type": "card",
+          "settings": {
+            "tag": "mini",
+            "color_scheme": "scheme-2",
+            "subheading": "PLUS",
+            "heading": "Beast® Mini 600 Blender Plus",
+            "heading_size": "h4",
+            "price": "$129",
+            "pill": "BEST VALUE",
+            "image": "shopify://shop_images/Frame-B6H-BL.png",
+            "feature_1": "600W Blender Base + Blade",
+            "feature_2": "640mL Vessel + Drinking Lid",
+            "feature_3": "530mL Vessel + Storage Lid",
+            "feature_4": "415mL Vessel + Storage Lid",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "<p>Best value if you want the full Beast experience out of the box. Most people choose Plus.<br/></p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/the-mini-by-beast-plus",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_fj8tir": {
+          "type": "card",
+          "settings": {
+            "tag": "mini",
+            "color_scheme": "scheme-2",
+            "subheading": "STAINLESS STEEL",
+            "heading": "Beast® Mini 600 Stainless Steel",
+            "heading_size": "h4",
+            "price": "$119",
+            "pill": "STAINLESS",
+            "image": "shopify://shop_images/Frame-B6MSR-BL.png",
+            "feature_1": "600W Blender Base",
+            "feature_2": "Stainless Steel Blade",
+            "feature_3": "700mL Stainless Steel Vessel",
+            "feature_4": "Drinking Lid, Storage Lid",
+            "feature_5": "Straw Cap + Straws",
+            "description": "<p>Try Beast with stainless steel designed to keep your blends cooler and fresher for longer.</p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mini-stainless",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_8NNjzN": {
+          "type": "card",
+          "settings": {
+            "tag": "mighty",
+            "color_scheme": "scheme-7",
+            "subheading": "BASE",
+            "heading": "Beast® Mighty 850 Blender",
+            "heading_size": "h4",
+            "price": "$124",
+            "pill": "",
+            "image": "shopify://shop_images/Comp-B85MR-BE.png",
+            "feature_1": "850W Blender Base + Blade",
+            "feature_2": "640mL Vessel + Drinking Lid",
+            "feature_3": "Drinking Lid, Straw Cap + Straws",
+            "feature_4": "",
+            "feature_5": "",
+            "description": "<p>Good if you already own accessories, or just want to try Beast first.<br/></p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mighty-850",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_MRtcUp": {
+          "type": "card",
+          "settings": {
+            "tag": "mighty",
+            "color_scheme": "scheme-2",
+            "subheading": "PLUS",
+            "heading": "Beast® Mighty 850 Blender Plus",
+            "heading_size": "h4",
+            "price": "$149",
+            "pill": "BEST VALUE",
+            "image": "shopify://shop_images/Comp-B85MH-BE.png",
+            "feature_1": "Everything in the base model",
+            "feature_2": "785mL Vessel + Drinking Lid",
+            "feature_3": "640mL Vessel + Storage Lid",
+            "feature_4": "415mL Vessel + Storage Lid",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "<p>Best value if you want the full Beast experience out of the box. Most people choose Plus.<br/></p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mighty-850-plus",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_XcEfaX": {
+          "type": "card",
+          "settings": {
+            "tag": "mighty",
+            "color_scheme": "scheme-2",
+            "subheading": "STAINLESS STEEL",
+            "heading": "Beast® Mighty 850 Stainless Steel",
+            "heading_size": "h4",
+            "price": "$159",
+            "pill": "STAINLESS",
+            "image": "shopify://shop_images/Frame-B85MSH-BE.png",
+            "feature_1": "850W Blender Base + Stainless Blade",
+            "feature_2": "700mL Stainless Steel Vessel",
+            "feature_3": "785mL + 415mL Tritan™ Vessels",
+            "feature_4": "Drinking Lid + 2x Storage Lids",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "<p>A premium stainless steel upgrade designed to keep blends cooler and fresher for longer.</p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mighty-stainless",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_KgfGPt": {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-7",
+            "subheading": "BASE MODEL",
+            "heading": "Beast® Mega 1200 Blender",
+            "heading_size": "h4",
+            "price": "$184",
+            "pill": "",
+            "image": "shopify://shop_images/Comp-B12MR-SG.png",
+            "feature_1": "1200W Blender Base + Blade",
+            "feature_2": "1000mL Vessel + Storage Lid",
+            "feature_3": "Drinking Lid, Straw Cap + Straws",
+            "feature_4": "",
+            "feature_5": "",
+            "description": "<p>Good if you already own accessories, or just want to try Beast first.</p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mega-1200",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_MfwBni": {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-2",
+            "subheading": "PLUS MODEL",
+            "heading": "Beast® Mega 1200 Plus",
+            "heading_size": "h4",
+            "price": "$219",
+            "pill": "BEST VALUE",
+            "image": "shopify://shop_images/Comp-B12MH-SG.png",
+            "feature_1": "1200W Blender Base + Blade",
+            "feature_2": "1200mL Vessel + Drinking Lid",
+            "feature_3": "1000mL Vessel + Storage Lid",
+            "feature_4": "500mL Vessel + Storage Lid",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "<p>Best value if you want the full Beast experience out of the box. Most people choose Plus.</p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mega-1200-plus",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_HyKzJc": {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-2",
+            "subheading": "STAINLESS STEEL",
+            "heading": "Beast® Mega 1200 Stainless Steel",
+            "heading_size": "h4",
+            "price": "$229",
+            "pill": "STAINLESS",
+            "image": "shopify://shop_images/Frame-B12MSH-SG.png",
+            "feature_1": "1200W Blender Base + Stainless Blade",
+            "feature_2": "1100mL Stainless Steel Vessel",
+            "feature_3": "1200mL + 500mL Blending Vessel",
+            "feature_4": "Drinking Lid + 2x Storage Lids",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "<p>A premium stainless steel upgrade designed to keep blends cooler and fresher for longer.</p>",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-mega-stainless",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "tab_edPQj7",
+        "tab_xrdaFT",
+        "tab_6LTwtG",
+        "card_KWcQNb",
+        "card_rBBGNq",
+        "card_fj8tir",
+        "card_8NNjzN",
+        "card_MRtcUp",
+        "card_XcEfaX",
+        "card_KgfGPt",
+        "card_MfwBni",
+        "card_HyKzJc"
+      ],
+      "name": "Product card group",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "heading": "Bundle like a Beast.",
+        "heading_size": "h1",
+        "description": "<p>Our Beast PLUS Bundles are designed to give you everything you need to kick off healthy habits and on-the-go blending.</p>",
+        "text_size": "text-lg",
+        "gap": "large",
+        "card_radius": 10,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_compare_range_rTeffg": {
+      "type": "beast-compare-range",
+      "blocks": {
+        "product_card_MfUkqJ": {
+          "type": "product_card",
+          "settings": {
+            "color_scheme": "scheme-7",
+            "badge_text": "",
+            "icon": "bolt",
+            "product_name": "Beast Mega 1200",
+            "tagline": "Heavy daily use, meal prep, frozen blends",
+            "power_display": "1200",
+            "power_unit": "watts",
+            "bar_power": 100,
+            "bar_capacity": 100,
+            "bar_portability": 10,
+            "attr_serves": "Family 3–5+",
+            "attr_best_for": "Nut butters, soups, frozen",
+            "attr_material": "Stainless steel option",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Built for daily",
+            "cta_text": "Shop Mega 1200",
+            "cta_url": "",
+            "cta_style": "btn--primary",
+            "tag_pill_1": true,
+            "tag_pill_2": false,
+            "tag_pill_3": true,
+            "tag_pill_4": false,
+            "tag_pill_5": true,
+            "tag_pill_6": false,
+            "tag_pill_7": false,
+            "tag_pill_8": true
+          }
+        },
+        "product_card_xgfQLw": {
+          "type": "product_card",
+          "settings": {
+            "color_scheme": "scheme-2",
+            "badge_text": "Most popular",
+            "icon": "flame",
+            "product_name": "Beast Mighty 850",
+            "tagline": "Everyday family smoothies, great all-rounder",
+            "power_display": "850",
+            "power_unit": "watts",
+            "bar_power": 70,
+            "bar_capacity": 75,
+            "bar_portability": 10,
+            "attr_serves": "2–4 people",
+            "attr_best_for": "Smoothies, ice, shakes",
+            "attr_material": "Stainless steel option",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Daily capable",
+            "cta_text": "Shop Mighty 850",
+            "cta_url": "",
+            "cta_style": "btn--primary",
+            "tag_pill_1": true,
+            "tag_pill_2": false,
+            "tag_pill_3": true,
+            "tag_pill_4": false,
+            "tag_pill_5": true,
+            "tag_pill_6": false,
+            "tag_pill_7": false,
+            "tag_pill_8": true
+          }
+        },
+        "product_card_qFTyzx": {
+          "type": "product_card",
+          "settings": {
+            "color_scheme": "scheme-11",
+            "badge_text": "",
+            "icon": "cup",
+            "product_name": "Beast Mini 600",
+            "tagline": "Single-serve smoothies, small households",
+            "power_display": "600",
+            "power_unit": "watts",
+            "bar_power": 50,
+            "bar_capacity": 40,
+            "bar_portability": 35,
+            "attr_serves": "1–2 people",
+            "attr_best_for": "Shakes, soft fruits",
+            "attr_material": "Tritan BPA-free",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Daily, lightweight",
+            "cta_text": "Shop Mini 600",
+            "cta_url": "",
+            "cta_style": "btn--primary",
+            "tag_pill_1": false,
+            "tag_pill_2": false,
+            "tag_pill_3": false,
+            "tag_pill_4": true,
+            "tag_pill_5": false,
+            "tag_pill_6": true,
+            "tag_pill_7": true,
+            "tag_pill_8": false
+          }
+        },
+        "product_card_exdhbM": {
+          "type": "product_card",
+          "settings": {
+            "color_scheme": "",
+            "badge_text": "",
+            "icon": "run",
+            "product_name": "Beast GO",
+            "tagline": "Gym, office, travel — blend anywhere",
+            "power_display": "USB-C",
+            "power_unit": "rechargeable",
+            "bar_power": 25,
+            "bar_capacity": 20,
+            "bar_portability": 100,
+            "attr_serves": "1 person",
+            "attr_best_for": "Protein shakes, travel",
+            "attr_material": "Tritan BPA-free",
+            "attr_extra_label": "Power source",
+            "attr_extra_value": "Battery — no plug needed",
+            "cta_text": "Shop Beast GO",
+            "cta_url": "",
+            "cta_style": "btn--primary",
+            "tag_pill_1": false,
+            "tag_pill_2": true,
+            "tag_pill_3": false,
+            "tag_pill_4": true,
+            "tag_pill_5": false,
+            "tag_pill_6": true,
+            "tag_pill_7": true,
+            "tag_pill_8": false
+          }
+        }
+      },
+      "block_order": [
+        "product_card_MfUkqJ",
+        "product_card_xgfQLw",
+        "product_card_qFTyzx",
+        "product_card_exdhbM"
+      ],
+      "disabled": true,
+      "name": "Product Compare",
+      "settings": {
+        "container_size": "page-width",
+        "color_scheme": "",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "heading": "Still not sure?",
+        "heading_size": "h1",
+        "subheading": "Compare all of our models side-by-side, based on what matters most to you.",
+        "text_alignment": "center",
+        "show_filter_pills": true,
+        "filter_label": "What matters most to you?",
+        "filter_label_size": "h5",
+        "pill_1_label": "Raw power",
+        "pill_2_label": "On the go",
+        "pill_3_label": "Family use",
+        "pill_4_label": "Just me",
+        "pill_5_label": "Stainless steel",
+        "pill_6_label": "Easy to clean",
+        "pill_7_label": "Counter space",
+        "pill_8_label": "Daily use",
+        "bar_label_power": "Power",
+        "bar_label_capacity": "Capacity",
+        "bar_label_portability": "Portability",
+        "attr_label_serves": "Serves",
+        "attr_label_best_for": "Best for",
+        "attr_label_material": "Material",
+        "mobile_slides_per_view": "1",
+        "show_dot_navigation": true
+      }
+    },
+    "collapsible_tabs_eLN6mE": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_E6DxHM": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What is the difference between the Mini, Mighty and Mega?",
+            "content": "<p>The main differences are size, power, and capacity.<br/><br/>Mini 600:<br/>Our most compact blender, ideal for quick smoothies, small kitchens, and on-the-go routines. Best for single servings.<br/><br/>Mighty 850:<br/>Our most versatile blender, with added power for smoother blends and frozen ingredients. Ideal for daily smoothies and protein shakes. Best for 1–2 servings.<br/><br/>Mega 1200:<br/>Our most powerful blender, built for larger blends, thicker recipes, and batch prep. Best for families or 2–3 servings.<br/><br/>All three feature the same thoughtfully engineered Beast blending system and signature design; the best choice depends on how much you blend and the level of power you're looking for.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_D8rpU3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Which Beast blender is best for most people?",
+            "content": "<p>For most people, we recommend the Beast Mighty 850. It offers the ideal balance of power, size, and versatility, making it perfect for daily smoothies, protein shakes, frozen fruit, and everyday blending while maintaining a compact footprint.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_74kC7d": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Which Beast blender is best for frozen fruit?",
+            "content": "<p>All Beast blenders are designed to blend frozen fruit with ease. Always fill your Blending Vessels in the correct order: liquid first, and plenty of it! </p><p>If frozen smoothies are a daily staple or you regularly blend tougher ingredients, the Mega 1200 will get to silky smooth blends even faster.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_g8DAKR": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Which Beast blender is best for families?",
+            "content": "<p>The Mega 1200 Plus is our best choice for families. Its larger capacity and most powerful motor make it ideal for preparing multiple servings, batch recipes, smoothies, sauces, and frozen drinks. </p><p>If you're blending for several people but don't need large servings, the Mighty 850 Plus will be best.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_HqXGDr": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Which Beast blender is best for one person?",
+            "content": "<p>If you're blending just for yourself, the Mini 600 is a great choice for single servings and everyday convenience. If you'd like extra power or occasionally make larger smoothies, the Mighty 850 is a versatile step up.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Cta3jy": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Do all Beast blenders make equally smooth blends?",
+            "content": "<p>Yes. Every Beast blender is engineered with our signature blending system to create exceptionally smooth blends. </p><p>The primary differences between models are power and capacity: the stronger models will support larger blends and get to smooth results faster.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_BrjgAj": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Are all Beast blenders dishwasher-safe?",
+            "content": "<p>Yes. The blending vessels, drinking lids, storage lids, and most removable accessories are top-rack dishwasher safe for easy cleanup. We recommend referring to your product guide for care instructions, and the motor base should always be wiped clean and never submerged in water.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_JKcbwB": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can I get a stainless steel version of any Beast blender?",
+            "content": "<p>Yes! If you already own a Beast blender, you can purchase a compatible Stainless Steel Blending Vessel and new Blade Assembly from our <a href=\"/collections/accessories\" target=\"_blank\" title=\"Accessories\">Accessories page</a></p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_ChG3M3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "I'm still not sure which Beast is right for me.",
+            "content": "<p>A simple way to choose is based on how you blend:<br/><br/>Mini 600: Best for single servings and small kitchens.<br/>Mighty 850: Our most versatile option and the best fit for most people. <br/>Mega 1200: Best for larger servings, families, batch prep, and maximum blending power.<br/><br/>No matter which model you choose, you'll get the same thoughtful Beast design and a premium blending experience.</p><p>Still need help? <a href=\"/pages/take-the-quiz\" title=\"Product Quiz\">Try our quiz!</a></p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_E6DxHM",
+        "collapsible_item_D8rpU3",
+        "collapsible_item_74kC7d",
+        "collapsible_item_g8DAKR",
+        "collapsible_item_HqXGDr",
+        "collapsible_item_Cta3jy",
+        "collapsible_item_BrjgAj",
+        "collapsible_item_JKcbwB",
+        "collapsible_item_ChG3M3"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Questions, answered.",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "",
+        "item_heading_font": "body",
+        "item_heading_size": "h5",
+        "item_icon_size": "large",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_ijxr9a",
+    "slideshow_8taYji",
+    "beast_split_hero_fEYMJX",
+    "beast_compare_lite_rCPGFT",
+    "beast_steel_glass_bcJd8k",
+    "rich_text_ekdEBr",
+    "rich_text_izb7fg",
+    "image_with_accordion_fqkAHx",
+    "scrolling_promotion_rzTKyR",
+    "beast_product_group_EiPH7r",
+    "beast_compare_range_rTeffg",
+    "collapsible_tabs_eLN6mE"
+  ]
+}

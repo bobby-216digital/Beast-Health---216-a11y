@@ -1,0 +1,42 @@
+{%- liquid
+  assign free_products = product.metafields.product-include.free
+  assign titles = product.metafields.product-include.title
+  assign descriptions = product.metafields.product-include.description
+  assign images = product.metafields.product-include.image
+-%}
+
+{%- for title in titles -%}
+  {%- liquid
+    assign free_label = free_products[forloop.index0]
+    assign description = descriptions[forloop.index0]
+    assign image = images[forloop.index0]
+  -%}
+
+  {%- if title != blank or description != blank or image != blank -%}
+    <li class="included_product_wrap {% if free_label == 'true' %}included_product--free{% endif %}">
+      {%- if image != blank -%}
+        <div class="included_product-image">
+          <img src="{{ image }}" alt="{{ title }}">
+        </div>
+      {%- endif -%}
+
+      <div class="included_product-text-container">
+        {%- if description != blank or title != blank -%}
+          <div class="included_product-text-wrapper">
+            {%- if title != blank -%}
+              <span class="included_product-title">{{ title }}</span>
+            {%- endif -%}
+
+            {%- if description != blank-%}
+              <span class="included_product-description">{{ description }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if free_label == 'true'-%}
+        <div class="included_product-free-top-label"> Free </div>
+      {%- endif -%}
+    </li>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,632 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_image_with_text_fwXgwk": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "subheading_APBeTd": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "DESIGN & TECHNOLOGY"
+          }
+        },
+        "heading_GrKNPK": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Anatomy of a <br/>Better Blender</p>",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_kWBjAX": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Best-in-class blending performance.<br/>Thoughtfully designed, inside-out.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "button_t78FXM": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Play the video",
+            "button_link": "",
+            "button_style": "btn--secondary"
+          }
+        },
+        "text_4n6Qfk": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"#tech-section-1\" title=\"Learn More\">Learn More</a></p>",
+            "text_size": "text-lg",
+            "text_id": "link"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_APBeTd",
+        "heading_GrKNPK",
+        "text_kWBjAX",
+        "button_t78FXM",
+        "text_4n6Qfk"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "text": "",
+        "text_size": "text-lg",
+        "image": "shopify://shop_images/DT-Banner.webp",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_gLiJjj": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_pDDpKX": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>12 internal ribs (3 large + 9 small)</p><p><strong>Them:<br/></strong>Smooth interiors, or up to 3 small ribs</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_96xY8R": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/2ndSection-RV-2.webp",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "text_rLarFi": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>The internal ribs create more turbulence & friction, producing smoother blends, compared to competitors’ 3-ribbed blending vessels.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_pDDpKX",
+        "image_96xY8R",
+        "text_rLarFi"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Ribbed Blending Vessels</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Performance</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/2ndSection-RV-1.webp",
+        "image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_Wkq4gc": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_WrnDAV": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Motor coils made of copper wires</p><p><strong>Them:<br/></strong>Motor coils made of aluminum wires</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_pnJNtV": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/Motor-2.webp",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "text_PxVgXp": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>Copper is a better conductor of electricity, and tougher than aluminum, resulting in a more powerful, durable, and efficient motor.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_WrnDAV",
+        "image_pnJNtV",
+        "text_PxVgXp"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Copper-Coiled Motor</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Performance</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/Motor2_1.webp",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_6wQwbg": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_CrQCJR": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Stainless steel gearing connecting base + blade</p><p><strong>Them:<br/></strong>Plastic gearing between base + blade</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_FgHKfR": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/Final.webp",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "text_3ny8dp": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>This chain of energy transfer is only as strong as its weakest link.</p><p>While others use plastic gears that can corrode and wear over time, we use stainless steel gears because they are stronger and more durable.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_CrQCJR",
+        "image_FgHKfR",
+        "text_3ny8dp"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Stainless Steel Gearing + Blades</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Quality</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/SS-Gearing-1.webp",
+        "image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_F9LAyB": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_3mwYxc": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Our Blending Vessels are ~2.5x thicker than most, making them more rigid and durable</p><p><strong>Them:<br/></strong>Flimsy plastic blending vessels become warped and deformed over time</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_b3yghJ": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/Hand-2.gif",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "image_K8wptb": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/Hand-1.gif",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "text_BR78TD": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>When blending vessels get bent out of shape, the connection between the blade and the vessel can get compromised, resulting in leaks and spills when blending.</p><p>Our extra-thick durable Blending Vessels keep their shape and preserve a spill-proof connection.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_3mwYxc",
+        "image_b3yghJ",
+        "image_K8wptb",
+        "text_BR78TD"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Ultra-Thick Blending Vessels</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Quality</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/SAGETRY_1.webp",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_8terPV": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_w6r7Vt": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Press and hold for 1 second to initiate 60-second hands-free blending cycle.</p><p><strong>Them:<br/></strong>Too many buttons and dials, or none at all (push to blend).</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_tAUk9b": {
+          "type": "image",
+          "settings": {
+            "content_video": "https://vimeo.com/1105915128",
+            "video_autoplay": true
+          }
+        },
+        "text_eYMyfL": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>Our controls do the work for you and take the guesswork out of blending. </p><p>The 60-second cycle is programmed into 3 intervals with brief pauses to fully incorporate ingredients and produce consistently smooth results.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_w6r7Vt",
+        "image_tAUk9b",
+        "text_eYMyfL"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Hands-Free Blending Cycle</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Experience</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/Charcoal-1_1.webp",
+        "image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_KCBCBR": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_BUgY6r": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Durable and premium soft-touch Drinking Lids and caps.</p><p><strong>Them:<br/></strong>Cheap plastic lids with pop-cap spouts</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_LBeLYb": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/Accessories_1.png",
+            "content_video": "",
+            "video_autoplay": false
+          }
+        },
+        "text_DJBWkw": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:<br/></strong>Blending and drinking from the same vessel is convenient, but not if you have to compromise on quality of the drinking experience. </p><p>Beast Blenders come with premium drinking accessories that you can actually bring with you on-the-go.</p>",
+            "text_size": "text-xl",
+            "text_id": "technology-last-text"
+          }
+        }
+      },
+      "block_order": [
+        "text_BUgY6r",
+        "image_LBeLYb",
+        "text_DJBWkw"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Portable Drinking Accessories</p>",
+        "heading_size": "h1",
+        "text": "<p>Better Experience</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/Option-3_1.webp",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "center",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_3LBgMY": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_PCcxFp": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:<br/></strong>Pulse + blend with a single simple button</p><p><strong>Them:<br/></strong>Too many buttons and dials, or none at all (push to blend)</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_64Ct7e": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/2-1.webp",
+            "video_autoplay": false
+          }
+        },
+        "text_W3cRba": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Why:</strong></p><p>Making a smoothie shouldn't be rocket science.</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_PCcxFp",
+        "image_64Ct7e",
+        "text_W3cRba"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Single-Button Operation</p>",
+        "heading_size": "hd1",
+        "text": "<p>Better Experience</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/2.webp",
+        "image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_image_with_text_jGQBGP": {
+      "type": "custom-image-with-text",
+      "blocks": {
+        "text_awLMxm": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Us:</strong></p><p>Vessels with a soft-touch TPE base that functions like a built-in coaster</p><p><strong>Them:</strong></p><p>Plastic vessels that rattle on your countertop</p>",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        },
+        "image_byeaVq": {
+          "type": "image",
+          "settings": {
+            "content_image": "shopify://shop_images/3-1.webp",
+            "video_autoplay": false
+          }
+        },
+        "text_VgthLY": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_size": "text-xl",
+            "text_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_awLMxm",
+        "image_byeaVq",
+        "text_VgthLY"
+      ],
+      "name": "Custom image with text",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "heading": "<p>Soft-Touch Vessel Bases</p>",
+        "heading_size": "hd1",
+        "text": "<p>Better Experience</p>",
+        "text_size": "text-xl",
+        "image": "shopify://shop_images/3.webp",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_6yaVmD": {
+      "type": "custom-content",
+      "blocks": {
+        "text_yXMgn3": {
+          "type": "text",
+          "settings": {
+            "heading": "Get one for yourself and feel the difference",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "text_accordion": false,
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--secondary",
+            "content_alignment": "center",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "product_LYGdix": {
+          "type": "product",
+          "settings": {
+            "product": "beast-mega-1200-plus",
+            "pcard_image_ratio": "",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": "technology_product_card"
+          }
+        },
+        "product_dRtTHm": {
+          "type": "product",
+          "settings": {
+            "product": "beast-mighty-850-plus",
+            "pcard_image_ratio": "",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": "technology_product_card"
+          }
+        },
+        "product_AJxzme": {
+          "type": "product",
+          "settings": {
+            "product": "beast-go-cordless",
+            "pcard_image_ratio": "",
+            "width": "25%",
+            "alignment": "center",
+            "block_custom_class": "technology_product_card"
+          }
+        }
+      },
+      "block_order": [
+        "text_yXMgn3",
+        "product_LYGdix",
+        "product_dRtTHm",
+        "product_AJxzme"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "center",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_image_with_text_fwXgwk",
+    "custom_image_with_text_gLiJjj",
+    "custom_image_with_text_Wkq4gc",
+    "custom_image_with_text_6wQwbg",
+    "custom_image_with_text_F9LAyB",
+    "custom_image_with_text_8terPV",
+    "custom_image_with_text_KCBCBR",
+    "custom_image_with_text_3LBgMY",
+    "custom_image_with_text_jGQBGP",
+    "custom_content_6yaVmD"
+  ]
+}

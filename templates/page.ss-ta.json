@@ -1,0 +1,1383 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "beast_hero_premium_43XHhQ": {
+      "type": "beast-hero-premium",
+      "blocks": {
+        "trust_item_zyrYfa": {
+          "type": "trust-item",
+          "settings": {
+            "item_type": "rating",
+            "rating_value": 5,
+            "review_count": "TRUSTED IN",
+            "review_label": "700,000 HOMES",
+            "stat_number": "250,000+",
+            "stat_label": "Units sold",
+            "show_divider": true
+          }
+        }
+      },
+      "block_order": [
+        "trust_item_zyrYfa"
+      ],
+      "custom_css": [
+        ".bh2-heading.hd1 {font-size: 7rem;}",
+        ".bh2-rating-value {display: none;}",
+        ".bh2-rating-count {font-size: 15px; font-weight: 600; text-transform: uppercase; color: #000;}",
+        ".bh2-trust-item {align-items: start !important;}",
+        ".bh2-description p:first-child {margin-top: 0;}",
+        "@media (max-width: 820px) {.bh2-heading.hd1 {font-size: 5rem; }}",
+        "@media (max-width: 580px) {.bh2-trust {align-self: center; } .bh2-trust-item {align-items: center !important; }}"
+      ],
+      "name": "Beast Hero 2.0",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "hero_height_auto": true,
+        "hero_height": 560,
+        "desktop_content_width": 100,
+        "mobile_content_width": 100,
+        "desktop_alignment": "left",
+        "mobile_alignment": "center",
+        "text_alignment": "left",
+        "vertical_alignment": "center",
+        "mobile_vertical_alignment": "top",
+        "image_position": "right",
+        "image_position_mobile": "above",
+        "background_type": "image",
+        "background_type_mobile": "image",
+        "background_color": "#f7f3ee",
+        "gradient_start": "#f7f3ee",
+        "gradient_end": "#eae2d6",
+        "gradient_angle": 135,
+        "background_image": "shopify://shop_images/Desktop-Banner_3a2d818c-e0d5-4042-ba2d-3ca4d859c98d.jpg",
+        "background_image_mobile": "shopify://shop_images/Mobile-Banner.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "background_position": "center_center",
+        "background_size": "cover",
+        "pill_enabled": false,
+        "pill_text": "#1 rated Blender in the world",
+        "pill_background": "#efe7da",
+        "pill_border": "#dcd0bc",
+        "pill_color": "#5b4e3a",
+        "pill_radius": 20,
+        "heading": "<p>Meet Beast.</p>",
+        "heading_size": "hd1",
+        "heading_max_width": 520,
+        "heading_color": "#000000",
+        "description": "<p>Best-in-class blending performance to make you strong inside™</p>",
+        "description_font_size": 18,
+        "description_max_width": 300,
+        "description_spacing": 24,
+        "description_color": "#000000",
+        "trust_layout": "horizontal",
+        "star_color": "#fec730",
+        "trust_divider_color": "#dedede",
+        "primary_button_label": "shop blenders",
+        "primary_button_link": "shopify://collections/blenders",
+        "primary_button_fixed": true,
+        "primary_button_style": "btn--primary",
+        "secondary_button_label": "",
+        "secondary_button_link": "",
+        "secondary_button_style": "btn--secondary",
+        "buttons_full_width_mobile": false,
+        "button_radius": 0,
+        "hide_media_mobile": false,
+        "image_object_fit": "cover",
+        "image_object_position": "center_center",
+        "image_aspect_ratio": "4 / 5",
+        "image_radius": 16,
+        "image_shadow": false,
+        "badge_enabled": false,
+        "badge_text": "30-day guarantee",
+        "badge_position": "bottom-left",
+        "badge_background": "#ffffff",
+        "badge_color": "#000000",
+        "animation": "none",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_6cy9Hn": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_kxpf9g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vice-logo-transparent.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_XfjWmf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_Cut_logo_svg.png",
+            "image_height": 28,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_7MMGLj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Women_s_Health_Logo.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_m3gMmJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/usa-today-logo-black-transparent.png",
+            "image_height": 48,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_8hP9my": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Harper_s_Bazaar_Logo_svg.png",
+            "image_height": 28,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_aVQBHX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ThingTestingTrans.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_A9QytF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/daily_beast_logo_-_black.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "image_kxpf9g",
+        "image_XfjWmf",
+        "image_7MMGLj",
+        "image_m3gMmJ",
+        "image_8hP9my",
+        "image_aVQBHX",
+        "image_A9QytF"
+      ],
+      "name": "Logo scroller",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-11",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 60,
+        "v_spacing": 0,
+        "border_radius": 0,
+        "padding_top": 20,
+        "padding_bottom": 40,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "rich_text_EEVwWd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_VVRcy3": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shop by Category",
+            "heading_size": "h1"
+          }
+        },
+        "text_x34Fcd": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Explore the award-winning line of Beast Blenders, daily hydration bottles, and accessories designed to elevate your daily rituals.</p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_VVRcy3",
+        "text_x34Fcd"
+      ],
+      "custom_css": [
+        "@media (max-width: 520px) {.rich-text-section {margin-top: 1rem; }}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 40,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_L6tNPj": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_X8PbgQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_Cat_Blenders.jpg",
+            "image_width": "full",
+            "title": "All Blenders",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "shopify://collections/blenders",
+            "link_check": true,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ekJD8R": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_Cat_Stainless.jpg",
+            "image_width": "full",
+            "title": "Stainless Steel",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "shopify://collections/blended-in-steel",
+            "link_check": true,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_jTm7WK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_Cat_Hydration.jpg",
+            "image_width": "full",
+            "title": "Hydration Bottles",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "shopify://collections/drinkware",
+            "link_check": true,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_HAdqzQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Shop_Cat_Accessories.jpg",
+            "image_width": "full",
+            "title": "Accessories",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "shopify://collections/accessories",
+            "link_check": true,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_X8PbgQ",
+        "column_ekJD8R",
+        "column_jTm7WK",
+        "column_HAdqzQ"
+      ],
+      "custom_css": [
+        ".multicolumn-card__title {letter-spacing: 0.5px; font-weight: 600;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "extra-small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_video_hero_N8qp8b": {
+      "type": "beast-video-hero",
+      "custom_css": [
+        "h4 {color: #ffffff; font-size: 92px; font-weight: 700;}",
+        "@media only screen and (max-width: 749px) {h4 {font-size: 36px; text-align: center; }}"
+      ],
+      "name": "Beast Video Hero",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 20,
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/91450d816b3a4a31b495e21f091a64cf.mp4",
+        "video_url_mobile": "https://cdn.shopify.com/videos/c/o/v/91450d816b3a4a31b495e21f091a64cf.mp4",
+        "hero_title": "<h4>Built for Better Blends</h4>",
+        "hero_copy": "",
+        "text_color": "#ffffff",
+        "content_valign": "middle_valign",
+        "content_valign_m": "m_middle_valign",
+        "v_offset": 80,
+        "v_offset_m": 20,
+        "content_halign": "center_halign",
+        "content_halign_m": "m_center_halign",
+        "h_offset": 0,
+        "h_offset_m": 0,
+        "mobile_video_square": true,
+        "button_label": "",
+        "button_style": "btn--primary",
+        "button_link": ""
+      }
+    },
+    "video_kbPy6V": {
+      "type": "video",
+      "disabled": true,
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "full",
+        "video": "shopify://files/videos/Beast_Health_main_Video.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "cover_image": "shopify://shop_images/Video_Hero_Poster.webp",
+        "video_ratio": "adapt",
+        "description": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 0,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_77wCrj": {
+      "type": "custom-content",
+      "blocks": {
+        "text_card_with_image_gh3VA3": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/blend_sip_round.jpg",
+            "image_ratio": "1/1",
+            "image_width": 100,
+            "heading": "<p>Blend, Sip, Go™<br/><em>_</em></p>",
+            "heading_size": "h4",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Take your blends with you where ever life takes you. </p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "25%",
+            "alignment": "center",
+            "full_column_height": false,
+            "block_custom_class": "better_beast_block"
+          }
+        },
+        "text_card_with_image_kD68TK": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Nutrient_Vault_Feature_2.webp",
+            "image_ratio": "1/1",
+            "image_width": 100,
+            "heading": "<p>Premium Materials<br/><em>_</em></p>",
+            "heading_size": "h4",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Choose between stainless steel or BPA-free Tritan®.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "25%",
+            "alignment": "center",
+            "full_column_height": false,
+            "block_custom_class": "better_beast_block"
+          }
+        },
+        "text_card_with_image_yPCjT7": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/silky_blends_round.jpg",
+            "image_ratio": "1/1",
+            "image_width": 100,
+            "heading": "<p>Silky Smooth Blends<br/><em>_</em></p>",
+            "heading_size": "h4",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Powerful motors deliver smooth results in 60 seconds.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "25%",
+            "alignment": "center",
+            "full_column_height": false,
+            "block_custom_class": "better_beast_block"
+          }
+        },
+        "text_card_with_image_bxQhEp": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/decor_round.jpg",
+            "image_ratio": "1/1",
+            "image_width": 100,
+            "heading": "<p>Doubles as Decor<br/><em>_</em></p>",
+            "heading_size": "h4",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Designed to live on the counter, a color for every kitchen.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "25%",
+            "alignment": "center",
+            "full_column_height": false,
+            "block_custom_class": "better_beast_block"
+          }
+        }
+      },
+      "block_order": [
+        "text_card_with_image_gh3VA3",
+        "text_card_with_image_kD68TK",
+        "text_card_with_image_yPCjT7",
+        "text_card_with_image_bxQhEp"
+      ],
+      "custom_css": [
+        ".rich-text__heading {letter-spacing: 0.5px; font-weight: 600;}",
+        ".rich-text__heading em {color: #ddd; border-bottom: 4px solid #ddd; width: 40px; position: relative; display: flex; margin: 0 auto; margin-bottom: 1rem; margin-top: 1rem; font-size: 0;}",
+        ".rich-text__heading p {margin-bottom: 15px;}",
+        "@media (max-width: 820px) {.custom-text-card-with-image .rich-text {padding: 0rem 3rem; } .custom_block_wrap .f-column:last-child {margin-top: 2rem; }}"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": true,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "small",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 60,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_yn8BbK": {
+      "type": "custom-content",
+      "blocks": {
+        "image_m8D6eg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Blended_In_Steel_collection.jpg",
+            "image_url": "",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "text_3FAaak": {
+          "type": "text",
+          "settings": {
+            "heading": "Blended in Steel™ Collection",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "NEW RELEASE",
+            "description": "<p>A premium line of personal blenders and accessories. Crafted for a pure blending experience and keeps your creations cold for hours.</p>",
+            "text_accordion": false,
+            "text_size": "text-base",
+            "button_label": "shop the collection",
+            "button_link": "shopify://collections/blended-in-steel",
+            "button_style": "btn--primary",
+            "content_alignment": "left",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_m8D6eg",
+        "text_3FAaak"
+      ],
+      "custom_css": [
+        ".rich-text__subheading {font-weight: 700; font-size: 14px; letter-spacing: 1px;}",
+        ".btn--underline {font-weight: 700;}",
+        ".rich-text__text {max-width: 580px;}",
+        ".custom-content-block--text {display: flex; width: fit-content; margin: 0 auto;}",
+        "@media (max-width: 580px) {.custom-content-block--text {padding: 1rem 3rem 4rem; }}"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "none",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_E4CmAz": {
+      "type": "custom-content",
+      "blocks": {
+        "image_nP3Dqc": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+            "image_url": "",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "collections_zE8J4j": {
+          "type": "collections",
+          "settings": {
+            "collection_list": [
+              "hp_featured"
+            ],
+            "hide_collection_name": true,
+            "button_label": "",
+            "button_style": "btn--primary",
+            "limit": 3,
+            "columns": 3,
+            "column_gap": "extra-small",
+            "row_gap": "inherit",
+            "enable_slider": false,
+            "pcard_image_ratio": "",
+            "columns_mobile": "1",
+            "swipe_on_mobile": true,
+            "width": "100%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_nP3Dqc",
+        "collections_zE8J4j"
+      ],
+      "custom_css": [],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "Shop Our Best-Sellers",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "medium",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_8bwJWi": {
+      "type": "custom-content",
+      "blocks": {
+        "blog_PqemqY": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/strawberry-glow-smoothie",
+            "featured_blog": false,
+            "featured_blog_bg": "#f9f7f4",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": true,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_BGwW8n": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/blended-protein-coffee",
+            "featured_blog": false,
+            "featured_blog_bg": "#f9f7f4",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": true,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_w68tW7": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/strawberry-cloud-matcha-latte",
+            "featured_blog": false,
+            "featured_blog_bg": "#f9f7f4",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": true,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_F8CzFp": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/chocolate-pb-popsicles",
+            "featured_blog": false,
+            "featured_blog_bg": "#f9f7f4",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": true,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "image_LnYNdU": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Grilled-Peach-Salad.webp",
+            "image_url": "",
+            "width": "25%",
+            "alignment": "start",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "blog_PqemqY",
+        "blog_BGwW8n",
+        "blog_w68tW7",
+        "blog_F8CzFp",
+        "image_LnYNdU"
+      ],
+      "custom_css": [
+        ".section__header {margin-bottom: 4rem;}",
+        ".section--custom-content {padding-right: var(--page-padding);}",
+        "@media (max-width: 580px) {.section__header {margin-bottom: 1rem; }}"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "Recipes for every occasion",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Discover hundreds of delicious, nutritious recipes from our team and expert partners.</p><p><a href=\"/blogs/recipes\" title=\"Beast Blender Recipes\">Browse all recipes <strong>→</strong></a></p>",
+        "column_gap": "extra-small",
+        "row_gap": "small",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_4YQ3Hb": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8agFCy": {
+          "type": "heading",
+          "settings": {
+            "heading": "See what we're blending <a href=\"https://instagram.com/beasthealth\" title=\"https://instagram.com/beasthealth\">@beasthealth</a>",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8agFCy"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "content_alignment": "left",
+        "padding_top": 40,
+        "padding_bottom": 20,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_Lebcrt": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_HrD7gN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/community_following_1.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_rLALXg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_1.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_wMW3t7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/community_following_3.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_KqfKmj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/community_following_4.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_qhftT6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_3.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_yRX4Qb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/community_following_5.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        }
+      },
+      "block_order": [
+        "image_HrD7gN",
+        "image_rLALXg",
+        "image_wMW3t7",
+        "image_KqfKmj",
+        "image_qhftT6",
+        "image_yRX4Qb"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-11",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 20,
+        "v_spacing": 0,
+        "border_radius": 0,
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "image_with_text_overlay_tzUQr3": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_p8qzYC": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Need help choosing?</p>",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "button_PDMDme": {
+          "type": "button",
+          "settings": {
+            "button_label": "Get a recommendation",
+            "button_link": "https://thebeast.com/pages/take-the-quiz",
+            "button_style": "btn--primary"
+          }
+        },
+        "button_n38jMN": {
+          "type": "button",
+          "settings": {
+            "button_label": "Compare Beast blenders",
+            "button_link": "shopify://pages/compare-beast",
+            "button_style": "btn--border"
+          }
+        }
+      },
+      "block_order": [
+        "heading_p8qzYC",
+        "button_PDMDme",
+        "button_n38jMN"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/hp_quiz_desktop.png",
+        "desktop_height": "extra-small",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-efac1804-36e5-405e-9909-90413fbb7dec",
+        "content_position": "middle-right",
+        "content_alignment": "center",
+        "image_mobile": "shopify://shop_images/hp_quiz_mobile.webp",
+        "mobile_height": "large",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 0,
+        "offset_right": 0,
+        "content_split": true,
+        "content_alignment_m": "center",
+        "content_position_m": "m_bottom-center",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": false,
+        "padding_top": 50,
+        "padding_bottom": 0
+      }
+    },
+    "beast_image_with_text_column_Tqc3dy": {
+      "type": "beast-image-with-text-column",
+      "blocks": {
+        "column_4xi93Y": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image_width": "medium",
+            "title": "Copper-Coiled Motor",
+            "heading_size": "h4",
+            "text": "<p>Other blenders use aluminum wires in their motors to cut costs. Copper wires are more expensive because it is a better conductor of electricity and tougher than aluminum, which results in a <strong>more powerful, durable, and efficient motor.</strong></p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_C9rCcc": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Premium Blending Vessels",
+            "heading_size": "h4",
+            "text": "<p>Budget blending vessels deform over time, compromising the seal with the Blade Assembly, and resulting in leaks and spills. </p><p>Beast Blending Vessels are <strong>made from premium materials, like extra-thick Tritan™ and medical-grade stainless steel </strong>that retain their shape, and feature internal ribs for <strong>extra turbulence and smoother blends</strong>.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_xPX6PD": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Stainless Steel Gearing",
+            "heading_size": "h4",
+            "text": "<p>While budget blenders use plastic gears that can corrode and wear over time, Beast Blenders use stainless steel gears to turn the motor's power into silky smooth blends. </p><p>That means your Beast Blender can tackle frozen fruit, ice, and nuts without flinching.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_cYKMw6": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Smart Circuit Board",
+            "heading_size": "h4",
+            "text": "<p>If you still have to lean down on the blending vessel to use your blender, it's time to upgrade your experience. </p><p>With a smart circuit board, Beast Blenders are operated with a single simple button. Press and release to pulse, or activate a 60-second blending cycle for consistently smooth results.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_Rp8HPb": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Non-Toxic Materials",
+            "heading_size": "h4",
+            "text": "<p>We're keeping \"forever chemicals\" out of our bodies, out of our food, and out of our blenders. No PFAS, BPA, or BPS here.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        }
+      },
+      "block_order": [
+        "column_4xi93Y",
+        "column_C9rCcc",
+        "column_xPX6PD",
+        "column_cYKMw6",
+        "column_Rp8HPb"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4",
+        "layout_gap": "medium",
+        "content_alignment": "center",
+        "open_first": true,
+        "image": "shopify://shop_images/Beast_Mega_Strawberry_Hero_3.jpg",
+        "image_position": "text_first",
+        "heading": "Anatomy of a Better Blender",
+        "heading_size": "h1",
+        "heading_highlight_style": "underline",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 1,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "full"
+      }
+    },
+    "multicolumn_iYyMtG": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_x6Vyen": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Truck_1.png",
+            "image_width": "small",
+            "title": "Free Shipping",
+            "heading_size": "h4",
+            "text": "<p>On all orders over $85</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yhC38N": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Guarantee.png",
+            "image_width": "small",
+            "title": "2-Year Warranty",
+            "heading_size": "h4",
+            "text": "<p>Quality, guaranteed</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_UhxmfF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Package.png",
+            "image_width": "small",
+            "title": "30-Day Returns",
+            "heading_size": "h4",
+            "text": "<p>No strings attached</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_x6Vyen",
+        "column_yhC38N",
+        "column_UhxmfF"
+      ],
+      "disabled": true,
+      "name": "Icons",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_KBrMkp": {
+      "type": "custom-content",
+      "blocks": {
+        "image_card_JhH3GH": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Beast_Living__Health_Hub-3.png",
+            "image_ratio": "3/4",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "button_label": "",
+            "button_style": "btn--primary",
+            "content_position": "bottom-center",
+            "content_alignment": "center",
+            "content_spacing": "medium",
+            "card_link": "shopify://blogs/journal",
+            "color_scheme_mobile": "scheme-1",
+            "show_text_below": false,
+            "content_alignment_mobile": "center",
+            "width": "33%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "article_list_JDjtCM": {
+          "type": "article_list",
+          "settings": {
+            "blog_list": "journal",
+            "blog_list_show_date": false,
+            "blog_list_show_excerpt": true,
+            "blog_list_show_author": true,
+            "blog_list_show_button": false,
+            "blog_list_title_size": "h6",
+            "blog_list_layout_style": "list",
+            "blog_list_count": 6,
+            "blog_list_show_tags": false,
+            "width": "66%",
+            "alignment": "start"
+          }
+        },
+        "image_card_J4AQg3": {
+          "type": "image_card",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Fuel_Up.png",
+            "image_ratio": "3/4",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "button_label": "shop Fuel Up",
+            "button_style": "btn--secondary",
+            "content_position": "bottom-center",
+            "content_alignment": "center",
+            "content_spacing": "small",
+            "card_link": "shopify://products/fuel-up",
+            "color_scheme_mobile": "scheme-1",
+            "show_text_below": false,
+            "content_alignment_mobile": "center",
+            "width": "33%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_card_JhH3GH",
+        "article_list_JDjtCM",
+        "image_card_J4AQg3"
+      ],
+      "custom_css": [
+        ".section__description {margin-top: 1rem; color: #434343;}",
+        ".section__description p {font-size: calc(var(--font-body-size) * 1.2);}",
+        ".article-card-list {padding: 2rem 2rem 2rem 0;}",
+        ".article-card-list {border-bottom: none;}",
+        "@media (max-width: 580px) {.section--custom-content {--section-padding-bottom: 40px !important; }}"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "enable_sticky_column": false,
+        "heading": "More than a blender",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "small",
+        "row_gap": "medium",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_vs_other_A9Kija": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_m6cfqE": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Smooth<br>Blends",
+            "feature_description": "Handle heavy duty blending with no bits or chunks",
+            "col1_result": "yes",
+            "col2_result": "yes",
+            "col3_result": "no"
+          }
+        },
+        "row_LDDiKL": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Premium Materials",
+            "feature_description": "Built to last, with high-quality vessels and components",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_iGdX8X": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Compact + Convenient",
+            "feature_description": "Takes up less space without compromising performance",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "yes"
+          }
+        },
+        "row_gwrPDw": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Designed to Keep Up",
+            "feature_description": "Blend, sip, and go from premium blending vessels",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_3pCGPD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Doubles as Decor",
+            "feature_description": "Designed to display proudly on your counter",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_JPyyYB": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless Cleanup",
+            "feature_description": "No mess. Dishwasher safe",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_m6cfqE",
+        "row_LDDiKL",
+        "row_iGdX8X",
+        "row_gwrPDw",
+        "row_3pCGPD",
+        "row_JPyyYB"
+      ],
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "Good, Better, Beast.",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "",
+        "col1_image": "shopify://shop_images/Comp-MegaBeast.png",
+        "col1_img_width": 180,
+        "col1_name": "Your Brand",
+        "brand_logo": "shopify://shop_images/Logo.png",
+        "col1_bg_color": "#ece9e6",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop beast",
+        "col1_btn_link": "shopify://collections/blenders",
+        "col1_btn_style": "btn--primary",
+        "col2_image": "shopify://shop_images/Comp-Countertop.png",
+        "col2_img_width": 180,
+        "col2_name": "Bulky Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comp-Personal.png",
+        "col3_img_width": 180,
+        "col3_name": "Cheap Personal Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#e8eaea",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 60,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "beast_hero_premium_43XHhQ",
+    "scrolling_promotion_6cy9Hn",
+    "rich_text_EEVwWd",
+    "multicolumn_L6tNPj",
+    "beast_video_hero_N8qp8b",
+    "video_kbPy6V",
+    "custom_content_77wCrj",
+    "custom_content_yn8BbK",
+    "custom_content_E4CmAz",
+    "custom_content_8bwJWi",
+    "rich_text_4YQ3Hb",
+    "scrolling_promotion_Lebcrt",
+    "image_with_text_overlay_tzUQr3",
+    "beast_image_with_text_column_Tqc3dy",
+    "multicolumn_iYyMtG",
+    "custom_content_KBrMkp",
+    "beast_vs_other_A9Kija"
+  ]
+}

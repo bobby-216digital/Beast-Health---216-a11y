@@ -1,0 +1,55 @@
+<div id="beast__comments" class="section section--padding comments-wrapper color-scheme-1">
+    <div class="page-width">
+        <div class="section__header">
+            <div class="rich-text md:text-left text-left">
+                <h2 class="rich-text__heading inline-richtext overflow-hidden h1 text-center">
+                    <motion-element data-motion="fade-up" data-motion-delay="50" class="block"> What do you think? </motion-element>
+                </h2>
+            </div>
+        </div>
+        <motion-element class="section__content block" data-motion="fade-up" data-motion-delay="100">
+
+            <!-- Display existing comments -->
+            {% if article.comments_count > 0 %}
+            <h4>{{ article.comments_count }} Comment{% if article.comments_count != 1 %}s{% endif %}</h4>
+            <ul class="beast_usercomment">
+                {% for comment in article.comments reversed %}
+                <li>
+                    <strong>{{ comment.author }}</strong> on {{ comment.created_at | date: "%B %d, %Y" }}:
+                    <p>{{ comment.content }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+
+            <!-- Comment submission form -->
+            {% form 'new_comment', article %}
+            <input type="hidden" name="return_to" value="{{ request.path }}?comment_posted=true#beast__comments">
+            <div class="beast-fields">
+                <div class="beast_field_row">
+                    <label>Name</label>
+                    <input type="text" name="comment[author]" value="{{ form.author }}">
+                </div>
+                <div class="beast_field_row">
+                    <label>Email</label>
+                    <input type="email" name="comment[email]" value="{{ form.email }}">
+                </div>
+            </div>
+            <div class="beast_row">
+                <label>Comment</label>
+                <textarea name="comment[body]">{{ form.body }}</textarea>
+            </div>
+            <input class="btn btn--secondary" type="submit" value="post comment">
+
+            {% if form.posted_successfully? %}
+                <p>Thank you for your comment!</p>
+            {% elsif form.errors %}
+                <p>Error: {{ form.errors | default_errors }}</p>
+            {% endif %}
+
+            {% endform %}
+
+        </motion-element>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+{% comment %} Rendered in snippets/facets {%- render 'categories-filter' -%} #32 {% endcomment %}
+<details id="filter_category" class="accordion-details facet-accordion-details" is="accordion-details" data-filter data-index="{{ filter_id }}" open>
+  <summary class="accordion-details__summary flex items-center justify-between">
+    <span class="h4"> Category </span>
+    {%- render 'icon-plus-toggle' -%}
+  </summary>
+  <div class="accordion-details__content parent-display flex flex-col gap-3">
+    <ul class="flex flex-wrap items-center">
+      {% for link in linklists.shopify-2-0-plp-categories-filter.links %}
+        {% assign active-category = link.url | split:'/' | last %}
+        <li {% if collection.handle == active-category %}class="category-active" {% endif %}>
+          <a href="{{ link.url }}" title="{{ link.title }}">
+            {{ link.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</details>

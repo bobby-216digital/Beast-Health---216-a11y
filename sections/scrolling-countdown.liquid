@@ -1,0 +1,324 @@
+{% comment %}
+Scrolling Timer Promo Section
+- Shows all blocks in scroller mode
+- Shows only first block centered when scroller is disabled
+{% endcomment %}
+
+<style>
+#shopify-section-{{ section.id }} {
+  --speed: {{ section.settings.speed }}s;
+  --gap: {{ section.settings.gap }}px;
+  --padding-top: {{ section.settings.padding_top }}px;
+  --padding-bottom: {{ section.settings.padding_bottom }}px;
+  --timer-font-size: {{ section.settings.timer_font_size }}px;
+}
+
+.scrolling-timer-promo {
+  overflow: hidden;
+  white-space: nowrap;
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+}
+
+.scrolling-timer-inner {
+  display: flex;
+  align-items: {{ section.settings.vertical_alignment }};
+}
+
+.scrolling-timer-inner.is-static {
+  justify-content: center;
+}
+
+.scrolling-timer-track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap);
+  will-change: transform;
+}
+
+.scrolling-timer-track.is-animated {
+  animation: scrollPromo linear infinite;
+  animation-duration: var(--speed);
+  {% if section.settings.direction == "end" %}
+    animation-direction: reverse;
+  {% else %}
+    animation-direction: normal;
+  {% endif %}
+}
+
+{% if section.settings.pause_on_hover %}
+.scrolling-timer-promo:hover .scrolling-timer-track {
+  animation-play-state: paused;
+}
+{% endif %}
+
+@keyframes scrollPromo {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(calc(-1 * var(--scroll-width)),0,0); }
+}
+
+.promo-item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: var(--timer-font-size);
+  line-height: 1.2;
+}
+
+.promo-item p {
+  padding:0;
+  margin:0;
+}
+
+.promo-text--custom-color {
+  color: rgb(var(--promo-text-color));
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px currentColor;
+  color: transparent;
+}
+</style>
+
+<div
+  class="scrolling-timer-promo color-{{ section.settings.color_scheme }}"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="scrolling-timer-inner{% unless section.settings.enable_scroller %} is-static{% endunless %}">
+    <div class="scrolling-timer-track" data-scroll-track>
+      {% comment %}
+      Always render all blocks. JS will handle:
+        - cloning for scroller
+        - showing only first block when scroller is disabled
+      {% endcomment %}
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'text' %}
+            {% liquid assign letter_spacing = block.settings.letter_spacing | divided_by: 100.0 %}
+            <div class="promo-item" {{ block.shopify_attributes }}
+              style="
+                {% if block.settings.use_custom_color %}
+                --promo-text-color: {{ block.settings.custom_color.red }}, {{ block.settings.custom_color.green }}, {{ block.settings.custom_color.blue }};
+                {% endif %}
+                opacity: {{ block.settings.text_opacity | divided_by: 100.0 }};
+              ">
+              {% if block.settings.text_link != blank %}
+                <a href="{{ block.settings.text_link }}"
+                   class="{{ block.settings.text_size }} {{ block.settings.font_weight }} font-{{ block.settings.font_style }} text-{{ block.settings.text_style }} {% if block.settings.use_custom_color %}promo-text--custom-color{% endif %}"
+                   style="letter-spacing: {{ letter_spacing }}em;">
+                   {{ block.settings.text }}
+                </a>
+              {% else %}
+                <span class="{{ block.settings.text_size }} {{ block.settings.font_weight }} font-{{ block.settings.font_style }} text-{{ block.settings.text_style }} {% if block.settings.use_custom_color %}promo-text--custom-color{% endif %}"
+                   style="letter-spacing: {{ letter_spacing }}em;">
+                   {{ block.settings.text }}
+                </span>
+              {% endif %}
+            </div>
+          {% when 'countdown' %}
+            <div class="promo-item promo-countdown"
+              data-countdown
+              data-type="{{ block.settings.type }}"
+              data-duration="{{ block.settings.duration }}"
+              data-time="{{ block.settings.time }}"
+              id="countdown-{{ block.id }}"
+              {{ block.shopify_attributes }}>
+              {% if block.settings.prefix_text != blank %}
+                <span class="promo-countdown-text rte" style="padding-left:{{ block.settings.pad_left }}px;padding-right:{{ block.settings.pad_right }}px">{{ block.settings.prefix_text }}</span>
+              {% endif %}
+              <span data-days>00</span>d&nbsp;:&nbsp;
+              <span data-hours>00</span>h&nbsp;:&nbsp;
+              <span data-minutes>00</span>m&nbsp;:&nbsp;
+              <span data-seconds>00</span>s
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const sectionId = 'shopify-section-{{ section.id }}';
+  const section = document.getElementById(sectionId);
+  if (!section || section.dataset.initialized === 'true') return;
+  section.dataset.initialized = 'true';
+
+  const enableScroller = {{ section.settings.enable_scroller | json }};
+  const inner = section.querySelector('.scrolling-timer-inner');
+  const track = section.querySelector('[data-scroll-track]');
+  if (!track) return;
+
+  if (!enableScroller) {
+    // Keep only the first block and center it
+    const items = Array.from(track.children);
+    items.slice(1).forEach(item => item.remove());
+    inner.classList.add('is-static');
+  }
+
+  if (enableScroller) {
+    const items = Array.from(track.children);
+    if (!items.length) return;
+
+    const fragment = document.createDocumentFragment();
+    let totalWidth = track.scrollWidth;
+
+    // Clone items until we have enough width
+    while (totalWidth < section.offsetWidth * 2) {
+      items.forEach(item => fragment.appendChild(item.cloneNode(true)));
+      totalWidth = track.scrollWidth + fragment.childNodes.length * items[0].offsetWidth;
+    }
+
+    track.appendChild(fragment);
+
+    // --- CONSTANT SPEED FIX ---
+    const pixelsPerSecond = window.innerWidth < 768 ? 40 : 60;
+    const duration = totalWidth / pixelsPerSecond;
+
+    track.style.setProperty('--scroll-width', totalWidth / 2 + 'px');
+    track.style.animationDuration = `${duration}s`;
+    track.classList.add('is-animated');
+
+    {% if section.settings.pause_on_hover %}
+    section.querySelector('.scrolling-timer-promo').addEventListener('mouseenter', () => {
+      track.style.animationPlayState = 'paused';
+    });
+    section.querySelector('.scrolling-timer-promo').addEventListener('mouseleave', () => {
+      track.style.animationPlayState = 'running';
+    });
+    {% endif %}
+  }
+
+  // Countdown timers
+  section.querySelectorAll('[data-countdown]').forEach(el => {
+    const type = el.dataset.type;
+    const duration = el.dataset.duration;
+    const fixedTime = el.dataset.time;
+    function getEnd() {
+      const now = new Date();
+      const map = { every_2_hrs:2, every_6_hrs:6, every_12_hrs:12, every_24_hrs:24 };
+      if (map[duration]) return new Date(now.getTime() + map[duration]*3600000);
+      if (duration === 'every_week') return new Date(now.getTime() + 604800000);
+      if (duration === 'every_month') { const d = new Date(now); d.setMonth(d.getMonth()+1); return d; }
+      return new Date(fixedTime.replace(/-/g,'/'));
+    }
+    const end = type === 'evergreen' ? getEnd() : new Date(fixedTime.replace(/-/g,'/'));
+    setInterval(() => {
+      const diff = Math.max(0, end - new Date());
+      el.querySelector('[data-days]').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+      el.querySelector('[data-hours]').textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+      el.querySelector('[data-minutes]').textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+      el.querySelector('[data-seconds]').textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+    }, 1000);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Scrolling Timer Promo",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll direction",
+      "options": [
+        { "value": "start", "label": "Start (Left)" },
+        { "value": "end", "label": "End (Right)" }
+      ],
+      "default": "start"
+    },
+    { "type": "checkbox", "id": "enable_scroller", "label": "Enable scroller", "default": true },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause scroll on hover", "default": true },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed (seconds)",
+      "min": 60,
+      "max": 140,
+      "step": 20,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Item spacing",
+      "min": 80,
+      "max": 200,
+      "step": 20,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "timer_font_size",
+      "label": "Timer & text font size",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text item",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Fast + Free shipping on all orders</p>" },
+        { "type": "url", "id": "text_link", "label": "Link" },
+        { "type": "select", "id": "text_size", "label": "Text size", "options":[{"value":"text-base","label":"Base"},{"value":"h3","label":"H3"},{"value":"h2","label":"H2"},{"value":"h1","label":"H1"}], "default":"text-base" },
+        { "type": "select", "id": "font_weight", "label": "Font weight", "options":[{"value":"font-heading","label":"Heading"},{"value":"font-body","label":"Body"},{"value":"font-body-bold","label":"Bold"}], "default":"font-heading" },
+        { "type": "select", "id": "font_style", "label": "Font style", "options":[{"value":"normal","label":"Normal"},{"value":"italic","label":"Italic"}], "default":"normal" },
+        { "type": "range", "id": "letter_spacing", "label": "Letter spacing", "min":-50,"max":50,"step":1,"unit":"%","default":0 },
+        { "type": "range", "id": "text_opacity", "label": "Opacity", "min":0,"max":100,"step":5,"unit":"%","default":100 },
+        { "type": "select", "id": "text_style", "label": "Text style", "options":[{"value":"normal","label":"Normal"},{"value":"stroke","label":"Outline"}], "default":"normal" },
+        { "type": "checkbox", "id": "use_custom_color", "label": "Use custom color" },
+        { "type": "color", "id": "custom_color", "label": "Custom color", "default": "#000000" }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown timer",
+      "settings": [
+        { "type": "richtext", "id": "prefix_text", "label": "Text before timer", "default": "<p>Ends in</p>" },
+        { "type": "select", "id": "type", "label": "Timer type", "options":[{"value":"evergreen","label":"Evergreen"},{"value":"fixed_time","label":"Fixed time"}], "default":"fixed_time" },
+        { "type": "select", "id": "duration", "label": "Evergreen duration", "options":[{"value":"every_2_hrs","label":"2 hours"},{"value":"every_6_hrs","label":"6 hours"},{"value":"every_12_hrs","label":"12 hours"},{"value":"every_24_hrs","label":"24 hours"},{"value":"every_week","label":"Week"},{"value":"every_month","label":"Month"}], "default":"every_24_hrs" },
+        { "type": "text", "id": "time", "label": "Fixed end time (YYYY/MM/DD HH:MM AM)", "default": "2025/12/31 11:59 PM" },
+        { "type": "range", "id": "pad_left", "min": 0, "max": 50, "step": 1, "unit": "px", "label": "Left spacing", "default": 0 },
+        { "type": "range", "id": "pad_right", "min": 0, "max": 50, "step": 1, "unit": "px", "label": "Right spacing", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Scrolling Timer Promo", "blocks": [ { "type": "text" }, { "type": "countdown" } ] }]
+}
+{% endschema %}

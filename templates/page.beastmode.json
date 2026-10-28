@@ -1,0 +1,831 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "beast_mighty_hero_gsap_zFzWCr": {
+      "type": "Beast-Mighty-Hero-GSAP",
+      "name": "GSAP Scroll Sections",
+      "settings": {
+        "bg-image-1": "shopify://shop_images/beastmode-landing-230714_ab800292-53da-40b9-8911-067b916948c8.jpg",
+        "bg-image-2": "shopify://shop_images/beastmode-landing-example_1.jpg",
+        "subtitle_1": "<p>with Marshawn Lynch</p>",
+        "title_1": "<h2>Go Beastmode.</h2>",
+        "title_2": "<p>Beast Health + Marshawn Lynch partner to make the baddest blender on the planet.</p>",
+        "content_3_left": "<h4>BPA-Free Tritan™ Blending Vessel</h4><p>2.5x thicker than most blenders.</p><h4>12-Rib Design</h4><p>More turbulence. Smoother blends.</p><h4>Temperature Sensing Blades</h4><p>Thermal safety shutoff.</p>",
+        "content_3_right": "<h4>Single Button Operation</h4><p>Pulse and blend with a single button.</p><h4>1200 Watts</h4><p>Like we said: Beastmode.</p>"
+      }
+    },
+    "custom_content_UQD6p7": {
+      "type": "custom-content",
+      "blocks": {
+        "text_card_with_image_QFDEqX": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-6",
+            "image": "shopify://shop_images/MOTOR.png",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>1200 Watt Motor</p>",
+            "heading_size": "h3",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "33%",
+            "alignment": "end",
+            "full_column_height": true,
+            "block_custom_class": ""
+          }
+        },
+        "text_card_with_image_7QW6eW": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-6",
+            "image": "shopify://shop_images/beastmode-bottle-dark-green.png",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>Stainless Steel Hydration Bottle</p>",
+            "heading_size": "h3",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "33%",
+            "alignment": "end",
+            "full_column_height": true,
+            "block_custom_class": ""
+          }
+        },
+        "text_card_with_image_8xMmiU": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-6",
+            "image": "shopify://shop_images/beastmode-base-detail-dark-green.png",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>Special Edition Color</p>",
+            "heading_size": "h3",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "33%",
+            "alignment": "end",
+            "full_column_height": true,
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_card_with_image_QFDEqX",
+        "text_card_with_image_7QW6eW",
+        "text_card_with_image_8xMmiU"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-6",
+        "enable_sticky_column": false,
+        "heading": "Beastmode Activated.",
+        "heading_size": "hd1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "none",
+        "row_gap": "none",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 80,
+        "padding_bottom": 40,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_Pbt6KN": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LEXVrp": {
+          "type": "heading",
+          "settings": {
+            "heading": "Take Care of Yo’ Bodies",
+            "heading_size": "hd1"
+          }
+        },
+        "text_jjwa3r": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"https://thebeast.com/products/beastmode-by-beast-blender\"><strong>BUY NOW </strong></a><strong>→</strong></p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LEXVrp",
+        "text_jjwa3r"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_overlay_XWgDMK": {
+      "type": "image-with-text-overlay",
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/beastmode-healthy-greens-230715_1.png",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-2",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "mobile_height": "auto",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_content_QmbWBC": {
+      "type": "custom-content",
+      "blocks": {
+        "image_98nknR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/product-lineup-230715.png",
+            "width": "66%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "text_ma7VEb": {
+          "type": "text",
+          "settings": {
+            "heading": "<strong>Don't Hide Your Blender. Go </strong><a href=\"https://thebeast.com/products/beastmode-by-beast-blender\">Beastmode.</a><strong> Use It.</strong>",
+            "heading_size": "h2",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<h4><strong>Beastmode Blender</strong></h4><p>B12 Blender Base, Beast Performance Blade, and 1000mL Blending Vessel.</p><h4><strong>Beast Hydration Bottle</strong></h4><p>660mL Stainless Steel Hydration Bottle, Drinking Lid, and Carry Cap.</p><h4><strong>500mL Blending Vessel</strong></h4><p>Blending Vessel and Storage Lid.</p><h4><strong>Storage Lid + Drinking Lid</strong></h4><p>Extra Storage Lid and Drinking Lid.</p>",
+            "text_accordion": false,
+            "text_size": "text-base",
+            "button_label": "now starting at $185",
+            "button_link": "",
+            "button_style": "btn--secondary",
+            "content_alignment": "left",
+            "width": "33%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_98nknR",
+        "text_ma7VEb"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_GPWkLF": {
+      "type": "custom-content",
+      "blocks": {
+        "video_w6JifF": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/beast_mighty_850_1080.mp4",
+            "video_url": "",
+            "video_ratio": "1/1",
+            "description": "",
+            "enable_video_autoplay": true,
+            "enable_video_looping": true,
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "text_H9NyzM": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<h2>Supercharged Motor</h2><p>The Mighty's 850-watt motor blasts through your toughest ingredients with ease. It's a compact blender on steroids.</p><h2>Extra Large Vessel</h2><p>The Mighty's XL 26oz vessel is made to supersize your personal blends. Fit in even more goodness.</p><h2>Brand New Colors</h2><p>Now in Lilac and Navy (coming soon). Brighten up your blending experience. Add a fresh pop of color to your kitchen and your diet.</p><h2>Signature Beast Quality</h2><p>We’re more than just our looks: premium materials make the Mighty more durable, reliable, and efficient than any other compact blender on the market.</p>",
+            "text_accordion": false,
+            "text_size": "text-inherit",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "content_alignment": "left",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": "mighty-50"
+          }
+        }
+      },
+      "block_order": [
+        "video_w6JifF",
+        "text_H9NyzM"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "medium",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_pBEaCX": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_BJipbe": {
+          "type": "heading",
+          "settings": {
+            "heading": "Start blending today and transform your health",
+            "heading_size": "h1"
+          }
+        },
+        "button_aPgL4P": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the mighty",
+            "button_link": "shopify://products/beast-mighty-850",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BJipbe",
+        "button_aPgL4P"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.btn--primary {font-weight: 500;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 100,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_RKwPK3": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_zmWHxh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Premium_Components.gif",
+            "image_width": "full",
+            "title": "Premium Materials",
+            "heading_size": "h4",
+            "text": "<p>Built with stainless steel gearing and blades, and ultra-thick Tritan™ Blending Vessels for durability and performance</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_tdCnUH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendCycle.gif",
+            "image_width": "full",
+            "title": "Simple To Use",
+            "heading_size": "h4",
+            "text": "<p>With a single button and a timed blending cycle, you get consistently smooth results with less guesswork</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_9KDBNY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendSipGoShort.gif",
+            "image_width": "full",
+            "title": "Conveniently Portable",
+            "heading_size": "h4",
+            "text": "<p>With the drinking lid and straw system, your blending cup becomes your drinking cup for spill-proof satisfaction on-the-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_aXjEY3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SmoothBlendsNew.gif",
+            "image_width": "full",
+            "title": "Smooth Blends",
+            "heading_size": "h4",
+            "text": "<p>Ribbed vessels produce more turbulence and smoother blends: say goodbye to bits and chunks in your smoothies</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_zmWHxh",
+        "column_tdCnUH",
+        "column_9KDBNY",
+        "column_aXjEY3"
+      ],
+      "disabled": true,
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_rzTKyd": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_tFd6ae": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_1267.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_87awEC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-1.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_rpiM7e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_9122.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_AnNkBF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-2.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_FT6eGe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC10.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_Q7BzdV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-4_9d0d411e-31ae-4c3c-a582-3d28afa243ae.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_7E8yYJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UGC19.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_QytLxp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Review-5.png",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        }
+      },
+      "block_order": [
+        "image_tFd6ae",
+        "image_87awEC",
+        "image_rpiM7e",
+        "image_AnNkBF",
+        "image_FT6eGe",
+        "image_Q7BzdV",
+        "image_7E8yYJ",
+        "image_QytLxp"
+      ],
+      "disabled": true,
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 0,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mighty Blends To-Go",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Mighty's Blending Vessels are all compatible with the new Beast GO Cordless Blender, meaning your corded countertop blender can go with you beyond the kitchen: to the beach, the gym, on a hike, to a tailgate, and more... Cut the cord and bring your health on the go.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_rhNAcE": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the GO motor base",
+            "button_link": "shopify://products/beast-go-motor-base",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U",
+        "button_rhNAcE"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_featured_product_e8Fd8p": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_kXYGn8": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_aRDgnQ": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_xyzP49": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_YErepY": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>850W Blender Base + Mighty Blade</li><li>640mL (22 oz) Blending Vessel</li><li>Storage Lid + Drinking Lid</li><li>Straw Cap + 2 Straws</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_d6xDxp": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_6bDK6f": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_jcgm4N": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_kXYGn8",
+        "okendo_star_rating_aRDgnQ",
+        "title_xyzP49",
+        "text_YErepY",
+        "price_d6xDxp",
+        "variant_picker_6bDK6f",
+        "buy_buttons_jcgm4N"
+      ],
+      "disabled": true,
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "beast-mighty-850",
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 80
+      }
+    },
+    "beast_featured_product_X7wVRE": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_jQkDii": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_XGniFC": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_DDHMQa": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_J346a4": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>850W Blender Base + Mighty Blade</li><li>3 Blending Vessels, including new XL vessel</li><li>2 Storage Lids + Drinking Lid</li><li>Straw Cap + 2 Straws</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_jzzB7n": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_fwiqp3": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_NL9J6n": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_jQkDii",
+        "okendo_star_rating_XGniFC",
+        "title_DDHMQa",
+        "text_J346a4",
+        "price_jzzB7n",
+        "variant_picker_fwiqp3",
+        "buy_buttons_NL9J6n"
+      ],
+      "disabled": true,
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "beast-mighty-850-plus",
+        "color_scheme": "",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 70
+      }
+    },
+    "compare_beast_blenders_6FrYdF": {
+      "type": "compare-beast-blenders",
+      "blocks": {
+        "blender_rB3HTJ": {
+          "type": "blender",
+          "settings": {
+            "product_img": "shopify://shop_images/ComparisonChart-B12MH-CH.png",
+            "product": "beast-mega-1200-plus",
+            "product_summary": "<p>A premium supersized countertop blender</p>",
+            "product_link_text": "<p>shop the mega</p>",
+            "perfect_for": "<p>feeding the family</p><p>soups and meal prep</p><p>nutrition junkies</p>",
+            "power_spec": "<h3>1200-watt</h3><p>motor</p>",
+            "product_price": "<p>starting at</p><h3>$174</h3>",
+            "product_warranty": true,
+            "product_colors": "sand,cloud-white,carbon-black,sage,charcoal",
+            "lv_img": "shopify://shop_images/ComparisonChart-1200.png",
+            "lv_text": "<h5>1200mL / 40oz</h5><p>Serves 2-3</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-mega-1200\" title=\"Beast® Mega 1200\"><span style=\"text-decoration:underline\">Beast Mega 1200: $174</span></a><br/><a href=\"https://thebeast.com/products/beast-mega-1200-plus\" title=\"Beast® Mega 1200 Plus\"><span style=\"text-decoration:underline\">Beast Mega 1200 Plus: $199</span></a></p>"
+          }
+        },
+        "blender_MaJ7WK": {
+          "type": "blender",
+          "settings": {
+            "product_img": "shopify://shop_images/ComparisonChart-B85M-BK.png",
+            "product": "beast-mighty-850-plus",
+            "product_summary": "<p>A premium compact personal blender</p>",
+            "product_link_text": "<p>shop the mighty</p>",
+            "perfect_for": "<p>smaller spaces<br/>smoothie fanatics<br/>home chefs</p>",
+            "power_spec": "<h3>850-watt</h3><p>motor</p>",
+            "product_price": "<p>starting at</p><h3>$124</h3>",
+            "product_warranty": true,
+            "product_colors": "mist,terra,sand,cloud-white,carbon-black,lilac,navy",
+            "lv_img": "shopify://shop_images/ComparisonChart-785.png",
+            "lv_text": "<h5>785mL / 26oz</h5><p>Serves 1-2</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-mighty-850\" title=\"Beast® Mighty 850\"><span style=\"text-decoration:underline\">Beast Mighty 850: $124</span></a></p><p><a href=\"https://thebeast.com/products/beast-mighty-850-plus\" title=\"Beast® Mighty 850 Plus\"><span style=\"text-decoration:underline\">Beast Mighty 850 Plus: $149</span></a></p>"
+          }
+        },
+        "blender_fredMP": {
+          "type": "blender",
+          "settings": {
+            "product_img": "shopify://shop_images/GO-Mist-1.png",
+            "product": "beast-go-cordless",
+            "product_summary": "<p>The first premium portable blender</p>",
+            "product_link_text": "<p>shop the GO</p>",
+            "perfect_for": "<p>outdoor adventurers<br/>fitness fanatics<br/>parents and families</p>",
+            "power_spec": "<h3>3-cell, 11.1V</h3><p>battery</p>",
+            "product_price": "<p>starting at</p><h3>$74</h3>",
+            "product_warranty": true,
+            "product_colors": "mist,terra,sand,cloud-white,carbon-black,lilac,navy",
+            "lv_img": "shopify://shop_images/ComparisonChart-640.png",
+            "lv_text": "<h5>640mL / 22oz</h5><p>Serves 1</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-go-motor-base\" title=\"Beast® GO Motor Base\"><span style=\"text-decoration:underline\">Beast GO Motor Base: $74</span></a></p><p><a href=\"https://thebeast.com/products/beast-go-cordless\" title=\"Beast® GO Cordless\"><span style=\"text-decoration:underline\">GO Cordless Blender: $99</span></a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "blender_rB3HTJ",
+        "blender_MaJ7WK",
+        "blender_fredMP"
+      ],
+      "disabled": true,
+      "name": "Beast Blender Compare",
+      "settings": {
+        "show_compare": true,
+        "comparison_title": "<h2>Which Beast Is Right For You?</h2>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "beast_mighty_hero_gsap_zFzWCr",
+    "custom_content_UQD6p7",
+    "rich_text_Pbt6KN",
+    "image_with_text_overlay_XWgDMK",
+    "custom_content_QmbWBC",
+    "custom_content_GPWkLF",
+    "rich_text_pBEaCX",
+    "beast_product_features_RKwPK3",
+    "scrolling_promotion_rzTKyd",
+    "image_with_text_hwR3yP",
+    "beast_featured_product_e8Fd8p",
+    "beast_featured_product_X7wVRE",
+    "compare_beast_blenders_6FrYdF"
+  ]
+}

@@ -1,0 +1,689 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_GbDwNC": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "",
+            "custom_btn_text": "",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_z7bpU9": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "upsell_by_amp_embedded_product_KjAQre": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_NnkVDm": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Blending Vessels, lids, caps, and other accessories are all top-rack dishwashwer safe. Do not put the blender base in the dishwasher.</p>",
+            "video_content": "https://www.youtube.com/watch?v=8PFIymLbC7k",
+            "page": "",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_GbDwNC",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "back_in_stock_z7bpU9",
+        "upsell_by_amp_embedded_product_KjAQre",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_NnkVDm"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 50
+      }
+    },
+    "multicolumn_dRDGq9": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_mq9iba": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Smooth_Blends_Icon_d59ef624-f620-4435-a904-1501986f853e.webp",
+            "image_width": "large",
+            "title": "<strong>Smooth blends</strong>",
+            "heading_size": "h4",
+            "text": "<p>Innovative 12-rib vessels</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Ax4r6Q": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Leak_Resist_Icon_36f02982-7330-493e-9fff-6e0b23f32b83.webp",
+            "image_width": "large",
+            "title": "<strong>Leak-resistant</strong>",
+            "heading_size": "h4",
+            "text": "<p>No spills here</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Km8j7k": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Simple_Icon_13505003-1d8d-465d-a324-4878a20288a7.webp",
+            "image_width": "large",
+            "title": "<strong>Simple</strong>",
+            "heading_size": "h4",
+            "text": "<p>Timed blend</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_gExHTh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Intelligent_Icon_67094dd1-74e4-4c73-bd81-b3c56ffb0735.webp",
+            "image_width": "large",
+            "title": "<strong>Intelligent</strong>",
+            "heading_size": "h4",
+            "text": "<p>A blade with a brain</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_mdL64r": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Convenient_Icon_f5411d33-ad10-4d0b-8994-b8f674899b0a.webp",
+            "image_width": "large",
+            "title": "<strong>Convenient</strong>",
+            "heading_size": "h4",
+            "text": "<p>Take it to-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_mq9iba",
+        "column_Ax4r6Q",
+        "column_Km8j7k",
+        "column_gExHTh",
+        "column_mdL64r"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 100,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_UQVdA3": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_wJUkJw": {
+          "type": "heading",
+          "settings": {
+            "heading": "Blend-Sip-Go",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_M7jNJX": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Your daily blending cup is now your daily drinking cup. Our thoughtfully designed, leak-resistant straw cap system attaches directly to your Mini blending vessel, so you can blend-sip-go, all in one.</p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_wJUkJw",
+        "text_M7jNJX"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Blend-Go.gif",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_e6NpW6": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_KN9HFM": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_cBLLcw": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Yj3d6G": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_rcde6b": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_KN9HFM",
+        "column_cBLLcw",
+        "column_Yj3d6G",
+        "column_rcde6b"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Beast® Signature Engineering",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Now In a Mini Package</p>",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_with_text_xhhHeG": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_CrM3tU": {
+          "type": "heading",
+          "settings": {
+            "heading": "Small But Mighty, The Mini Can Do It All",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_jGh4ya": {
+          "type": "text",
+          "settings": {
+            "text": "<p>From delicious dressings, to creamy dips and decadent desserts, the Beast Mini will become your go-to daily tool for nutritious meals in minutes.<br/><br/>Embrace a healthier lifestyle without spending hours cooking or compromising on taste , and let our compact blender do the work for you.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CrM3tU",
+        "text_jGh4ya"
+      ],
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/Beast_clock_Feed_V2_textless.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "1/1",
+        "description": "",
+        "small_video": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": true,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 26,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_jKAmaC": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Y99GwP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mini Wisdom",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_dCG7fV": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Here are some tips to get the most out of your Mini. For more information, check out our FAQs below!</p><ol><li>Use plenty of liquid, and add it to your Blending Vessel first!</li><li>Add ice or frozen fruit to achieve a creamy texture.</li><li>Add powders, seeds, honeys, and such to your Blending Vessel last.</li><li>Don't over-fill your Blending Vessel. Take note of the 'MAX' fill line.</li><li>Pulse ingredients few times before initiating a Blending Cycle.</li></ol>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Y99GwP",
+        "text_dCG7fV"
+      ],
+      "custom_css": [
+        "ol {padding-left: 5px;}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/B6Plus-Cloud-White-3.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 26,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_iwAwLz": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_BtrNYQ": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "cs_mini_plus"
+          }
+        }
+      },
+      "block_order": [
+        "tab_BtrNYQ"
+      ],
+      "name": "t:sections.product-tabs.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Parts & Accessories",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "small",
+        "row_gap": "small",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "1/1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 50,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "1746547407b54659e2": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_RDDfAj": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_RDDfAj"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_tabs_Hpi6Dw": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_rmVpkH": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Why do I need a Beast Mini Blender?",
+            "content": "<p>The Mini is your new kitchen powerhouse. Don’t be fooled by its beauty: this countertop blender outperforms machines triple its size. Designed for performance and portability, The Mini marries style with substance. It fits seamlessly into small kitchens and busy schedules, and ensures that you no longer compromise on nutrition even when life gets crazy. You can really make anything in the Mini. </p><p>We prefer the large- and medium-sized blending vessels for things like: smoothies, desserts, and larger amounts of sauces and dips. The small-sized blending vessel is perfect for your daily kitchen jobs to make your life easier like mincing garlic, chopping onions, grinding coffee beans, and emulsifying dressings.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_QCHVMH": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How big is the Beast Mini?",
+            "content": "<p>The Beast Mini is overall about 2/3 the size of the original Beast Blender. The Mini, with its large blending vessel attached, weighs 4.8 pounds, stands 13.43 inches tall, and holds 640mL with a maximum blending capacity of 500mL. </p><p>Our original Beast Blender, with its large blending vessel attached, weighs 6.72 pounds, is 15.75 inches tall, and holds 1000mL with a maximum blending capacity of 700mL.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_PcDjFH": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can The Mini still blend ice and frozen ingredients?",
+            "content": "<p>Yes! Our Mini is still a Beast, after all. You can crush frozen ingredients and ice with ease. Just add enough liquid and adjust your recipe to avoid overfilling your vessel, and you are good to go.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_mCMDkh": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Is it portable?",
+            "content": "<p>The Mini is the perfect tool for those wanting to blend on the go. Its lightweight and compact design makes it easy to pack and make blends when traveling. Just remember, the Mini is not cordless; you still need a 120V outlet to operate. </p><p>If you want to blend at home, our accessories support you while you're on the move. After blending, simply screw on the Drinking Lid + Carry Cap or Straw Cap and Straws and enjoy your Beast blend throughout the day.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_jXTJjL": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How big are the Blending Vessels, and how much can they blend?",
+            "content": "<p>The large 640mL vessel has a maximum blending capacity of 500mL; the medium 530mL vessel has a maximum blending capacity of 400mL; and the small 415mL vessel has a maximum blending capacity of 275mL.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_D4HQqb": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How should I store my blender?",
+            "content": "<p>Straight up. On the counter.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_PgCVfN": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I care for my Beast® Health products?",
+            "content": "<p>Blender Base: clean periodically with damp towel. All other Components: dishwasher safe - top rack only.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_khLDWy": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "In what order should I fill my Blending Vessel?",
+            "content": "<p>Add your preferred ingredients to the vessel in the following order for the best results: liquids; ice; produce; leafy greens; powders, seeds, nuts, nut butters, honey.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_7xfc7K": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I make my blend extra smooth and creamy?",
+            "content": "<p>We’re not overexaggerating here, we really created the best blender technology could offer so all you have to do is kick back, relax, and enjoy the Beast Blender show. BUT here’s an insider tip: approximately ⅓ of your ingredients should be liquid to ensure a smooth blend.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Rh9ECz": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the return policy?",
+            "content": "<p><strong>Please note: all Beast Renew products are final sale. </strong></p><p>If you purchase a brand new Beast blender from our site and for some reason you’re not completely satisfied with your order, we will offer you a full refund excluding the return shipping cost, as long as you contact us and ship the return back to us within 30 days of your initial purchase. </p><p>You, the customer, are responsible for all return shipping costs associated with your order. To initiate a return, reach out to our contact form in the footer of this webpage.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_rmVpkH",
+        "collapsible_item_QCHVMH",
+        "collapsible_item_PcDjFH",
+        "collapsible_item_mCMDkh",
+        "collapsible_item_jXTJjL",
+        "collapsible_item_D4HQqb",
+        "collapsible_item_PgCVfN",
+        "collapsible_item_khLDWy",
+        "collapsible_item_7xfc7K",
+        "collapsible_item_Rh9ECz"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-small",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "multicolumn_dRDGq9",
+    "image_with_text_UQVdA3",
+    "beast_product_features_e6NpW6",
+    "video_with_text_xhhHeG",
+    "image_with_text_jKAmaC",
+    "product_tabs_iwAwLz",
+    "1746547407b54659e2",
+    "collapsible_tabs_Hpi6Dw"
+  ]
+}

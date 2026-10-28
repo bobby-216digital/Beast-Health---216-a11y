@@ -1,0 +1,595 @@
+{{ 'recipes_styles.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'low'
+  if section.index < 3
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign current_id = article.id
+  assign related_posts_size = 0
+
+  for article in blog.articles limit: 4
+    if related_posts_size > 2
+      break
+    endif
+
+    if article.id == current_id
+      continue
+    endif
+    assign related_posts_size = related_posts_size | plus: 1
+  endfor
+
+  assign video = article.metafields.custom.recipe_video
+%} 
+
+<article
+  class="article{% if article.image %} article--has-media{% endif %}"
+  itemscope
+  itemtype="http://schema.org/BlogPosting"
+>
+  
+  <div id="recipe__article" class="page-width">
+    <div class="f-grid f-grid-1-cols md:f-grid-2-cols">
+      <div class="f-column recipe__content-wrapper scrollable">
+        
+        <header class="article__block article__header text-left" {{ block.shopify_attributes }}>
+          {% if block.settings.show_date %}
+            <div class="article__date text-subheading">{{ article.published_at | time_tag: format: 'date' }}</div>
+          {% endif %}
+          <a class="btn text-sm return__recipes" href="{{  shop.url }}/blogs/recipes" target="_self">&#8592; Return to recipes </a>
+          <hr>
+          <h1 class="article__title hd1 {{ block.settings.heading_size }}">{{ article.title }}</h1>
+          {% if block.settings.show_author or block.settings.show_blog %}
+            <div class="article__metas inline-flex items-center justify-center">
+              {% if block.settings.show_author %}
+                <span class="article__meta article__auto">
+                  {{ 'blogs.article.by' | t }}
+                  {{ article.author -}}
+                </span>
+              {% endif %}
+              {% if block.settings.show_blog %}
+                <span class="article__meta article__blog">
+                  {{ 'blogs.article.in' | t }}
+                  <a href="{{ blog.url }}" class="btn--link">{{ blog.title }}</a>
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </header>
+
+        <div class="article__block article__excerpt rte text-left h5">
+        {{ article.excerpt | strip_html }}
+        </div>
+
+       <div class="recipe__media-wrapper_mobile"> 
+         {%- if article.image -%}
+            <div class="mobile_hero overflow-hidden">
+              <motion-element
+                data-motion="zoom-out"
+                class="block"
+              >
+                {% if video %}
+                  <div class="article-video-wrapper">
+                    {% if video contains 'youtube.com' or video contains 'youtu.be' %}
+                      {% assign video_idm = video | split: 'v=' | last | split: '&' | first %}
+                      {% if video contains 'youtu.be' %}
+                        {% assign video_idm = video | split: '/' | last %}
+                      {% endif %}
+                      <iframe
+                        src="https://www.youtube.com/embed/{{ video_idm }}?loop=1&playlist={{ video_idm }}&controls=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"
+                        frameborder="0"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope;"
+                        allowfullscreen>
+                      </iframe>
+                    {% elsif video contains 'vimeo.com' %}
+                      {% assign video_idm = video | split: '/' | last %}
+                      <iframe
+                        src="https://player.vimeo.com/video/{{ video_idm }}?loop=1&controls=1"
+                        frameborder="0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowfullscreen>
+                      </iframe>
+
+                    {% else %}
+                      <video controls loop playsinline>
+                        <source src="{{ video }}" type="video/mp4">
+                      </video>
+                    {% endif %}
+                  </div>
+                {% else %}
+                  {%- capture sizes -%}min({{ settings.page_width }}, 100vw){%- endcapture -%}
+                  {{-
+                    article.image
+                    | image_url: width: article.image.width
+                    | image_tag:
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      sizes: sizes,
+                      width: article.image.width,
+                      height: article.image.height,
+                      widths: '1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200',
+                      alt: article.image.alt
+                  -}}
+                {% endif %}
+              </motion-element>
+            </div>
+          {%- endif -%}
+        </div>
+        
+        <div class="article__block article__content rte text-left">
+          <div class="author-tooltip-wrapper">
+            <span>By: {{article.metafields.custom.recipe_author_name}}</span>
+            <div class="author-tooltip-text">
+              {% if article.metafields.custom.recipe_author_facebook %}
+              <a href="{{article.metafields.custom.recipe_author_facebook}}" target="_blank" aria-label="{{article.metafields.custom.recipe_author_name}}s Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              {% endif %}
+              {% if article.metafields.custom.recipe_author_instagram %}
+              <a href="{{article.metafields.custom.recipe_author_instagram}}" target="_blank" aria-label="{{article.metafields.custom.recipe_author_name}}s Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              {% endif %}
+              {% if article.metafields.custom.recipe_author_tiktok %}
+              <a href="{{article.metafields.custom.recipe_author_tiktok}}" target="_blank" aria-label="{{article.metafields.custom.recipe_author_name}}s TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+              {% endif %}
+              {% if article.metafields.custom.recipe_author_x %}
+              <a href="{{article.metafields.custom.recipe_author_x}}" target="_blank" aria-label="{{article.metafields.custom.recipe_author_name}}s X">
+                <i class="fa-brands fa-x-twitter"></i>
+              </a>
+              {% endif %}
+              {% if article.metafields.custom.recipe_author_website %}
+              <a href="{{article.metafields.custom.recipe_author_website}}" target="_blank" aria-label="{{article.metafields.custom.recipe_author_name}}s Website">
+                <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <hr>
+
+          {{ article.content }}
+        </div>
+
+        <div class="article__block article__quick rte text-left">
+          {% if article.metafields.custom.recipe_extra_prep_detail %}
+            <div class="article__preptime">Prep Time: <span> {{article.metafields.custom.recipe_extra_prep_detail}}</span></div>
+          {% elsif article.metafields.custom.recipe_prep %}
+            <div class="article__preptime">Prep Time: <span>
+                {% assign total_minutes = article.metafields.custom.recipe_prep %}
+                {% assign hours = total_minutes | divided_by: 60 %}
+                {% assign remaining_minutes = total_minutes | modulo: 60 %}
+                {% if hours > 0 %}
+                  {% if remaining_minutes > 0 %}
+                    {{ hours }} hr {{ remaining_minutes }} min
+                  {% else %}
+                    {{ hours }} hr
+                  {% endif %}
+                {% else %}
+                  {{ remaining_minutes }} min
+                {% endif %}
+              </span></div>
+          {% endif %}
+          {% if article.metafields.custom.recipe_level %}<div class="article__difficulty">Difficulty: <span> {{article.metafields.custom.recipe_level}}</span></div> {% endif %}
+          {% assign ingredient_count = article.metafields.custom.recipe_ingredient | split: "," %}
+          <div class="article__ingredients">Ingredients: <span>{{ ingredient_count.size }}</span></div>
+          {% assign recipe_serving = article.metafields.custom.recipe_serving_size %}
+          {% if recipe_serving %} <div class="article__serving">Recipe Serving Size: <span>{{ recipe_serving }}</span></div>{% endif %}
+        </div>
+        
+        <div class="article__block article__share rte text-left">
+          <div class="article__share_link"> Share this recipe 
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-share" viewBox="0 0 16 16"> <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/> </svg>
+          </div>
+          {% comment %}
+          <div class="article__print_link"> Print 
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer" viewBox="0 0 16 16"> <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/> <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/> </svg>
+          </div> 
+          {% endcomment %}
+        </div>
+
+        {% assign disclaimer = article.metafields.custom.recipe_disclaimer | strip %}
+        {% if disclaimer != '' %}
+          <div class="recipe_disclaimer">Disclaimer: {{ disclaimer }}</div>
+        {% endif %}
+          
+        <hr>
+        <h2 class="ingredients__title hd2">Ingredients</h2>
+        <div class="article__block article__ingredient_list rte text-left">
+          <div class="article__ingredient_size">
+            {% assign recipe_names = article.metafields.custom.recipe_ingredient | split:',' %}
+            <ul>
+              {% for recipe_name in recipe_names %}
+                <li>{{ recipe_name | strip_html | split:'>' | last | remove:'"' | remove:'[' | remove:']' }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="article__ingredient_name">
+            {% assign ingredients = article.metafields.custom.recipe_ingredient | split:',' %}
+            <ul>
+              {% for ingredient in ingredients %}
+                <li>{{ ingredient | strip_html | split:'>' | first | remove:',' | remove:'"' | remove:'[' | remove:']'  }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <hr>
+        <h2 class="preparation__title hd2">Preparation</h2>
+        <div class="article__block article__preparation rte text-left">
+          <div class="article__preptime"> {{article.metafields.custom.recipe_instructions | metafield_tag }} </div> 
+        </div>
+
+        {% if article.metafields.custom.recipe_nutrition %}
+        <hr>
+        <h2 class="nutrition__title hd2">Nutrition Facts</h2>
+        <div class="article__block article__nutrition rte text-left">
+          <p class="nutrifacts__title">For 1 Serving.</p>
+          <div class="article__nutri">
+            <div class="article__nutri_term">
+              {% assign nutrition_values = article.metafields.custom.recipe_nutrition | split:',' %}
+              <ul>
+                {% for nutrition_value in nutrition_values %}
+                  <li>{{ nutrition_value | strip_html | split:'>' | first | remove:',' |remove:'"' | remove:'[' | remove:']' }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="article__nutri_value">
+              {% assign nutrition_names = article.metafields.custom.recipe_nutrition | split:',' %}
+              <ul>
+                {% for nutrition_name in nutrition_names %}
+                  <li>{{ nutrition_name | strip_html | split:'>' | last | remove:'"' | remove:'[' | remove:']' }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if article.metafields.custom.recipe_product %}
+          {% assign bundle_products = article.metafields.custom.recipe_product.value %}
+          <hr>
+          <h2 class="related__title hd2">Products</h2>
+
+          <style>
+            .article__products-{{ article.id }} .article__product_wrap {
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+              gap: 2rem;
+            }
+            .article__products-{{ article.id }} .article__products-mobile {
+              display: none;
+            }
+
+            @media (max-width: 767px) {
+              .article__products-{{ article.id }} .article__product_wrap {
+                display: none;
+              }
+              .article__products-{{ article.id }} .article__products-mobile {
+                display: block;
+              }
+              .article__products-{{ article.id }} .article__products-swiper {
+                overflow: hidden;
+              }
+              .article__products-{{ article.id }} .article__products-pagination {
+                position: relative !important;
+                margin-top: 1.2rem;
+                text-align: center;
+                width: 100%;
+              }
+            }
+          </style>
+
+          <article-products-carousel
+            class="article__products-{{ article.id }}"
+            data-article-id="{{ article.id }}"
+            style="display: block;"
+          >
+
+            {%- comment -%} Desktop: plain grid {%- endcomment -%}
+            <div class="article__product_wrap">
+              {% for bundle_product in bundle_products %}
+                {%- capture product_image_sizes -%}
+                  (max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) calc((100vw - 3rem) / 2), calc(min(100vw, {{ settings.page_width }}px) / 2)
+                {%- endcapture -%}
+                <div class="article__block article__product rte text-left hover-wrapper">
+                  {% render 'card-product',
+                    product: bundle_product,
+                    image_sizes: product_image_sizes,
+                    image_ratio: 'adapt'
+                  %}
+                </div>
+              {% endfor %}
+            </div>
+
+            {%- comment -%} Mobile: Swiper carousel {%- endcomment -%}
+            <div class="article__products-mobile">
+              <div class="article__products-swiper swiper" data-products-slider>
+                <div class="swiper-wrapper">
+                  {% for bundle_product in bundle_products %}
+                    {%- capture product_image_sizes -%}
+                      (max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) calc((100vw - 3rem) / 2), calc(min(100vw, {{ settings.page_width }}px) / 2)
+                    {%- endcapture -%}
+                    <div class="swiper-slide article__block article__product rte text-left hover-wrapper">
+                      {% render 'card-product',
+                        product: bundle_product,
+                        image_sizes: product_image_sizes,
+                        image_ratio: 'adapt'
+                      %}
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="article__products-pagination"></div>
+            </div>
+
+          </article-products-carousel>
+
+          <script>
+            (function () {
+              var TAG = 'article-products-carousel';
+              if (customElements.get(TAG)) return;
+
+              class ArticleProductsCarousel extends HTMLElement {
+                connectedCallback() {
+                  this._sliderEl = this.querySelector('[data-products-slider]');
+                  if (!this._sliderEl) return;
+
+                  if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => this._initWithRetry());
+                  } else {
+                    this._initWithRetry();
+                  }
+                }
+
+                _initWithRetry(attempts) {
+                  attempts = attempts || 0;
+                  if (window.FoxTheme?.Carousel) {
+                    this._init();
+                  } else if (attempts < 10) {
+                    setTimeout(() => this._initWithRetry(attempts + 1), 100);
+                  }
+                }
+
+                _init() {
+                  var paginationEl = this.querySelector('.article__products-pagination');
+
+                  this._carousel = new window.FoxTheme.Carousel(this._sliderEl, {
+                    slidesPerView: 1.2,
+                    spaceBetween: 16,
+                    pagination: {
+                      el: paginationEl,
+                      clickable: true,
+                    },
+                    navigation: false,
+                    loop: false,
+                    threshold: 2,
+                  });
+
+                  this._carousel.init();
+                }
+              }
+
+              customElements.define(TAG, ArticleProductsCarousel);
+            })();
+          </script>
+
+        {% endif %}
+
+        {% if article.metafields.custom.related_article_url and article.metafields.custom.related_article_image  %}
+        <hr>
+        <h2 class="related__title hd2">Related article</h2>
+        <div class="article__block article__related rte text-left hover-wrapper">    
+          {% assign image_file = article.metafields.custom.related_article_image %}
+          {% if image_file %}
+            <a href="{{ article.metafields.custom.related_article_url }} " target="_self">
+              <img loading="lazy" is="image-lazy" class="motion-reduce hover-scale-up" src="{{ image_file | img_url: 'master' }}">
+            </a>
+          {% endif %}
+        </div>
+        {% endif %}
+        
+      </div>
+      
+      <div class="f-column recipe__media-wrapper"> 
+       {%- if article.image -%}
+          <div class="hero overflow-hidden">
+            <motion-element
+              data-motion="zoom-out"
+              class="block"
+            >
+              {% if video %}
+                <div class="article-video-wrapper">
+                  {% if video contains 'youtube.com' or video contains 'youtu.be' %}
+                    {% assign video_id = video | split: 'v=' | last | split: '&' | first %}
+                    {% if video contains 'youtu.be' %}
+                      {% assign video_id = video | split: '/' | last %}
+                    {% endif %}
+                    <iframe
+                      src="https://www.youtube.com/embed/{{ video_id }}?loop=1&playlist={{ video_id }}&controls=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"
+                      frameborder="0"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope;"
+                      allowfullscreen>
+                    </iframe>
+                  {% elsif video contains 'vimeo.com' %}
+                    {% assign video_id = video | split: '/' | last %}
+                    <iframe
+                      src="https://player.vimeo.com/video/{{ video_id }}?loop=1&controls=1"
+                      frameborder="0"
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowfullscreen>
+                    </iframe>
+
+                  {% else %}
+                    <video controls loop playsinline>
+                      <source src="{{ video }}" type="video/mp4">
+                    </video>
+                  {% endif %}
+                </div>
+              {% else %}
+                {%- capture sizes -%}min({{ settings.page_width }}, 100vw){%- endcapture -%}
+                {{-
+                  article.image
+                  | image_url: width: article.image.width
+                  | image_tag:
+                    loading: loading,
+                    fetchpriority: fetchpriority,
+                    sizes: sizes,
+                    width: article.image.width,
+                    height: article.image.height,
+                    widths: '1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200',
+                    alt: article.image.alt
+                -}}
+                {% endif %}
+            </motion-element>
+          </div>
+        {%- endif -%}
+        
+      </div>
+    </div>
+  </div>
+</article>
+
+{% section 'beast-recipe-carousel' %}
+{% render 'comments' %}
+
+{% comment %}For the Json data{% endcomment %}
+{% assign category_name = '' %}
+{% for tag in article.tags %}
+  {% if tag contains 'Category_' %}
+    {% assign category_name = tag | remove: 'Category_' %}
+  {% endif %}
+{% endfor %}
+      
+<script>
+  // Remove all <img> tags from the content after render
+  document.querySelectorAll('.article__content img').forEach(img => img.remove());
+  document.addEventListener('DOMContentLoaded', function () {
+    // Print button
+    const printBtn = document.querySelector('.article__print_link');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+
+    // Share button
+    const shareBtn = document.querySelector('.article__share_link');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        const shareData = {
+          title: document.title,
+          text: '{{ article.title | escape }}',
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          navigator.share(shareData).catch(console.error);
+        } else {
+          // Fallback: Copy link to clipboard
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Recipe copied to clipboard!');
+          }).catch(() => {
+            alert('Sharing not supported. You can copy the link manually: ' + window.location.href);
+          });
+        }
+      });
+    }
+  });
+</script>
+   
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": {{ article.title | json }},
+  "image": "{{ article.image | image_url: width: 1200 }}",
+  "author": {
+    "@type": "Person",
+    "name": {{ article.metafields.custom.recipe_author_name | json }}
+  },
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%d' }}",
+  "description": {{ article.content | strip_html | strip_newlines | escape | json }},
+  "prepTime": "PT{{ article.metafields.custom.recipe_prep | remove: 'minutes' | remove: 'minute' | strip }}M",
+  "recipeCategory": "{{ category_name }}",
+  "recipeYield": "1 serving",
+  "recipeIngredient": [
+    {% assign ingredients = article.metafields.custom.recipe_ingredient | split: "," %}
+    {% for item in ingredients %}
+      {% assign parts = item | split: ">" %}
+      {% assign qty = parts[0] | strip | remove: '[' | remove: ']' | remove: '"' %}
+      {% assign name = parts[1] | strip | remove: '[' | remove: ']' | remove: '"' %}
+      {{ name | append: ' ' | append: qty | json }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "recipeInstructions": [
+    {% assign prep = article.metafields.custom.recipe_instructions | metafield_tag %}
+    {% assign preparations = prep | split: '<li>' %}
+    {% for preparation in preparations %}
+      {% if preparation contains '</li>' %}
+        {% assign prep_step = preparation | split: '</li>' | first | strip_html | strip_newlines | escape %}
+        {
+          "@type": "HowToStep",
+          "text": {{ prep_step | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endif %}
+    {% endfor %}
+  ],
+"nutrition": {
+  "@type": "NutritionInformation"
+  {% assign nutrition_items = article.metafields.custom.recipe_nutrition | remove: '[' | remove: ']' | split: '","' %}
+  {% if article.title contains 'Smoothie' %}
+    {% assign unit_label = 'smoothie' %}
+  {% else %}
+    {% assign unit_label = 'serving' %}
+  {% endif %}
+  ,"servingSize": "{{ recipe_serving }} {{ unit_label }}{% if recipe_serving > 1 %}s{% endif %}"
+  {% for item in nutrition_items %}
+    {% assign cleaned_item = item | remove: '"' %}
+    {% assign parts = cleaned_item | split: ">" %}
+    {% if parts.size == 2 %}
+      {% assign label = parts[0] | strip | downcase %}
+      {% assign value = parts[1] | strip %}
+
+      {% case label %}
+        {% when "calories" %}
+          , "calories": "{{ value }} calories"
+        {% when "protein" %}
+          , "proteinContent": "{{ value }}"
+        {% when "fiber" %}
+          , "fiberContent": "{{ value }}"
+        {% when "sugar" %}
+          , "sugarContent": "{{ value }}"
+        {% when "fat" %}
+          , "fatContent": "{{ value }}"
+        {% when "fats" %}
+          , "fatContent": "{{ value }}"
+        {% when "carbs" %}
+          , "carbohydrateContent": "{{ value }}"
+        {% when "carbohydrates" %}
+          , "carbohydrateContent": "{{ value }}"
+      {% endcase %}
+    {% endif %}
+  {% endfor %}
+},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ shop.url }}{{ article.url }}"
+  }
+}
+</script>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ (name | append: ' ' | append: qty) | json }}"
+  to: "{{ name | append: ' ' | append: qty | json }}"
+  position: 23349..23394
+{% endcomment %}

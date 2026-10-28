@@ -1,0 +1,1298 @@
+{% comment %}
+  Section:     product-compare.liquid
+  Description: Side-by-side blender comparison with filterable use-case pills,
+               animated progress bars, and a mobile carousel via FoxTheme.Carousel.
+  Version:     2.0.0
+  Author:      Beast Health
+  Supports:    OS 2.0 · color_scheme · page-width / full-width · FoxTheme.Carousel
+{% endcomment %}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{% endstyle %}
+
+{%- liquid
+  case section.settings.container_size
+    when 'full'
+      assign container_class = 'full-width'
+    else
+      assign container_class = 'page-width'
+  endcase
+
+  assign pill_keys = 'pill_1,pill_2,pill_3,pill_4,pill_5,pill_6,pill_7,pill_8' | split: ','
+-%}
+
+<style>
+#shopify-section-{{ section.id }} .product-compare *,
+#shopify-section-{{ section.id }} .product-compare *::before,
+#shopify-section-{{ section.id }} .product-compare *::after { box-sizing: border-box; }
+
+#shopify-section-{{ section.id }} .product-compare {
+  --pc-accent:       #243e55;
+  --pc-accent-light: #ffd45d;
+  --pc-accent-text:  #000000;
+  --pc-accent-text-light:  #ffffff;
+  --pc-gap:          20px;
+  --pc-radius:       12px;
+  --pc-ease:         0.2s ease;
+}
+
+#shopify-section-{{ section.id }} div:empty:not(.fixed-overlay, .bg-overlay, .empty-space, .drawer__body, .no-empty) { display: block; }
+#shopify-section-{{ section.id }}  .swiper { overflow: visible; }
+#shopify-section-{{ section.id }} .swiper-pagination-fraction, 
+#shopify-section-{{ section.id }} .swiper-pagination-custom, 
+#shopify-section-{{ section.id }} .swiper-horizontal>.swiper-pagination-bullets, 
+#shopify-section-{{ section.id }} .swiper-pagination-bullets.swiper-pagination-horizontal {
+    top: 100%;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+#shopify-section-{{ section.id }} .product-compare__header { margin-bottom: 3rem; }
+#shopify-section-{{ section.id }} .product-compare__header--center { text-align: center; }
+#shopify-section-{{ section.id }} .product-compare__header--right  { text-align: right;  }
+
+#shopify-section-{{ section.id }} .product-compare__title  { margin: 0 0 0.5rem; }
+#shopify-section-{{ section.id }} .product-compare__subheading {
+  margin: 0;
+  opacity: 0.7;
+  max-width: 54ch;
+  line-height: 1.6;
+}
+#shopify-section-{{ section.id }} .product-compare__header--center .product-compare__subheading { margin-inline: auto; }
+#shopify-section-{{ section.id }} .product-compare__header--right  .product-compare__subheading { margin-left: auto;   }
+
+/* ── Finder / pills ──────────────────────────────────────────────────────── */
+#shopify-section-{{ section.id }} .product-compare__finder {
+  background: rgb(252 251 248);
+  border: 1px solid rgb(240 238 233);
+  border-radius: var(--pc-radius);
+  padding: 2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#shopify-section-{{ section.id }} .product-compare__finder-label {
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+#shopify-section-{{ section.id }} .product-compare__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#shopify-section-{{ section.id }} .product-compare__pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(128,128,128,0.28);
+  border-radius: 5px;
+  padding: 8px 15px 7px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  background: rgb(255 255 255 / 45%);
+  color: inherit;
+  transition: border-color var(--pc-ease), background var(--pc-ease), color var(--pc-ease);
+  -webkit-tap-highlight-color: transparent;
+  line-height: 100%;
+  height:32px;
+}
+#shopify-section-{{ section.id }} .product-compare__pill:hover { 
+  background: var(--pc-accent);
+  border-color: var(--pc-accent); 
+  color: var(--pc-accent-text-light);
+}
+#shopify-section-{{ section.id }} .product-compare__pill--active {
+  background: var(--pc-accent);
+  border-color: var(--pc-accent);
+  color: var(--pc-accent-text-light);
+  font-weight: 500;
+}
+
+/* ── Desktop: grid layout (Swiper NOT initialised on desktop) ────────────── */
+@media (min-width: 768px) {
+  #shopify-section-{{ section.id }} .product-compare__swiper .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--pc-gap);
+  }
+  #shopify-section-{{ section.id }} .product-compare__swiper .swiper-slide {
+    height: auto;
+  }
+  #shopify-section-{{ section.id }} .product-compare__pagination {
+    display: none;
+  }
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+#shopify-section-{{ section.id }} .product-compare__card {
+  position: relative;
+  border: 1px solid color-mix(in srgb, rgb(var(--color-background)),black 6%);
+  border-radius: var(--pc-radius);
+  padding: 1.375rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  transition: opacity var(--pc-ease), border-color var(--pc-ease);
+}
+#shopify-section-{{ section.id }} .product-compare__card--featured { border: 2px solid var(--pc-accent); }
+#shopify-section-{{ section.id }} .product-compare__card--dimmed { opacity: 0.22; pointer-events: none; }
+#shopify-section-{{ section.id }} .product-compare__card--highlighted { border: 2px solid var(--pc-accent); }
+
+/* Badge ribbon */
+#shopify-section-{{ section.id }} .product-compare__badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pc-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 3px 14px;
+  border-radius: 0 0 8px 8px;
+  white-space: nowrap;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* Icon bubble */
+#shopify-section-{{ section.id }} .product-compare__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--pc-accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#shopify-section-{{ section.id }} .product-compare__icon .ti {
+  font-size: 20px;
+  color: var(--pc-accent);
+  line-height: 1;
+}
+
+/* Name block */
+#shopify-section-{{ section.id }} .product-compare__name-block { line-height: 1.2; }
+#shopify-section-{{ section.id }} .product-compare__name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: inherit;
+}
+#shopify-section-{{ section.id }} .product-compare__model {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.45;
+  line-height: 1.2;
+}
+
+/* Tagline */
+#shopify-section-{{ section.id }} .product-compare__tagline {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+/* Power display */
+#shopify-section-{{ section.id }} .product-compare__power-display {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+}
+#shopify-section-{{ section.id }} .product-compare__power-value {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+#shopify-section-{{ section.id }} .product-compare__power-unit {
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+/* Progress bars */
+#shopify-section-{{ section.id }} .product-compare__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#shopify-section-{{ section.id }} .product-compare__bar-row { display: flex; flex-direction: column; gap: 4px; }
+#shopify-section-{{ section.id }} .product-compare__bar-label { font-size: 13px; opacity: 0.55; }
+#shopify-section-{{ section.id }} .product-compare__bar-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(128,128,128,0.15);
+  overflow: hidden;
+}
+#shopify-section-{{ section.id }} .product-compare__bar-fill {
+  height: 100%;
+  width: var(--fill-width, 0%);
+  border-radius: 2px;
+  background: var(--pc-accent);
+  transform-origin: left;
+  animation: pc-bar-grow 0.55s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+@keyframes pc-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Divider */
+#shopify-section-{{ section.id }} .product-compare__divider {
+  height: 1px;
+  background: rgba(128,128,128,0.12);
+}
+
+/* Specs dl */
+#shopify-section-{{ section.id }} .product-compare__attrs { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+#shopify-section-{{ section.id }} .product-compare__attr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+#shopify-section-{{ section.id }} .product-compare__attr-key {
+  font-size: 13px;
+  opacity: 0.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#shopify-section-{{ section.id }} .product-compare__attr-val {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  max-width: 60%;
+  line-height: 1.4;
+}
+
+/* Tag chips */
+#shopify-section-{{ section.id }} .product-compare__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+#shopify-section-{{ section.id }} .product-compare__tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background-color: color-mix(in srgb, rgb(var(--color-background)),white 60%);
+  border: 1px solid color-mix(in srgb, rgb(var(--color-background)),black 12%);
+  opacity: 0.55;
+  transition: background var(--pc-ease), border-color var(--pc-ease),
+  opacity var(--pc-ease), color var(--pc-ease);
+  line-height: 1.5;
+}
+#shopify-section-{{ section.id }} .product-compare__tag--active {
+  background: var(--pc-accent-light);
+  border-color: var(--pc-accent);
+  color: var(--pc-accent-text);
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* CTA — uses theme btn classes, just set width */
+#shopify-section-{{ section.id }} .product-compare__cta { margin-top: auto; padding-top: 2px; }
+#shopify-section-{{ section.id }} .product-compare__cta .btn { width: 100%; justify-content: center; text-align: center; }
+
+/* Dot pagination */
+#shopify-section-{{ section.id }} .product-compare__pagination {
+  margin-top: 2rem;
+  text-align: center;
+}
+#shopify-section-{{ section.id }} .product-compare__pagination .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+    background: none;
+    border: 1px solid #000;
+    opacity: 0.35;
+    overflow: hidden;
+}
+#shopify-section-{{ section.id }} .product-compare__pagination .swiper-pagination-bullet-active {
+  background: var(--pc-accent);
+}
+
+/* Mobile slide height */
+@media (max-width: 767px) {
+  #shopify-section-{{ section.id }} .product-compare__card { height: auto; }
+}
+</style>
+
+<div
+  class="product-compare color-{{ section.settings.color_scheme }}"
+  id="ProductCompare-{{ section.id }}"
+>
+  <div class="{{ container_class }}">
+
+    {%- unless section.settings.heading == blank and section.settings.subheading == blank -%}
+      <div class="product-compare__header product-compare__header--{{ section.settings.text_alignment }}">
+        {%- unless section.settings.heading == blank -%}
+          <h2 class="product-compare__title {{ section.settings.heading_size }}">
+            {{- section.settings.heading | escape -}}
+          </h2>
+        {%- endunless -%}
+        {%- unless section.settings.subheading == blank -%}
+          <p class="product-compare__subheading">{{ section.settings.subheading }}</p>
+        {%- endunless -%}
+      </div>
+    {%- endunless -%}
+
+    {%- if section.settings.show_filter_pills and section.blocks.size > 0 -%}
+      <div class="product-compare__finder">
+        {%- unless section.settings.filter_label == blank -%}
+          <p
+            class="product-compare__finder-label {{ section.settings.filter_label_size }}"
+            id="pc-filter-label-{{ section.id }}"
+          >
+            {{- section.settings.filter_label | escape -}}
+          </p>
+        {%- endunless -%}
+        <div
+          class="product-compare__pills"
+          role="group"
+          aria-labelledby="pc-filter-label-{{ section.id }}"
+        >
+          {%- for _key in pill_keys -%}
+            {%- assign _label_key  = _key | append: '_label' -%}
+            {%- assign _pill_label = section.settings[_label_key] -%}
+            {%- unless _pill_label == blank -%}
+              <button
+                type="button"
+                class="product-compare__pill"
+                data-filter="{{ _key }}"
+                aria-pressed="false"
+              >
+                {{- _pill_label | escape -}}
+              </button>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div
+        class="product-compare__swiper swiper"
+        id="ProductCompareSwiper-{{ section.id }}"
+        data-slides-mobile="{{ section.settings.mobile_slides_per_view }}"
+        data-show-dots="{{ section.settings.show_dot_navigation }}"
+        data-section="{{ section.id }}"
+      >
+        <div class="product-compare__cards swiper-wrapper">
+
+          {%- for block in section.blocks -%}
+
+            {%- comment -%}
+              Build space-separated filter-tag string via assign+append.
+              capture+whitespace-trim ({%- -%}) eats the separator spaces,
+              producing "pill_1pill_3" instead of "pill_1 pill_3".
+              assign+append builds the value inside a variable, immune to
+              template whitespace trimming.
+            {%- endcomment -%}
+            {%- assign _bt = '' -%}
+            {%- if block.settings.tag_pill_1 -%}{%- assign _bt = _bt | append: 'pill_1 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_2 -%}{%- assign _bt = _bt | append: 'pill_2 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_3 -%}{%- assign _bt = _bt | append: 'pill_3 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_4 -%}{%- assign _bt = _bt | append: 'pill_4 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_5 -%}{%- assign _bt = _bt | append: 'pill_5 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_6 -%}{%- assign _bt = _bt | append: 'pill_6 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_7 -%}{%- assign _bt = _bt | append: 'pill_7 ' -%}{%- endif -%}
+            {%- if block.settings.tag_pill_8 -%}{%- assign _bt = _bt | append: 'pill_8 ' -%}{%- endif -%}
+            {%- assign _block_tags = _bt | strip -%}
+
+            <div
+              class="product-compare__card swiper-slide{% if block.settings.badge_text != blank %} product-compare__card--featured{% endif %} color-{{ block.settings.color_scheme }}"
+              data-tags="{{ _block_tags }}"
+              {{ block.shopify_attributes }}
+            >
+
+              {%- unless block.settings.badge_text == blank -%}
+                <div class="product-compare__badge">{{ block.settings.badge_text | escape }}</div>
+              {%- endunless -%}
+
+              {%- unless block.settings.icon == blank -%}
+                <div class="product-compare__icon" aria-hidden="true">
+                  <i class="ti ti-{{ block.settings.icon | escape }}"></i>
+                </div>
+              {%- endunless -%}
+
+              <div class="product-compare__name-block">
+                {%- unless block.settings.product_name == blank -%}
+                  <p class="product-compare__name">{{ block.settings.product_name | escape }}</p>
+                {%- endunless -%}
+              </div>
+
+              {%- unless block.settings.tagline == blank -%}
+                <p class="product-compare__tagline">{{ block.settings.tagline | escape }}</p>
+              {%- endunless -%}
+
+              <div class="product-compare__power-display">
+                <span class="product-compare__power-value">{{ block.settings.power_display | escape }}</span>
+                {%- unless block.settings.power_unit == blank -%}
+                  <span class="product-compare__power-unit">{{ block.settings.power_unit | escape }}</span>
+                {%- endunless -%}
+              </div>
+
+              <div class="product-compare__bars">
+                {%- unless section.settings.bar_label_power == blank -%}
+                  <div class="product-compare__bar-row">
+                    <span class="product-compare__bar-label">{{ section.settings.bar_label_power | escape }}</span>
+                    <div
+                      class="product-compare__bar-track"
+                      role="progressbar"
+                      aria-valuenow="{{ block.settings.bar_power }}"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="{{ section.settings.bar_label_power | escape }}"
+                    >
+                      <div class="product-compare__bar-fill" style="--fill-width: {{ block.settings.bar_power }}%"></div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+                {%- unless section.settings.bar_label_capacity == blank -%}
+                  <div class="product-compare__bar-row">
+                    <span class="product-compare__bar-label">{{ section.settings.bar_label_capacity | escape }}</span>
+                    <div
+                      class="product-compare__bar-track"
+                      role="progressbar"
+                      aria-valuenow="{{ block.settings.bar_capacity }}"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="{{ section.settings.bar_label_capacity | escape }}"
+                    >
+                      <div class="product-compare__bar-fill" style="--fill-width: {{ block.settings.bar_capacity }}%"></div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+                {%- unless section.settings.bar_label_portability == blank -%}
+                  <div class="product-compare__bar-row">
+                    <span class="product-compare__bar-label">{{ section.settings.bar_label_portability | escape }}</span>
+                    <div
+                      class="product-compare__bar-track"
+                      role="progressbar"
+                      aria-valuenow="{{ block.settings.bar_portability }}"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="{{ section.settings.bar_label_portability | escape }}"
+                    >
+                      <div class="product-compare__bar-fill" style="--fill-width: {{ block.settings.bar_portability }}%"></div>
+                    </div>
+                  </div>
+                {%- endunless -%}
+              </div>
+
+              <div class="product-compare__divider"></div>
+
+              <dl class="product-compare__attrs">
+                {%- unless block.settings.attr_serves == blank -%}
+                  <div class="product-compare__attr-row">
+                    <dt class="product-compare__attr-key">{{ section.settings.attr_label_serves | escape }}</dt>
+                    <dd class="product-compare__attr-val">{{ block.settings.attr_serves | escape }}</dd>
+                  </div>
+                {%- endunless -%}
+                {%- unless block.settings.attr_best_for == blank -%}
+                  <div class="product-compare__attr-row">
+                    <dt class="product-compare__attr-key">{{ section.settings.attr_label_best_for | escape }}</dt>
+                    <dd class="product-compare__attr-val">{{ block.settings.attr_best_for | escape }}</dd>
+                  </div>
+                {%- endunless -%}
+                {%- unless block.settings.attr_material == blank -%}
+                  <div class="product-compare__attr-row">
+                    <dt class="product-compare__attr-key">{{ section.settings.attr_label_material | escape }}</dt>
+                    <dd class="product-compare__attr-val">{{ block.settings.attr_material | escape }}</dd>
+                  </div>
+                {%- endunless -%}
+                {%- unless block.settings.attr_extra_label == blank or block.settings.attr_extra_value == blank -%}
+                  <div class="product-compare__attr-row">
+                    <dt class="product-compare__attr-key">{{ block.settings.attr_extra_label | escape }}</dt>
+                    <dd class="product-compare__attr-val">{{ block.settings.attr_extra_value | escape }}</dd>
+                  </div>
+                {%- endunless -%}
+              </dl>
+
+              <div class="product-compare__tags" aria-hidden="true">
+                {%- for _key in pill_keys -%}
+                  {%- assign _tag_key    = 'tag_'   | append: _key -%}
+                  {%- assign _label_key  = _key | append: '_label' -%}
+                  {%- assign _chip_label = section.settings[_label_key] -%}
+                  {%- if block.settings[_tag_key] and _chip_label != blank -%}
+                    <span class="product-compare__tag" data-tag="{{ _key }}">{{ _chip_label | escape }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+
+              {%- unless block.settings.cta_text == blank -%}
+                <div class="product-compare__cta">
+                  <a
+                    href="{{ block.settings.cta_url | default: '#' }}"
+                    class="btn {{ block.settings.cta_style }}"
+                    aria-label="{{ block.settings.cta_text | escape }}{% unless block.settings.product_name == blank %} — {{ block.settings.product_name | escape }}{% endunless %}"
+                  >
+                    {{- block.settings.cta_text | escape -}}
+                  </a>
+                </div>
+              {%- endunless -%}
+
+            </div>
+          {%- endfor -%}
+
+        </div>
+
+        {%- if section.settings.show_dot_navigation -%}
+          <div class="product-compare__pagination swiper-pagination"></div>
+        {%- endif -%}
+
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Load Tabler Icons font once per page ─────────────────────────────── */
+  if (!document.querySelector('link[href*="tabler-icons"]')) {
+    var link = document.createElement('link');
+    link.rel  = 'stylesheet';
+    link.href = 'https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css';
+    document.head.appendChild(link);
+  }
+
+  var SECTION_ID = '{{ section.id }}';
+
+  function initSection() {
+    var root = document.getElementById('ProductCompare-' + SECTION_ID);
+    if (!root) return;
+
+    var swiperEl     = root.querySelector('.product-compare__swiper');
+    var cards        = Array.prototype.slice.call(root.querySelectorAll('.product-compare__card'));
+    var pills        = Array.prototype.slice.call(root.querySelectorAll('.product-compare__pill'));
+    var paginationEl = root.querySelector('.product-compare__pagination');
+    var carousel     = null;
+    var activeFilter = null;
+    var mq           = window.matchMedia('(max-width: 767px)');
+
+    /* ── Filter pills ──────────────────────────────────────────────────── */
+    function applyFilter(filter) {
+      var firstMatchIndex = -1;
+      cards.forEach(function (card, index) {
+        var raw     = (card.dataset.tags || '').trim();
+        var tags    = raw.length ? raw.split(/\s+/) : [];
+        var isMatch = tags.indexOf(filter) !== -1;
+        card.classList.toggle('product-compare__card--dimmed',      !isMatch);
+        card.classList.toggle('product-compare__card--highlighted',  isMatch);
+        card.querySelectorAll('.product-compare__tag').forEach(function (chip) {
+          chip.classList.toggle('product-compare__tag--active', chip.dataset.tag === filter);
+        });
+        if (isMatch && firstMatchIndex === -1) firstMatchIndex = index;
+      });
+
+      /* On mobile: slide to the first matching card */
+      if (carousel && carousel.slider && firstMatchIndex !== -1) {
+        carousel.slider.slideTo(firstMatchIndex);
+      }
+    }
+
+    function clearFilter() {
+      cards.forEach(function (card) {
+        card.classList.remove('product-compare__card--dimmed', 'product-compare__card--highlighted');
+        card.querySelectorAll('.product-compare__tag').forEach(function (chip) {
+          chip.classList.remove('product-compare__tag--active');
+        });
+      });
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var filter = pill.dataset.filter;
+        if (activeFilter === filter) {
+          activeFilter = null;
+          pills.forEach(function (p) {
+            p.classList.remove('product-compare__pill--active');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          clearFilter();
+        } else {
+          activeFilter = filter;
+          pills.forEach(function (p) {
+            var match = p.dataset.filter === filter;
+            p.classList.toggle('product-compare__pill--active', match);
+            p.setAttribute('aria-pressed', match ? 'true' : 'false');
+          });
+          applyFilter(filter);
+        }
+      });
+    });
+
+    /* ── Carousel — mobile only via FoxTheme.Carousel ─────────────────── */
+    function initCarousel() {
+      if (carousel) return;
+      if (!window.FoxTheme || !window.FoxTheme.Carousel) return;
+      var slidesPerView = parseInt(swiperEl.dataset.slidesMobile, 10) || 1;
+      var showDots      = swiperEl.dataset.showDots === 'true';
+      carousel = new window.FoxTheme.Carousel(swiperEl, {
+        slidesPerView: slidesPerView,
+        spaceBetween:  16,
+        loop:          false,
+        threshold:     2,
+        pagination: (showDots && paginationEl)
+          ? { el: paginationEl, clickable: true }
+          : false,
+        navigation: false,
+      });
+      carousel.init();
+    }
+
+    function destroyCarousel() {
+      if (!carousel) return;
+      if (carousel.slider && typeof carousel.slider.destroy === 'function') {
+        carousel.slider.destroy(true, true);
+      }
+      carousel = null;
+    }
+
+    function onMQChange(e) {
+      if (e.matches) {
+        initCarousel();
+      } else {
+        destroyCarousel();
+        /* Re-apply active filter highlight after destroy resets classes */
+        if (activeFilter) applyFilter(activeFilter);
+      }
+    }
+
+    /* Attach resize listener */
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onMQChange);
+    } else {
+      mq.addListener(onMQChange);
+    }
+
+    /* Init on load if already mobile */
+    if (mq.matches) {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCarousel);
+      } else {
+        initCarousel();
+      }
+    }
+
+    /* ── Theme Editor events ───────────────────────────────────────────── */
+    document.addEventListener('shopify:section:load', function (evt) {
+      if (!evt.detail || evt.detail.sectionId !== SECTION_ID) return;
+      destroyCarousel();
+      activeFilter = null;
+      clearFilter();
+      if (mq.matches) initCarousel();
+    });
+
+    document.addEventListener('shopify:block:select', function (evt) {
+      if (!carousel || !carousel.slider) return;
+      var card = evt.target && evt.target.closest('.product-compare__card');
+      if (!card) return;
+      var idx = cards.indexOf(card);
+      if (idx !== -1) carousel.slider.slideTo(idx);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSection);
+  } else {
+    initSection();
+  }
+}());
+</script>
+
+{% schema %}
+{
+  "name": "Product Compare",
+  "tag": "section",
+  "class": "section-product-compare",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer", "aside"]
+  },
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "t:sections.all.container.label",
+      "options": [
+        { "value": "page-width", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full-width", "label": "t:sections.all.container.options__full.label"  }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+
+    {
+      "type": "header",
+      "content": "t:sections.all.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Find your perfect blender"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label"  },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label"  },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label"  },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label"  },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label"  },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label"  },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.all.description.label",
+      "default": "Every Beast blender is built for daily use. Pick the one that fits your life."
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:sections.all.text_alignment.label",
+      "options": [
+        { "value": "left",   "label": "Left"   },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right"  }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Filter pills",
+      "info": "Shoppers tap a pill to highlight the best-matched cards and dim the rest. Leave a pill label blank to hide that pill."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter_pills",
+      "label": "Show filter pills",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Filter prompt text",
+      "default": "What matters most to you?"
+    },
+    {
+      "type": "select",
+      "id": "filter_label_size",
+      "label": "Filter prompt size",
+      "default": "h5",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label"  },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label"  },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label"  },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label"  },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label"  },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label"  },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "pill_1_label",
+      "label": "Pill 1",
+      "default": "Raw power"
+    },
+    {
+      "type": "text",
+      "id": "pill_2_label",
+      "label": "Pill 2",
+      "default": "On the go"
+    },
+    {
+      "type": "text",
+      "id": "pill_3_label",
+      "label": "Pill 3",
+      "default": "Family use"
+    },
+    {
+      "type": "text",
+      "id": "pill_4_label",
+      "label": "Pill 4",
+      "default": "Just me"
+    },
+    {
+      "type": "text",
+      "id": "pill_5_label",
+      "label": "Pill 5",
+      "default": "Stainless steel"
+    },
+    {
+      "type": "text",
+      "id": "pill_6_label",
+      "label": "Pill 6",
+      "default": "Easy to clean"
+    },
+    {
+      "type": "text",
+      "id": "pill_7_label",
+      "label": "Pill 7",
+      "default": "Counter space"
+    },
+    {
+      "type": "text",
+      "id": "pill_8_label",
+      "label": "Pill 8",
+      "default": "Daily use"
+    },
+
+    {
+      "type": "header",
+      "content": "Progress bar labels",
+      "info": "Leave blank to hide that bar row entirely."
+    },
+    {
+      "type": "text",
+      "id": "bar_label_power",
+      "label": "Bar — Power",
+      "default": "Power"
+    },
+    {
+      "type": "text",
+      "id": "bar_label_capacity",
+      "label": "Bar — Capacity",
+      "default": "Capacity"
+    },
+    {
+      "type": "text",
+      "id": "bar_label_portability",
+      "label": "Bar — Portability",
+      "default": "Portability"
+    },
+
+    {
+      "type": "header",
+      "content": "Specification row labels"
+    },
+    {
+      "type": "text",
+      "id": "attr_label_serves",
+      "label": "Label — Serves",
+      "default": "Serves"
+    },
+    {
+      "type": "text",
+      "id": "attr_label_best_for",
+      "label": "Label — Best for",
+      "default": "Best for"
+    },
+    {
+      "type": "text",
+      "id": "attr_label_material",
+      "label": "Label — Material",
+      "default": "Material"
+    },
+
+    {
+      "type": "header",
+      "content": "Mobile carousel"
+    },
+    {
+      "type": "select",
+      "id": "mobile_slides_per_view",
+      "label": "Slides per view on mobile",
+      "info": "1 slide = full width. 2 slides = peek of next card.",
+      "options": [
+        { "value": "1", "label": "1 slide" },
+        { "value": "2", "label": "2 slides" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dot_navigation",
+      "label": "Show dot navigation",
+      "default": true
+    }
+
+  ],
+
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Card color scheme",
+          "default": "scheme-1"
+        },
+        {
+          "type": "header",
+          "content": "Identity"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge",
+          "info": "Ribbon at the top of the card, e.g. 'Most popular'. Leave blank to hide.",
+          "placeholder": "Most popular"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "bolt",        "label": "Bolt"       },
+            { "value": "flame",       "label": "Flame"      },
+            { "value": "cup",         "label": "Cup"        },
+            { "value": "run",         "label": "Run"        },
+            { "value": "star",        "label": "Star"       },
+            { "value": "leaf",        "label": "Leaf"       },
+            { "value": "droplet",     "label": "Droplet"    },
+            { "value": "tool",        "label": "Tool"       },
+            { "value": "heart",       "label": "Heart"      },
+            { "value": "shield",      "label": "Shield"     }
+          ],
+          "default": "bolt"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product name",
+          "default": "Beast Mega"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Use-case tagline",
+          "default": "Heavy daily use, meal prep, frozen blends"
+        },
+
+        {
+          "type": "header",
+          "content": "Power display"
+        },
+        {
+          "type": "text",
+          "id": "power_display",
+          "label": "Power value",
+          "info": "Large stat on the card — e.g. '1200' or 'USB-C'.",
+          "default": "1200"
+        },
+        {
+          "type": "text",
+          "id": "power_unit",
+          "label": "Power unit",
+          "info": "Shown smaller beside the value — e.g. 'watts' or 'rechargeable'.",
+          "default": "watts"
+        },
+
+        {
+          "type": "header",
+          "content": "Comparison bars",
+          "info": "0 = none · 100 = maximum. Bar labels are set in section settings."
+        },
+        {
+          "type": "range",
+          "id": "bar_power",
+          "label": "Power",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "bar_capacity",
+          "label": "Capacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "bar_portability",
+          "label": "Portability",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 10
+        },
+
+        {
+          "type": "header",
+          "content": "Specifications"
+        },
+        {
+          "type": "text",
+          "id": "attr_serves",
+          "label": "Serves",
+          "default": "Family 3–5+"
+        },
+        {
+          "type": "text",
+          "id": "attr_best_for",
+          "label": "Best for",
+          "default": "Nut butters, soups, frozen"
+        },
+        {
+          "type": "text",
+          "id": "attr_material",
+          "label": "Material",
+          "default": "Stainless steel option"
+        },
+        {
+          "type": "text",
+          "id": "attr_extra_label",
+          "label": "Extra row label",
+          "info": "Optional 4th row. Both label and value must be filled to show.",
+          "placeholder": "Use frequency"
+        },
+        {
+          "type": "text",
+          "id": "attr_extra_value",
+          "label": "Extra row value",
+          "placeholder": "Built for daily"
+        },
+
+        {
+          "type": "header",
+          "content": "t:sections.all.button.button_label.label"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "t:sections.all.button.button_label.label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "t:sections.all.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "cta_style",
+          "label": "t:sections.all.button.button_style.label",
+          "default": "btn--primary",
+          "options": [
+            { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+            { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+            { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+          ]
+        },
+
+        {
+          "type": "header",
+          "content": "Filter tags",
+          "info": "Tick every pill this product matches. Pill labels are set in section settings above."
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_1",
+          "label": "Pill 1",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_2",
+          "label": "Pill 2",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_3",
+          "label": "Pill 3",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_4",
+          "label": "Pill 4",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_5",
+          "label": "Pill 5",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_6",
+          "label": "Pill 6",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_7",
+          "label": "Pill 7",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tag_pill_8",
+          "label": "Pill 8",
+          "default": false
+        }
+
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Product Compare",
+      "settings": {
+        "heading": "Find your perfect blender",
+        "subheading": "Every Beast blender is built for daily use. Pick the one that fits your life."
+      },
+      "blocks": [
+        {
+          "type": "product_card",
+          "settings": {
+            "icon": "bolt",
+            "product_name": "Beast Mega 1200",
+            "tagline": "Heavy daily use, meal prep, frozen blends",
+            "power_display": "1200",
+            "power_unit": "watts",
+            "bar_power": 100,
+            "bar_capacity": 100,
+            "bar_portability": 10,
+            "attr_serves": "Family 3–5+",
+            "attr_best_for": "Nut butters, soups, frozen",
+            "attr_material": "Stainless steel option",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Built for daily",
+            "cta_text": "Shop Mega 1200",
+            "cta_style": "btn--primary",
+            "tag_pill_1": true,
+            "tag_pill_3": true,
+            "tag_pill_5": true,
+            "tag_pill_8": true
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "badge_text": "Most popular",
+            "icon": "flame",
+            "product_name": "Beast Mighty 850",
+            "tagline": "Everyday family smoothies, great all-rounder",
+            "power_display": "850",
+            "power_unit": "watts",
+            "bar_power": 70,
+            "bar_capacity": 75,
+            "bar_portability": 10,
+            "attr_serves": "2–4 people",
+            "attr_best_for": "Smoothies, ice, shakes",
+            "attr_material": "Stainless steel option",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Daily capable",
+            "cta_text": "Shop Mighty 850",
+            "cta_style": "btn--primary",
+            "tag_pill_1": true,
+            "tag_pill_3": true,
+            "tag_pill_5": true,
+            "tag_pill_8": true
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "icon": "cup",
+            "product_name": "Beast Mini 600",
+            "tagline": "Single-serve smoothies, small households",
+            "power_display": "600",
+            "power_unit": "watts",
+            "bar_power": 50,
+            "bar_capacity": 40,
+            "bar_portability": 35,
+            "attr_serves": "1–2 people",
+            "attr_best_for": "Shakes, soft fruits",
+            "attr_material": "Tritan BPA-free",
+            "attr_extra_label": "Use frequency",
+            "attr_extra_value": "Daily, lightweight",
+            "cta_text": "Shop Mini 600",
+            "cta_style": "btn--primary",
+            "tag_pill_4": true,
+            "tag_pill_6": true,
+            "tag_pill_7": true
+          }
+        },
+        {
+          "type": "product_card",
+          "settings": {
+            "icon": "run",
+            "product_name": "Beast GO",
+            "tagline": "Gym, office, travel — blend anywhere",
+            "power_display": "USB-C",
+            "power_unit": "rechargeable",
+            "bar_power": 25,
+            "bar_capacity": 20,
+            "bar_portability": 100,
+            "attr_serves": "1 person",
+            "attr_best_for": "Protein shakes, travel",
+            "attr_material": "Tritan BPA-free",
+            "attr_extra_label": "Power source",
+            "attr_extra_value": "Battery — no plug needed",
+            "cta_text": "Shop Beast GO",
+            "cta_style": "btn--primary",
+            "tag_pill_2": true,
+            "tag_pill_4": true,
+            "tag_pill_6": true,
+            "tag_pill_7": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

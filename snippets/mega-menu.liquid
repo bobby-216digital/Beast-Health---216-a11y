@@ -1,0 +1,378 @@
+{%- liquid
+  assign menu_columns = block.settings.menu_columns
+  assign promotions_width = block.settings.promotions_width
+  assign promotion_columns = block.settings.promotion_columns
+  case block.type
+    when 'promotion_banner'
+      assign promo_images = block.settings.promo_image_1 | append: ',' | append: block.settings.promo_image_2 | append: ',' | append: block.settings.promo_image_3 | append: ',' | append: block.settings.promo_image_4 | append: ',' | append: block.settings.promo_image_5
+      assign has_promo = false
+      unless promo_images == ',,,,'
+        assign has_promo = true
+      endunless
+    when 'custom_card'
+      assign promo_images = block.settings.promo_image_1 | append: ',' | append: block.settings.promo_image_2 | append: ',' | append: block.settings.promo_image_3 | append: ',' | append: block.settings.promo_image_4 | append: ',' | append: block.settings.promo_image_5
+      assign has_promo = false
+      unless promo_images == ',,,,'
+        assign has_promo = true
+      endunless
+    when 'product_list'
+      assign collections = block.settings.collections
+      assign product_list = block.settings.product_list
+      assign show_menu_column_divider = block.settings.show_menu_column_divider
+      assign heading = block.settings.heading
+      assign number_of_columns = block.settings.number_of_columns
+      assign promotion_columns = number_of_columns
+  endcase
+-%}
+
+{% style %}
+  #Mega-menu-item-{{ block.id }} {
+    --menu-columns: {{ menu_columns }};
+    --promotions-width: {{ promotions_width }}%;
+    --promotion-columns: {{ promotion_columns }};
+  }
+{% endstyle %}
+<details
+  id="Mega-menu-item-{{ block.id }}"
+  is="details-mega"
+  trigger="{{ section.settings.menu_trigger }}"
+  level="top"
+  {{ block.shopify_attributes }}
+>
+  <summary data-link="{{ link.url }}" class="z-2 font-navigation">
+    <span class="menu__item flex items-center relative">
+      <span class="reversed-link flex items-center">
+        {{- link.title | escape }}
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.75 4.5L6 8.25L2.25 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </summary>
+  <div class="mega-menu v-scrollable">
+    <div class="mega-menu__container">
+      <div class="page-width mega-menu__wrapper">
+        {%- case block.type -%}
+          {%- when 'promotion_banner' -%}
+            {%- if has_promo -%}
+              <div class="mega-menu__promotions mega-menu__promotions-grid">
+                {%- for i in (1..5) -%}
+                  {%- liquid
+                    assign __promo_image = 'promo_image_' | append: i
+                    assign __color_scheme = 'color_scheme_' | append: i
+                    assign __heading = 'heading_' | append: i
+                    assign __subheading = 'subheading_' | append: i
+                    assign __heading_size = 'heading_size_' | append: i
+                    assign __description = 'description_' | append: i
+                    assign __button_label = 'button_label_' | append: i
+                    assign __button_style = 'button_style_' | append: i
+                    assign __content_position = 'content_position_' | append: i
+                    assign __content_alignment = 'content_alignment_' | append: i
+                    assign __promotion_link = 'promotion_link_' | append: i
+
+                    assign promo_image = block.settings[__promo_image]
+                    assign color_scheme = block.settings[__color_scheme]
+                    assign heading = block.settings[__heading]
+                    assign subheading = block.settings[__subheading]
+                    assign heading_size = block.settings[__heading_size]
+                    assign description = block.settings[__description]
+                    assign button_label = block.settings[__button_label]
+                    assign button_style = block.settings[__button_style]
+                    assign content_position = block.settings[__content_position]
+                    assign content_alignment = block.settings[__content_alignment]
+                    assign promotion_link = block.settings[__promotion_link]
+
+                    if promo_image == blank
+                      continue
+                    endif
+                  -%}
+                  <div class="promotion-item" style="--index: {{ forloop.index }};">
+                    {% render 'card-image',
+                      image: promo_image,
+                      image_ratio: 'adapt',
+                      color_scheme: color_scheme,
+                      heading: heading,
+                      heading_size: heading_size,
+                      description: description,
+                      button_label: button_label,
+                      button_style: button_style,
+                      content_position: content_position,
+                      content_alignment: content_alignment,
+                      link: promotion_link,
+                      subheading: subheading
+                    %}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'custom_card' -%}
+            {%- if has_promo -%}
+              <div class="mega-menu__promotions mega-menu__promotions-grid">
+                {%- for i in (1..5) -%}
+                  {%- liquid
+                    assign __promo_image = 'promo_image_' | append: i
+                    assign __heading = 'heading_' | append: i
+                    assign __heading_size = 'heading_size_' | append: i
+                    assign __description = 'description_' | append: i
+                    assign __button_style = 'button_style_' | append: i
+                    assign __promotion_link = 'promotion_link_' | append: i
+
+                    assign promo_image = block.settings[__promo_image]
+                    assign heading = block.settings[__heading]
+                    assign heading_size = block.settings[__heading_size]
+                    assign description = block.settings[__description]
+                    assign promotion_link = block.settings[__promotion_link]
+
+                    if promo_image == blank
+                      continue
+                    endif
+                  -%}
+                  <div class="promotion-item" style="--index: {{ forloop.index }};">
+                    {% render 'mega-custom-card',
+                      heading: heading,
+                      heading_size: heading_size,
+                      description: description,
+                      image: promo_image,
+                      link: promotion_link
+                    %}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'beast_menu' -%}
+            {%- liquid
+              assign menu_title      = block.settings.menu_title
+              assign menu            = linklists[block.settings.custom_child_menu]
+              assign dual_menu_mode  = block.settings.dual_menu_mode
+              assign menu_title_1    = block.settings.menu_title_1
+              assign menu_1          = linklists[block.settings.custom_child_menu_1]
+              assign menu_title_2    = block.settings.menu_title_2
+              assign menu_2          = linklists[block.settings.custom_child_menu_2]
+              assign menu_bg_color   = block.settings.menu_bg_color
+              assign image_1         = block.settings.custom_img_1
+              assign image_2         = block.settings.custom_img_2
+              assign image_3         = block.settings.custom_img_3
+              assign url_1           = block.settings.custom_url_1
+              assign url_2           = block.settings.custom_url_2
+              assign url_3           = block.settings.custom_url_3
+              assign target_1        = block.settings.link_target_1
+              assign target_2        = block.settings.link_target_2
+              assign target_3        = block.settings.link_target_3
+              assign space_0         = block.settings.space_0
+              assign space_1         = block.settings.space_1
+              assign space_2         = block.settings.space_2
+              assign space_3         = block.settings.space_3
+              assign prod_title_1    = block.settings.prod_title_1
+              assign prod_title_2    = block.settings.prod_title_2
+              assign prod_title_3    = block.settings.prod_title_3
+              assign custom_prod_1   = block.settings.custom_prod_1
+              assign custom_prod_2   = block.settings.custom_prod_2
+              assign custom_prod_3   = block.settings.custom_prod_3
+              assign show_blogs      = block.settings.show_blogs
+              assign recipe_img      = block.settings.blog_img_1
+              assign recipe_url      = block.settings.blog_url_1
+              assign nutrition_img   = block.settings.blog_img_2
+              assign nutrition_url   = block.settings.blog_url_2
+            -%}
+
+            {%- comment -%} Build left column background style {%- endcomment -%}
+            {%- capture beast_menu_col_style -%}
+              {%- if menu_bg_color != blank and menu_bg_color != 'rgba(0,0,0,0)' -%}background-color: {{ menu_bg_color }};{%- endif -%}
+            {%- endcapture -%}
+
+            {%- if dual_menu_mode -%}
+              {%- comment -%}
+                DUAL MENU LAYOUT
+                Grid: [beast-menu__dual-col spans 2fr] [card 1] [card 2]
+                mega-menu-list is called WITHOUT menu/menu_title — cards only, no child menu.
+              {%- endcomment -%}
+              <div class="mega-menu__beast mega-menu__beast-grid beast-menu--dual">
+
+                {%- comment -%} Dual menu column — spans full width via CSS {%- endcomment -%}
+                <div
+                  class="beast-menu-item beast-menu__dual-col"
+                  {% if beast_menu_col_style != blank %}style="{{ beast_menu_col_style | strip }}"{% endif %}
+                >
+                  {%- comment -%}
+                    Single flex-row wrapper holds both menu lists side by side.
+                    Styled via CSS: display:flex; flex-direction:row; gap:60px;
+                  {%- endcomment -%}
+                  <div class="beast-menu__dual-list">
+
+                    {%- comment -%} First menu {%- endcomment -%}
+                    <div class="beast-menu__dual-wrap">
+                      {%- if menu_title_1 != blank -%}
+                        <p class="beast-menu__dual-title font-body-bolder">{{ menu_title_1 | escape }}</p>
+                      {%- endif -%}
+                      {%- if menu_1 != blank -%}
+                        <ul role="list">
+                          {%- for childlink in menu_1.links -%}
+                            <li>
+                              <a href="{{ childlink.url }}" class="reversed-link mega-menu__link">
+                                {{- childlink.title | escape -}}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+
+                    {%- comment -%} Second menu {%- endcomment -%}
+                    <div class="beast-menu__dual-wrap">
+                      {%- if menu_title_2 != blank -%}
+                        <p class="beast-menu__dual-title font-body-bolder">{{ menu_title_2 | escape }}</p>
+                      {%- endif -%}
+                      {%- if menu_2 != blank -%}
+                        <ul role="list">
+                          {%- for childlink in menu_2.links -%}
+                            <li>
+                              <a href="{{ childlink.url }}" class="reversed-link mega-menu__link">
+                                {{- childlink.title | escape -}}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+
+                  </div>
+                </div>
+
+                {%- comment -%}
+                  Render cards as direct grid siblings of the dual col.
+                  We pass no menu/menu_title so the snippet only outputs the card columns.
+                {%- endcomment -%}
+                {% render 'mega-menu-list',
+                  img_1: image_1,
+                  img_2: image_2,
+                  img_3: image_3,
+                  url_1: url_1,
+                  url_2: url_2,
+                  url_3: url_3,
+                  target_1: target_1,
+                  target_2: target_2,
+                  target_3: target_3,
+                  space_0: space_0,
+                  space_1: space_1,
+                  space_2: space_2,
+                  space_3: space_3,
+                  prod_title_1: prod_title_1,
+                  prod_title_2: prod_title_2,
+                  prod_title_3: prod_title_3,
+                  custom_prod_1: custom_prod_1,
+                  custom_prod_2: custom_prod_2,
+                  custom_prod_3: custom_prod_3,
+                  show_blogs: show_blogs,
+                  recipe_img: recipe_img,
+                  recipe_url: recipe_url,
+                  nutrition_img: nutrition_img,
+                  nutrition_url: nutrition_url
+                %}
+
+              </div>
+
+            {%- else -%}
+              {%- comment -%}
+                SINGLE MENU LAYOUT (original)
+                [child menu] [card 1] [card 2] [card 3]
+              {%- endcomment -%}
+              <div class="mega-menu__beast mega-menu__beast-grid">
+                {% render 'mega-menu-list',
+                  menu_title: menu_title,
+                  menu: menu,
+                  img_1: image_1,
+                  img_2: image_2,
+                  img_3: image_3,
+                  url_1: url_1,
+                  url_2: url_2,
+                  url_3: url_3,
+                  target_1: target_1,
+                  target_2: target_2,
+                  target_3: target_3,
+                  space_0: space_0,
+                  space_1: space_1,
+                  space_2: space_2,
+                  space_3: space_3,
+                  prod_title_1: prod_title_1,
+                  prod_title_2: prod_title_2,
+                  prod_title_3: prod_title_3,
+                  custom_prod_1: custom_prod_1,
+                  custom_prod_2: custom_prod_2,
+                  custom_prod_3: custom_prod_3,
+                  show_blogs: show_blogs,
+                  recipe_img: recipe_img,
+                  recipe_url: recipe_url,
+                  nutrition_img: nutrition_img,
+                  nutrition_url: nutrition_url
+                %}
+              </div>
+
+            {%- endif -%}
+
+          {%- when 'product_list' -%}
+            {%- liquid
+              assign is_carousel = false
+              if product_list.count > number_of_columns
+                assign is_carousel = true
+              endif
+            -%}
+            {%- if product_list != blank -%}
+              <div class="mega-menu__promotions">
+                <menu-product-list class="block w-full" data-columns="{{ number_of_columns }}">
+                  {%- if heading != blank -%}
+                    <div
+                      class="mega-menu__product-list--header flex items-center justify-between promotion-item--product"
+                      style="--index: 1;"
+                    >
+                      <h2 class="h4 promotion-item">{{ heading | escape }}</h2>
+                      {%- if is_carousel -%}
+                        <div class="slider-controls promotion-item slider-controls--fraction-group">
+                          <button
+                            class="swiper-button-prev"
+                            name="previous"
+                            aria-label="{{ 'general.slider.previous_slide' | t }}"
+                          >
+                            {%- render 'icon-slider-prev', size: 'small' -%}
+                          </button>
+                          <div class="swiper-pagination"></div>
+                          <button
+                            class="swiper-button-next"
+                            name="next"
+                            aria-label="{{ 'general.slider.next_slide' | t }}"
+                          >
+                            {%- render 'icon-slider-next', size: 'small' -%}
+                          </button>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if is_carousel -%}
+                    <div class="swiper swiper-equal-height">
+                  {%- endif -%}
+                  <div class="{% if is_carousel %}swiper-wrapper{% else %}mega-menu__promotions-grid{% endif %}">
+                    {%- for product in product_list -%}
+                      <div
+                        class="swiper-slide promotion-item promotion-item--product"
+                        style="--index: {{ forloop.index }};"
+                      >
+                        {%- render 'card-product',
+                          product: product,
+                          enable_quick_view: false,
+                          enable_quick_add: false
+                        -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  {%- if is_carousel -%}
+                    </div>
+                  {%- endif -%}
+                </menu-product-list>
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      </div>
+    </div>
+  </div>
+</details>

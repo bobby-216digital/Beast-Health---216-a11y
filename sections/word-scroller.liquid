@@ -1,0 +1,157 @@
+
+{% liquid
+  assign title = section.settings.ws_title
+  assign speed = section.settings.ws_scroll_speed
+  assign word_1 = section.settings.ws_word_1
+  assign word_2 = section.settings.ws_word_2
+  assign word_3 = section.settings.ws_word_3
+  assign word_4 = section.settings.ws_word_4
+  assign word_5 = section.settings.ws_word_5
+%}
+
+{% unless title == blank %}
+<div id="word_scroll" class="page-width">
+  <div class="ws-title hd0"> {{ title }} </div>
+  <div id="word-wrapper" style="height: 50px; position: relative;">
+    {% unless word_1 == blank %} <div class="word hd0" style="position: absolute;">{{ word_1 }}</div> {% endunless %}
+    {% unless word_2 == blank %} <div class="word hd0" style="position: absolute; display: none;">{{ word_2 }}</div> {% endunless %}
+    {% unless word_3 == blank %} <div class="word hd0" style="position: absolute; display: none;">{{ word_3 }}</div> {% endunless %}
+    {% unless word_4 == blank %} <div class="word hd0" style="position: absolute; display: none;">{{ word_4 }}</div> {% endunless %}
+    {% unless word_5 == blank %} <div class="word hd0" style="position: absolute; display: none;">{{ word_5 }}</div> {% endunless %}
+  </div>
+</div>
+{% endunless %}
+
+<style>
+#word_scroll {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  gap: 15px;
+  margin:100px 0;
+}
+#word_scroll .hd0 { 
+  font-size: 10rem;
+  line-height:10rem;
+}
+.ws-sentence {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+#word-wrapper { 
+  position: relative;
+}
+#word-wrapper .word {
+  text-align: center;
+  position: absolute;
+  white-space: nowrap;
+  left: 0;
+  top: 0;
+  color: #000;
+  line-height: 100%;
+  border-bottom: 5px solid #000;
+}
+</style>
+
+<script>
+$(document).ready(function () {
+  const $words = $('#word-wrapper .word');
+  const $wrapper = $('#word-wrapper');
+  let current = 0;
+
+  // Helper to set wrapper width based on a specific word
+  function setWrapperWidth($word) {
+    // Temporarily show the word to measure it if hidden
+    const wasHidden = !$word.is(':visible');
+    if (wasHidden) $word.css({ visibility: 'hidden', display: 'inline-block' });
+    if (wasHidden) $word.css({ display: 'none', visibility: '' });
+  }
+
+  // Initially show the first word and set width
+  const $firstWord = $words.eq(current);
+  $firstWord.show();
+  setWrapperWidth($firstWord);
+
+  function showNextWord() {
+    const $currentWord = $words.eq(current);
+    const next = (current + 1) % $words.length;
+    const $nextWord = $words.eq(next);
+
+    $currentWord
+      .animate({ opacity: 0 }, 300, function () {
+        $(this).hide().css({ opacity: 1 });
+      });
+
+    // Set wrapper width before or during the animation
+    setWrapperWidth($nextWord);
+
+    $nextWord
+      .css({ opacity: 0 })
+      .show()
+      .animate({ opacity: 1 }, 600);
+
+    current = next;
+    setTimeout(showNextWord, {{ speed | default: 3500 | json }});
+  }
+
+  setTimeout(showNextWord, {{ speed | default: 3500 | json }});
+});
+</script>
+
+
+{% schema %}
+  {
+    "name": "Word scroller",
+    "settings": [{
+      "type": "header",
+      "content": "Word Scroller"
+    },
+    {
+      "type": "range",
+      "min": 1000,
+      "max":5000,
+      "step": 500,
+      "default":3500,
+      "id": "ws_scroll_speed",
+      "label": "Scroll speed"
+    },
+    {
+      "type": "text",
+      "id": "ws_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "ws_word_1",
+      "label": "Scroll word"
+    },
+    {
+      "type": "text",
+      "id": "ws_word_2",
+      "label": "Scroll word"
+    },
+    {
+      "type": "text",
+      "id": "ws_word_3",
+      "label": "Scroll word"
+    },
+    {
+      "type": "text",
+      "id": "ws_word_4",
+      "label": "Scroll word"
+    },
+    {
+      "type": "text",
+      "id": "ws_word_5",
+      "label": "Scroll word"
+    }
+    ],
+    "presets": [
+      {
+        "name": "Word scroller",
+      }
+    ]
+  }
+{% endschema %}

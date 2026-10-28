@@ -1,0 +1,311 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "scrolling_countdown_kjH7BG": {
+      "type": "scrolling-countdown",
+      "blocks": {
+        "text_ixDLKN": {
+          "type": "text",
+          "settings": {
+            "text": "<p>fast + free shipping on all blenders. shop now</p>",
+            "text_link": "shopify://collections/blenders",
+            "text_size": "text-base",
+            "font_weight": "font-heading",
+            "font_style": "normal",
+            "letter_spacing": 0,
+            "text_opacity": 100,
+            "text_style": "normal",
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_QxGVWx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>new! blended in steel™ collection. shop now</p>",
+            "text_link": "shopify://collections/choose-stainless",
+            "text_size": "text-base",
+            "font_weight": "font-heading",
+            "font_style": "normal",
+            "letter_spacing": 0,
+            "text_opacity": 100,
+            "text_style": "normal",
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_njjfUa": {
+          "type": "text",
+          "settings": {
+            "text": "<p><span style=\"text-decoration:underline\">need help choosing? compare blenders</span></p>",
+            "text_link": "shopify://pages/compare-beast",
+            "text_size": "text-base",
+            "font_weight": "font-body",
+            "font_style": "normal",
+            "letter_spacing": 0,
+            "text_opacity": 100,
+            "text_style": "normal",
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        },
+        "text_6Exr4q": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p><span style=\"text-decoration:underline\">summer savings event. up to 20% off.</span></p>",
+            "text_link": "shopify://collections/sale",
+            "text_size": "text-base",
+            "font_weight": "font-body",
+            "font_style": "normal",
+            "letter_spacing": 0,
+            "text_opacity": 100,
+            "text_style": "normal",
+            "use_custom_color": false,
+            "custom_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "text_ixDLKN",
+        "text_QxGVWx",
+        "text_njjfUa",
+        "text_6Exr4q"
+      ],
+      "name": "Scrolling Timer Promo",
+      "settings": {
+        "color_scheme": "scheme-inverse",
+        "vertical_alignment": "center",
+        "direction": "start",
+        "enable_scroller": true,
+        "pause_on_hover": true,
+        "speed": 100,
+        "gap": 200,
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "timer_font_size": 16
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "beast_menu_cyF9nw": {
+          "type": "beast_menu",
+          "settings": {
+            "menu_title": "Shop",
+            "promotions_width": 100,
+            "promotion_columns": 1,
+            "custom_child_menu": "shopify-2-0-main-menu-version-b",
+            "dual_menu_mode": true,
+            "menu_bg_color": "rgba(0,0,0,0)",
+            "menu_title_1": "By Category",
+            "custom_child_menu_1": "shopify-2-0-main-menu-alt-shop",
+            "menu_title_2": "By Product",
+            "custom_child_menu_2": "shopify-2-0-main-menu-alt",
+            "space_0": false,
+            "prod_title_1": "",
+            "custom_prod_1": "",
+            "custom_img_1": "shopify://shop_images/stainless_steel_mega_menu_1_1.jpg",
+            "custom_url_1": "shopify://collections/blended-in-steel",
+            "link_target_1": false,
+            "space_1": false,
+            "prod_title_2": "New Launch",
+            "custom_prod_2": "beast-mega-stainless",
+            "custom_url_2": "",
+            "link_target_2": false,
+            "space_2": false,
+            "prod_title_3": "Best Seller",
+            "custom_prod_3": "beast-mighty-850-plus",
+            "custom_url_3": "",
+            "link_target_3": false,
+            "space_3": false,
+            "show_blogs": false,
+            "blog_url_1": "",
+            "blog_url_2": ""
+          }
+        },
+        "beast_menu_4HWkbn": {
+          "type": "beast_menu",
+          "settings": {
+            "menu_title": "Discover",
+            "promotions_width": 34,
+            "promotion_columns": 1,
+            "custom_child_menu": "shopify-2-0-main-menu-version-b",
+            "dual_menu_mode": false,
+            "menu_bg_color": "",
+            "menu_title_1": "",
+            "custom_child_menu_1": "",
+            "menu_title_2": "",
+            "custom_child_menu_2": "",
+            "space_0": false,
+            "prod_title_1": "",
+            "custom_prod_1": "",
+            "custom_img_1": "shopify://shop_images/stainless_steel_mega_menu_1_2.jpg",
+            "custom_url_1": "shopify://collections/blended-in-steel",
+            "link_target_1": false,
+            "space_1": false,
+            "prod_title_2": "",
+            "custom_prod_2": "",
+            "custom_img_2": "shopify://shop_images/Crate_Barrel_Exclusive_1.webp",
+            "custom_url_2": "https://www.crateandbarrel.com/shop-by-brand/beast-electrics/1?st=beast%20blender",
+            "link_target_2": true,
+            "space_2": false,
+            "prod_title_3": "Best Seller",
+            "custom_prod_3": "",
+            "custom_img_3": "shopify://shop_images/Recipes_menu_tile.webp",
+            "custom_url_3": "shopify://blogs/recipes",
+            "link_target_3": false,
+            "space_3": false,
+            "show_blogs": false,
+            "blog_url_1": "",
+            "blog_url_2": ""
+          }
+        },
+        "beast_menu_jDQRtF": {
+          "type": "beast_menu",
+          "settings": {
+            "menu_title": "Explore",
+            "promotions_width": 38,
+            "promotion_columns": 1,
+            "custom_child_menu": "shopify-2-0-main-menu-version-b",
+            "dual_menu_mode": false,
+            "menu_bg_color": "",
+            "menu_title_1": "",
+            "custom_child_menu_1": "",
+            "menu_title_2": "",
+            "custom_child_menu_2": "",
+            "space_0": false,
+            "prod_title_1": "",
+            "custom_prod_1": "",
+            "custom_img_1": "shopify://shop_images/Recipes_menu_tile.webp",
+            "custom_url_1": "shopify://blogs/recipes",
+            "link_target_1": false,
+            "space_1": false,
+            "prod_title_2": "",
+            "custom_prod_2": "",
+            "custom_img_2": "shopify://shop_images/Why_Beast_is_Better.webp",
+            "custom_url_2": "shopify://pages/technology",
+            "link_target_2": false,
+            "space_2": false,
+            "prod_title_3": "",
+            "custom_prod_3": "",
+            "custom_img_3": "shopify://shop_images/Beast_Living__Health_Hub-3.jpg",
+            "custom_url_3": "shopify://blogs/journal",
+            "link_target_3": false,
+            "space_3": false,
+            "show_blogs": false,
+            "blog_url_1": "shopify://blogs/recipes",
+            "blog_url_2": "shopify://blogs/journal"
+          }
+        },
+        "beast_menu_GjxUpf": {
+          "type": "beast_menu",
+          "settings": {
+            "menu_title": "Support",
+            "promotions_width": 38,
+            "promotion_columns": 1,
+            "custom_child_menu": "shopify-2-0-main-menu-version-b",
+            "dual_menu_mode": false,
+            "menu_bg_color": "",
+            "menu_title_1": "",
+            "custom_child_menu_1": "",
+            "menu_title_2": "",
+            "custom_child_menu_2": "",
+            "space_0": false,
+            "prod_title_1": "",
+            "custom_prod_1": "",
+            "custom_url_1": "",
+            "link_target_1": false,
+            "space_1": false,
+            "prod_title_2": "",
+            "custom_prod_2": "",
+            "custom_url_2": "",
+            "link_target_2": false,
+            "space_2": false,
+            "prod_title_3": "",
+            "custom_prod_3": "",
+            "custom_url_3": "",
+            "link_target_3": false,
+            "space_3": false,
+            "show_blogs": false,
+            "blog_url_1": "",
+            "blog_url_2": ""
+          }
+        },
+        "mobile_trust_wWB6Xa": {
+          "type": "mobile_trust",
+          "settings": {
+            "trust_pad_top": "15",
+            "trust_pad_bot": "0",
+            "trust_img_1": "shopify://shop_images/Truck_1.png",
+            "trust_title_1": "Fast + Free Shipping",
+            "trust_copy_1": "On all blenders",
+            "trust_img_2": "shopify://shop_images/Guarantee.png",
+            "trust_title_2": "2-Year Warranty",
+            "trust_copy_2": "Quality, guaranteed",
+            "trust_img_3": "shopify://shop_images/Package.png",
+            "trust_title_3": "30-Day Returns",
+            "trust_copy_3": "No strings attached"
+          }
+        },
+        "mobile_lifetsyle_rN7n8H": {
+          "type": "mobile_lifetsyle",
+          "settings": {
+            "lifestyle_pad_top": "0",
+            "lifestyle_pad_bot": "0",
+            "mobile_lifestyle": "shopify://shop_images/Mobile_mega_menu_Forbes_image_4.webp"
+          }
+        }
+      },
+      "block_order": [
+        "beast_menu_cyF9nw",
+        "beast_menu_4HWkbn",
+        "beast_menu_jDQRtF",
+        "beast_menu_GjxUpf",
+        "mobile_trust_wWB6Xa",
+        "mobile_lifetsyle_rN7n8H"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "menu": "shopify-2-0-main-menu-version-b",
+        "menu_mobile": "shopify-2-0-main-menu-version-b",
+        "header_layout": "left-center",
+        "sticky_header": "always",
+        "menu_trigger": "hover",
+        "show_sperator_line": false,
+        "enable_transparent_header": false,
+        "transparent_header_color": "#f8f3ec",
+        "logo_mobile_position": "left",
+        "show_social_media_icons": false,
+        "enable_language_selector": false,
+        "enable_country_selector": false,
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
+    "recipe_url_handler_FXxMKc": {
+      "type": "recipe_url_handler",
+      "disabled": true,
+      "name": "Recipe URL Handler",
+      "settings": {
+        "enabled": true
+      }
+    }
+  },
+  "order": [
+    "scrolling_countdown_kjH7BG",
+    "header",
+    "recipe_url_handler_FXxMKc"
+  ]
+}

@@ -1,0 +1,491 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_hLMVmi": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_njUBc7": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Beast Blender: In Stores Near You",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_AcpAX4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Beast Blenders are now available at several retailers nationwide.</p><p>If you are near one of our retail partners, you could be making delicious blends in a brand new Beast Blender within minutes!</p><p>What are you waiting for?</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_M3jUbp": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop online",
+            "button_link": "#shopify-section-template--20731780956351__rich_text_LMzjkL",
+            "button_style": "btn--secondary"
+          }
+        },
+        "button_QzcBgi": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop in store",
+            "button_link": "#shopify-section-template--20731780956351__rich_text_XmywEq",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_njUBc7",
+        "text_AcpAX4",
+        "button_M3jUbp",
+        "button_QzcBgi"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/WildWest_BeastHealth_ComparisonUnboxing.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_rFgTVU": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_bt4iU6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Smooth_Blends_Icon_d59ef624-f620-4435-a904-1501986f853e.webp",
+            "image_width": "large",
+            "title": "<strong>Smooth blends</strong>",
+            "heading_size": "h5",
+            "text": "<p>Innovative 12-rib vessels</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ABtaxH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Leak_Resist_Icon_36f02982-7330-493e-9fff-6e0b23f32b83.webp",
+            "image_width": "large",
+            "title": "<strong>Leak-resistant</strong>",
+            "heading_size": "h5",
+            "text": "<p>No spills here</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_NgDzC4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Simple_Icon_13505003-1d8d-465d-a324-4878a20288a7.webp",
+            "image_width": "large",
+            "title": "<strong>Simple</strong>",
+            "heading_size": "h5",
+            "text": "<p>Timed blend</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_AzFYkD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Intelligent_Icon_67094dd1-74e4-4c73-bd81-b3c56ffb0735.webp",
+            "image_width": "large",
+            "title": "<strong>Intelligent</strong>",
+            "heading_size": "h5",
+            "text": "<p>A blade with a brain</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yEBFDe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Convenient_Icon_f5411d33-ad10-4d0b-8994-b8f674899b0a.webp",
+            "image_width": "large",
+            "title": "<strong>Convenient</strong>",
+            "heading_size": "h5",
+            "text": "<p>Take it to-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_bt4iU6",
+        "column_ABtaxH",
+        "column_NgDzC4",
+        "column_AzFYkD",
+        "column_yEBFDe"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_iWD74x": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_FhmPft": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Green_Machine_Smoothe.png",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"My smoothies are incredibly silky and thick and no gritty bits!\"</p><h6>★★★★★ <strong>- Carolina B.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_RynCrc": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Green_Blend.png",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"Thank you for making blending a breeze! I am so thrilled!\"</p><h6>★★★★★ <strong>- Elizabeth W.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_3ifwW7": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Blueberry_Banana_Smoothie-885610_520x500_b1528222-667e-49c8-a073-2b63c4aefa21.webp",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"Makes the morning routine a real treat to look forward to.\"</p><h6>★★★★★ <strong>- Margaret K.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_hADneL": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/B10R-BK-US2_2b754756-dba6-469f-acce-f70495131864.jpg",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>\"Bought it for my wife as a Christmas gift. She's been using it every morning.\"</p><h6>★★★★★ <strong>- Vincent S.</strong></h6>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_FhmPft",
+        "testimonial_RynCrc",
+        "testimonial_3ifwW7",
+        "testimonial_hADneL"
+      ],
+      "settings": {
+        "container": "fixed",
+        "border_radius": 0,
+        "color_scheme": "scheme-2",
+        "heading": "Trusted in 600,000 Homes",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "",
+        "card_layout": "1",
+        "content_size": "text-lg",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "enable_slider": false,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 70,
+        "padding_bottom": 40,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_LMzjkL": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_F6BPqf": {
+          "type": "heading",
+          "settings": {
+            "heading": "Find Beast Blenders Online",
+            "heading_size": "h1"
+          }
+        },
+        "text_GbXG4g": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Beast Blenders and accessories are sold in the U.S. and internationally directly by Beast Health and its network of authorized retailers.</p><p>Click below to shop Beast products at our retail partners. <em>Availability may vary.</em></p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_F6BPqf",
+        "text_GbXG4g"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_alignment": "center",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_CXTKwL": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_cwkp83": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TGT_Logo.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.target.com/b/beast-health/-/N-q643le9leaj",
+            "image_height_mobile": 60
+          }
+        },
+        "image_NPBBKQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_16_d7e25d12-5354-4f0b-9af5-a237c3cbe33a.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.crateandbarrel.com/shop-by-brand/beast-electrics/1",
+            "image_height_mobile": 60
+          }
+        },
+        "image_y9mFLC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_17_1045f15d-73b4-447e-b49f-80d4a87ff2fd.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.walmart.com/ip/Beast-Mini-Blender-Plus-Mist/5411315024",
+            "image_height_mobile": 60
+          }
+        },
+        "image_RjeqW9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_20_517f62b6-a5fa-427c-a329-32978c0be435.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.macys.com/shop/featured/beast-health",
+            "image_height_mobile": 60
+          }
+        },
+        "image_QhVWah": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TheKnotFinal_1.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.theknot.com/registry/store/products/beastr-mighty-850?id=268916&utm_source=Beast+Health&utm_medium=Email&utm_campaign=TK_Registry_Awards_License_2026",
+            "image_height_mobile": 60
+          }
+        },
+        "image_JMkEpY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_13_96a51cdd-faab-41f8-ab62-a24589d4168e.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.nordstrom.com/s/beast-health-beast-blender-hydration-system-set/6528708?origin=keywordsearch-personalizedsort&breadcrumb=Home%2FAll%20Results&color=020",
+            "image_height_mobile": 60
+          }
+        },
+        "image_XiEJmD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_18_74cce5c4-555f-448a-b445-4d9d2ee447f6.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.bloomingdales.com/shop/featured/beast%20blender?ss=true",
+            "image_height_mobile": 60
+          }
+        },
+        "image_7CPxc6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_19_db942161-6a5c-496a-95a2-2ea99b5bd1c6.png",
+            "image_height": 64,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "https://www.zola.com/shop/product/beas_beast_blender_pebblegrey",
+            "image_height_mobile": 60
+          }
+        }
+      },
+      "block_order": [
+        "image_cwkp83",
+        "image_NPBBKQ",
+        "image_y9mFLC",
+        "image_RjeqW9",
+        "image_QhVWah",
+        "image_JMkEpY",
+        "image_XiEJmD",
+        "image_7CPxc6"
+      ],
+      "custom_css": [
+        ".promotion__item .media-wrapper {background: #fff; border-radius: 5px;}"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-2",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": false,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 10,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 40,
+        "padding_bottom": 60,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "rich_text_XmywEq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_pxqWaD": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shop our in-store locations.",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pxqWaD"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_pPkYeX": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "#locator-widget {max-width: 1080px !important; margin: 0 auto;}",
+        "@media (max-width: 768px) {#locator-widget {max-width: 90% !important; }}"
+      ],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"locator-widget\">\n<div data-stockist-widget-tag=\"u18454\">Loading store locator from\n<a href=\"https://stockist.co\">Stockist store locator</a>...</div>\n    <script>\n          (function(s,t,o,c,k){c=s.createElement(t);c.src=o;c.async=1;\n          k=s.getElementsByTagName(t)[0];k.parentNode.insertBefore(c,k);\n})(document,'script','//stockist.co/embed/v1/widget.min.js');\n    </script>\n</div>\n</div>",
+        "color_scheme": "",
+        "padding_top": 10,
+        "padding_bottom": 70
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_hLMVmi",
+    "multicolumn_rFgTVU",
+    "testimonials_iWD74x",
+    "rich_text_LMzjkL",
+    "scrolling_promotion_CXTKwL",
+    "rich_text_XmywEq",
+    "custom_liquid_pPkYeX"
+  ]
+}

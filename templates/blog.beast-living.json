@@ -1,0 +1,521 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs_F4iNA2": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "text_alignment": "center"
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "disabled": true,
+      "settings": {
+        "heading_size": "h1",
+        "post_limit": 12,
+        "post_offset": 0,
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "card_title_size": "h4",
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": true,
+        "show_button": false,
+        "padding_top": 36,
+        "padding_bottom": 100
+      }
+    },
+    "slideshow_gN3EtY": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_eLyq9p": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Beast_living_hero_desktop.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#ffffff",
+            "title": "<h1>Beast Living</h1>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>Health Hub</p>",
+            "description_size": "text-lg",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_eLyq9p"
+      ],
+      "custom_css": [],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Beast Living - Health Hub"
+      }
+    },
+    "rich_text_9bmxUE": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_DrYmaz": {
+          "type": "heading",
+          "settings": {
+            "heading": "We're partnering with nutritionists, dietitians, physiotherapists and other experts to bring you actionable info on the power of nature's food.",
+            "heading_size": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "heading_DrYmaz"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 70,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_aeUeQe": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<hr>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_hiKkhP": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nLBrEG": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Dr_Dana_Cohen.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Dr. Dana Cohen</strong>",
+            "heading_size": "h4",
+            "text": "<p>Integrative Medical Doctor</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_PTDnXh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Sarah_Gearhart.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Sarah Gearhart </strong>",
+            "heading_size": "h4",
+            "text": "<p>Sportswriter, Author, and Dedicated Distance Runner</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_QW4d6m": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Lauren_Mahesri.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Lauren Mahesri</strong>",
+            "heading_size": "h4",
+            "text": "<p>Registered Dietitian Nutritionist (RDN)</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_X9wQDi": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Roxana_Ehsani.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Roxana Ehsani</strong>",
+            "heading_size": "h4",
+            "text": "<p>Dietitian (MS, RD, CSSD)</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_fmA3zL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Jayne_Williams.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Jayne Williams</strong>",
+            "heading_size": "h4",
+            "text": "<p>Integrative Nutritionist (CN, IHP)</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ifnWhb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Mia_Rigden.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Mia Rigden</strong>",
+            "heading_size": "h4",
+            "text": "<p>Board Certified Nutritionist, Author and Mother of 2</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_TWiPdT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_Living_Dr_Dana_Cohen.webp",
+            "image_width": "extra-large",
+            "title": "<strong>Dr. Dana Cohen</strong>",
+            "heading_size": "h4",
+            "text": "<p>Integrative Medical Doctor</p>",
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_nLBrEG",
+        "column_PTDnXh",
+        "column_QW4d6m",
+        "column_X9wQDi",
+        "column_fmA3zL",
+        "column_ifnWhb",
+        "column_TWiPdT"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Meet Our Experts",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Our growing lineup of health and wellness experts have turned 100+ years of collective experience into easy-to-action advice</p>",
+        "text_size": "text-lg",
+        "column_alignment": "center",
+        "columns_desktop": 6,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_JYwVWM": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<hr>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_PpEhjG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RAKUwV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Read the Journal",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RAKUwV"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "blog_grid_njmgcU": {
+      "type": "blog-grid",
+      "name": "Blog Grid",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "blog": "journal",
+        "paginate_by": 8,
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "card_title_size": "h5",
+        "show_date": false,
+        "show_excerpt": true,
+        "show_author": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_YQ3De6": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<hr>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "scrolling_promotion_rzTKys": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_3UrtNz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_1.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_QkXDaz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_2.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_3Pnzez": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_3.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_XQn3Bz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_4.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_YDwhTz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_5.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_fMdByz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_6.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_UMQF9z": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_7.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        },
+        "image_BhaEVe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/beast_living_review_8.webp",
+            "image_height": 400,
+            "image_rounded": false,
+            "image_link": "",
+            "image_height_mobile": 300
+          }
+        }
+      },
+      "block_order": [
+        "image_3UrtNz",
+        "image_QkXDaz",
+        "image_3Pnzez",
+        "image_XQn3Bz",
+        "image_YDwhTz",
+        "image_fMdByz",
+        "image_UMQF9z",
+        "image_BhaEVe"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 0,
+        "padding_top": 0,
+        "padding_bottom": 40,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "custom_content_6qJqL3": {
+      "type": "custom-content",
+      "blocks": {
+        "image_card_4M3YLx": {
+          "type": "image_card",
+          "name": "Banner",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Fuel-Up-Desktop.webp",
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 0,
+            "heading": "Fuel Up",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Simple, easy, and powerful advice to help you cheat your way to good health</p>",
+            "button_label": "get your copy today",
+            "button_style": "btn--secondary",
+            "content_position": "middle-center",
+            "content_alignment": "center",
+            "content_spacing": "small",
+            "card_link": "shopify://products/fuel-up",
+            "color_scheme_mobile": "scheme-1",
+            "image_mobile": "shopify://shop_images/Fuel-Up-Mobile.webp",
+            "show_text_below": false,
+            "content_alignment_mobile": "center",
+            "width": "100%",
+            "alignment": "center",
+            "block_custom_class": "recipe-fuelup-hero"
+          }
+        }
+      },
+      "block_order": [
+        "image_card_4M3YLx"
+      ],
+      "name": "Wide Banner",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs_F4iNA2",
+    "main",
+    "slideshow_gN3EtY",
+    "rich_text_9bmxUE",
+    "custom_liquid_aeUeQe",
+    "multicolumn_hiKkhP",
+    "custom_liquid_JYwVWM",
+    "rich_text_PpEhjG",
+    "blog_grid_njmgcU",
+    "custom_liquid_YQ3De6",
+    "scrolling_promotion_rzTKys",
+    "custom_content_6qJqL3"
+  ]
+}

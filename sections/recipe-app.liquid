@@ -1,0 +1,454 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+
+  assign show_excerpt = section.settings.show_excerpt
+  assign show_button = section.settings.show_button
+  assign custom_title = section.settings.recipes_title
+
+  assign featured_post_block = section.blocks | where: 'type', 'featured_post'
+  assign post_limit = section.settings.post_limit
+  assign offset = 0
+  if featured_post_block != blank
+    assign post_limit = post_limit | plus: 1
+    assign offset = 1
+  endif
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'low'
+  if section.index < 3
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign header_alignment = settings.section_header_alignment
+  assign header_alignment_mobile = settings.section_header_alignment_mobile
+  if header_alignment_mobile == 'inherit'
+    assign header_alignment_mobile = header_alignment
+  endif
+%}
+
+{% comment %} Organize tags into categories {% endcomment %}
+{% assign category_tags = '' %}
+{% assign benefit_tags = '' %}
+{% assign prep_tags = '' %}
+
+{% for tag in blog.all_tags %}
+  {% if tag contains 'Category_' %}
+    {% assign category_tags = category_tags | append: tag | append: ',' %}
+  {% elsif tag contains 'Benefit_' %}
+    {% assign benefit_tags = benefit_tags | append: tag | append: ',' %}
+  {% elsif tag contains 'Prep-Time_' %}
+    {% assign prep_tags = prep_tags | append: tag | append: ',' %}
+  {% endif %}
+{% endfor %}
+
+{% assign category_tags = category_tags | split: ',' %}
+{% assign health_tags = benefit_tags | split: ',' %}
+{% assign prep_tags = prep_tags | split: ',' %}    
+
+{% comment %} Filter by tag {% endcomment %}
+<h1 class="visually-hidden"> {{ blog.metafields.global.title_tag }}</h1>
+<div id="recipe__grid" class="recipe__filter">
+  <div class="recipe_filter_block block text-left">
+    <p class="font-body-bold accordion-toggle filter__by">FILTER BY: </p>
+    
+   {% if category_tags.size > 0 %}
+      <div class="filter-group" data-name="categories">
+        <p class="accordion-toggle">Categories</p>
+        <ul class="accordion-content">
+          {% for tag in category_tags %}
+            {% if tag != '' %}
+              <li><label><input type="checkbox" name="{{ tag | remove:'Category_' | replace:'-',' ' }}" data-tag="{{ tag }}">{{ tag | remove:'Category_' | replace:'-',' ' }}</label></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  
+    {% if health_tags.size > 0 %}
+      <div class="filter-group" data-name="benefits">
+        <p class="accordion-toggle">Benefits</p>
+        <ul class="accordion-content">
+          {% for tag in health_tags %}
+            {% if tag != '' %}
+              <li><label><input type="checkbox" name="{{ tag | remove:'Benefit_' | replace:'-',' ' }}" data-tag="{{ tag }}">{{ tag | remove:'Benefit_' | replace:'-',' ' }}</label></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  
+    {% if prep_tags.size > 0 %}
+      <div class="filter-group" data-name="prep_time">
+        <p class="accordion-toggle">Prep Time</p>
+        <ul class="accordion-content">
+          {% for tag in prep_tags %}
+            {% if tag != '' %}
+              <li><label><input type="checkbox" name="{{ tag | remove:'Prep-Time_' | replace:'-',' ' }}" data-tag="{{ tag }}">{{ tag | remove:'Prep-Time_' | replace:'-',' ' }}</label></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  
+  </div>
+</div>
+
+<div
+  class="main-blog section section--padding"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;background-color:{{ section.settings.recipes_bg }}"
+>
+  <div class="page-width">
+    <div class="recipe_filter_wrap">
+      <div class="recipe_filter_name"> <h3 class="hd2"> {% comment %}{{ blog.title }}{% endcomment %} All Recipes </h3></div>
+      <div class="filter_wrap">
+        <div id="total-articles"></div>
+        <div class="filters_applied">
+          <div class="recipe_filter_tags"><span id="filter_by_count"></span> <div id="selectedTagsDisplay"></div></div>
+          <div class="recipe_filter_reset btn--secondary btn btn--small"> Reset filters </div>
+        </div>
+      </div>
+    </div>
+
+    {% if section.settings.show_recipes_heading %}
+      <div class="section__header spacing--large md:text-{{ header_alignment }} text-{{ header_alignment_mobile }}">
+        <h1 class="section__heading {{ section.settings.heading_size }}">
+          {% if custom_title != blank %}
+            {{ custom_title }}
+          {% else %}
+            {{ blog.title | escape }}
+          {% endif %}
+        </h1>
+      </div>
+    {% endif %}
+
+    <grid-list class="main-blog__items f-grid f-grid-2-cols md:f-grid-2-cols lg:f-grid-{{ section.settings.columns_desktop | minus: 1 }}-cols xl:f-grid-{{ section.settings.columns_desktop }}-cols f-grid--gap-{{ section.settings.column_gap }} f-grid--row-gap-{{ section.settings.row_gap }}">
+    {% render 'recipe-post-grid'%}
+    </grid-list>
+    <div id="pagination" class="pagination-buttons text-center mt-4"></div>
+  </div>
+</div>
+      
+{% schema %}
+{
+  "name": "Recipes App",
+  "tag": "section",
+  "class": "section recipes-blog",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "color",
+      "id": "recipes_bg",
+      "label": "Background Color",
+      "default": "#f8f3ec"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recipes_heading",
+      "label": "Show Heading",
+      "default":true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "recipes_title",
+      "label": "Heading",
+      "default": "Recipes"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "hd2",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 4,
+      "max": 20,
+      "step": 4,
+      "default": 12,
+      "label": "t:sections.featured-blog.settings.post_limit.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.grid.name"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.all.grid.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.grid.column_gap.options__none.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.all.grid.column_gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.all.grid.column_gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.grid.column_gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.grid.column_gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:sections.all.grid.column_gap.options__xl.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.all.grid.column_gap.label"
+    },
+    {
+      "type": "select",
+      "id": "row_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.grid.row_gap.options__none.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:sections.all.grid.row_gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.all.grid.row_gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.grid.row_gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.all.grid.row_gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:sections.all.grid.row_gap.options__xl.label"
+        }
+      ],
+      "default": "medium",
+      "label": "t:sections.all.grid.row_gap.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.card_settings.name"
+    },
+    {
+      "type": "select",
+      "id": "card_title_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h3",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.text_size.options__h1.label"
+        },
+        {
+          "value": "hd3",
+          "label": "t:sections.all.text_size.options__hd3.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:sections.all.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:sections.all.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": false,
+      "label": "t:sections.featured-blog.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "default": true,
+      "label": "t:sections.featured-blog.settings.show_excerpt.label"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recipes App",
+      "category": "Recipes"
+    }
+  ]
+}
+{% endschema %}
+   
+{% assign recipe_handle = 'recipes' %}
+{% assign recipe_blog = blogs[recipe_handle] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ recipe_blog.title | escape }}",
+  "url": "{{ recipe_blog.url | prepend: shop.url | escape }}",
+  "description": "Explore a world of culinary creativity with Beast blender recipes! From refreshing smoothies to savory soups, blend up delicious meals in minutes.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {% for article in recipe_blog.articles limit: 10 %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "url": "{{ article.url | prepend: shop.url | escape }}",
+          "name": "{{ article.title | escape }}"
+        }{% if forloop.last == false %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+
+<script>
+  // Filter accordion
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggles = document.querySelectorAll('.accordion-toggle');
+    const filterContainer = document.querySelector('div.recipe__filter');
+
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', function (event) {
+        event.stopPropagation(); // Prevent this click from bubbling to the document
+        const content = this.nextElementSibling;
+        toggle.classList.toggle('open');
+        if (content.style.maxHeight) {
+          // Collapse
+          content.style.maxHeight = null;
+        } else {
+          // Optional: collapse all others
+          document.querySelectorAll('.accordion-content').forEach(el => el.style.maxHeight = null);
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    });
+
+    // Close all toggles when clicking outside of .recipe__filter
+    document.addEventListener('click', function (event) {
+      if (!filterContainer.contains(event.target)) {
+        // Click is outside of the recipe__filter container
+        document.querySelectorAll('.accordion-toggle.open').forEach(toggle => {
+          toggle.classList.remove('open');
+        });
+        // Optionally collapse all content panels
+        document.querySelectorAll('.accordion-content').forEach(el => el.style.maxHeight = null);
+      }
+    });
+  });
+</script>
+    
+{% comment %} The JS for sections/recipe-category-carousel.liquid & sections/recipe-blog-carousel.liquid {% endcomment %}
+<script src="{{ 'recipe-category.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'recipe-blog.js' | asset_url }}" defer="defer"></script>

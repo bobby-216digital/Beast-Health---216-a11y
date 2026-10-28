@@ -1,0 +1,675 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_BD9mWg": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "#000000",
+            "custom_btn_text": "#ffffff",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_kWi4An": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "upsell_by_amp_embedded_product_V9CBAi": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_a8aiqc": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Mega Blade, Blending Vessels, lids, caps, and other accessories are all top-rack dishwasher safe. Do not put the blender base in the dishwasher.</p>",
+            "video_content": "https://www.youtube.com/watch?v=8PFIymLbC7k",
+            "page": "",
+            "default_open": false
+          }
+        },
+        "icon_with_text_atmffQ": {
+          "type": "icon-with-text",
+          "disabled": true,
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h5",
+            "icon_1": "truck",
+            "icon_img_width_1": 40,
+            "heading_1": "Fast + Free Shipping",
+            "copy_1": "",
+            "icon_2": "check-circle",
+            "icon_img_width_2": 40,
+            "heading_2": "2-Year Warranty",
+            "copy_2": "",
+            "icon_3": "package",
+            "icon_img_width_3": 40,
+            "heading_3": "30-Day Returns",
+            "copy_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_BD9mWg",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "back_in_stock_kWi4An",
+        "upsell_by_amp_embedded_product_V9CBAi",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_a8aiqc",
+        "icon_with_text_atmffQ"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 100
+      }
+    },
+    "video_with_text_MeFiTp": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_QWt8xT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Supercharged Motor",
+            "heading_size": "h3",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_6AMeYR": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Mega's 1200-watt motor delivers the equivalent of 1.6 horsepower, to purée tough and fibrous ingredients with ease.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "heading_cNRnf6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Super-Sized Vessel",
+            "heading_size": "h3",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_7Gtn7q": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Mega's XL 40oz vessel is made to supersize your personal blends, or make smoothies to feed the whole family.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "heading_MKeaHc": {
+          "type": "heading",
+          "settings": {
+            "heading": "Brand New Colors",
+            "heading_size": "h3",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_XXnCmq": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Mega comes in 6 colors, including Navy, Sand, Sage and Charcoal. Add a fresh pop of color to your kitchen and your diet.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "heading_rmpX4K": {
+          "type": "heading",
+          "settings": {
+            "heading": "Signature Beast Quality",
+            "heading_size": "h3",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_Ax9Jzc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’re more than just our looks: premium materials make the Mega more durable, reliable, and efficient than any other blender on the market.</p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QWt8xT",
+        "text_6AMeYR",
+        "heading_cNRnf6",
+        "text_7Gtn7q",
+        "heading_MKeaHc",
+        "text_XXnCmq",
+        "heading_rmpX4K",
+        "text_Ax9Jzc"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "video_url": "https://vimeo.com/1035215893",
+        "cover_image": "shopify://shop_images/Mega_Video_Cover.webp",
+        "video_ratio": "1/1",
+        "description": "Beast Mega 1200 Blender",
+        "small_video": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": true,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_cCzeQC": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_hNxNmJ": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_FVzhb4": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_f7J7VP": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_fhNE76": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_hNxNmJ",
+        "column_FVzhb4",
+        "column_f7J7VP",
+        "column_fhNE76"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_nMwjR7": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Dx8B3B": {
+          "type": "heading",
+          "settings": {
+            "heading": "New: Supersized 40oz Blending Vessel",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_iMP8UG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You asked, we delivered. The Mega 1200 features a new supersized blending vessel, designed for large-batch blends to share.</p><p><strong>The only thing better than a nourishing blend, is sharing the good stuff with family and friends.</strong></p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Dx8B3B",
+        "text_iMP8UG"
+      ],
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "image": "shopify://shop_images/Bundle-Mega-50-2.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 26,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_KVxLiH": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_KiqFfN": {
+          "type": "heading",
+          "settings": {
+            "heading": "The blender that takes your health seriously",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_XmLzVG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Built with premium materials including an aluminum base, stainless steel gearing and blades, and ultra-thick Tritan™ Blending Vessels.</p><p>The Mega 1200 is designed for people who demand blending perfection but still want a machine that is sleek and fuss-free.</p><p><strong>The result is a tool that turns blending into a daily habit. A healthier you starts with a single blend.</strong></p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_KiqFfN",
+        "text_XmLzVG"
+      ],
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "image": "shopify://shop_images/Bundle-Mega-50-1.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 26,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_EKyyLF": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_CXMnFz": {
+          "type": "tab",
+          "settings": {
+            "title": "Parts & Accessories",
+            "collection": "cs_beast_plus"
+          }
+        }
+      },
+      "block_order": [
+        "tab_CXMnFz"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Parts & Accessories",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 50,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "174618292566269154": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_YhiA3z": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_YhiA3z"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_tabs_m3q9gV": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_ByFyNP": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What is the \"Mega?\"",
+            "content": "<p>The Beast®Mega 1200 is the ultimate blender for those who demand perfection from their blending experience. With a supercharged 1200-watt motor, it’s powerful enough to handle the toughest ingredients, from fibrous vegetables to nuts, seeds, and frozen fruits, delivering silky smooth blends in seconds.&nbsp;</p><p>Its supersized 1200mL Blending Vessel offers extra capacity for large-batch recipes, whether you’re prepping family-sized smoothies, powering up with nutrient-packed shakes, or crafting cocktails to share. The Mega stays true to Beast’s sleek iconic design and uncompromising quality, with premium materials like extra-thick BPA-free Tritan™ vessels, grade 301 stainless steel gears and blades, and a hefty aluminum base.&nbsp;</p><p>Its one-button operation and hands-free blending make it incredibly user-friendly, while the Blending Vessel doubles as a portable cup for added convenience and less cleanup.&nbsp;</p><p>If you're serious about your health and need a blender that combines power, functionality, and style, the Beast Mega 1200 is the only choice.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_KUXze4": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What does it come with?",
+            "content": "<p>The Mega 1200 comes with 3 Blending Vessels, 2 Storage Lids, a Drinking Lid, Carry Cap, and Straw system (cap + straws). It also comes with small cleaning brushes for your blade and straws.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_pT8dEc": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can I use the Mega for more than just smoothies?",
+            "content": "<p>Absolutely! The Beast®Mega 1200 is designed to handle much more than smoothies. Its powerful 1200-watt motor and 18,000 RPM blade speed make it versatile enough for a wide range of kitchen tasks. Use it to whip up creamy soups, nut butters, sauces, dips, and even homemade baby food. Its supersized 1200mL vessel is perfect for blending family-sized portions or preparing cocktails for entertaining guests.&nbsp;</p><p>The Mega is also great for meal prepping, whether you're making protein-packed shakes, pureeing fruits and vegetables for recipes, or creating dressings and marinades. With its ability to tackle tough ingredients like nuts, seeds, and fibrous vegetables, the Beast Mega is your all-in-one tool for healthier cooking and meal preparation.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_aeBjfn": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What colors does it come in?",
+            "content": "<p>The Mega is available in Carbon Black, Cloud White, and Sand, along with brand-new Charcoal and Sage options. These stylish colors add a touch of elegance to any kitchen.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_tJeeRJ": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How should I clean it?",
+            "content": "<p>There are a few ways to clean your Beast®. If you're looking for a quick and easy rinse right after use, just add a drop of dish soap and some warm (not hot) water to your Blending Vessel and run a blending cycle. Rinse and allow to dry. Use our Blade Brush with soap and water to clean around the blade. All Beast Blender parts -- except the base -- are top-rack dishwasher safe.&nbsp;</p><p>Additionally, we sell a super handy Cleaning Brush on the \"Accessories\" section of our website. This item is great to get a deep scrub, especially if you do not have a dishwasher at home.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_D7WLxN": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can I drink directly from the Blending Vessel?",
+            "content": "<p>Yes! The Blending Vessel doubles as a convenient drinking cup with a portable Drinking Lid and Straw System, making it easy to take your blends wherever you go without needing to transfer to another container. If you prefer not to use a straw, you can enjoy your blends directly from the Drinking Lid.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_njirf9": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Are the Blending Vessels made of glass?",
+            "content": "<p>All Beast Blending Vessels are made from ultra-thick Tritan™, which is a transparent, BPA / BPS-free plastic. Safety is our number one priority for our customers, and you cannot safely blend in an enclosed glass vessel!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Ejjpyj": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the return policy?",
+            "content": "<p><strong>Please note: all Beast Renew products are final sale.</strong></p><p>If you purchase a brand new Beast blender from our site and for some reason you’re not completely satisfied with your order, we will offer you a full refund excluding the return shipping cost, as long as you contact us and ship the return back to us within 30 days of your initial purchase.</p><p>You, the customer, are responsible for all return shipping costs associated with your order. To initiate a return, reach out to our contact form in the footer of this webpage.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_KCmBhD": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Is the Mega a good choice for beginners?",
+            "content": "<p>Yes, the Beast®Mega 1200 is an excellent choice for beginners. Despite its intimidatingly powerful 1200-watt motor, it’s designed for simplicity with one-button operation and hands-free blending cycles. </p><p>The Mega takes the guesswork out of blending, offering a user-friendly experience that produces smooth results with minimal effort. Its intuitive design makes it easy to use, even for those new to blending, while its versatility ensures it can handle a wide range of tasks as your blending repertoire grows.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_L4AkPg": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How big is the Beast® Mega 1200?",
+            "content": "<p>The Beast®Mega 1200 has a powerful yet sleek design, measuring 4.9\" across and 18\" tall with the XL 1200mL vessel, and weighs 6.7 lbs. Its size is perfect for those who want a high-performance blender without sacrificing countertop space, offering ample capacity for larger batches while still fitting comfortably in most kitchens.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_QXY6JF": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can the Mega blend ice and frozen ingredients?",
+            "content": "<p>Come on. Next question.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_rN3LWW": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the difference between the three Blending Vessels?",
+            "content": "<p>The Beast®Mega 1200 comes with three versatile blending vessels to cover all your needs. The supersized 1200mL vessel is perfect for large family smoothies, meal prep, and big-batch recipes. The 1000mL vessel is a great all-purpose size, ideal for standard smoothies, shakes, and blending larger servings without taking up too much space. </p><p>The 500mL vessel is perfect for smaller portions, such as individual shakes, dressings, dips, or grinding smaller batches of ingredients. Each Beast®Blending Vessel is designed to double as a drinking cup or storage container, making it easy to blend, sip, and go. Visit our recipes page to explore more ways to use these versatile vessels!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_C979jK": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Will the new colors be available in other blender models?",
+            "content": "<p>We’re thrilled you love our new colors! Right now, they’re exclusive to the Beast Mega, but we’re always looking to expand our color roster across products. Make sure you're subscribed to email and stay tuned for updates!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_ByFyNP",
+        "collapsible_item_KUXze4",
+        "collapsible_item_pT8dEc",
+        "collapsible_item_aeBjfn",
+        "collapsible_item_tJeeRJ",
+        "collapsible_item_D7WLxN",
+        "collapsible_item_njirf9",
+        "collapsible_item_Ejjpyj",
+        "collapsible_item_KCmBhD",
+        "collapsible_item_L4AkPg",
+        "collapsible_item_QXY6JF",
+        "collapsible_item_rN3LWW",
+        "collapsible_item_C979jK"
+      ],
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-small",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "video_with_text_MeFiTp",
+    "beast_product_features_cCzeQC",
+    "image_with_text_nMwjR7",
+    "image_with_text_KVxLiH",
+    "product_tabs_EKyyLF",
+    "174618292566269154",
+    "collapsible_tabs_m3q9gV"
+  ]
+}

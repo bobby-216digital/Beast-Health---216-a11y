@@ -1,0 +1,512 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "okendo_star_rating_wRjMdk": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "disabled": true,
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 20,
+            "show_inventory_quantity": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "",
+            "custom_btn_text": "",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_3LfcmJ": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "upsell_by_amp_embedded_product_LPLQnL": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "disabled": true,
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_APwDW3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "<p>The Blending Vessels, Lids, and Caps are all top-rack dishwasher safe. DO NOT wash the Motor Base in the dishwasher. Cover the charging port and rinse the Motor Base + Blade under running water. Use the Blade Cleaning Brush to clean thoroughly with soap and water.</p><p><strong>DO NOT submerge the Motor Base.</strong></p>",
+            "video_content": "",
+            "page": "",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_em3Kye",
+        "okendo_star_rating_wRjMdk",
+        "title",
+        "price",
+        "inventory",
+        "variant_picker",
+        "buy_buttons",
+        "back_in_stock_3LfcmJ",
+        "upsell_by_amp_embedded_product_LPLQnL",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_APwDW3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 100
+      }
+    },
+    "video_MABfAf": {
+      "type": "video",
+      "custom_css": [],
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "fixed",
+        "video_url": "https://vimeo.com/1058214369",
+        "cover_image": "shopify://shop_images/Beast_Go_Cordless_Video_Cover.webp",
+        "video_ratio": "adapt",
+        "description": "Beast® GO Cordless. The world's first premium portable blender.",
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_JrEnYW": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_rAc3GF": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cut The Cord",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_DpJhhg": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Beast GO Cordless works with all the Blending Vessels sold with the Beast Mini and Beast Mighty Blenders, making it like a <span style=\"text-decoration:underline\"><strong>wireless blending hotspot for your favorite corded kitchen companion.</strong></span></p><p>Plus, with compatible vessels ranging from 415mL (14oz) to 785mL (26oz), the GO is uniquely adept at a whole host of jobs, from grinding coffee beans and grating cheese, to blending refreshing shareable beverages.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_KWFghC": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop GO motor base",
+            "button_link": "https://thebeast.com/products/beast-go-motor-base",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rAc3GF",
+        "text_DpJhhg",
+        "button_KWFghC"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+        "image_height": "extra-medium",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_JH9pRd": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_QFxVc3": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_YhkFhV": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_TTXPVR": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_BPHnJt": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_QFxVc3",
+        "column_YhkFhV",
+        "column_TTXPVR",
+        "column_BPHnJt"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 100,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_D6bFe3": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_RGpcLD": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "cs_go"
+          }
+        }
+      },
+      "block_order": [
+        "tab_RGpcLD"
+      ],
+      "name": "t:sections.product-tabs.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Parts & Accessories",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 50,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "174618657621d8f849": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_pQHdmf": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_pQHdmf"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_tabs_FARXX4": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_erneir": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I turn the GO on + off?",
+            "content": "<p>The Beast GO has a travel lock feature to prevent it from turning on in transit. To turn the unit ON, press and hold the power switch for 2 seconds. When the indicator light is white, your Beast GO Blender is ready to use. </p><p>If the light is orange, the Motor Base and Blending Vessel are not properly connected. The machine will turn OFF after 90 seconds of inactivity. To turn OFF manually, disassemble the blender so the light is orange, and press Power Switch once.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_JNCdVm": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How long does the battery last?",
+            "content": "<p>The GO features a rechargeable 3-cell 11.1V battery and comes with a USB-C charging port and cable. The GO takes under 2 hours to charge, and a full charge will last for approximately 13x blending cycles (30-seconds each).</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_VMhbwL": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I clean the GO?",
+            "content": "<p>The Blending Vessels, Lids, and Caps are all top-rack dishwasher safe. DO NOT wash the Motor Base in the dishwasher. Cover the charging port and rinse the Motor Base + Blade under running water. Use the Blade Cleaning Brush to clean thoroughly with soap and water. <strong>DO NOT submerge the Motor Base.</strong></p>",
+            "faq_video": "shopify://files/videos/How-To-Clean-Your-Beast-GO-Cordless-Blender.mp4",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_TRxkMA": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What should I do if the charging port gets wet during cleaning?",
+            "content": "<p>Be careful to cover the charging port when cleaning the unit. The Motor Base can withstand some exposure to water. If it gets wet, pat it dry it with a cloth and then let it air-dry before you plug it in to charge.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_pmidqw": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How should I store the GO?",
+            "content": "<p>Ensure the Motor Base + Blade are dry and attach the Blade Cover for safe storage and transport.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Fq7pNB": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What should I make in the Beast GO?",
+            "content": "<p>The GO is perfect for protein shakes, fresh fruit smoothies, salad dressings, sauces, salsas, dips, baby food, and more. It's also incredibly useful for chopping and grinding jobs in the kitchen, like grating cheese or grinding coffee beans and spices. If you're looking for more inspiration, check out our recipes.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_34aeMp": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can the Beast GO blend ice and frozen ingredients?",
+            "content": "<p>Yes! However we always recommend using enough liquid to help the blending process. Please refer to the User Guide for best blending practices.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_L8gVEr": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Where can you use the Beast GO?",
+            "content": "<p>You can use the go in AND out of the kitchen. Take it poolside, mountainside, to the backyard or on a picnic. Use it to fuel right after a workout at the gym!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_VX9DQi": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can you take the GO on an airplane?",
+            "content": "<p>Based on TSA guidelines, we recommend packing your GO in a checked bag. Please ensure the Blade Cover is securely attached to the Motor Base and that the base is not connected to a Blending Vessel to comply with airline safety regulations. We also recommend checking with your specific airline, as security guidelines may vary.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_erneir",
+        "collapsible_item_JNCdVm",
+        "collapsible_item_VMhbwL",
+        "collapsible_item_TRxkMA",
+        "collapsible_item_pmidqw",
+        "collapsible_item_Fq7pNB",
+        "collapsible_item_34aeMp",
+        "collapsible_item_L8gVEr",
+        "collapsible_item_VX9DQi"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-large",
+        "padding_top": 50,
+        "padding_bottom": 100,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "video_MABfAf",
+    "image_with_text_JrEnYW",
+    "beast_product_features_JH9pRd",
+    "product_tabs_D6bFe3",
+    "174618657621d8f849",
+    "collapsible_tabs_FARXX4"
+  ]
+}

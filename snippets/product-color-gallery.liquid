@@ -1,0 +1,207 @@
+{{ 'product-color-gallery.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign color_option_index = nil
+  assign color_option = nil
+
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+
+    if option_name == 'color'
+      assign color_option = option
+      assign color_option_index = forloop.index0
+      break
+    endif
+  endfor
+-%}
+
+{% if color_option %}
+  {% assign color_gallery_id = 'ColorGallery-' | append: block.id %}
+  <div class="product-color-gallery">
+
+    <button
+      type="button"
+      class="btn--extra-small"
+      aria-controls="{{ color_gallery_id }}"
+      aria-haspopup="dialog"
+    >
+      <span>View all colors</span> <img width=20 height=20 src="https://cdn.shopify.com/s/files/1/0489/8376/9247/files/dots-6-horizontal.svg?v=1791919412">
+    </button>
+
+    <basic-modal
+      id="{{ color_gallery_id }}"
+      class="drawer modal product-color-gallery__modal"
+    >
+      <div class="fixed-overlay" aria-controls="{{ color_gallery_id }}"></div>
+      <div class="drawer__inner">
+        <button
+          class="drawer__close-btn"
+          aria-controls="{{ color_gallery_id }}"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {% render 'icon-close' %}
+        </button>
+        <div class="drawer__body v-scrollable h-full">
+          <div class="product-color-gallery__grid">
+            {% for color in color_option.values %}
+              {% assign color_variant = nil %}
+              {% assign color_media = nil %}
+
+              {%- comment -%}
+                Find the first variant belonging to this colour.
+              {%- endcomment -%}
+
+              {% for variant in product.variants %}
+                {% assign variant_color = variant.options[color_option_index] %}
+                {% if variant_color == color %}
+                  {% assign color_variant = variant %}
+                  {% break %}
+                {% endif %}
+
+              {% endfor %}
+
+              {% if color_variant %}
+
+                {%- comment -%}
+                  Find the first media associated with this variant.
+                {%- endcomment -%}
+
+                {% for media in product.media %}
+                  {% assign media_variant_ids = media.variants | map: 'id' %}
+                  {% if media_variant_ids contains color_variant.id %}
+                    {% assign color_media = media %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+
+                {%- comment -%}
+                  Fallback if the variant doesn't have explicitly
+                  associated media.
+                {%- endcomment -%}
+
+                {% if color_media == nil %}
+                  {% assign color_media = color_variant.featured_media %}
+                {% endif %}
+              {% endif %}
+
+              {% if color_variant and color_media %}
+                <button
+                  type="button"
+                  class="product-color-gallery__item"
+                  data-color-gallery-variant="{{ color_variant.id }}"
+                  data-color-gallery-value="{{ color | escape }}"
+                >
+                  <div class="product-color-gallery__image">
+                    {% assign instock = color_variant.available %}
+                    {% if instock != true -%}<div class="pcg_oos_badge">Out of stock</div>{%- endif -%}
+
+                    {{
+                      color_media
+                      | image_url: width: 800
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 600, 800',
+                        sizes: '(max-width: 749px) 50vw, 33vw',
+                        alt: color
+                    }}
+                  </div>
+                  <span class="product-color-gallery__name">
+                    {{ color }}
+                  </span>
+                </button>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </basic-modal>
+  </div>
+
+{% endif %}
+
+<script>
+    (function () {
+      if (window.productColorGalleryBound) return;
+      window.productColorGalleryBound = true;
+
+      document.addEventListener('click', function (event) {
+        const galleryItem = event.target.closest('[data-color-gallery-value]');
+        if (!galleryItem) return;
+
+        const selectedColour = galleryItem.dataset.colorGalleryValue;
+        const galleryModal = galleryItem.closest('basic-modal');
+        const productSection = galleryItem.closest('.shopify-section') || document;
+
+        const colourInputs = productSection.querySelectorAll('.color_wrap input');
+        const matchingInput = Array.from(colourInputs).find(function (input) {
+          return input.value === selectedColour;
+        });
+
+        if (!matchingInput) return;
+
+        matchingInput.click();
+
+        if (galleryModal) {
+          const closeButton = galleryModal.querySelector('.drawer__close-btn');
+          if (closeButton) closeButton.click();
+        }
+      });
+    })();
+</script>
+
+<script>
+  //Scrollbar on color swatches in mobile
+(function () {
+  if (window.colorSwatchScrollBound) return;
+  window.colorSwatchScrollBound = true;
+
+  function initSwatchScroll(swatchList) {
+    if (swatchList.dataset.scrollbarReady) return;
+    swatchList.dataset.scrollbarReady = 'true';
+
+    const scrollWrapper = document.createElement('div');
+    scrollWrapper.className = 'color_scroll';
+    swatchList.parentNode.insertBefore(scrollWrapper, swatchList);
+    scrollWrapper.appendChild(swatchList);
+
+    const scrollTrack = document.createElement('div');
+    scrollTrack.className = 'color_scroll__track';
+    const scrollThumb = document.createElement('div');
+    scrollThumb.className = 'color_scroll__thumb';
+    scrollTrack.appendChild(scrollThumb);
+    scrollWrapper.appendChild(scrollTrack);
+
+    function updateThumb() {
+      const visibleWidth = swatchList.clientWidth;
+      const totalWidth = swatchList.scrollWidth;
+      const hasOverflow = totalWidth > visibleWidth + 1;
+
+      scrollWrapper.classList.toggle('has-overflow', hasOverflow);
+      if (!hasOverflow) return;
+
+      const thumbRatio = visibleWidth / totalWidth;
+      const rawScrollRatio = swatchList.scrollLeft / (totalWidth - visibleWidth);
+      const scrollRatio = Math.min(Math.max(rawScrollRatio, 0), 1);
+
+      scrollThumb.style.width = (thumbRatio * 100) + '%';
+      scrollThumb.style.transform =
+        'translateX(' + (scrollRatio * (1 - thumbRatio) / thumbRatio * 100) + '%)';
+    }
+
+    swatchList.addEventListener('scroll', updateThumb, { passive: true });
+    new ResizeObserver(updateThumb).observe(swatchList);
+    updateThumb();
+  }
+
+  function initAllSwatchLists() {
+    document
+      .querySelectorAll('body[class*="_abtest"] .color_wrap .color_item:not([data-scrollbar-ready])')
+      .forEach(initSwatchScroll);
+  }
+
+  initAllSwatchLists();
+
+  // Re-run if the theme re-renders the variant picker on variant change
+  new MutationObserver(initAllSwatchLists).observe(document.body, { childList: true, subtree: true });
+})();
+</script>

@@ -1,0 +1,261 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "beast_split_hero_ML3pNc": {
+      "type": "beast-split-hero",
+      "blocks": {
+        "heading_JtUcye": {
+          "type": "heading",
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_fLWMjC": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_rBCFhj": {
+          "type": "button",
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "#",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JtUcye",
+        "text_fLWMjC",
+        "button_rBCFhj"
+      ],
+      "name": "Beast Split Hero",
+      "settings": {
+        "container": "full",
+        "section_bg_color": "#f5ece3",
+        "content_bg_color": "",
+        "reverse_layout": true,
+        "image_width": "50%",
+        "content_width": "100%",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "image": "shopify://shop_images/ChatGPT_Image_Sep_11_2026_05_08_01_PM_1.png",
+        "image_height": "adapt",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_image_height": "adapt",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_tips_wHTVny": {
+      "type": "beast-tips",
+      "blocks": {
+        "category_g7hKdY": {
+          "type": "category",
+          "settings": {
+            "category_tag": "section_1",
+            "nav_label": "Blended Basics, Corded Blenders",
+            "eyebrow": "",
+            "eyebrow_color": "",
+            "heading": "Blended Basics, Corded Blenders",
+            "intro": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "category_4LUA9P": {
+          "type": "category",
+          "settings": {
+            "category_tag": "section_2",
+            "nav_label": "Attachment and Accessories",
+            "eyebrow": "",
+            "eyebrow_color": "",
+            "heading": "Attachment and Accessories",
+            "intro": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "tip_VmGC6q": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Use Plenty of liquid- Should be 1-3 of ingredients.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "What to do",
+            "badge_color": "#18b61d",
+            "title": "Use Plenty of Liquid",
+            "body": "<p><strong>The Secret to a Smooth Blend: </strong>Start with plenty of liquid to keep ingredients moving and blends silky smooth.</p>",
+            "callout": ""
+          }
+        },
+        "tip_hEJ3tL": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Liquids first Ice then leave..-.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "WHAT TO DO",
+            "badge_color": "#18b61d",
+            "title": "Load Vessel in Correct Order",
+            "body": "<p><strong>Load It Right. Blend It Better:</strong>&nbsp;Liquid first, heavier ingredients next, and powders last. A little strategy goes a long way.</p>",
+            "callout": ""
+          }
+        },
+        "tip_myQX6c": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Don_t overfill-.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "What not to do",
+            "badge_color": "#b61832",
+            "title": "Don’t Overfill",
+            "body": "<p><strong>Give Your Ingredients Some Room. </strong>Keep ingredients below the max line for smoother, more efficient blending.</p>",
+            "callout": ""
+          }
+        },
+        "tip_cFexjq": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Hot Liquids 3.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "What not to do",
+            "badge_color": "#b61832",
+            "title": "Don’t Blend Hot Ingredients ",
+            "body": "<p><strong>Cool It Before You Blend It. </strong>Never blend hot ingredients. Let them cool completely before adding them to your Beast to help prevent pressure from building inside the closed vessel.</p>",
+            "callout": ""
+          }
+        },
+        "tip_nF4rfQ": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Pulsing.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "How to use ",
+            "badge_color": "#b618b3",
+            "title": "How to pulse",
+            "body": "<p>Gently press and release the power button a few times to pulse ingredients in the vessel.<br/>I want to add specificity around “press + release” (rather than “press + hold”)</p>",
+            "callout": ""
+          }
+        },
+        "tip_QaNNiz": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_1",
+            "video": "shopify://files/videos/Initiating the Timed Cycle.mp4",
+            "video_autoplay": false,
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "How to use ",
+            "badge_color": "#b618b3",
+            "title": "Initiating Timed Cycle",
+            "body": "<p><strong>How to Initiate a Timed Blending Cycle:</strong></p><p>Press and hold the power button for 1+ second to initiate a timed blending cycle. The blender will run for 60 seconds, pausing twice to allow ingredients to settle.&nbsp;</p><p>Let’s add specificity on “press + hold for 1+ second” to initiate… Perhaps we can also describe the cycle… The blender will run for 60 seconds, pausing twice to allow ingredients to settle</p>",
+            "callout": ""
+          }
+        },
+        "tip_XNhC7p": {
+          "type": "tip",
+          "settings": {
+            "category_tag": "section_2",
+            "video_autoplay": true,
+            "image": "shopify://shop_images/Untitled_design_12_c52744d5-7b45-4e14-b5ae-a3d52857d394.jpg",
+            "eyebrow": "",
+            "eyebrow_color": "#000000",
+            "badge": "Accessories",
+            "badge_color": "#188cb6",
+            "title": "Drinking Lids + Caps: Straw or Carry",
+            "body": "<p><strong>Blend. Sip. Go. </strong>Swap on your favorite to go lid and take your blend wherever the day takes you.</p>",
+            "callout": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_g7hKdY",
+        "category_4LUA9P",
+        "tip_VmGC6q",
+        "tip_hEJ3tL",
+        "tip_myQX6c",
+        "tip_cFexjq",
+        "tip_nF4rfQ",
+        "tip_QaNNiz",
+        "tip_XNhC7p"
+      ],
+      "name": "Beast tips",
+      "settings": {
+        "show_nav": true,
+        "nav_label": "Tip categories",
+        "nav_alignment": "center",
+        "nav_vertical_padding": 16,
+        "enable_sticky": true,
+        "sticky_top": 0,
+        "fallback_card_eyebrow": true,
+        "image_width": 22,
+        "image_width_double": 38,
+        "image_gap": 12,
+        "image_position": "left",
+        "image_ratio": "square",
+        "mobile_layout": "side",
+        "card_gap": 24,
+        "card_padding": 24,
+        "card_radius": 0,
+        "content_width": 1200,
+        "category_gap": 96,
+        "category_gap_mobile": 64,
+        "background_color": "#ffffff",
+        "text_color": "#1a1a1a",
+        "accent_color": "#c8102e",
+        "button_text_color": "#ffffff",
+        "card_background": "#efefef",
+        "callout_background": "#ffffff",
+        "nav_background": "#1a1a1a",
+        "nav_text_color": "#ffffff",
+        "nav_active_color": "#ffffff",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "beast_split_hero_ML3pNc",
+    "beast_tips_wHTVny"
+  ]
+}

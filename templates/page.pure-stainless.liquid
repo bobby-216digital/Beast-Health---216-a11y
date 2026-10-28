@@ -1,0 +1,861 @@
+{%- comment -%}
+  Beast Pure landing page — template: page.steel-pure
+
+  Upload to the theme's /assets folder (flat, keep file names):
+    - every file in assets/images/ and assets/videos/
+    - js/vendor/gsap.min.js, js/vendor/ScrollTrigger.min.js, js/vendor/lenis.min.js
+  Keep the render-0X-*.mp4 files exactly as exported (all-keyframe encode for scroll scrubbing).
+
+  All styles are scoped to .bp so they don't touch the theme header/footer.
+  No fonts are loaded here: text uses the theme's --font-body-family / --font-heading-family.
+  Structured data (JSON-LD) is at the bottom. The theme already outputs WebSite, WebPage and Organization.
+  Prices, rating (4.8 / 438) and specs are static: keep them in sync with the store and the reviews app.
+{%- endcomment -%}
+
+{%- liquid
+  assign sage = 'blender-sage.webp' | asset_url
+  assign sand = 'blender-sand.webp' | asset_url
+  assign arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'
+  assign pause_icon = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="i-play" d="M4 2l10 6-10 6z"/></svg>'
+  assign press_logos = "esquire|Esquire|222|58;toms-guide|Tom's Guide|230|42;food-and-wine|Food &amp; Wine|221|31;womens-health|Women's Health|141|30;harpers-bazaar|Harper's Bazaar|85|22;daily-beast|Daily Beast|96|22;the-cut|The Cut|89|28;vice|Vice|82|26" | split: ';'
+  assign finishes = 'sage|Sage|269|900;mist|Mist|201|688;cloud-white|Cloud White|264|900;sand|Sand|257|900;terra|Terra|147|480;carbon-black|Carbon Black|189|525' | split: ';'
+
+  comment
+    Team videos: file | poster | title | summary | length | ISO duration.
+    team_cues holds the matching captions (start|end|text, cues split by ~); they drive the on-video
+    captions, the readable transcript and the VideoObject schema.
+  endcomment
+  assign team_videos = "team-01-why-stainless|poster-team-why-stainless|Why stainless?|A pure blending environment|0:11|PT11S;team-02-whats-inside|poster-team-whats-inside|What's inside|The steel vessel and blade|0:15|PT15S;team-03-designed-to-display|poster-team-designed-to-display|Designed to be displayed|Smooth blends, beautiful design|0:10|PT10S" | split: ';'
+  assign team_cues = "0|2.4|Beast blenders are now available in stainless steel.~2.4|4.7|We've gone the extra mile~4.7|8.5|to create a pure blending environment so you can blend nature's food~8.5|11.4|with no plastic contact.^0|3.2|...the extra mile to create a pure blending environment.~4.6|6.3|We have the stainless steel vessel~8.1|11.3|and the blade holder, all in stainless.^0|2.8|Famous for its smooth blends and sexy curves,~2.8|5|Beast is now available in stainless steel.~5|6.9|You didn't think your kitchen could look better,~6.9|9.5|but it can. Trust us.~9.5|10.4|The Beast Blender." | split: '^'
+-%}
+
+<style>
+.bp{
+  --beige:#E7DBCF; --paper:#F6F4EF; --white:#fff; --cta:#FFD45D;
+  --ink:#0B0B0B; --ink-2:rgba(11,11,11,.66); --ink-3:rgba(11,11,11,.55); --on:#F7F5F0;
+  --gutter:clamp(20px,5vw,80px);
+  --font:var(--font-body-family,sans-serif);
+  --font-head:var(--font-heading-family,var(--font));
+  --ease:cubic-bezier(.2,.7,.15,1);
+  background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;color-scheme:light;box-sizing:border-box
+}
+.bp,.bp *,.bp *::before,.bp *::after{box-sizing:inherit;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* base + theme isolation */
+.bp img,.bp video{display:block;max-width:100%}
+.bp img{height:auto}
+.bp a{color:inherit}
+.bp ul,.bp ol{list-style:none}
+.bp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;box-shadow:none;min-height:0;min-width:0;letter-spacing:normal;text-decoration:none;text-transform:none}
+.bp p,.bp blockquote,.bp figcaption{font-family:inherit;color:inherit;text-transform:none}
+.bp blockquote{border:0;font-style:normal;quotes:none}
+.bp blockquote::before,.bp blockquote::after{content:none}
+.bp :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.bp h1,.bp h2,.bp h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.045em;line-height:.95;color:inherit;text-transform:none}
+.bp .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.bp .mask{display:block;overflow:hidden;padding-bottom:.06em}
+.bp .mask>span{display:inline-block}
+.bp .btn{display:inline-flex;align-items:center;gap:11.2px;border-radius:999px;font-weight:500;text-decoration:none;padding:16px 28.8px;font-size:16px;transition:transform .5s var(--ease),background .3s,color .3s}
+.bp .btn:hover{transform:translateY(-2px)}
+.bp .btn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.bp .btn:hover svg{transform:translateX(4px)}
+.bp .btn-ink{background:var(--ink);color:var(--on)}
+.bp .btn-on{background:var(--on);color:var(--ink)}
+.bp .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.bp .rv.in{opacity:1;transform:none}
+/* pause / play toggle for looping motion (WCAG 2.2.2) */
+.bp .ptog{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff}
+.bp .ptog svg{width:14px;height:14px;fill:currentColor}
+.bp .ptog .i-play,.bp .ptog[aria-pressed="true"] .i-pause{display:none}
+.bp .ptog[aria-pressed="true"] .i-play{display:block}
+
+/* 1 · hero: the market closes into the blender */
+.bp .hero{position:relative;z-index:2}
+.bp .hero-in{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
+.bp .hero-top{position:absolute;inset:0}
+.bp .fmask{position:absolute;inset:0;z-index:1;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100000px 100000px;mask-size:100000px 100000px;will-change:mask-size,mask-position}
+.bp .fmask img{width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:0 0}
+.bp .fmask::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,20,12,.72) 0%,rgba(28,20,12,.42) 40%,rgba(28,20,12,0) 70%),linear-gradient(90deg,rgba(28,20,12,.5) 0%,rgba(28,20,12,.18) 40%,rgba(28,20,12,0) 60%);opacity:var(--shade,1)}
+.bp .hbg{position:absolute;inset:0;z-index:2;background:var(--beige);opacity:0;pointer-events:none}
+.bp .hero-prod{position:absolute;z-index:3;opacity:0;pointer-events:none;transform-origin:0 0}
+.bp .hero-copy{position:absolute;z-index:2;left:var(--gutter);bottom:calc(clamp(35.2px,7vh,72px) + env(safe-area-inset-bottom,0px));color:var(--on);max-width:704px}
+.bp .hero h1{font-size:clamp(54.4px,9.4vw,160px)}
+.bp .hero-end{margin-top:20.8px}
+.bp .hero-end p{font-size:clamp(16.8px,1.4vw,20px);opacity:.86;max-width:30ch}
+.bp .hero-ctas{margin-top:22.4px;display:flex;align-items:center;gap:19.2px;flex-wrap:wrap}
+.bp .hbtn{background:#F7F5F0;color:#0B0B0B}
+.bp .hrate{display:flex;align-items:center;gap:7.2px;font-size:15.2px}
+.bp .hrate b{font-weight:600}
+.bp .hstars{letter-spacing:.1em}
+.bp .hcount{opacity:.85}
+.bp .hcue{position:absolute;z-index:2;right:var(--gutter);bottom:calc(clamp(35.2px,7vh,72px) + env(safe-area-inset-bottom,0px));color:var(--on);font-size:14.4px;opacity:.8}
+
+/* 2 · stainless steps: renders scrubbed by scroll */
+.bp .steel-sec{position:relative;z-index:1;background:var(--beige);margin-top:-100svh}
+.bp .rm.steel-sec{margin-top:0}
+.bp .steel-layer{position:relative;height:100svh;min-height:520px;color:var(--ink)}
+.bp .steel-in{position:relative;height:100svh;min-height:560px;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,96px);padding:clamp(80px,10vh,104px) var(--gutter) clamp(32px,5vh,48px)}
+.bp .steel-layer h2,.bp .sacc,.bp .sprog{opacity:0}
+.bp .rm .steel-layer h2,.bp .rm .sacc,.bp .rm .sprog{opacity:1}
+.bp .steel-layer h2{font-size:clamp(38.4px,4.4vw,70.4px);max-width:12ch;text-wrap:balance}
+.bp .sacc{margin-top:clamp(28.8px,5vh,48px);max-width:480px;border-top:1px solid rgba(0,0,0,.12)}
+.bp .sacc li{border-bottom:1px solid rgba(0,0,0,.12)}
+.bp .sq{display:flex;align-items:baseline;gap:16px;width:100%;text-align:left;padding:clamp(12.8px,1.8vh,18.4px) 0;font-size:clamp(16.8px,1.4vw,20px);color:var(--ink-2);transition:color .5s var(--ease)}
+.bp .sn{font-size:12.48px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bp .sacc li.on .sq,.bp .sacc li.on .sn{color:var(--ink)}
+.bp .sa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.bp .sacc li.on .sa,.bp .sacc.all .sa{grid-template-rows:1fr}
+.bp .sa>div{overflow:hidden}
+.bp .sa p{padding:0 0 19.2px 36.8px;color:var(--ink-2);max-width:36ch;font-size:15.68px}
+.bp .sprog{margin-top:25.6px;height:2px;max-width:480px;background:rgba(0,0,0,.1);overflow:hidden;border-radius:2px}
+.bp .sprog i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.bp .sstage{position:relative;justify-self:center;height:min(80svh,780px);aspect-ratio:9/16;max-width:100%}
+.bp .ssage{position:absolute;left:50%;top:15.7%;height:76.2%;width:auto;transform:translateX(-50%);z-index:3;pointer-events:none}
+.bp .rm .ssage{display:none}
+.bp .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;opacity:0;transform:scale(.97);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.bp .sl.on{opacity:1;transform:scale(1)}
+.bp .sl[data-m="2"]{inset:20% 2%;width:96%;height:60%;object-fit:cover;border-radius:22px;-webkit-mask-image:none;mask-image:none}
+.bp .bridge{height:clamp(90px,16vh,170px);background:linear-gradient(180deg,var(--beige),var(--paper))}
+
+/* 3 · collage */
+.bp .life{padding:clamp(48px,8vh,80px) var(--gutter) clamp(56px,9vh,88px);background:var(--paper)}
+.bp .life-head{max-width:896px;margin-bottom:clamp(28.8px,4.5vh,44.8px)}
+.bp .life h2{font-size:clamp(44.8px,6.6vw,105.6px)}
+.bp .collage{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(12.8px,1.4vw,19.2px);height:min(86svh,860px);min-height:560px}
+.bp .lc{position:relative;border-radius:8px;overflow:hidden;background:#cfc7bd;color:var(--on)}
+.bp .lc-big{grid-row:span 2}
+.bp .lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.bp .lc-big img{object-position:58% 40%}
+.bp .lc:hover img{transform:scale(1.03)}
+.bp .lc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,10,8,.66) 0%,rgba(12,10,8,.22) 42%,rgba(12,10,8,0) 66%)}
+.bp .lc-copy{position:absolute;left:clamp(19.2px,2.6vw,38.4px);right:clamp(19.2px,2.6vw,38.4px);bottom:clamp(19.2px,2.6vw,35.2px);z-index:2}
+.bp .lc h3{font-size:clamp(24px,2.2vw,33.6px);letter-spacing:-.03em;line-height:1.05}
+.bp .lc-big h3{font-size:clamp(35.2px,3.8vw,60.8px)}
+.bp .lc p{margin-top:9.6px;opacity:.92;max-width:34ch;font-size:clamp(15.68px,1.2vw,17.6px)}
+.bp .lc .btn{margin-top:20.8px}
+
+/* 4 · press marquee */
+.bp .pressbar{position:relative;background:var(--white);border-block:1px solid rgba(0,0,0,.07);overflow:hidden;padding:clamp(19.2px,3vh,28.8px) 0}
+.bp .pb-track{display:flex;width:max-content;animation:bp-pb 48s linear infinite}
+.bp .pressbar:hover .pb-track,.bp .pressbar:focus-within .pb-track,.bp .pressbar.paused .pb-track{animation-play-state:paused}
+.bp .pb-set{display:flex;align-items:center;gap:clamp(35.2px,4.5vw,64px);padding-right:clamp(35.2px,4.5vw,64px)}
+.bp .pb-set img{height:clamp(20px,2.2vw,28px);width:auto;opacity:.78}
+.bp .pb-call{font-weight:600;font-size:clamp(16px,1.3vw,18.4px);letter-spacing:-.01em;white-space:nowrap;padding:7.2px 16px;border-radius:999px;background:var(--beige)}
+.bp .pressbar .ptog{right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;background:var(--ink)}
+@keyframes bp-pb{to{transform:translateX(-50%)}}
+
+/* 5 · size guide */
+.bp .sizing{background:var(--beige);padding:clamp(64px,10vh,96px) var(--gutter)}
+.bp .wrapz{max-width:1320px;margin:0 auto}
+.bp .sizing h2{text-align:center;margin:12.8px auto 0;font-size:clamp(35.2px,4.6vw,70.4px);max-width:18ch;text-wrap:balance}
+.bp .sz-grid{margin-top:clamp(32px,5vh,48px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:stretch}
+.bp .sz-stage{position:relative;border-radius:22px;overflow:hidden;background:#F6F5F8;min-height:520px}
+.bp .sz-imgs{position:absolute;inset:0}
+.bp .sz-img{position:absolute;left:50%;bottom:12%;height:var(--bh,65%);width:auto;transform:translateX(-50%);opacity:0;transition:opacity .5s var(--ease),height .7s var(--ease)}
+.bp .sz-img.on{opacity:1}
+.bp .sz-tag,.bp .sz-cap{position:absolute;z-index:2;background:var(--ink);color:var(--on);border-radius:999px;padding:8px 16px;font-size:14.4px;font-weight:500}
+.bp .sz-tag{left:17.6px;top:17.6px}
+.bp .sz-cap{left:17.6px;bottom:17.6px;background:rgba(11,11,11,.85);font-weight:400}
+.bp .sz-ruler{position:absolute;z-index:2;bottom:12%;height:var(--bh,65%);left:24%;width:2px;background:var(--ink);transition:height .7s var(--ease)}
+.bp .sz-ruler::before,.bp .sz-ruler::after{content:"";position:absolute;left:-7px;width:16px;height:2px;background:var(--ink)}
+.bp .sz-ruler::before{top:0}.bp .sz-ruler::after{bottom:0}
+.bp .sz-ruler span{position:absolute;right:14px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--white);border-radius:999px;padding:5.6px 12.8px;font-size:14.08px;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.bp .sz-wruler{position:absolute;z-index:2;bottom:6.5%;left:50%;transform:translateX(-50%);height:2px;width:calc(var(--bw,80%) * .21);background:var(--ink);transition:width .7s var(--ease)}
+.bp .sz-wruler::before,.bp .sz-wruler::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:var(--ink)}
+.bp .sz-wruler::before{left:0}.bp .sz-wruler::after{right:0}
+.bp .sz-wruler span{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:13.12px;font-weight:500;white-space:nowrap}
+.bp .sz-panel{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:clamp(19.2px,2.4vw,32px);display:flex;flex-direction:column}
+.bp .sz-label{font-size:12.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.bp .sz-cards{margin-top:14.4px;display:grid;grid-template-columns:1fr 1fr;gap:11.2px}
+.bp .sz-card{position:relative;text-align:left;border-radius:16px;border:1.5px solid rgba(0,0,0,.12);background:var(--white);padding:11.2px 11.2px 16px;transition:border-color .3s,background .3s,color .3s,transform .4s var(--ease)}
+.bp .sz-card:hover{transform:translateY(-2px)}
+.bp .sz-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#F6F5F8;border-radius:10px;padding:8px}
+.bp .sz-card b{display:block;margin-top:11.2px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.bp .sz-who{display:block;margin-top:4px;font-size:14.08px;color:var(--ink-2);line-height:1.35}
+.bp .sz-p{display:block;margin-top:8px;font-weight:500}
+.bp .sz-pop{position:absolute;top:-9.6px;left:12.8px;background:var(--ink);color:#fff;font-size:11.2px;padding:2.4px 8.8px;border-radius:999px}
+.bp .sz-card.on{border-color:var(--ink);background:var(--ink);color:var(--on)}
+.bp .sz-card.on .sz-who{color:rgba(247,245,240,.78)}
+.bp .sz-card.on .sz-pop{background:var(--cta);color:#000}
+.bp .sz-specs{margin-top:19.2px;padding:16px 0;border-block:1px solid rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15.68px}
+.bp .units{display:flex;border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:3px;flex:none}
+.bp .units button{padding:4.8px 12.8px;border-radius:999px;font-size:13.6px;font-weight:500}
+.bp .units button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bp .sz-facts{margin-top:9.6px;display:grid}
+.bp .sz-facts div{display:flex;justify-content:space-between;gap:16px;padding:8.8px 0;font-size:15.2px;border-bottom:1px dashed rgba(0,0,0,.1)}
+.bp .sz-facts dt{color:var(--ink-2)}
+.bp .sz-facts dd{font-weight:500;text-align:right}
+.bp .sz-atc{margin-top:19.2px;width:100%;height:56px;display:flex;justify-content:space-between;align-items:center;background:var(--cta);color:#000;border-radius:999px;padding:0 24px;font-weight:500;font-size:16.32px;transition:transform .4s var(--ease),background .3s,color .3s}
+.bp .sz-atc:hover{transform:translateY(-2px)}
+.bp .sz-atc.done{background:var(--ink);color:#fff}
+.bp .sz-how{margin-top:16px;font-size:14.72px;color:var(--ink-2);line-height:1.5}
+.bp .sz-how b{color:var(--ink);font-weight:500}
+
+/* 6 · feature cards */
+.bp .feats{padding:clamp(96px,14vh,144px) 0;background:var(--white)}
+.bp .feat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-inline:var(--gutter);margin-bottom:clamp(32px,5vh,48px)}
+.bp .feats h2{font-size:clamp(41.6px,5.4vw,86.4px)}
+.bp .arrows{display:flex;gap:9.6px}
+.bp .arrow{width:52px;height:52px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
+.bp .arrow:hover{background:var(--ink);color:#fff}
+.bp .arrow:disabled{opacity:.3;pointer-events:none}
+.bp .arrow svg{width:18px;height:18px}
+.bp .rail{display:flex;gap:clamp(16px,1.6vw,22.4px);overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none;cursor:grab}
+.bp .rail::-webkit-scrollbar{display:none}
+.bp .rail.drag{cursor:grabbing;scroll-snap-type:none}
+.bp .fcard{flex:0 0 clamp(280px,30vw,460px);scroll-snap-align:start}
+.bp .fmedia{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#e9e6e1}
+.bp .fmedia video{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.4s var(--ease)}
+.bp .fmedia .ptog{right:12px;bottom:12px}
+.bp .fcard:hover .fmedia video{transform:scale(1.04)}
+.bp .fcard h3{margin-top:20.8px;font-size:clamp(21.6px,1.8vw,26.4px);letter-spacing:-.025em;line-height:1.1}
+.bp .fcard p{margin-top:8px;color:var(--ink-2);max-width:34ch}
+.bp .fprog{margin:38.4px var(--gutter) 0;height:2px;background:rgba(0,0,0,.1);border-radius:2px;overflow:hidden}
+.bp .fprog i{display:block;height:100%;width:30%;background:var(--ink)}
+.bp .acc-media{background:#C4C4C4}
+.bp .acc-media img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.bp .acc-badge{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;border-radius:999px;padding:4.8px 12px;font-size:12.48px;font-weight:500}
+.bp .acc-link{display:inline-block;margin-top:11.2px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* 7 · team videos */
+.bp .team{padding:clamp(72px,11vh,112px) var(--gutter);background:var(--paper)}
+.bp .team-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,80px);align-items:center}
+.bp .team-eyebrow{font-size:15.2px;color:var(--ink-2);margin-bottom:12.8px}
+.bp .team h2{margin-top:6.4px;font-size:clamp(38.4px,5vw,76.8px)}
+.bp .team-sub{margin-top:16px;font-size:clamp(16.8px,1.4vw,19.2px);color:var(--ink-2);max-width:42ch}
+.bp .topics{margin-top:25.6px;display:grid;gap:9.6px}
+.bp .topic{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:9.6px;border-radius:14px;border:1.5px solid rgba(0,0,0,.1);background:var(--white);transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.bp .topic:hover{transform:translateX(3px)}
+.bp .topic img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.bp .topic b{display:block;font-weight:500;font-size:16.8px}
+.bp .topic em{display:block;font-style:normal;font-size:13.76px;color:var(--ink-2);margin-top:2.4px}
+.bp .topic.on{border-color:var(--ink);background:var(--ink);color:var(--on)}
+.bp .topic.on em{color:rgba(247,245,240,.78)}
+.bp .tx{margin-top:19.2px;font-size:15.2px;color:var(--ink-2)}
+.bp .tx summary{cursor:pointer;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:max-content}
+.bp .tx-item{margin-top:14.4px}
+.bp .tx h3{font-family:inherit;font-size:15.2px;font-weight:600;letter-spacing:normal;line-height:1.4;color:var(--ink)}
+.bp .tx p{margin-top:4px;max-width:60ch}
+.bp .tvid{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#3a2a24}
+.bp .tvid video{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.bp .tvid video.swap{opacity:0}
+.bp .tvid .ptog{right:16px;bottom:16px;width:40px;height:40px}
+.bp .tv-label{position:absolute;right:16px;top:16px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5.6px 12.8px;font-size:13.12px}
+.bp .cap{position:absolute;left:16px;right:16px;bottom:70.4px;text-align:center;color:#fff;font-size:clamp(14.72px,1.1vw,16.8px);line-height:1.35;pointer-events:none}
+.bp .cap span{background:rgba(0,0,0,.6);padding:.25em .55em;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bp .snd{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8.8px;padding:8.8px 16px 8.8px 12px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:13.76px;font-weight:500}
+.bp .snd svg{width:18px;height:18px}
+
+/* 8 · close + finishes lineup */
+.bp .close{background:var(--white);padding:clamp(112px,16vh,176px) var(--gutter) clamp(80px,10vh,112px);text-align:center;overflow:hidden}
+.bp .close h2{font-size:clamp(44.8px,7vw,118.4px)}
+.bp .close h2 span{color:var(--ink-3)}
+.bp .lineup{margin:clamp(56px,8vh,80px) auto 0;max-width:1100px;display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:clamp(9.6px,2vw,25.6px)}
+.bp .lineup figure{display:flex;flex-direction:column;align-items:center}
+.bp .lineup figure img{height:clamp(170px,22vw,300px);width:auto;max-width:100%;object-fit:contain}
+.bp .lineup figcaption{margin-top:14.4px;font-size:14.4px;color:var(--ink-2)}
+.bp .close .btn{margin-top:clamp(40px,6vh,56px)}
+.bp .close-note{margin-top:19.2px;font-size:14.72px;color:var(--ink-2)}
+
+/* 9 · reviews + press */
+.bp .revs{background:var(--paper);padding:clamp(96px,14vh,144px) var(--gutter)}
+.bp .revs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(40px,6vh,56px)}
+.bp .revs h2{font-size:clamp(41.6px,5.4vw,86.4px);max-width:12ch}
+.bp .revs-sum{color:var(--ink-2);display:flex;gap:9.6px;align-items:center;white-space:nowrap}
+.bp .revs-sum b{font-weight:600;color:var(--ink)}
+.bp .stars{letter-spacing:.14em;color:var(--ink)}
+.bp .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.6vw,22.4px)}
+.bp .rcard{background:var(--white);border-radius:6px;padding:clamp(28.8px,2.6vw,38.4px);display:flex;flex-direction:column}
+.bp .rcard h3{margin-top:16px;font-size:clamp(20.8px,1.8vw,25.6px);letter-spacing:-.025em;line-height:1.1}
+.bp .rcard blockquote{margin-top:14.4px;color:var(--ink-2);flex:1}
+.bp .rcard figcaption{margin-top:25.6px;font-weight:500;font-size:15.2px}
+.bp .press{margin-top:clamp(64px,9vh,96px);display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid rgba(0,0,0,.1);padding-top:clamp(48px,6vh,64px)}
+.bp .pq{text-align:center;display:flex;flex-direction:column;align-items:center}
+.bp .pq-logo{height:40px;display:flex;align-items:center}
+.bp .pq-logo img{max-height:100%;width:auto}
+.bp .vogue{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:700;font-size:33.6px;letter-spacing:.06em;line-height:1}
+.bp .pq blockquote{margin-top:19.2px;max-width:32ch;font-size:16.32px;line-height:1.5}
+.bp .pq-vogue blockquote{font-size:20px;letter-spacing:-.01em}
+
+/* 10 · faq */
+.bp .faq{background:var(--white);padding:clamp(96px,14vh,144px) var(--gutter);display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(32px,5vw,96px)}
+.bp .faq h2{font-size:clamp(41.6px,5vw,80px);max-width:9ch}
+.bp .faq-list{border-top:1px solid rgba(0,0,0,.14)}
+.bp .faq-list li{border-bottom:1px solid rgba(0,0,0,.14)}
+.bp .faq-list h3{font:inherit;letter-spacing:normal;line-height:inherit}
+.bp .fq{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:23.2px 0;font-size:clamp(16.8px,1.4vw,20px);font-weight:500}
+.bp .plus{position:relative;width:14px;height:14px;flex:none}
+.bp .plus::before,.bp .plus::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
+.bp .plus::after{transform:rotate(90deg)}
+.bp .faq-list li.open .plus::after{transform:rotate(0)}
+.bp .fa{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s var(--ease),visibility 0s .6s}
+.bp .faq-list li.open .fa{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .6s var(--ease)}
+.bp .fa>div{overflow:hidden}
+.bp .fa p{padding:0 0 24px;color:var(--ink-2);max-width:60ch}
+.bp .tbc{background:#FFE38A;border-radius:4px;padding:0 .3em;color:#000}
+
+@media (max-width:899px){
+  .bp .hero h1{font-size:clamp(46.4px,13vw,67.2px)}
+  .bp .hero-ctas{gap:14.4px}
+  .bp .hcue{display:none}
+  .bp .steel-in{grid-template-columns:1fr;align-content:center;gap:16px;padding-top:72px;padding-bottom:19.2px}
+  .bp .steel-copy{display:contents}
+  .bp .steel-layer h2{order:0;font-size:clamp(25.6px,6.6vw,35.2px);text-align:center;max-width:none;margin:0 auto}
+  .bp .sstage{order:1;height:min(46svh,460px)}
+  .bp .sacc{order:2;margin:0;border:0;max-width:none;text-align:center;min-height:6.5em}
+  .bp .sacc li{display:none;border:0}
+  .bp .sacc li.on{display:block}
+  .bp .sq{justify-content:center;padding:6.4px 0}
+  .bp .sa p{padding:0;margin:0 auto}
+  .bp .sprog{order:3;width:min(100%,320px);margin:0 auto}
+  .bp .life{padding:38.4px 12px 44.8px}
+  .bp .life-head{padding:0 8px}
+  .bp .collage{grid-template-columns:1fr;grid-template-rows:none;height:auto;min-height:0;gap:11.2px}
+  .bp .lc{aspect-ratio:4/5}
+  .bp .lc-big{grid-row:auto}
+  .bp .lc+.lc{aspect-ratio:1}
+  .bp .sizing{padding:48px 12px}
+  .bp .sz-grid{grid-template-columns:1fr}
+  .bp .sz-stage{min-height:0;aspect-ratio:4/5}
+  .bp .sz-ruler{left:22%}
+  .bp .sz-ruler span{right:auto;left:50%;top:-30px;transform:translateX(-50%)}
+  .bp .sz-cap{left:auto;right:17.6px}
+  .bp .sz-specs{flex-wrap:wrap}
+  .bp .arrows{display:none}
+  .bp .fcard{flex-basis:78vw}
+  .bp .team-in{grid-template-columns:1fr}
+  .bp .tvid{order:-1}
+  .bp .topic img{width:52px;height:52px}
+  .bp .lineup{grid-template-columns:repeat(3,1fr);max-width:420px;row-gap:32px}
+  .bp .lineup figure img{height:clamp(150px,40vw,210px)}
+  .bp .revs-head{flex-direction:column;align-items:flex-start}
+  .bp .rgrid{grid-template-columns:1fr}
+  .bp .press{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .bp .press .pq-logo{height:30px}
+  .bp .press blockquote{font-size:14.72px}
+  .bp .vogue{font-size:25.6px}
+  .bp .faq{grid-template-columns:1fr}
+}
+@media (min-width:900px) and (max-height:820px){.bp .sa p{display:none}.bp .sacc li.on .sa p{display:block}}
+@media (prefers-reduced-motion:reduce){
+  .bp .rv{opacity:1;transform:none}
+  .bp .pressbar .ptog{display:none}
+  .bp,.bp *,.bp *::before,.bp *::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+
+<div class="bp" id="top">
+  {%- comment -%} 1 · Hero reveal (custom, GSAP) {%- endcomment -%}
+  <section class="hero" aria-labelledby="bp-hero-title">
+    <div class="hero-in">
+      <div class="hero-top">
+        <div class="fmask" id="fmask" style="-webkit-mask-image:url({{ sage }});mask-image:url({{ sage }})">
+          <img id="fimg" src="{{ 'hero-farmers-market.webp' | asset_url }}" width="2400" height="1600" fetchpriority="high" alt="Hands holding a halved blood orange at a sunny farmers market">
+        </div>
+        <div class="hbg" id="hbg" aria-hidden="true"></div>
+        <img class="hero-prod" id="hprod" src="{{ sage }}" width="269" height="900" alt="Beast Pure stainless steel personal blender in Sage">
+        <div class="hero-copy" id="hcopy">
+          <h1 id="bp-hero-title"><span class="mask"><span>As nature</span></span> <span class="mask"><span>intended.</span></span><span class="sr-only"> Beast Pure stainless steel personal blender.</span></h1>
+          <div class="hero-end">
+            <p>The first personal blender with no plastic contact while blending.</p>
+            <div class="hero-ctas">
+              <a class="btn hbtn" href="#shop">Shop Beast Pure {{ arrow }}</a>
+              <span class="hrate"><b>4.8</b><span class="sr-only"> out of 5 stars,</span><span class="hstars" aria-hidden="true">★★★★★</span><span class="hcount">438 reviews</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="hcue" id="hcue" aria-hidden="true">Scroll</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 2 · Stainless steps (custom, GSAP; overlaps the end of section 1) {%- endcomment -%}
+  <section class="steel-sec" id="steps" aria-labelledby="bp-steps-title">
+    <div class="steel-layer">
+      <div class="steel-in">
+        <div class="steel-copy">
+          <h2 id="bp-steps-title">Stainless, from first blend to last sip.</h2>
+          <ol class="sacc" id="sacc">
+            <li><button class="sq" aria-expanded="false" aria-controls="bp-step-1"><span class="sn" aria-hidden="true">01</span>Premium stainless steel vessel</button><div class="sa" id="bp-step-1"><div><p>Your ingredients blend inside premium, non-reactive stainless steel.</p></div></div></li>
+            <li><button class="sq" aria-expanded="false" aria-controls="bp-step-2"><span class="sn" aria-hidden="true">02</span>Stainless steel blade assembly</button><div class="sa" id="bp-step-2"><div><p>Steel blades and our signature vessel geometry keep ingredients moving back through for a smoother blend.</p></div></div></li>
+            <li><button class="sq" aria-expanded="false" aria-controls="bp-step-3"><span class="sn" aria-hidden="true">03</span>One-button blending</button><div class="sa" id="bp-step-3"><div><p>Press once. No speeds to guess, no settings to learn.</p></div></div></li>
+            <li><button class="sq" aria-expanded="false" aria-controls="bp-step-4"><span class="sn" aria-hidden="true">04</span>Blend-Sip-Go™</button><div class="sa" id="bp-step-4"><div><p>Blend straight into the vessel you drink from, then take it with you.</p></div></div></li>
+            <li><button class="sq" aria-expanded="false" aria-controls="bp-step-5"><span class="sn" aria-hidden="true">05</span>Blends stay cold</button><div class="sa" id="bp-step-5"><div><p>Double-wall insulation keeps blends cold for up to 12 hours.</p></div></div></li>
+          </ol>
+          <div class="sprog" aria-hidden="true"><i id="sprog"></i></div>
+        </div>
+        <div class="sstage" aria-hidden="true">
+          <img class="ssage" id="ssage" src="{{ sage }}" width="269" height="900" alt="">
+          <video class="sl on" data-m="1" src="{{ 'render-01-blade-assembly.mp4' | asset_url }}" poster="{{ 'poster-render-blade-assembly.webp' | asset_url }}" muted playsinline preload="auto" tabindex="-1"></video>
+          <video class="sl" data-m="2" src="{{ 'render-02-one-button.mp4' | asset_url }}" poster="{{ 'poster-render-one-button.webp' | asset_url }}" muted playsinline preload="auto" tabindex="-1"></video>
+          <video class="sl" data-m="3" src="{{ 'render-03-blend-sip-go.mp4' | asset_url }}" poster="{{ 'poster-render-blend-sip-go.webp' | asset_url }}" muted playsinline preload="auto" tabindex="-1"></video>
+          <video class="sl" data-m="4" src="{{ 'render-04-blends-cold.mp4' | asset_url }}" poster="{{ 'poster-render-blends-cold.webp' | asset_url }}" muted playsinline preload="auto" tabindex="-1"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge" aria-hidden="true"></div>
+
+  {%- comment -%} 3 · 25 years of blending expertise {%- endcomment -%}
+  <section class="life" aria-labelledby="bp-life-title">
+    <div class="life-head rv"><h2 id="bp-life-title">25 years of blending expertise.</h2></div>
+    <div class="collage">
+      <article class="lc lc-big rv">
+        <img src="{{ 'green-smoothie-pour.webp' | asset_url }}" width="1660" height="916" loading="lazy" alt="A thick green smoothie poured from the stainless steel vessel into a glass">
+        <div class="lc-copy"><h3>More of the good stuff.</h3><p>No plastic contact while blending. Fruit, greens and ice, blended in stainless steel.</p><a class="btn btn-on" href="#shop">Shop Beast Pure {{ arrow }}</a></div>
+      </article>
+      <article class="lc rv">
+        <img src="{{ 'blade-macro.webp' | asset_url }}" width="1000" height="1500" loading="lazy" alt="Close-up of the grade 301 stainless steel Beast blade">
+        <div class="lc-copy"><h3>A blender built to last.</h3><p>A stainless steel vessel and blade assembly, double-wall insulated and made for every day.</p></div>
+      </article>
+      <article class="lc rv">
+        <img src="{{ 'sage-kitchen-lifestyle.webp' | asset_url }}" width="1998" height="1043" loading="lazy" alt="The Sage Beast Pure on a stone counter in a sunlit kitchen" style="object-position:56% 40%">
+        <div class="lc-copy"><h3>Designed to be displayed.</h3><p>Made to live on your counter, in finishes drawn from nature.</p></div>
+      </article>
+    </div>
+  </section>
+
+  {%- comment -%} 4 · Press marquee (second set is a visual duplicate for the loop) {%- endcomment -%}
+  <section class="pressbar" aria-label="As featured in">
+    <div class="pb-track">
+      {%- for i in (1..2) -%}
+        <div class="pb-set"{% if i == 2 %} aria-hidden="true"{% endif %}>
+          <span class="pb-call">Loved in 700K+ homes</span>
+          {%- for logo in press_logos -%}
+            {%- assign l = logo | split: '|' -%}
+            <img src="{{ 'logo-' | append: l[0] | append: '.webp' | asset_url }}" width="{{ l[2] }}" height="{{ l[3] }}" loading="lazy" alt="{% if i == 1 %}{{ l[1] }}{% endif %}">
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <button class="ptog" id="pbPause" aria-pressed="false" aria-label="Pause scrolling logos">{{ pause_icon }}</button>
+  </section>
+
+  {%- comment -%} 5 · Size guide (prices/specs are static — tie to product variants + metafields) {%- endcomment -%}
+  <section class="sizing" id="shop" aria-labelledby="bp-size-title">
+    <div class="wrapz">
+      <h2 class="rv" id="bp-size-title">There's a Beast for you.</h2>
+      <table class="sr-only">
+        <caption>Beast Pure sizes compared</caption>
+        <thead><tr><th scope="col">Spec</th><th scope="col">Mighty 850 Pure</th><th scope="col">Mega 1200 Pure</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$159</td><td>$229</td></tr>
+          <tr><th scope="row">Height</th><td>15 in (38.1 cm)</td><td>17 in (43.2 cm)</td></tr>
+          <tr><th scope="row">Width</th><td>4 in (10.2 cm)</td><td>5 in (12.7 cm)</td></tr>
+          <tr><th scope="row">Stainless steel vessel</th><td>700 mL (23.7 oz)</td><td>1100 mL (37.2 oz)</td></tr>
+          <tr><th scope="row">Also included</th><td>785 mL + 415 mL vessels</td><td>1200 mL + 500 mL vessels</td></tr>
+          <tr><th scope="row">Best for</th><td>1 serve</td><td>1–2 serves</td></tr>
+        </tbody>
+      </table>
+      <div class="sz-grid">
+        <div class="sz-stage rv" aria-hidden="true">
+          <span class="sz-tag" id="szTag">Mighty 850 Pure</span>
+          <div class="sz-imgs">
+            <img class="sz-img on" data-s="0" src="{{ sand }}" width="257" height="900" loading="lazy" alt="">
+            <img class="sz-img" data-s="1" src="{{ sage }}" width="269" height="900" loading="lazy" alt="">
+          </div>
+          <div class="sz-ruler"><span id="szH">15 in tall</span></div>
+          <div class="sz-wruler"><span id="szWl">4 in</span></div>
+          <span class="sz-cap">Shown to scale</span>
+        </div>
+        <div class="sz-panel rv">
+          <p class="sz-label" id="bp-size-label">Pick a size</p>
+          <div class="sz-cards" role="radiogroup" aria-labelledby="bp-size-label">
+            <button class="sz-card on" role="radio" aria-checked="true" tabindex="0" data-s="0"><span class="sz-pop">Most popular</span><img src="{{ sand }}" width="257" height="900" loading="lazy" alt=""><b>Mighty 850</b><span class="sz-who">Everyday smoothies and shakes, one serve at a time</span><span class="sz-p">$159</span></button>
+            <button class="sz-card" role="radio" aria-checked="false" tabindex="-1" data-s="1"><img src="{{ sage }}" width="269" height="900" loading="lazy" alt=""><b>Mega 1200</b><span class="sz-who">More power and capacity for bigger, thicker blends</span><span class="sz-p">$229</span></button>
+          </div>
+          <div class="sz-specs">
+            <span id="szDims">15 in tall × 4 in wide</span>
+            <span class="units" role="group" aria-label="Measurement units"><button aria-pressed="true" data-u="in" aria-label="Inches">in</button><button aria-pressed="false" data-u="cm" aria-label="Centimeters">cm</button></span>
+          </div>
+          <dl class="sz-facts">
+            <div><dt>Stainless steel vessel</dt><dd id="szSteel">700 mL (23.7 oz)</dd></div>
+            <div><dt>Also included</dt><dd id="szAlso">785 mL + 415 mL vessels</dd></div>
+            <div><dt>Best for</dt><dd id="szBest">1 serve</dd></div>
+          </dl>
+          <button class="sz-atc" id="szAtc"><span class="lbl">Add Mighty 850 Pure</span><span class="amt">$159</span></button>
+          <p class="sr-only" id="szLive" aria-live="polite"></p>
+          <p class="sz-how"><b>How to choose:</b> blending for yourself most mornings? Mighty 850 is the everyday pick. Batching for two, or love extra-thick blends with lots of frozen fruit? Go Mega 1200.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 6 · Blending, made better (video cards) {%- endcomment -%}
+  <section class="feats" id="features" aria-labelledby="bp-feats-title">
+    <div class="feat-head">
+      <h2 class="rv" id="bp-feats-title">Blending, made better.</h2>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous feature" aria-controls="rail"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button>
+        <button class="arrow" id="next" aria-label="Next feature" aria-controls="rail"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" role="region" aria-label="Beast Pure features" tabindex="0">
+      <article class="fcard"><div class="fmedia"><video class="auto" src="{{ 'card-silky-every-time.mp4' | asset_url }}" poster="{{ 'poster-card-silky.webp' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true"></video><button class="ptog" aria-pressed="false" aria-label="Pause video: Silky, every time">{{ pause_icon }}</button></div><h3>Silky, every time</h3><p>The blending power Beast is known for. No chunks, no grit, no second pulse.</p></article>
+      <article class="fcard"><div class="fmedia"><video class="auto" src="{{ 'card-blend-sip-go.mp4' | asset_url }}" poster="{{ 'poster-card-blend-sip-go.webp' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true"></video><button class="ptog" aria-pressed="false" aria-label="Pause video: Blend, sip, go">{{ pause_icon }}</button></div><h3>Blend, sip, go</h3><p>Blend straight into the vessel you drink from, then take it with you.</p></article>
+      <article class="fcard"><div class="fmedia"><video class="auto" src="{{ 'card-cold-12-hours.mp4' | asset_url }}" poster="{{ 'poster-card-cold.webp' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true"></video><button class="ptog" aria-pressed="false" aria-label="Pause video: Cold for up to 12 hours">{{ pause_icon }}</button></div><h3>Cold for up to 12 hours</h3><p>Double-wall insulation keeps blends cold from the kitchen to the afternoon.</p></article>
+      <article class="fcard"><div class="fmedia"><video class="auto" src="{{ 'card-designed-to-display.mp4' | asset_url }}" poster="{{ 'poster-card-display.webp' | asset_url }}" muted loop playsinline preload="none" aria-hidden="true"></video><button class="ptog" aria-pressed="false" aria-label="Pause video: Designed to display">{{ pause_icon }}</button></div><h3>Designed to display</h3><p>Premium finishes and considered colors. The blender you'll want to leave out.</p></article>
+      <article class="fcard"><div class="fmedia acc-media"><img src="{{ 'accessories-straw.webp' | asset_url }}" width="900" height="1600" loading="lazy" alt="Stainless steel straw with silicone tip and base on the Beast Pure vessel"><span class="acc-badge">Accessories</span></div><h3>Every detail considered.</h3><p>The upgraded material experience is continued through the addition of stainless steel straws and silicone straw tips and bases.</p><a class="acc-link" href="#shop">Shop accessories<span aria-hidden="true"> →</span></a></article>
+    </div>
+    <div class="fprog" aria-hidden="true"><i id="fprog"></i></div>
+  </section>
+
+  {%- comment -%} 7 · Why we made Pure (video topics + transcripts) {%- endcomment -%}
+  <section class="team" id="team" aria-labelledby="bp-team-title">
+    <div class="team-in">
+      <div>
+        <p class="team-eyebrow">From the team behind it</p>
+        <h2 id="bp-team-title">Why we made Pure.</h2>
+        <p class="team-sub">Hear it from the people who built it. Pick a topic.</p>
+        <ul class="topics" aria-label="Choose a video">
+          {%- for video in team_videos -%}
+            {%- assign t = video | split: '|' -%}
+            <li><button class="topic{% if forloop.first %} on{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="tv" data-src="{{ t[0] | append: '.mp4' | asset_url }}"><img src="{{ t[1] | append: '.webp' | asset_url }}" width="900" height="900" loading="lazy" alt=""><span><b>{{ t[2] }}</b><em>{{ t[3] }} · <span class="sr-only">length </span>{{ t[4] }}</em></span></button></li>
+          {%- endfor -%}
+        </ul>
+        <details class="tx">
+          <summary>Read the video transcripts</summary>
+          {%- for video in team_videos -%}
+            {%- assign t = video | split: '|' -%}
+            {%- assign cues = team_cues[forloop.index0] | split: '~' -%}
+            <div class="tx-item">
+              <h3>{{ t[2] }}</h3>
+              <p>{% for cue in cues %}{% assign c = cue | split: '|' %}<span data-t="{{ c[0] }},{{ c[1] }}">{{ c[2] | escape }}</span> {% endfor %}</p>
+            </div>
+          {%- endfor -%}
+        </details>
+      </div>
+      <div class="tvid">
+        {%- assign t = team_videos.first | split: '|' -%}
+        <video id="tv" src="{{ t[0] | append: '.mp4' | asset_url }}" poster="{{ t[1] | append: '.webp' | asset_url }}" muted loop playsinline preload="none" aria-label="Beast team video: {{ t[2] | escape }}"></video>
+        <p class="cap" aria-hidden="true"></p>
+        <button class="snd" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M3 8h3l4-3v10l-4-3H3z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9"/></svg><span>Sound on</span></button>
+        <button class="ptog" id="tvPause" aria-pressed="false" aria-label="Pause team video">{{ pause_icon }}</button>
+        <span class="tv-label" id="tvLabel" aria-hidden="true">{{ t[2] }}</span>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 8 · As nature intended. Blended by Beast. {%- endcomment -%}
+  <section class="close" aria-labelledby="bp-close-title">
+    <h2 class="rv" id="bp-close-title">As nature intended.<br><span>Blended by Beast.</span></h2>
+    <ul class="lineup" aria-label="Available finishes">
+      {%- for finish in finishes -%}
+        {%- assign f = finish | split: '|' -%}
+        <li class="rv"><figure><img src="{{ 'blender-' | append: f[0] | append: '.webp' | asset_url }}" width="{{ f[2] }}" height="{{ f[3] }}" loading="lazy" alt="Beast Pure blender in {{ f[1] }}"><figcaption aria-hidden="true">{{ f[1] }}</figcaption></figure></li>
+      {%- endfor -%}
+    </ul>
+    <a class="btn btn-ink rv" href="#shop">Shop Beast Pure {{ arrow }}</a>
+    <p class="close-note">From $159. Free shipping, 2-year warranty, 30-day returns.</p>
+  </section>
+
+  {%- comment -%} 9 · Reviews + press quotes {%- endcomment -%}
+  <section class="revs" id="reviews" aria-labelledby="bp-revs-title">
+    <div class="revs-head rv"><h2 id="bp-revs-title">Blended daily. Reviewed honestly.</h2><p class="revs-sum"><b>4.8</b><span class="sr-only"> out of 5 stars,</span><span class="stars" aria-hidden="true">★★★★★</span>from 438 reviews</p></div>
+    <div class="rgrid">
+      <figure class="rcard rv"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><h3>"Surpassed all expectations"</h3><blockquote><p>Our smoothies are blended better than our old (yet expensive) blender. They're light and frothy. My daughter, who has never been one for smoothies, has asked for one everyday!</p></blockquote><figcaption>Morgan B.</figcaption></figure>
+      <figure class="rcard rv"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><h3>"Made my life easier"</h3><blockquote><p>After years of using standard blenders I stumbled across the Beast... I was SHOCKED to see how fast my smoothie was ready... no clumpy spinach, no bits of frozen fruit.. best smoothie maker ever!</p></blockquote><figcaption>Mike J.</figcaption></figure>
+      <figure class="rcard rv"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><h3>"I never write reviews"</h3><blockquote><p>But I had to for this blender bc it's officially changed my life. It's the easiest and most fun appliance in my home, and I literally can't wait to wake up in the morning and make my smoothie.</p></blockquote><figcaption>Kait M.</figcaption></figure>
+    </div>
+    <div class="press rv">
+      <figure class="pq pq-vogue"><div class="pq-logo"><span class="vogue">VOGUE</span></div><blockquote><p>"The Porsche of personal blenders."</p></blockquote></figure>
+      <figure class="pq"><div class="pq-logo"><img src="{{ 'logo-esquire.webp' | asset_url }}" width="222" height="58" loading="lazy" alt="Esquire"></div><blockquote><p>"Blenders aren't rocket science. But every so often a new blender reinvents the bladed wheel. Enter the Beast..."</p></blockquote></figure>
+      <figure class="pq"><div class="pq-logo"><img src="{{ 'logo-toms-guide.webp' | asset_url }}" width="230" height="42" loading="lazy" alt="Tom's Guide"></div><blockquote><p>"We awarded the Beast a rare five stars...it looks a lot more premium than the price would suggest."</p></blockquote></figure>
+      <figure class="pq"><div class="pq-logo"><img src="{{ 'logo-food-and-wine.webp' | asset_url }}" width="221" height="31" loading="lazy" alt="Food &amp; Wine"></div><blockquote><p>"Same aesthetic appeal and blending power as the original, but the insulated vessel keeps smoothies ice-cold longer."</p></blockquote></figure>
+    </div>
+  </section>
+
+  {%- comment -%} 10 · FAQ {%- endcomment -%}
+  <section class="faq" id="faqs" aria-labelledby="bp-faq-title">
+    <h2 class="rv" id="bp-faq-title">Questions, answered.</h2>
+    <ul class="faq-list">
+      <li class="open"><h3><button class="fq" aria-expanded="true" aria-controls="bp-faq-1">Why choose a stainless steel blender?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-1"><div><p>Some people simply prefer steel. It's durable, doesn't hold onto flavors or smells, keeps blends cold, and means no plastic contact while blending. Pure gives you that option with the same Beast performance.</p></div></div></li>
+      <li><h3><button class="fq" aria-expanded="false" aria-controls="bp-faq-2">Which materials touch my ingredients?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-2"><div><p>While blending, your ingredients touch the stainless steel vessel and the stainless steel blade assembly. <span class="tbc">[Confirm seal and gasket materials.]</span></p></div></div></li>
+      <li><h3><button class="fq" aria-expanded="false" aria-controls="bp-faq-3">How long do blends stay cold?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-3"><div><p>Double-wall insulation keeps blends cold for up to 12 hours.</p></div></div></li>
+      <li><h3><button class="fq" aria-expanded="false" aria-controls="bp-faq-4">Mighty 850 Pure or Mega 1200 Pure?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-4"><div><p>Mighty 850 Pure is the most versatile, everyday option. Mega 1200 Pure gives you more power and more capacity. <span class="tbc">[Add capacities.]</span></p></div></div></li>
+      <li><h3><button class="fq" aria-expanded="false" aria-controls="bp-faq-5">Are any parts dishwasher safe?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-5"><div><p><span class="tbc">[Confirm care instructions.]</span></p></div></div></li>
+      <li><h3><button class="fq" aria-expanded="false" aria-controls="bp-faq-6">What's the warranty?<span class="plus" aria-hidden="true"></span></button></h3><div class="fa" id="bp-faq-6"><div><p>Every Beast Pure comes with a 2-year warranty, free shipping and 30-day returns.</p></div></div></li>
+    </ul>
+  </section>
+</div>
+
+{%- comment -%} Structured data. FAQ entries with unconfirmed copy are left out until the copy is final. {%- endcomment -%}
+{%- liquid
+  assign page_url = canonical_url
+  assign img_sage = sage | prepend: 'https:'
+  assign img_sand = sand | prepend: 'https:'
+  assign img_hero = 'hero-farmers-market.webp' | asset_url | prepend: 'https:'
+  assign upload_date = page.published_at | default: 'now' | date: '%Y-%m-%d'
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ page_url | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ shop.name | json }}, "item": {{ shop.url | append: routes.root_url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": {{ page_url | json }} }
+      ]
+    },
+    {
+      "@type": "ProductGroup",
+      "@id": {{ page_url | append: '#beast-pure' | json }},
+      "productGroupID": "beast-pure",
+      "name": "Beast Pure",
+      "url": {{ page_url | json }},
+      "description": "The first personal blender with no plastic contact while blending. A premium stainless steel vessel and stainless steel blade assembly, one-button blending, Blend-Sip-Go and double-wall insulation that keeps blends cold for up to 12 hours. Available in Sage, Mist, Cloud White, Sand, Terra and Carbon Black.",
+      "brand": { "@type": "Brand", "name": "Beast" },
+      "material": "Stainless steel",
+      "image": [{{ img_sage | json }}, {{ img_sand | json }}, {{ img_hero | json }}],
+      "variesBy": ["https://schema.org/size"],
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "bestRating": "5", "reviewCount": "438" },
+      "review": [
+        { "@type": "Review", "name": "Surpassed all expectations", "author": { "@type": "Person", "name": "Morgan B." }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Our smoothies are blended better than our old (yet expensive) blender. They're light and frothy. My daughter, who has never been one for smoothies, has asked for one everyday!" },
+        { "@type": "Review", "name": "Made my life easier", "author": { "@type": "Person", "name": "Mike J." }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "After years of using standard blenders I stumbled across the Beast... I was SHOCKED to see how fast my smoothie was ready... no clumpy spinach, no bits of frozen fruit.. best smoothie maker ever!" },
+        { "@type": "Review", "name": "I never write reviews", "author": { "@type": "Person", "name": "Kait M." }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "But I had to for this blender bc it's officially changed my life. It's the easiest and most fun appliance in my home, and I literally can't wait to wake up in the morning and make my smoothie." }
+      ],
+      "hasVariant": [
+        {%- for v in (1..2) -%}
+          {%- if v == 1 -%}
+            {%- assign v_name = 'Mighty 850 Pure' -%}{%- assign v_id = 'mighty-850-pure' -%}{%- assign v_img = img_sand -%}{%- assign v_price = '159.00' -%}
+            {%- assign v_h = 15 -%}{%- assign v_w = 4 -%}{%- assign v_desc = 'Everyday smoothies and shakes, one serve at a time. 700 mL stainless steel vessel, plus 785 mL and 415 mL vessels.' -%}
+          {%- else -%}
+            {%- assign v_name = 'Mega 1200 Pure' -%}{%- assign v_id = 'mega-1200-pure' -%}{%- assign v_img = img_sage -%}{%- assign v_price = '229.00' -%}
+            {%- assign v_h = 17 -%}{%- assign v_w = 5 -%}{%- assign v_desc = 'More power and capacity for bigger, thicker blends, 1–2 serves. 1100 mL stainless steel vessel, plus 1200 mL and 500 mL vessels.' -%}
+          {%- endif %}
+        {
+          "@type": "Product",
+          "@id": {{ page_url | append: '#' | append: v_id | json }},
+          "name": {{ 'Beast ' | append: v_name | json }},
+          "size": {{ v_name | remove: ' Pure' | json }},
+          "description": {{ v_desc | json }},
+          "image": {{ v_img | json }},
+          "brand": { "@type": "Brand", "name": "Beast" },
+          "material": "Stainless steel",
+          "height": { "@type": "QuantitativeValue", "value": {{ v_h }}, "unitCode": "INH" },
+          "width": { "@type": "QuantitativeValue", "value": {{ v_w }}, "unitCode": "INH" },
+          "isVariantOf": { "@id": {{ page_url | append: '#beast-pure' | json }} },
+          "offers": {
+            "@type": "Offer",
+            "url": {{ page_url | append: '#shop' | json }},
+            "price": {{ v_price | json }},
+            "priceCurrency": "USD",
+            "itemCondition": "https://schema.org/NewCondition",
+            "shippingDetails": { "@type": "OfferShippingDetails", "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" }, "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" } },
+            "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30 },
+            "warranty": { "@type": "WarrantyPromise", "durationOfWarranty": { "@type": "QuantitativeValue", "value": 2, "unitCode": "ANN" } }
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ page_url | append: '#faqs' | json }},
+      "mainEntity": [
+        { "@type": "Question", "name": "Why choose a stainless steel blender?", "acceptedAnswer": { "@type": "Answer", "text": "Some people simply prefer steel. It's durable, doesn't hold onto flavors or smells, keeps blends cold, and means no plastic contact while blending. Pure gives you that option with the same Beast performance." } },
+        { "@type": "Question", "name": "Which materials touch my ingredients?", "acceptedAnswer": { "@type": "Answer", "text": "While blending, your ingredients touch the stainless steel vessel and the stainless steel blade assembly." } },
+        { "@type": "Question", "name": "How long do blends stay cold?", "acceptedAnswer": { "@type": "Answer", "text": "Double-wall insulation keeps blends cold for up to 12 hours." } },
+        { "@type": "Question", "name": "Mighty 850 Pure or Mega 1200 Pure?", "acceptedAnswer": { "@type": "Answer", "text": "Mighty 850 Pure is the most versatile, everyday option. Mega 1200 Pure gives you more power and more capacity." } },
+        { "@type": "Question", "name": "What's the warranty?", "acceptedAnswer": { "@type": "Answer", "text": "Every Beast Pure comes with a 2-year warranty, free shipping and 30-day returns." } }
+      ]
+    }
+    {%- for video in team_videos -%}
+      {%- assign t = video | split: '|' -%}
+      {%- assign cues = team_cues[forloop.index0] | split: '~' -%}
+      {%- capture transcript -%}{% for cue in cues %}{% assign c = cue | split: '|' %}{{ c[2] }} {% endfor %}{%- endcapture -%},
+    {
+      "@type": "VideoObject",
+      "@id": {{ page_url | append: '#video-' | append: forloop.index | json }},
+      "name": {{ t[2] | prepend: 'Why we made Beast Pure: ' | json }},
+      "description": {{ t[3] | append: '. A member of the Beast team on the stainless steel Beast Pure blender.' | json }},
+      "thumbnailUrl": {{ t[1] | append: '.webp' | asset_url | prepend: 'https:' | json }},
+      "contentUrl": {{ t[0] | append: '.mp4' | asset_url | prepend: 'https:' | json }},
+      "uploadDate": {{ upload_date | json }},
+      "duration": {{ t[5] | json }},
+      "inLanguage": "en",
+      "transcript": {{ transcript | strip | json }},
+      "about": { "@id": {{ page_url | append: '#beast-pure' | json }} }
+    }
+    {%- endfor %}
+  ]
+}
+</script>
+
+<script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
+<script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
+<script src="{{ 'lenis.min.js' | asset_url }}" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const root=document.querySelector('.bp');if(!root)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap=!!window.gsap&&!!window.ScrollTrigger;
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+/* pause toggles: aria-pressed="true" means paused */
+const setPaused=(b,p)=>b.setAttribute('aria-pressed',p);
+const isPaused=b=>b.getAttribute('aria-pressed')==='true';
+
+/* card videos: autoplay only while on screen, unless paused by the visitor */
+const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target,b=v.nextElementSibling;if(en.isIntersecting&&!reduce&&!isPaused(b))v.play().catch(()=>{});else v.pause();}),{threshold:.25});
+$$('video.auto').forEach(v=>{io.observe(v);const b=v.nextElementSibling;
+  if(reduce)setPaused(b,true);
+  b.addEventListener('click',()=>{const p=!isPaused(b);setPaused(b,p);if(p)v.pause();else v.play().catch(()=>{});});});
+
+/* press marquee pause */
+{const b=$('#pbPause'),bar=b.parentElement;b.addEventListener('click',()=>{const p=!isPaused(b);setPaused(b,p);bar.classList.toggle('paused',p);});}
+
+/* reveal on scroll */
+const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target);}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>{el.style.transitionDelay=([...el.parentElement.children].indexOf(el)%4)*90+'ms';rio.observe(el);});
+
+/* team videos: pick a topic, captions (read from the transcript markup), sound + pause */
+{const v=$('#tv'),box=v.parentElement,cap=box.querySelector('.cap'),snd=box.querySelector('.snd'),pz=$('#tvPause'),T=$$('.topic');
+  const C=$$('.tx-item').map(d=>[...d.querySelectorAll('[data-t]')].map(s=>{const [a,b]=s.dataset.t.split(',').map(Number);return [a,b,s.textContent];}));
+  let cur=0,last='';
+  const setSnd=on=>{snd.querySelector('span').textContent=on?'Sound off':'Sound on';};
+  const play=()=>{if(!isPaused(pz))v.play().catch(()=>{});};
+  if(reduce)setPaused(pz,true);
+  v.addEventListener('timeupdate',()=>{const c=C[cur]&&C[cur].find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]),s=c?c[2]:'';
+    if(s!==last){last=s;cap.replaceChildren();if(s){const sp=document.createElement('span');sp.textContent=s;cap.append(sp);}}});
+  T.forEach((b,i)=>b.addEventListener('click',()=>{if(i===cur)return;cur=i;T.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i);});
+    const title=b.querySelector('b').textContent;setPaused(pz,false);
+    v.classList.add('swap');setTimeout(()=>{const keepSound=!v.muted;v.src=b.dataset.src;v.poster=b.querySelector('img').src;v.setAttribute('aria-label','Beast team video: '+title);$('#tvLabel').textContent=title;last='';cap.replaceChildren();v.muted=!keepSound;play();v.classList.remove('swap');},300);
+    if(innerWidth<900)box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}));
+  snd.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;setPaused(pz,false);v.play().catch(()=>{});}setSnd(on);});
+  pz.addEventListener('click',()=>{const p=!isPaused(pz);setPaused(pz,p);if(p)v.pause();else v.play().catch(()=>{});});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!reduce){v.preload='auto';play();}else{v.pause();v.muted=true;setSnd(false);}}),{threshold:.4}).observe(v);}
+
+/* size guide: radio group with arrow-key support + live announcement */
+{const S=[{n:'Mighty 850 Pure',p:159,h:15,w:4,steel:700,also:'785 mL + 415 mL vessels',best:'1 serve'},
+          {n:'Mega 1200 Pure',p:229,h:17,w:5,steel:1100,also:'1200 mL + 500 mL vessels',best:'1–2 serves'}];
+  let s=0,u='in';const cm=x=>(x*2.54).toFixed(x*2.54%1?1:0),oz=ml=>(ml/29.574).toFixed(1);
+  const stage=$('.sz-stage'),a=$('#szAtc'),live=$('#szLive'),cards=$$('.sz-card');
+  const draw=say=>{const d=S[s];$$('.sz-img').forEach(im=>im.classList.toggle('on',+im.dataset.s===s));
+    cards.forEach(c=>{const on=+c.dataset.s===s;c.classList.toggle('on',on);c.setAttribute('aria-checked',on);c.tabIndex=on?0:-1;});
+    const H=u==='in'?d.h+' in':cm(d.h)+' cm',W=u==='in'?d.w+' in':cm(d.w)+' cm';
+    $('#szTag').textContent=d.n;$('#szH').textContent=H+' tall';$('#szWl').textContent=W;$('#szDims').textContent=H+' tall × '+W+' wide';
+    $('#szSteel').textContent=d.steel+' mL ('+oz(d.steel)+' oz)';$('#szAlso').textContent=d.also;$('#szBest').textContent=d.best;
+    stage.style.setProperty('--bh',(d.h/17*74)+'%');stage.style.setProperty('--bw',(d.w/5*100)+'%');
+    a.querySelector('.lbl').textContent='Add '+d.n;a.querySelector('.amt').textContent='$'+d.p;
+    if(say)live.textContent=d.n+', $'+d.p+'. '+H+' tall by '+W+' wide. '+d.steel+' mL stainless steel vessel. Best for '+d.best+'.';};
+  const pick=(i,focus)=>{s=i;draw(true);if(focus)cards[i].focus();};
+  cards.forEach(c=>{c.addEventListener('click',()=>pick(+c.dataset.s));
+    c.addEventListener('keydown',e=>{const k=e.key,n=cards.length;
+      if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();pick((s+1)%n,true);}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();pick((s-1+n)%n,true);}});});
+  $$('.units button').forEach(b=>b.addEventListener('click',()=>{u=b.dataset.u;$$('.units button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(true);}));
+  a.addEventListener('click',()=>{a.classList.add('done');a.querySelector('.lbl').textContent='Added to cart ✓';live.textContent=S[s].n+' added to cart.';setTimeout(()=>{a.classList.remove('done');draw(false);},2200);});
+  draw(false);}
+
+/* rail controls */
+{const rail=$('#rail'),cards=$$('.fcard'),prev=$('#prev'),next=$('#next'),bar=$('#fprog');
+  const stepW=()=>cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left;
+  prev.addEventListener('click',()=>rail.scrollBy({left:-stepW(),behavior:reduce?'auto':'smooth'}));
+  next.addEventListener('click',()=>rail.scrollBy({left:stepW(),behavior:reduce?'auto':'smooth'}));
+  const upd=()=>{const max=rail.scrollWidth-rail.clientWidth,p=max?rail.scrollLeft/max:0;bar.style.transform='translateX('+(p*(100/.3-100))+'%)';
+    prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft>max-4;};
+  rail.addEventListener('scroll',upd,{passive:true});upd();
+  let sx=0,dx=0,down=false;
+  rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button,a'))return;down=true;sx=e.clientX;dx=rail.scrollLeft;});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4)rail.classList.add('drag');rail.scrollLeft=dx-d;});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;rail.classList.remove('drag');});}
+
+/* faq */
+$$('.fq').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('li'),o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}));
+
+/* no GSAP or reduced motion: static layout */
+if(!hasGsap||reduce){$('#sacc').classList.add('all');$$('.sq').forEach(b=>b.setAttribute('aria-expanded',true));$('.hero').classList.add('rm');$('.steel-sec').classList.add('rm');$$('.sl').forEach(l=>l.classList.toggle('on',+l.dataset.m===1));$('#fmask').style.display='none';$('#hprod').style.cssText='position:absolute;opacity:1;height:60vh;right:10%;top:20vh';$('#hcopy').style.color='#0B0B0B';$('.hero-end').style.cssText='opacity:1;visibility:visible';
+  return;}
+gsap.registerPlugin(ScrollTrigger);
+
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.08});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:id.length>1?document.querySelector(id):null;if(t===null)return;
+  e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.8}):window.scrollTo({top:t===0?0:t.getBoundingClientRect().top+scrollY,behavior:'smooth'});
+  if(t)setTimeout(()=>{if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true});},1800);}));
+
+/* SECTION 1: hero reveal (own pin).
+   The market closes into a blender-shaped window, the Sage Pure settles beside the headline,
+   then the room turns beige and the Sage glides to centre stage, exactly where section 2 starts. */
+const heroEl=$('.hero'),fm=$('#fmask'),fimg=$('#fimg'),hp=$('#hprod'),hc=$('#hcopy'),hbg=$('#hbg');
+const R=318/1063,AY=.2,S0=70;
+let F={};
+const layout=()=>{const vw=innerWidth,vh=innerHeight,mob=vw<900;
+  const h1=mob?Math.min(vh*.36,360):Math.min(vh*.72,700),w1=h1*R;
+  const cx=mob?vw/2:vw*.7,top=mob?vh*.1:(vh-h1)/2;
+  F={h1,w1,cx,top,px:cx,py:top+AY*h1,left:cx-w1/2};
+  Object.assign(hp.style,{height:h1+'px',width:w1+'px',left:F.left+'px',top:top+'px'});};
+const setMask=s=>{const H=F.h1*s,W=H*R,l=F.px-.5*W,tp=F.py-AY*H;
+  fm.style.webkitMaskSize=fm.style.maskSize=W+'px '+H+'px';fm.style.webkitMaskPosition=fm.style.maskPosition=l+'px '+tp+'px';};
+const hs={p:0,s:S0};
+layout();setMask(S0);
+/* keep the blood orange inside the closing window */
+const FOC={x:.538,y:.273,ar:1.5},ZOOM=1.7;
+const focalTo=()=>{const vw=innerWidth,vh=innerHeight,dw=Math.max(vw,vh*FOC.ar),dh=dw/FOC.ar,ox=(vw-dw)/2,oy=(vh-dh)/2;
+  const fx=ox+FOC.x*dw,fy=oy+FOC.y*dh,tx=F.px,ty=F.top+.24*F.h1;return {x:tx-ZOOM*fx,y:ty-ZOOM*fy};};
+/* where section 2 will show its Sage blender (stage centred), measured from section 2 itself */
+const stg=$('.sstage'),ssage=$('#ssage'),ssec=$('.steel-sec');
+const centreOff=()=>{const x=gsap.getProperty(stg,'x');gsap.set(stg,{x:0});const r=stg.getBoundingClientRect();gsap.set(stg,{x});return innerWidth/2-(r.left+r.width/2);};
+const sageTo=()=>{const x=gsap.getProperty(stg,'x');gsap.set(stg,{x:0});const r=stg.getBoundingClientRect(),top=r.top-ssec.getBoundingClientRect().top;gsap.set(stg,{x});
+  const th=.762*r.height,tt=top+.157*r.height,sc=th/F.h1,w=F.w1*sc;return {x:innerWidth/2-w/2-F.left,y:tt-F.top,scale:sc};};
+addEventListener('resize',()=>{layout();setMask(hs.s);});
+gsap.timeline({defaults:{ease:'expo.out'}})
+  .from(fimg,{autoAlpha:0,duration:1.6,ease:'power2.out'})
+  .from($$('.hero h1 .mask>span'),{yPercent:110,duration:1.6,stagger:.12},.4)
+  .from($('.hero-end'),{y:16,autoAlpha:0,duration:1.2},.8)
+  .from($('#hcue'),{autoAlpha:0,duration:1.2},1);
+gsap.timeline({scrollTrigger:{trigger:heroEl,start:'top top',end:()=>'+='+innerHeight*3.4,pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}})
+  .to(hs,{p:1,duration:.36,ease:'power1.inOut',onUpdate:()=>{hs.s=Math.pow(S0,1-hs.p);setMask(hs.s);}},0)
+  .to(fimg,{scale:ZOOM,x:()=>focalTo().x,y:()=>focalTo().y,duration:.36,ease:'power1.inOut'},0)
+  .to(fm,{'--shade':0,duration:.15},.05)
+  .to($('#hcue'),{autoAlpha:0,duration:.05},0)
+  .to(hc,{color:'#0B0B0B',duration:.12},.16)
+  .to($('.hbtn'),{backgroundColor:'#0B0B0B',color:'#F7F5F0',duration:.12},.16)
+  .to(hp,{opacity:1,duration:.06},.32)
+  .to(fm,{opacity:0,duration:.06},.36)
+  /* hand off: copy out, room to beige, Sage to centre stage */
+  .to(hc,{autoAlpha:0,y:-30,duration:.06},.52)
+  .to(hbg,{opacity:1,duration:.12,ease:'none'},.54)
+  .to(hp,{x:()=>sageTo().x,y:()=>sageTo().y,scale:()=>sageTo().scale,duration:.2,ease:'power2.inOut'},.56)
+  .to({},{duration:.2},.8);
+
+/* SECTION 2: stainless steps (own pin).
+   Sits directly under the end of section 1, so it opens on the identical frame:
+   the Sage at centre stage. It becomes the Mist render, the render steps aside,
+   and the five steps play with the scroll. */
+const sItems=$$('#sacc li'),sLayers=$$('.sl'),sprog=$('#sprog');let scur=-1;
+const MAP=[[1,0,.5],[1,.5,1],[2,0,1],[3,0,1],[4,0,1]];
+const sSet=i=>{if(i===scur)return;scur=i;sItems.forEach((li,j)=>{li.classList.toggle('on',j===i);li.querySelector('.sq').setAttribute('aria-expanded',j===i);});
+  sLayers.forEach(l=>l.classList.toggle('on',+l.dataset.m===MAP[i][0]));};
+const sScrub=(i,loc)=>{const [m,a,b]=MAP[i],l=sLayers.find(x=>+x.dataset.m===m);if(!l||!l.duration)return;
+  const p=Math.min(1,Math.max(0,(loc-.06)/.8)),tt=Math.min(l.duration-.04,(a+(b-a)*p)*l.duration);if(Math.abs(l.currentTime-tt)>.015)l.currentTime=tt;};
+sSet(0);
+gsap.set(stg,{x:()=>centreOff()});
+const STEP0=.26,STEP1=.98;
+const stl=gsap.timeline({scrollTrigger:{trigger:ssec,start:'top top',end:()=>'+='+innerHeight*5,pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+  /* the two sections show the identical frame at the seam, so swap instantly */
+  onEnter:()=>{heroEl.style.visibility='hidden';},onLeaveBack:()=>{heroEl.style.visibility='';},
+  onUpdate:s=>{const q=Math.min(1,(s.progress-STEP0)/(STEP1-STEP0));
+    if(q<=0){sSet(0);sScrub(0,0);sprog.style.transform='scaleX(0)';return;}
+    const f=Math.min(4.9999,q*5),i=Math.floor(f);sSet(i);sScrub(i,f-i);sprog.style.transform='scaleX('+q+')';}}});
+stl.to(ssage,{opacity:0,duration:.06,ease:'none'},.05)
+   .to(stg,{x:0,duration:.1,ease:'power2.inOut'},.13)
+   .fromTo([$('.steel-layer h2'),$('.sacc'),$('.sprog')],{opacity:0,y:24},{opacity:1,y:0,stagger:.015,duration:.08},.15)
+   .to({},{duration:.01},.99);
+sItems.forEach((li,i)=>li.querySelector('.sq').addEventListener('click',()=>{const st=stl.scrollTrigger,y=st.start+(st.end-st.start)*(STEP0+(STEP1-STEP0)*((i+.85)/5));
+  lenis?lenis.scrollTo(y,{duration:1.2}):window.scrollTo({top:y,behavior:'smooth'});}));
+/* keyboard users tabbing into the steps land on the revealed state */
+$('#sacc').addEventListener('focusin',()=>{const st=stl.scrollTrigger;if(scrollY<st.start+(st.end-st.start)*STEP0)lenis?lenis.scrollTo(st.start+(st.end-st.start)*(STEP0+.03),{immediate:true}):window.scrollTo(0,st.start+(st.end-st.start)*(STEP0+.03));});
+
+/* iOS: unlock scrubbable videos on first touch */
+addEventListener('touchstart',function u(){sLayers.forEach(v=>{const p=v.play();if(p)p.then(()=>v.pause()).catch(()=>{});});removeEventListener('touchstart',u);},{passive:true});
+
+ScrollTrigger.refresh();addEventListener('load',()=>ScrollTrigger.refresh());
+});
+</script>

@@ -1,0 +1,128 @@
+{%- liquid
+  assign menu_columns = block.settings.menu_columns
+  assign promotions_width = block.settings.promotions_width
+  assign promotion_columns = block.settings.promotion_columns
+  case block.type
+    when 'promotion_banner'
+      assign promo_images = block.settings.promo_image_1 | append: ',' | append: block.settings.promo_image_2 | append: ',' | append: block.settings.promo_image_3 | append: ',' | append: block.settings.promo_image_4 | append: ',' | append: block.settings.promo_image_5
+      assign has_promo = false
+      unless promo_images == ',,,,'
+        assign has_promo = true
+      endunless
+    when 'custom_card'
+      assign promo_images = block.settings.promo_image_1 | append: ',' | append: block.settings.promo_image_2 | append: ',' | append: block.settings.promo_image_3 | append: ',' | append: block.settings.promo_image_4 | append: ',' | append: block.settings.promo_image_5
+      assign has_promo = false
+      unless promo_images == ',,,,'
+        assign has_promo = true
+      endunless
+    when 'product_list'
+      assign collections = block.settings.collections
+      assign product_list = block.settings.product_list
+      assign show_menu_column_divider = block.settings.show_menu_column_divider
+      assign heading = block.settings.heading
+      assign number_of_columns = block.settings.number_of_columns
+      assign promotion_columns = number_of_columns
+  endcase
+-%}
+
+{% style %}
+  #Mega-menu-item-{{ block.id }} {
+    --menu-columns: {{ menu_columns }};
+    --promotions-width: {{ promotions_width }}%;
+    --promotion-columns: {{ promotion_columns }};
+  }
+{% endstyle %}
+
+<details is="menu-drawer-details" level="top" {{ block.shopify_attributes }} >
+    <summary class="menu-drawer__item-link flex items-center justify-between">
+        <span>{{- link.title | escape }}</span>
+        <svg class="icon icon-arrow icon--medium" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 3.74121L13.75 9.99121L7.5 16.2412" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+    </summary>
+
+    <div class="menu-drawer__submenu absolute z-1 flex flex-col w-full h-full" data-parent>
+        <button type="button" class="menu-drawer__item-back-link font-navigation flex items-center gap-2 w-full">
+        {%- render 'icon-caret', size: 'small' -%}
+        {{ link.title | escape }}
+        </button>
+
+        <ul class="mobile_mega_child flex flex-col h-full v-scrollable" data-parent role="list">
+          <div class="menu-drawer__item check-1" level="child">
+            <ul role="list">
+                {%- liquid
+
+                  assign dual_menu_mode = block.settings.dual_menu_mode
+                  assign menu_title_1 = block.settings.menu_title_1
+                  assign menu_1 = linklists[block.settings.custom_child_menu_1]
+                  assign menu_title_2 = block.settings.menu_title_2
+                  assign menu_2 = linklists[block.settings.custom_child_menu_2]
+                  assign menu_bg_color = block.settings.menu_bg_color
+                  assign menu_title = block.settings.menu_title 
+                  assign menu = linklists[block.settings.custom_child_menu]
+                  assign image_1 = block.settings.custom_img_1
+                  assign image_2 = block.settings.custom_img_2
+                  assign image_3 = block.settings.custom_img_3
+                  assign url_1 = block.settings.custom_url_1
+                  assign url_2 = block.settings.custom_url_2
+                  assign url_3 = block.settings.custom_url_3
+                  assign target_1 = block.settings.link_target_1
+                  assign target_2 = block.settings.link_target_2
+                  assign target_3 = block.settings.link_target_3
+                  assign space_0 = block.settings.space_0
+                  assign space_1 = block.settings.space_1
+                  assign space_2 = block.settings.space_2
+                  assign space_3 = block.settings.space_3
+                  assign prod_title_1 = block.settings.prod_title_1
+                  assign prod_title_2 = block.settings.prod_title_2
+                  assign prod_title_3 = block.settings.prod_title_3
+                  assign custom_prod_1 = block.settings.custom_prod_1
+                  assign custom_prod_2 = block.settings.custom_prod_2
+                  assign custom_prod_3 = block.settings.custom_prod_3
+                  assign show_blogs = block.settings.show_blogs
+                  assign recipe_img = block.settings.blog_img_1
+                  assign recipe_url = block.settings.blog_url_1
+                  assign nutrition_img = block.settings.blog_img_2
+                  assign nutrition_url = block.settings.blog_url_2
+                -%}
+
+                  {% render 'mobile-megamenu-list',
+                    dual_menu_mode: dual_menu_mode,
+                    menu_title_1: menu_title_1,
+                    menu_1: menu_1,
+                    menu_title_2: menu_title_2,
+                    menu_2: menu_2,
+                    menu_bg_color: menu_bg_color,
+                    menu_title: menu_title,
+                    menu: menu,
+                    img_1: image_1,
+                    img_2: image_2,
+                    img_3: image_3,
+                    url_1: url_1,
+                    url_2: url_2,
+                    url_3: url_3,
+                    target_1: target_1,
+                    target_2: target_2,
+                    target_3: target_3,
+                    space_0: space_0,
+                    space_1: space_1,
+                    space_2: space_2,
+                    space_3: space_3,
+                    prod_title_1: prod_title_1,
+                    prod_title_2: prod_title_2,
+                    prod_title_3: prod_title_3,
+                    custom_prod_1: custom_prod_1,
+                    custom_prod_2: custom_prod_2,
+                    custom_prod_3: custom_prod_3,
+                    show_blogs: show_blogs,
+                    recipe_img: recipe_img,
+                    recipe_url: recipe_url,
+                    nutrition_img: nutrition_img,
+                    nutrition_url: nutrition_url
+                  %}
+            </ul>
+          </div>
+
+        </ul>
+    </div>
+</details>

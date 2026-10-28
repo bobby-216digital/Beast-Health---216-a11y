@@ -1,0 +1,952 @@
+{%- liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index < 2
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign beast_settings = section.settings
+
+  assign feature_blocks = section.blocks | where: 'type', 'feature'
+-%}
+
+<style>
+  /* ══ Section ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} {
+    --section-padding-top:    {{ beast_settings.padding_top }}px;
+    --section-padding-bottom: {{ beast_settings.padding_bottom }}px;
+    --bfb-content-pad:        {{ beast_settings.content_padding }}px;
+    --bfb-icon-size:          {{ beast_settings.icon_size }}px;
+    --bfb-rule-color:         {{ beast_settings.rule_color }};
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      --section-padding-top:    {{ beast_settings.padding_top_mobile }}px;
+      --section-padding-bottom: {{ beast_settings.padding_bottom_mobile }}px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bfb {
+    position: relative;
+    {%- if beast_settings.background_type == 'gradient' -%}
+    background-image: linear-gradient({{ beast_settings.gradient_angle }}deg, {{ beast_settings.gradient_start }}, {{ beast_settings.gradient_end }});
+    {%- else -%}
+    background-color: {{ beast_settings.background_color }};
+    {%- endif -%}
+  }
+
+  /* ══ Split layout ═════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bfb-grid {
+    display: grid;
+    grid-template-columns: {{ beast_settings.content_width }}% {{ 100 | minus: beast_settings.content_width }}%;
+    align-items: center;
+    min-height: {{ beast_settings.min_height }}px;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-grid[data-image-position="left"] .bfb-content { order: 2; }
+  #shopify-section-{{ section.id }} .bfb-grid[data-image-position="left"] .bfb-media   { order: 1; }
+  #shopify-section-{{ section.id }} .bfb-grid[data-image-position="right"] .bfb-content { order: 1; }
+  #shopify-section-{{ section.id }} .bfb-grid[data-image-position="right"] .bfb-media   { order: 2; }
+
+  /* ══ Content half ═════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bfb-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--bfb-content-pad);
+    box-sizing: border-box;
+  }
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="right"] .bfb-content { padding-left: 0}
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="left"] .bfb-content { padding-right: 0}
+
+  #shopify-section-{{ section.id }} .bfb-title {
+    margin: 0;
+    color: {{ beast_settings.title_color }};
+    max-width: {{ beast_settings.title_max_width }}px;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-title.{{ beast_settings.heading_size }} {
+    font-size: var(--font-{{ beast_settings.heading_size }}-size);
+  }
+
+  #shopify-section-{{ section.id }} .bfb-rule {
+    width: 4rem;
+    height: 1px;
+    background: var(--bfb-rule-color);
+    border: 0;
+    margin: {{ beast_settings.rule_spacing }}px 0;
+  }
+
+  /* ══ Feature row ══════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bfb-features {
+    display: grid;
+    grid-template-columns: repeat({{ beast_settings.features_per_row }}, 1fr);
+    gap: {{ beast_settings.feature_gap }}px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__icon {
+    width: var(--bfb-icon-size);
+    height: var(--bfb-icon-size);
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__icon img,
+  #shopify-section-{{ section.id }} .bfb-feature__icon svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__heading.{{ beast_settings.feature_heading_size }} {
+    font-size: var(--font-{{ beast_settings.feature_heading_size }}-size);
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__text {
+    margin: 0;
+    color: {{ beast_settings.feature_text_color }};
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-feature__text > * { margin: 0; }
+
+  /* ══ Media half ═══════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bfb-media {
+    position: relative;
+    overflow: hidden;
+    min-height: {{ beast_settings.min_height }}px;
+  }
+
+  {%- if beast_settings.media_aspect_ratio != 'natural' -%}
+  #shopify-section-{{ section.id }} .bfb-media {
+    aspect-ratio: {{ beast_settings.media_aspect_ratio }};
+    min-height: 0;
+  }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .bfb-media img,
+  #shopify-section-{{ section.id }} .bfb-media video,
+  #shopify-section-{{ section.id }} .bfb-media iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-media img,
+  #shopify-section-{{ section.id }} .bfb-media video {
+    object-fit: {{ beast_settings.image_fit }};
+    object-position: {{ beast_settings.image_position | replace: '_', ' ' }};
+  }
+
+  #shopify-section-{{ section.id }} .bfb-media .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ══ Buttons ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bfb-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 4rem;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-buttons a.btn {
+    font-size: 110% !important;
+    text-decoration: none;
+    border-radius: 3px;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .bfb-buttons a.btn {
+      min-width: 200px;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bfb-buttons a {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-buttons a.btn--outline {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+    border-width:1.25px !important;
+  }
+
+  #shopify-section-{{ section.id }} .bfb-buttons a.btn--underline {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+  }
+
+  /* ══ Mobile ═══════════════════════════════════════════════════════════════ */
+  @media (max-width: 1120px) {
+    #shopify-section-{{ section.id }} .bfb-features {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .bfb-grid {
+      display: block;
+      min-height: 0;
+    }
+    #shopify-section-{{ section.id }} .bfb-features {
+      display:flex;
+      flex-direction: row;
+    }
+    #shopify-section-{{ section.id }} .bfb-rule {
+      margin: 3rem 0;
+    }
+  }
+
+  @media (max-width: 991px) {
+    #shopify-section-{{ section.id }} .bfb-features {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 820px) {
+    #shopify-section-{{ section.id }} .bfb-content { padding-inline: 1.25rem !important; }
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="left"] .bfb-content,
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="right"] .bfb-content {
+      order: {% if beast_settings.image_position_mobile == 'above' %}2{% else %}1{% endif %};
+    }
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="left"] .bfb-media,
+    #shopify-section-{{ section.id }} .bfb-grid[data-image-position="right"] .bfb-media {
+      order: {% if beast_settings.image_position_mobile == 'above' %}1{% else %}2{% endif %};
+    }
+    {%- if beast_settings.features_per_row_mobile == 1 -%}
+    #shopify-section-{{ section.id }} .bfb-feature { flex-direction: column; align-items: flex-start; }
+    #shopify-section-{{ section.id }} .bfb-feature__icon { flex-shrink: 0; }
+    {%- endif -%}
+  }
+
+  @media (max-width: 600px) {
+    #shopify-section-{{ section.id }} .bfb-features {
+      flex-direction: column;
+    }
+    #shopify-section-{{ section.id }} .bfb-media {
+      aspect-ratio: 1/1;
+      min-height: 0;
+    }
+    #shopify-section-{{ section.id }} .bfb-media video {
+      object-fit: cover;
+      object-position: center center;
+    }
+  }
+</style>
+
+{% render 'divider',
+  show_divider: beast_settings.show_section_divider,
+  divider_width: beast_settings.divider_width
+%}
+
+<div class="bfb section--padding">
+  <div class="{% if beast_settings.container == 'fixed' %}page-width{% endif %}">
+    <div class="bfb-grid" data-image-position="{{ beast_settings.image_position_desktop }}">
+
+      {%- comment -%} ── Content half ── {%- endcomment -%}
+      <div class="bfb-content">
+        {%- if beast_settings.title != blank -%}
+          <div class="bfb-title {{ beast_settings.heading_size }}">{{ beast_settings.title | remove: "<p>" | remove: "</p>" }}</div>
+        {%- endif -%}
+
+        {%- if beast_settings.show_rule -%}
+          <hr class="bfb-rule" aria-hidden="true">
+        {%- endif -%}
+
+        {%- if feature_blocks.size > 0 -%}
+          <ul class="bfb-features">
+            {%- for block in feature_blocks -%}
+              {%- assign beast_feature = block.settings -%}
+              <li class="bfb-feature" {{ block.shopify_attributes }}>
+                {%- if beast_feature.icon != blank -%}
+                  <span class="bfb-feature__icon">
+                    {{ beast_feature.icon | image_url: width: 160 | image_tag:
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      widths: '80, 120, 160, 240',
+                      alt: beast_feature.icon.alt | default: beast_feature.heading | escape
+                    }}
+                  </span>
+                {%- endif -%}
+
+                {%- if beast_feature.heading != blank -%}
+                  <p class="bfb-feature__heading {{ beast_settings.feature_heading_size }}">{{ beast_feature.heading }}</p>
+                {%- endif -%}
+
+                {%- if beast_feature.text != blank -%}
+                  <div class="bfb-feature__text rte">{{ beast_feature.text }}</div>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+
+        {%- if beast_settings.primary_button_label != blank -%}
+          <div class="bfb-buttons">
+            {%- if beast_settings.primary_button_label != blank -%}
+              <a
+                {% if beast_settings.primary_button_link != blank %}href="{{ beast_settings.primary_button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                class="btn {{ beast_settings.primary_button_style }}"
+              >
+                {{ beast_settings.primary_button_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ── Media half ── {%- endcomment -%}
+      <div class="bfb-media">
+        {%- liquid
+          assign media_type = beast_settings.media_type
+          assign has_poster = false
+          if beast_settings.poster != blank
+            assign has_poster = true
+          endif
+        -%}
+
+        {%- case media_type -%}
+
+          {%- when 'youtube' -%}
+            {%- comment -%} Extract the YouTube ID from common URL formats {%- endcomment -%}
+            {%- assign yt_id = '' -%}
+            {%- assign yt_url = beast_settings.video_url -%}
+            {%- if yt_url contains 'youtu.be/' -%}
+              {%- assign yt_id = yt_url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first -%}
+            {%- elsif yt_url contains 'watch?v=' -%}
+              {%- assign yt_id = yt_url | split: 'watch?v=' | last | split: '&' | first -%}
+            {%- elsif yt_url contains '/embed/' -%}
+              {%- assign yt_id = yt_url | split: '/embed/' | last | split: '?' | first -%}
+            {%- elsif yt_url contains '/shorts/' -%}
+              {%- assign yt_id = yt_url | split: '/shorts/' | last | split: '?' | first -%}
+            {%- endif -%}
+
+            {%- if yt_id != blank -%}
+              {%- assign yt_params = 'rel=0&playsinline=1' -%}
+              {%- if beast_settings.video_autoplay -%}
+                {%- assign yt_params = yt_params | append: '&autoplay=1&mute=1&loop=1&playlist=' | append: yt_id -%}
+              {%- endif -%}
+              {%- if beast_settings.video_hide_controls -%}
+                {%- assign yt_params = yt_params | append: '&controls=0' -%}
+              {%- endif -%}
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/{{ yt_id }}?{{ yt_params }}"
+                title="{{ beast_settings.title | strip_html | escape }}"
+                loading="{{ loading }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            {%- elsif has_poster -%}
+              {{ beast_settings.poster | image_url: width: 1600 | image_tag: loading: loading, sizes: '(min-width: 768px) 60vw, 100vw', widths: '600, 900, 1200, 1600', alt: beast_settings.poster.alt | default: beast_settings.title | escape }}
+            {%- endif -%}
+
+          {%- when 'vimeo' -%}
+            {%- assign vimeo_id = '' -%}
+            {%- assign vimeo_url = beast_settings.video_url -%}
+            {%- if vimeo_url contains 'vimeo.com/' -%}
+              {%- assign vimeo_id = vimeo_url | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
+            {%- endif -%}
+
+            {%- if vimeo_id != blank -%}
+              {%- assign vimeo_params = 'dnt=1' -%}
+              {%- if beast_settings.video_autoplay -%}
+                {%- assign vimeo_params = vimeo_params | append: '&autoplay=1&muted=1&loop=1&background=1' -%}
+              {%- endif -%}
+              {%- if beast_settings.video_hide_controls -%}
+                {%- assign vimeo_params = vimeo_params | append: '&controls=0' -%}
+              {%- endif -%}
+              <iframe
+                src="https://player.vimeo.com/video/{{ vimeo_id }}?{{ vimeo_params }}"
+                title="{{ beast_settings.title | strip_html | escape }}"
+                loading="{{ loading }}"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            {%- elsif has_poster -%}
+              {{ beast_settings.poster | image_url: width: 1600 | image_tag: loading: loading, sizes: '(min-width: 768px) 60vw, 100vw', widths: '600, 900, 1200, 1600', alt: beast_settings.poster.alt | default: beast_settings.title | escape }}
+            {%- endif -%}
+
+          {%- when 'shopify' -%}
+            {%- if beast_settings.video_shopify != blank -%}
+              {%- assign show_controls = true -%}
+              {%- if beast_settings.video_hide_controls -%}
+                {%- assign show_controls = false -%}
+              {%- endif -%}
+              {{
+                beast_settings.video_shopify
+                | video_tag:
+                  image_size: '1600x',
+                  autoplay: beast_settings.video_autoplay,
+                  loop: beast_settings.video_autoplay,
+                  muted: beast_settings.video_autoplay,
+                  controls: show_controls,
+                  playsinline: true,
+                  poster: beast_settings.poster
+              }}
+            {%- elsif has_poster -%}
+              {{ beast_settings.poster | image_url: width: 1600 | image_tag: loading: loading, sizes: '(min-width: 768px) 60vw, 100vw', widths: '600, 900, 1200, 1600', alt: beast_settings.poster.alt | default: beast_settings.title | escape }}
+            {%- endif -%}
+
+          {%- else -%}
+            {%- if beast_settings.image != blank -%}
+              {{ beast_settings.image | image_url: width: 1600 | image_tag:
+                loading: loading,
+                fetchpriority: fetchpriority,
+                sizes: '(min-width: 768px) 60vw, 100vw',
+                widths: '600, 900, 1200, 1600',
+                alt: beast_settings.image.alt | default: beast_settings.title | escape
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+
+        {%- endcase -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Beast built for blends",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:sections.all.container.label",
+      "default": "full",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height",
+      "min": 320,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "label": "Content padding",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "info": "The media takes the remaining width. e.g. 40 = 40% content / 60% media.",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media type",
+      "default": "image",
+      "options": [
+        { "value": "image",   "label": "Image" },
+        { "value": "youtube", "label": "YouTube" },
+        { "value": "vimeo",   "label": "Vimeo" },
+        { "value": "shopify", "label": "Shopify-hosted video" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Used when Media type is Image."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "YouTube / Vimeo URL",
+      "info": "Paste the full video URL. Used when Media type is YouTube or Vimeo.",
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+    },
+    {
+      "type": "video",
+      "id": "video_shopify",
+      "label": "Shopify-hosted video",
+      "info": "Used when Media type is Shopify-hosted video."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Video poster image",
+      "info": "Shown before a Shopify video plays, and as a fallback if a video URL is empty or invalid."
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay (muted, looping)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "video_hide_controls",
+      "label": "Hide video controls",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Media aspect ratio",
+      "info": "Natural fills the column height. A ratio forces the media box to that shape.",
+      "default": "natural",
+      "options": [
+        { "value": "natural", "label": "Natural (fill column)" },
+        { "value": "1 / 1",   "label": "Square (1:1)" },
+        { "value": "4 / 3",   "label": "Landscape (4:3)" },
+        { "value": "3 / 2",   "label": "Landscape (3:2)" },
+        { "value": "16 / 9",  "label": "Widescreen (16:9)" },
+        { "value": "3 / 4",   "label": "Portrait (3:4)" },
+        { "value": "4 / 5",   "label": "Portrait (4:5)" },
+        { "value": "9 / 16",  "label": "Vertical (9:16)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position_desktop",
+      "label": "Image position (desktop)",
+      "default": "right",
+      "options": [
+        { "value": "left",  "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "Image position (mobile)",
+      "default": "below",
+      "options": [
+        { "value": "above", "label": "Above content" },
+        { "value": "below", "label": "Below content" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "default": "cover",
+      "options": [
+        { "value": "cover",   "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal point",
+      "default": "center_center",
+      "options": [
+        { "value": "top_left",      "label": "Top left" },
+        { "value": "top_center",    "label": "Top center" },
+        { "value": "top_right",     "label": "Top right" },
+        { "value": "center_left",   "label": "Center left" },
+        { "value": "center_center", "label": "Center" },
+        { "value": "center_right",  "label": "Center right" },
+        { "value": "bottom_left",   "label": "Bottom left" },
+        { "value": "bottom_center", "label": "Bottom center" },
+        { "value": "bottom_right",  "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "Image height (mobile)",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "<p>Built for better blends.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "select",
+      "id": "primary_button_style",
+      "label": "Primary button style",
+      "default": "btn--primary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--outline", "label": "Border" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "title_max_width",
+      "label": "Title max width",
+      "min": 200,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rule",
+      "label": "Show divider line under title",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "rule_color",
+      "label": "Divider line color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "range",
+      "id": "rule_spacing",
+      "label": "Space around divider line",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Feature row"
+    },
+    {
+      "type": "range",
+      "id": "features_per_row",
+      "label": "Features per row (desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "features_per_row_mobile",
+      "label": "Features per row (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "feature_gap",
+      "label": "Gap between features",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 24,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "feature_heading_size",
+      "label": "Feature heading size",
+      "default": "h6",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature text color",
+      "default": "#4A4A4A"
+    },
+    {
+      "type": "header",
+      "content": "Section background"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Background type",
+      "default": "color",
+      "options": [
+        { "value": "color",    "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F2EFE9"
+    },
+    {
+      "type": "color",
+      "id": "gradient_start",
+      "label": "Gradient start",
+      "default": "#F2EFE9"
+    },
+    {
+      "type": "color",
+      "id": "gradient_end",
+      "label": "Gradient end",
+      "default": "#E6E1D6"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 135
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Silky smooth blends."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Beast's powerful motor + intelligent design deliver smooth results in 60 seconds.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beast built for blends",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Silky smooth blends.",
+            "text": "<p>Beast's powerful motor + intelligent design deliver smooth results in 60 seconds.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Premium materials.",
+            "text": "<p>Choose between stainless steel or BPA-free Tritan®. Designed to live on your counter.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Accessories to blend, sip and go.",
+            "text": "<p>Everything you need to take your healthy lifestyle with you throughout your day.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

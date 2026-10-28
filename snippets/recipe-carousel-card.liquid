@@ -1,0 +1,48 @@
+<div class="testimonial testimonial--layout-1{% if has_bg %} testimonial--has-bg blocks-radius{% endif %} color-{{ color_scheme }} h-full flex flex-col">
+  {% if image != blank %}
+    <div class="testimonial__image media-wrapper hover-wrapper{% unless has_bg %} blocks-radius{% endunless %}">
+      <motion-element data-motion="zoom-out-sm" class="block w-full h-full">
+        {{
+          image
+          | image_url: width: 750
+          | image_tag:
+            loading: 'lazy',
+            class: 'motion-reduce hover-scale-up',
+            widths: '165, 360, 535, 750',
+            is: 'image-lazy'
+        }}
+      </motion-element>
+    </div>
+  {% endif %}
+  <div class="testimonial__inner flex-1 flex flex-col">
+    <div class="testimonial__header flex gap-x-2 flex-wrap"> </div>
+
+    {% if recipe != blank %}
+      <div class="testimonial__footer flex-1 flex flex-col">
+        <a class="testimonial__product" href="{{ recipe.url }}" target="_blank">
+          <span class="block blocks-radius-sm hover-wrapper" style="--aspect-ratio: 1;">
+            {% if recipeImage %}
+            {{
+              recipeImage
+              | default: recipeImage
+              | image_url: width: 360
+              | image_tag: loading: 'lazy', class: 'motion-reduce hover-scale-up', widths: '360', is: 'image-lazy'
+            }}
+            {% else %}
+            {{
+              recipe
+              | default: recipe.featured_image
+              | image_url: width: 360
+              | image_tag: loading: 'lazy', class: 'motion-reduce hover-scale-up', widths: '360', is: 'image-lazy'
+            }}
+            {% endif %}
+          </span>
+          <p class="recipe__title reversed-link"> {{ recipe.title }} </p>
+          {% comment %} <p class="recipe__excerpt"> {{ recipe.excerpt | strip_html }} </p> {% endcomment %}
+        </a>
+         {% comment %} <p class="recipe__blog">{{ recipe.url | split:"/"| slice: 2 | remove:'["' | remove:'"]' | upcase }}</p> {% endcomment %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>

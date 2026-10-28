@@ -1,0 +1,291 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_7qiyUw": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_gDKcfT": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Next-Gen-Hero-Desktop_2a3fda6b-f947-41cc-b42e-c7c7632ce253.webp",
+            "background_mobile": "shopify://shop_images/Next-Gen-Hero-Mobile.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-right",
+            "text_alignment": "center",
+            "content_color": "#ffffff",
+            "title": "<p>Beast Blender<br/>The Next Generation</p>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p><em>★★★★★</em> Trusted in over 600,000 homes</p>",
+            "description_size": "text-lg",
+            "button_label": "shop blenders",
+            "button_link": "shopify://collections/blenders",
+            "button_style": "btn--primary",
+            "button_label_2": "compare beast blenders",
+            "button_link_2": "#beast-compare-blenders",
+            "button_style_2": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_gDKcfT"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 3,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "beast_image_with_text_column_jTFcYc": {
+      "type": "beast-image-with-text-column",
+      "blocks": {
+        "column_9bKQDm": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Mega 1200",
+            "heading_size": "h3",
+            "text": "<p>A supercharged, supersized upgrade to the original blender that put Beast on the map. <a href=\"/products/beast-mega-1200-plus\" title=\"Beast® Mega 1200 Plus\">learn more</a></p>",
+            "text_size": "text-base",
+            "keep_open": true
+          }
+        },
+        "column_keC6tp": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "title": "Mighty 850",
+            "heading_size": "h3",
+            "text": "<p>A premium compact personal blender, perfect for small spaces and single-serve smoothies. <a href=\"/products/beast-mighty-850-plus\" title=\"Beast® Mighty 850 Plus\">learn more</a></p>",
+            "text_size": "text-base",
+            "keep_open": true
+          }
+        },
+        "column_Ykz7zV": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "GO Cordless",
+            "heading_size": "h3",
+            "text": "<p>Premium blending performance is now untethered: blend anywhere, any time. <a href=\"/products/beast-go-cordless\" title=\"Beast® GO Cordless\">learn more</a></p>",
+            "text_size": "text-base",
+            "keep_open": true
+          }
+        }
+      },
+      "block_order": [
+        "column_9bKQDm",
+        "column_keC6tp",
+        "column_Ykz7zV"
+      ],
+      "name": "Beast image & text column",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout_gap": "medium",
+        "content_alignment": "center",
+        "open_first": false,
+        "image": "shopify://shop_images/Next_Gen_5050_v2.jpg",
+        "image_position": "image_first",
+        "heading": "Thee Next Generation",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p> </p>",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 1,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "featured_collection_GhqXfR": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "show_collection_description": false,
+        "collection": "beast-next-generation",
+        "limit": 3,
+        "columns": 3,
+        "column_gap": "small",
+        "row_gap": "small",
+        "grid_layout": "standard",
+        "enable_slider": false,
+        "controls_position": "inside",
+        "pcard_image_ratio": "adapt",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_style": "btn--primary",
+        "padding_top": 0,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_4gRPeF": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_7Xxb8c": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Blend-Anywhere Bundle",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_L4B3ak": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Beast GO Cordless Motor Base is compatible with all the same Blending Vessels as the Beast Mighty 850. <br/><br/>That means you can effortlessly enjoy nature's food with Beast blending performance, whenever and wherever you like.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_CdM7Fy": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the go",
+            "button_link": "shopify://products/beast-go-cordless",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7Xxb8c",
+        "text_L4B3ak",
+        "button_CdM7Fy"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+        "image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "compare_beast_blenders_EwGadC": {
+      "type": "compare-beast-blenders",
+      "blocks": {
+        "blender_8t6gpa": {
+          "type": "blender",
+          "settings": {
+            "product": "beast-mega-1200-plus",
+            "product_summary": "<p>A premium supersized countertop blender</p>",
+            "product_link_text": "<p>shop the mega</p>",
+            "perfect_for": "<p>feeding the family<br/>soups and meal prep<br/>nutrition junkies</p>",
+            "power_spec": "<h4>1200-watt</h4><p>motor</p>",
+            "product_price": "<p>starting at</p><h4>$174</h4>",
+            "product_warranty": true,
+            "product_colors": "sand,cloud-white,carbon-black,sage,charcoal",
+            "lv_img": "shopify://shop_images/ComparisonChart-1200.png",
+            "lv_text": "<h5>1200mL / 40oz</h5><p>Serves 2-3</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-mega-1200\" title=\"Beast® Mega 1200\"><span style=\"text-decoration:underline\">Beast Mega 1200: $174</span></a><br/><a href=\"https://thebeast.com/products/beast-mega-1200-plus\" title=\"Beast® Mega 1200 Plus\"><span style=\"text-decoration:underline\">Beast Mega 1200 Plus: $199</span></a></p>"
+          }
+        },
+        "blender_q4rbzL": {
+          "type": "blender",
+          "settings": {
+            "product": "beast-mighty-850-plus",
+            "product_summary": "<p>A premium compact personal blender</p>",
+            "product_link_text": "<p>shop the mighty</p>",
+            "perfect_for": "<p>smaller spaces<br/>smoothie fanatics<br/>home chefs</p>",
+            "power_spec": "<h4>850-watt</h4><p>motor</p>",
+            "product_price": "<p>starting at</p><h4>$124</h4>",
+            "product_warranty": true,
+            "product_colors": "mist,terra,sand,cloud-white,charcoal,lilac,navy",
+            "lv_img": "shopify://shop_images/ComparisonChart-785.png",
+            "lv_text": "<h5>785mL / 26oz</h5><p>Serves 1-2</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-mighty-850\" title=\"Beast® Mighty 850\"><span style=\"text-decoration:underline\">Beast Mighty 850: $124</span></a><br/><a href=\"https://thebeast.com/products/beast-mighty-850-plus\" title=\"Beast® Mighty 850 Plus\"><span style=\"text-decoration:underline\">Beast Mighty 850 Plus: $149</span></a></p>"
+          }
+        },
+        "blender_b4MKYE": {
+          "type": "blender",
+          "settings": {
+            "product": "beast-go-cordless",
+            "product_summary": "<p>The first premium portable blender</p>",
+            "product_link_text": "<p>shop the GO</p>",
+            "perfect_for": "<p>outdoor adventurers<br/>fitness fanatics<br/>parents and families</p>",
+            "power_spec": "<h4>3-cell, 11.1V</h4><p>battery</p>",
+            "product_price": "<p>starting at</p><h4>$74</h4>",
+            "product_warranty": true,
+            "product_colors": "mist,terra,sand,cloud-white,charcoal,lilac,navy",
+            "lv_img": "shopify://shop_images/ComparisonChart-640.png",
+            "lv_text": "<h5>640mL / 22oz</h5><p>Serves 1</p>",
+            "bundle_var": "<p><a href=\"https://thebeast.com/products/beast-go-motor-base\" title=\"Beast® GO Motor Base\"><span style=\"text-decoration:underline\">Beast GO Motor Base: $74</span></a><br/><a href=\"https://thebeast.com/products/beast-go-cordless\" title=\"Beast® GO Cordless\"><span style=\"text-decoration:underline\">GO Cordless Blender: $99</span></a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "blender_8t6gpa",
+        "blender_q4rbzL",
+        "blender_b4MKYE"
+      ],
+      "name": "Beast Blender Compare",
+      "settings": {
+        "show_compare": true,
+        "comparison_title": "<h2>Which Beast Is Right For You?</h2>",
+        "sub_title": "",
+        "subtitle_btn_title": "Need help? Get a rec",
+        "subtitle_btn_link": "https://thebeast.com/pages/take-the-quiz"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_7qiyUw",
+    "beast_image_with_text_column_jTFcYc",
+    "featured_collection_GhqXfR",
+    "image_with_text_4gRPeF",
+    "compare_beast_blenders_EwGadC"
+  ]
+}

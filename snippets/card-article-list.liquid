@@ -1,0 +1,160 @@
+{% comment %}
+  Renders an article card for a given blog with settings to either show the image or not.
+  Supports two layout styles: 'card' (default, stacked image + content) and
+  'list' (numbered row layout with small thumbnail, tags, and title).
+
+  Accepts:
+  - article: {Object} Article object
+  - show_date: {String} The setting either show the article date or not.
+  - show_author: {String} The setting either show the article author or not.
+  - show_button: {String} The setting either show the learn more button or not.
+  - show_tags: {Boolean} Show article tags (list layout only).
+  - layout_style: {String} 'card' or 'list'.
+  - index: {Number} 1-based position, used for the numbered list layout.
+  - title_size: {String} Example: h1,h2,h3,h4,h5,h6
+
+  Usage:
+  {% render 'card-article-list', article: article, layout_style: 'list', index: forloop.index %}
+{% endcomment %}
+
+{% if article.metafields.custom.beastliving_url %}
+  {% assign article_url = article.metafields.custom.beastliving_url %}
+{% else %}
+  {% assign article_url = article.url %}
+{% endif %}
+
+{%- if article and article != empty -%}
+  {%- if layout_style == 'list' -%}
+
+    {%- liquid
+      assign beast_list_index = index | default: 1
+      if beast_list_index < 10
+        assign beast_list_index_display = '0' | append: beast_list_index
+      else
+        assign beast_list_index_display = beast_list_index
+      endif
+
+      assign beast_list_tags = article.tags | slice: 0, 2 | join: ', '
+    -%}
+    <a href="{{ article_url }}" class="article-card-list">
+      <div class="article-card-list__index text-h4 font-heading">{{ beast_list_index_display }}</div>
+
+        {% if article.image != blank %}
+        {% liquid
+          assign beast_list_alt = article.image.alt | default: article.title | escape
+        %}
+        <div class="article-card-list__media blocks-radius">
+          <motion-element class="block article-card-list__media-inner" data-motion="zoom-out-sm" style="--aspect-ratio: {{ beast_card_aspect_ratio }};">
+            {{
+              article.image
+              | image_url: width: 400
+              | image_tag:
+                loading: 'lazy',
+                class: 'motion-reduce hover-scale-up article-card-list__image',
+                widths: '100, 150, 200, 300, 400',
+                sizes: '(min-width: 1024px) 12vw, 100px',
+                alt: article.title,
+                is: 'image-lazy'
+            }}
+          </motion-element>
+        </div>
+      {% endif %}
+
+      <div class="article-card-list__content">
+        {% if show_tags and beast_list_tags != blank %}
+          <div class="article-card-list__tags text-sm">{{ beast_list_tags }}</div>
+        {% endif %}
+        {% if show_date %}
+          <div class="article-card-list__date text-sm">{{ article.published_at | time_tag: format: 'date' }}</div>
+        {% endif %}
+        <h3 class="article-card-list__title{% if title_size %} {{ title_size }}{% endif %} text-limit-2-lines">
+          {{ article.title }}
+        </h3>
+         {%- if show_excerpt and article.excerpt.size > 0 or article.content.size > 0 -%}
+            <p class="article-card-list__excerpt text-limit-2-lines">
+              {%- if article.excerpt.size > 0 -%}
+                {{ article.excerpt | strip_html }}
+              {%- else -%}
+                {{ article.content | strip_html }}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        {% if show_author %}
+          <p class="article-card-list__author text-limit-1-lines">
+            {% assign beast_list_author = article.metafields.custom.recipe_author_name | strip_html %}
+            {% if beast_list_author != empty %}
+              By {{ beast_list_author }}
+            {% else %}
+              By {{ article.author }}
+            {% endif %}
+          </p>
+        {% endif %}
+      </div>
+    </a>
+
+  {%- else -%}
+
+    <a href="{{ article_url }}">
+      <div class="article-card">
+        {% if article.image != blank %}
+          {% liquid
+            assign beast_card_alt = article.image.alt | default: article.title | escape
+            assign beast_card_aspect_ratio = settings.blog_cards_image_ratio
+            if beast_card_aspect_ratio == 'adapt'
+              assign beast_card_aspect_ratio = article.image.aspect_ratio
+            endif
+          %}
+          {%- capture beast_card_sizes -%}
+          (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw
+          {%- endcapture -%}
+          <div class="article-card__media blocks-radius">
+            <motion-element class="block" data-motion="zoom-out-sm" style="--aspect-ratio: {{ beast_card_aspect_ratio }};">
+              {{
+                article.image
+                | image_url: width: 1100
+                | image_tag:
+                  width: article.image.width,
+                  height: article.image.height,
+                  loading: 'lazy',
+                  fetchpriority: 'auto',
+                  class: 'motion-reduce hover-scale-up',
+                  widths: '165, 360, 535, 750, 940, 1100',
+                  sizes: beast_card_sizes,
+                  alt: beast_card_alt,
+                  is: 'image-lazy'
+              }}
+            </motion-element>
+          </div>
+        {% endif %}
+        <div class="article-card__content">
+          {% if show_date %}
+            <div class="article-card__date text-sm">{{ article.published_at | time_tag: format: 'date' }}</div>
+          {% endif %}
+          <h3 class="article-card__title{% if title_size %} {{ title_size }}{% endif %}">
+            {{ article.title }}
+          </h3>
+          {%- if show_excerpt and article.excerpt.size > 0 or article.content.size > 0 -%}
+            <p class="article-card__excerpt text-limit-2-lines">
+              {%- if article.excerpt.size > 0 -%}
+                {{ article.excerpt | strip_html }}
+              {%- else -%}
+                {{ article.content | strip_html }}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+          {% if show_author %}
+            <p class="article-card__author text-limit-1-lines">
+              {% assign beast_card_author = article.metafields.custom.recipe_author_name | strip_html %}
+              {% if beast_card_author != empty %}
+                By {{ beast_card_author }}
+              {% else %}
+                By {{ article.author }}
+              {% endif %}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    </a>
+
+  {%- endif -%}
+{%- endif -%}

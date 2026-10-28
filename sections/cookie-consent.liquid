@@ -1,0 +1,78 @@
+{% assign set = section.settings %}
+{% comment %} COOKIE CONSENT {% endcomment %}
+<div data-clarity-mask="True" id="cookie_consent" style="background-color:{{ set.cookiebg }}" ;>
+  <div class="cc_innerwrap" style="background-color:{{ set.cookiebg }};">
+    <h4 style="color:{{ set.cookietext }};"> {{ set.cookie_title }} </h4>
+    <p style="color:{{ set.cookietext }};"> {{ set.cookie_text | remove:'<p>' | remove:"</p>" }}  </p>
+    <button id="cbtnc_beast" class="cookie_btn"> ✕ </button>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Cookie Bar",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cookie Consent"
+      },
+    {
+      "type": "checkbox",
+      "id": "enable_consent",
+      "label": "Enable Cookie Consent",
+      "default": true
+    },
+      {
+        "type": "text",
+        "id": "cookie_title",
+        "label": "Cookie Title"
+      },
+      {
+        "type": "richtext",
+        "id": "cookie_text",
+        "label": "Cookie Text"
+      },
+      {
+        "type": "color",
+        "id": "cookiebg",
+        "label": "Cookie Bar Background Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "cookietext",
+        "label": "Cookie Text Color",
+        "default": "#000000"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Cookie Bar"
+      }
+    ]
+  }
+{% endschema %}
+
+{% if set.enable_consent %}
+<script>
+// Cookies Bar
+document.addEventListener("DOMContentLoaded", function () {
+  // Check cookie on page load
+  var check_cookie = sessionStorage.getItem("close_cookie");
+  var cookieConsentDiv = document.getElementById("cookie_consent");
+
+  if (check_cookie !== 'closed') {
+    cookieConsentDiv.style.display = 'block';
+  } else {
+    cookieConsentDiv.style.display = 'none';
+  }
+
+  // Add click listener to the button
+  var closeButton = document.getElementById("cbtnc_beast");
+  closeButton.addEventListener("click", function () {
+    sessionStorage.setItem("close_cookie", "closed");
+    cookieConsentDiv.style.display = 'none';
+  });
+});
+</script>
+{% endif %}

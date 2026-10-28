@@ -1,0 +1,1938 @@
+{%- comment -%}
+  sections/beast-hero-2.0.liquid
+
+  Premium ecommerce hero banner. Content | Image or Image | Content via
+  Theme Editor setting. Trust metrics are unlimited blocks (rating or
+  stat). Follows the same architecture as beast-compare-lite.liquid:
+  container/padding/divider settings, color_scheme, heading_size class
+  pattern, btn-- style options, #shopify-section-{{ section.id }} CSS
+  scoping, assign+append for schema strings, DOMContentLoaded-wrapped JS.
+
+  Block type: trust-item
+{%- endcomment -%}
+
+{%- liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index < 2
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign beast_hero_settings = section.settings
+
+  comment
+    The media column renders when EITHER image is set. Previously this only
+    checked the desktop image, so setting only a mobile image meant the whole
+    media column never rendered and the mobile image never appeared.
+  endcomment
+  assign has_image = false
+  if beast_hero_settings.image != blank or beast_hero_settings.image_mobile != blank
+    assign has_image = true
+  endif
+
+  assign has_desktop_image = false
+  if beast_hero_settings.image != blank
+    assign has_desktop_image = true
+  endif
+
+  assign has_mobile_image = false
+  if beast_hero_settings.image_mobile != blank
+    assign has_mobile_image = true
+  endif
+
+  assign align_map = 'flex-start'
+  case beast_hero_settings.desktop_alignment
+    when 'center'
+      assign align_map = 'center'
+    when 'right'
+      assign align_map = 'flex-end'
+  endcase
+
+  assign mobile_align_map = 'flex-start'
+  case beast_hero_settings.mobile_alignment
+    when 'center'
+      assign mobile_align_map = 'center'
+    when 'right'
+      assign mobile_align_map = 'flex-end'
+  endcase
+
+  assign valign_map = 'center'
+  case beast_hero_settings.vertical_alignment
+    when 'top'
+      assign valign_map = 'flex-start'
+    when 'bottom'
+      assign valign_map = 'flex-end'
+  endcase
+
+  assign mobile_valign_map = 'center'
+  case beast_hero_settings.mobile_vertical_alignment
+    when 'top'
+      assign mobile_valign_map = 'flex-start'
+    when 'bottom'
+      assign mobile_valign_map = 'flex-end'
+  endcase
+
+  assign text_align_map = 'center'
+  case beast_hero_settings.text_alignment
+    when 'left'
+      assign text_align_map = 'flex-start'
+    when 'right'
+      assign text_align_map = 'flex-end'
+  endcase
+
+-%}
+
+<style>
+  /* ══ Section ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} {
+    --section-padding-top:    {{ beast_hero_settings.padding_top }}px;
+    --section-padding-bottom: {{ beast_hero_settings.padding_bottom }}px;
+    --bh2-desktop-content-w:  {{ beast_hero_settings.desktop_content_width }}%;
+    --bh2-mobile-content-w:   {{ beast_hero_settings.mobile_content_width }}%;
+    --bh2-hero-height:        {% if beast_hero_settings.hero_height_auto %}auto{% else %}{{ beast_hero_settings.hero_height }}px{% endif %};
+    --bh2-align:              {{ align_map }};
+    --bh2-valign:             {{ valign_map }};
+    --bh2-star-color:         {{ beast_hero_settings.star_color }};
+    --bh2-divider-color:      {{ beast_hero_settings.trust_divider_color }};
+    --bh2-radius:             {{ beast_hero_settings.image_radius }}px;
+    --bh2-btn-radius:         {{ beast_hero_settings.button_radius }}px;
+    --bh2-overlay-color:      {{ beast_hero_settings.overlay_color }};
+    --bh2-overlay-opacity:    {{ beast_hero_settings.overlay_opacity | divided_by: 100.0 }};
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      --bh2-mobvalign: {{ mobile_valign_map }};
+      --bh2-hero-height: auto;
+    }
+  }
+
+  #shopify-section-{{ section.id }} div:empty:not(.fixed-overlay, .empty-space, .drawer__body, .no-empty) { display: block; }
+
+  /* ══ Background ═══════════════════════════════════════════════════════════ */
+  {%- comment -%}
+    Background is breakpoint-aware. Desktop supports solid colour, gradient or
+    image. Mobile supports solid colour or gradient only — it never renders a
+    background image, so a desktop background image is always suppressed below
+    768px and the mobile colour/gradient shows instead.
+
+    Colour and gradient values are always emitted as custom properties so
+    either breakpoint can reference them independently of the other's type.
+  {%- endcomment -%}
+  {%- liquid
+    assign beast_mobile_bg_type = beast_hero_settings.background_type_mobile
+    if beast_mobile_bg_type == blank
+      assign beast_mobile_bg_type = 'color'
+    endif
+
+    # Mobile shows a background image only when type is 'image' AND the
+    # dedicated mobile background picker has one. Image (mobile) is never
+    # borrowed as a background — it is only ever the hero image.
+    assign beast_show_mobile_bg_image = false
+    if beast_mobile_bg_type == 'image' and beast_hero_settings.background_image_mobile != blank
+      assign beast_show_mobile_bg_image = true
+    endif
+  -%}
+
+  #shopify-section-{{ section.id }} {
+    --bh2-bg-color:    {{ beast_hero_settings.background_color }};
+    --bh2-bg-gradient: linear-gradient({{ beast_hero_settings.gradient_angle }}deg, {{ beast_hero_settings.gradient_start }}, {{ beast_hero_settings.gradient_end }});
+  }
+
+  #shopify-section-{{ section.id }} .bh2-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Mobile background (base — mobile-first) */
+  #shopify-section-{{ section.id }} .bh2-section {
+    {%- case beast_mobile_bg_type -%}
+      {%- when 'gradient' -%}
+    background-color: transparent;
+    background-image: var(--bh2-bg-gradient);
+      {%- when 'color' -%}
+    background-color: var(--bh2-bg-color);
+    background-image: none;
+      {%- else -%}
+    /* 'image' and 'none' both keep the section itself transparent — an
+       image type paints via .bh2-bg-mobile, 'none' shows the color scheme */
+    background-color: transparent;
+    background-image: none;
+    {%- endcase -%}
+  }
+
+  /* Desktop background */
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .bh2-section {
+      {%- case beast_hero_settings.background_type -%}
+        {%- when 'color' -%}
+      background-color: var(--bh2-bg-color);
+      background-image: none;
+        {%- when 'gradient' -%}
+      background-color: transparent;
+      background-image: var(--bh2-bg-gradient);
+        {%- else -%}
+      background-color: transparent;
+      background-image: none;
+      {%- endcase -%}
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bh2-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ beast_hero_settings.background_size }};
+    object-position: {{ beast_hero_settings.background_position | replace: '_', ' ' }};
+  }
+
+  /*
+    Background images are hidden by default at every breakpoint. Each is
+    switched on only for its own breakpoint, and each rule lives inside its
+    own media query so the higher-specificity `.bh2-bg-image.bh2-bg-*`
+    selector cannot leak across the breakpoint boundary.
+  */
+  #shopify-section-{{ section.id }} .bh2-bg-image { display: none; }
+
+  {%- if beast_show_mobile_bg_image -%}
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bh2-bg-image.bh2-bg-mobile { display: block; }
+  }
+  {%- endif -%}
+
+  @media (min-width: 768px) {
+    {%- if beast_hero_settings.background_type == 'image' and beast_hero_settings.background_image != blank -%}
+    #shopify-section-{{ section.id }} .bh2-bg-image.bh2-bg-desktop { display: block; }
+    {%- endif -%}
+  }
+
+  {%- if beast_hero_settings.hero_height_auto -%}
+  /*
+    Auto height: the background image renders full width at its natural
+    aspect ratio, pinned to the top and never cropped.
+
+    Both the image and the content are placed in the SAME CSS Grid cell
+    (row 1 / column 1). A grid row sizes itself to its tallest item, so the
+    section height resolves to max(image height, content height) with no
+    JS, no measuring and no negative margins. The image is top-aligned
+    (align-self: start) so it never stretches; if the content is taller,
+    the section grows and the image simply ends partway down with the
+    section background showing beneath it.
+
+    The image's real dimensions are known at render time, so its height
+    comes from aspect-ratio in pure CSS — correct at every viewport width
+    and free of layout shift.
+  */
+  {%- if beast_hero_settings.background_image != blank -%}
+    {%- assign beast_bg_ratio_desktop = beast_hero_settings.background_image.width | append: ' / ' | append: beast_hero_settings.background_image.height -%}
+  {%- endif -%}
+  {%- if beast_show_mobile_bg_image -%}
+    {%- assign beast_bg_ratio_mobile = beast_hero_settings.background_image_mobile.width | append: ' / ' | append: beast_hero_settings.background_image_mobile.height -%}
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .bh2-section {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  /* Every direct child shares the single grid cell, so they overlap */
+  #shopify-section-{{ section.id }} .bh2-section > .bh2-bg-image,
+  #shopify-section-{{ section.id }} .bh2-section > .bh2-overlay,
+  #shopify-section-{{ section.id }} .bh2-section > .bh2-inner {
+    grid-area: 1 / 1;
+  }
+
+  /* Image: in flow, full width, natural ratio, top-aligned, never stretched */
+  #shopify-section-{{ section.id }} .bh2-bg-image {
+    position: relative;
+    inset: auto;
+    height: stretch;
+    align-self: start;
+  }
+
+  /* Per-breakpoint natural ratio so each image is never cropped */
+  {%- if beast_bg_ratio_mobile -%}
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bh2-bg-image.bh2-bg-mobile,
+    #shopify-section-{{ section.id }} .bh2-overlay {
+      aspect-ratio: {{ beast_bg_ratio_mobile }};
+    }
+  }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .bh2-bg-image img {
+    height: auto;
+    object-fit: unset;
+    display: block;
+  }
+
+  /* Overlay: base positioning; ratios handled per breakpoint above/below */
+  #shopify-section-{{ section.id }} .bh2-overlay {
+    position: relative;
+    inset: auto;
+    align-self: start;
+    height: 100%;
+  }
+
+  @media (min-width: 768px) {
+    {%- if beast_bg_ratio_desktop -%}
+    #shopify-section-{{ section.id }} .bh2-bg-image.bh2-bg-desktop,
+    #shopify-section-{{ section.id }} .bh2-overlay {
+      aspect-ratio: {{ beast_bg_ratio_desktop }};
+    }
+    {%- endif -%}
+  }
+
+  /* Content no longer needs a min-height; the grid row handles sizing */
+  #shopify-section-{{ section.id }} .bh2-inner {
+    min-height: 0;
+  }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .bh2-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bh2-overlay-color);
+    opacity: var(--bh2-overlay-opacity);
+    z-index: 1;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-inner {
+    position: relative;
+    z-index: 2;
+    min-height: var(--bh2-hero-height);
+    display: flex;
+    align-items: center;
+    width: var(--bh2-desktop-content-w);
+    margin: inherit;
+  }
+
+  /* ══ Grid ═════════════════════════════════════════════════════════════════ */
+  {%- comment -%}
+    Desktop grid columns are decided by whether a hero image actually renders
+    on desktop — i.e. the desktop `image` is set. Background images are NOT
+    part of the grid (they are absolutely-positioned layers), so they never
+    affect the column count. When no desktop hero renders, the grid is a
+    single full-width column and .bh2-media is hidden. This is emitted at the
+    base rule so no higher-specificity override is needed.
+  {%- endcomment -%}
+  #shopify-section-{{ section.id }} .bh2-grid {
+    display: grid;
+    {%- if has_desktop_image -%}
+    grid-template-columns:
+      minmax(0, var(--bh2-desktop-content-w))
+      minmax(0, 50%);
+    width: 100%;
+    {%- else -%}
+    grid-template-columns: 1fr;
+    width: 100%;
+    {%- endif -%}
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: var(--bh2-valign);
+    padding: 3rem 0;
+  }
+
+  {%- if has_desktop_image -%}
+  /* Column order per image position (only relevant with two columns) */
+  #shopify-section-{{ section.id }} .bh2-grid[data-image-position="left"] .bh2-content,
+  #shopify-section-{{ section.id }} .bh2-grid[data-image-position="right"] .bh2-media {
+    order: 2;
+  }
+  #shopify-section-{{ section.id }} .bh2-grid[data-image-position="right"] .bh2-content,
+  #shopify-section-{{ section.id }} .bh2-grid[data-image-position="left"] .bh2-media {
+    order: 1;
+  }
+  {%- else -%}
+  /* No desktop hero: hide the media column entirely */
+  #shopify-section-{{ section.id }} .bh2-media { display: none; }
+  {%- endif -%}
+
+  {%- comment -%}
+    Mobile-only hero (desktop empty, mobile set): the media is hidden on
+    desktop by the block above, but must be shown again on mobile.
+  {%- endcomment -%}
+  {%- if has_mobile_image and has_desktop_image == false -%}
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} .bh2-media { display: block; }
+    }
+  {%- endif -%}
+
+  {%- if has_image and has_mobile_image == false and beast_hero_settings.hide_media_mobile -%}
+    /* Desktop-only image, hidden on mobile by setting */
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} .bh2-media { display: none; }
+    }
+  {%- endif -%}
+
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} .bh2-inner {
+        width: var(--bh2-mobile-content-w);
+      }
+    }
+
+  /* ══ Content ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bh2-content {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--bh2-align);
+    justify-self: var(--bh2-align);
+    text-align: {{ beast_hero_settings.text_alignment }};
+    width: fit-content;
+    width: -moz-fit-content;
+    {%- if beast_hero_settings.desktop_alignment == 'center' -%}
+    margin-inline: auto;
+    {%- endif -%}
+  }
+
+  /* pill pill */
+  #shopify-section-{{ section.id }} .bh2-pill {
+    display: inline-flex;
+    align-items: center;
+    line-height:100%;
+    gap: 0.5rem;
+    background: {{ beast_hero_settings.pill_background }};
+    border: 1px solid {{ beast_hero_settings.pill_border }};
+    color: {{ beast_hero_settings.pill_color }};
+    border-radius: {{ beast_hero_settings.pill_radius }}px;
+    padding: 0.85rem 1.5rem 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    align-self: {{ text_align_map }};
+  }
+
+  #shopify-section-{{ section.id }} .bh2-pill img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    position:relative;
+    top:-1px;
+  }
+
+  /* Heading */
+  #shopify-section-{{ section.id }} .bh2-heading {
+    margin: 1.6rem 0;
+    width:100%;
+    max-width: {{ beast_hero_settings.heading_max_width }}px;
+    color: {{ beast_hero_settings.heading_color }};
+  }
+
+  #shopify-section-{{ section.id }} .bh2-heading.{{ beast_hero_settings.heading_size }} {
+    font-size: var(--font-{{ beast_hero_settings.heading_size }}-size);
+  }
+
+  /* Description */
+  #shopify-section-{{ section.id }} .bh2-description {
+    margin: 0 0 {{ beast_hero_settings.description_spacing }}px;
+    max-width: {{ beast_hero_settings.description_max_width }}px;
+    color: {{ beast_hero_settings.description_color }};
+    line-height: 1.5;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-description p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bh2-description {
+      margin: 0 0 {{ beast_hero_settings.description_spacing | divided_by: 2 }}px;
+    }
+  }
+
+  /* ══ Trust bar ════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bh2-trust {
+    display: flex;
+    align-items: end;
+    gap: 1.6rem;
+    margin-bottom: 2.4rem;
+    row-gap: 1rem;
+    align-self: {{ text_align_map }};
+  }
+
+  #shopify-section-{{ section.id }} .bh2-trust[data-layout="wrapped"] { flex-wrap: wrap; }
+  #shopify-section-{{ section.id }} .bh2-trust[data-layout="stacked"] { flex-direction: column; align-items: var(--bh2-align); }
+
+  #shopify-section-{{ section.id }} .bh2-trust-item {
+    display: flex;
+    align-items: center;
+    text-align:center;
+    gap: 0.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-trust-item:has(.bh2-stars) {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-trust-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--bh2-divider-color);
+    min-height: 3.2rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-trust[data-layout="stacked"] .bh2-trust-divider { display: none; }
+
+  /* Rating item */
+  #shopify-section-{{ section.id }} .bh2-stars {
+    display: flex;
+    gap: 2.5px;
+    color: var(--bh2-star-color);
+    line-height: 1;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-stars svg { 
+    width: 24px; 
+    height: 24px; 
+    fill: currentColor;
+}
+  #shopify-section-{{ section.id }} .bh2-stars .bh2-star-empty {
+  opacity: .25;
+}
+
+  #shopify-section-{{ section.id }} .bh2-rating-text {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    line-height: 1.25;
+    gap: 5px;
+    justify-content: {{ text_align_map }};
+  }
+
+  #shopify-section-{{ section.id }} .bh2-rating-value {
+    font-weight: 700;
+    font-size: 1.9rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-rating-count {
+    font-size: 1.4rem;
+    color: color-mix(in srgb, currentColor, transparent 25%);
+  }
+
+  /* Stat item */
+  #shopify-section-{{ section.id }} .bh2-stat-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-stat-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    gap:0.1rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-stat-number {
+    font-weight: 700;
+    font-size: 1.9rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-stat-label {
+    font-size: 1.4rem;
+    color: color-mix(in srgb, currentColor, transparent 25%);
+  }
+
+  /* ══ Buttons ══════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bh2-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: {{ text_align_map }};
+  }
+
+  #shopify-section-{{ section.id }} .bh2-buttons a.btn {
+    font-size: 110% !important;
+    text-decoration: none;
+    border-radius: var(--bh2-btn-radius);
+  }
+
+  /*
+    min-width is desktop-only. On mobile it exceeds the available row width
+    and forces buttons to wrap and appear full width even when the
+    "Full width buttons on mobile" setting is off.
+  */
+  @media (min-width: 769px) {
+    #shopify-section-{{ section.id }} .bh2-buttons a.btn {
+      min-width: 200px;
+    }
+  }
+  @media (max-width: 768px) {
+    #shopify-section-{{ section.id }} .bh2-buttons a.btn {
+      max-width: 85%;
+      margin: 0 auto;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .bh2-buttons a {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    font-family: var(--font-button-family);
+    font-weight: var(--font-button-weight);
+    letter-spacing: var(--buttons-letter-spacing, 0);
+    text-transform: var(--buttons-transform, var(--buttons-transform-default));
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-buttons a.btn--outline {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    font-family: var(--font-button-family);
+    font-weight: var(--font-button-weight);
+    letter-spacing: var(--buttons-letter-spacing, 0);
+    text-transform: var(--buttons-transform, var(--buttons-transform-default));
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+    border-width:1.25px !important;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-buttons a.btn--underline {
+    --buttons-transform-default: capitalize;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.6rem;
+    cursor: pointer;
+    transition: 0.3s all;
+    white-space: nowrap;
+    line-height: 30px;
+    font-family: var(--font-button-family);
+    font-weight: var(--font-button-weight);
+    letter-spacing: var(--buttons-letter-spacing, 0);
+    text-transform: var(--buttons-transform, var(--buttons-transform-default));
+    box-sizing: border-box;
+    padding: 1.2rem 2.8rem;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-play-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bh2-buttons-fixed {
+      position:absolute;
+      bottom: 25px;
+    }
+  }
+
+  /* ══ Media ════════════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bh2-media {
+    position: relative;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: {{ beast_hero_settings.image_aspect_ratio }};
+    border-radius: var(--bh2-radius);
+    overflow: hidden;
+    {%- if beast_hero_settings.image_shadow -%}
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.35);
+    {%- endif -%}
+  }
+
+  #shopify-section-{{ section.id }} .bh2-media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ beast_hero_settings.image_object_fit }};
+    object-position: {{ beast_hero_settings.image_object_position | replace: '_', ' ' }};
+    display: block;
+  }
+
+  /* Floating badge */
+  #shopify-section-{{ section.id }} .bh2-badge {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    gap: 0.5rem;
+    background: {{ beast_hero_settings.badge_background }};
+    color: {{ beast_hero_settings.badge_color }};
+    border-radius: var(--radius, 8px);
+    padding: 0.75rem 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-badge img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  #shopify-section-{{ section.id }} .bh2-badge[data-position="top-left"]     { top: 1.6rem; left: 1.6rem; }
+  #shopify-section-{{ section.id }} .bh2-badge[data-position="top-right"]    { top: 1.6rem; right: 1.6rem; }
+  #shopify-section-{{ section.id }} .bh2-badge[data-position="bottom-left"]  { bottom: 1.6rem; left: 1.6rem; }
+  #shopify-section-{{ section.id }} .bh2-badge[data-position="bottom-right"] { bottom: 1.6rem; right: 1.6rem; }
+
+  /* ══ Animation ════════════════════════════════════════════════════════════ */
+  {%- if beast_hero_settings.animation != 'none' -%}
+  #shopify-section-{{ section.id }} [data-bh2-animate] {
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #shopify-section-{{ section.id }} [data-bh2-animate="fade"]  { transform: translateY(0); }
+  #shopify-section-{{ section.id }} [data-bh2-animate="slide"] { transform: translateY(24px); }
+  #shopify-section-{{ section.id }} [data-bh2-animate="scale"] { transform: scale(0.96); }
+  #shopify-section-{{ section.id }} [data-bh2-animate].bh2-in-view {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} [data-bh2-animate] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+  {%- endif -%}
+
+  /* ══ Mobile ═══════════════════════════════════════════════════════════════ */
+  @media (max-width: 767px) {
+    {%- comment -%}
+      Mobile image position. DOM order is content then media, so
+      column-reverse puts the image above the content and column puts it
+      below. The desktop `order` rules are neutralised here so they cannot
+      fight the flex direction.
+    {%- endcomment -%}
+    #shopify-section-{{ section.id }} .bh2-grid {
+      display: flex;
+      align-self: var(--bh2-mobvalign);
+      {%- if beast_hero_settings.image_position_mobile == 'below' -%}
+      flex-direction: column;
+      {%- else -%}
+      flex-direction: column-reverse;
+      {%- endif -%}
+    }
+
+    #shopify-section-{{ section.id }} .bh2-grid .bh2-content,
+    #shopify-section-{{ section.id }} .bh2-grid[data-image-position="left"] .bh2-content,
+    #shopify-section-{{ section.id }} .bh2-grid[data-image-position="right"] .bh2-content,
+    #shopify-section-{{ section.id }} .bh2-grid .bh2-media,
+    #shopify-section-{{ section.id }} .bh2-grid[data-image-position="left"] .bh2-media,
+    #shopify-section-{{ section.id }} .bh2-grid[data-image-position="right"] .bh2-media {
+      order: 0;
+    }
+
+    {%- if beast_hero_settings.image_position_mobile == 'below' -%}
+    #shopify-section-{{ section.id }} .bh2-media {
+      margin-top: 2.4rem;
+      margin-bottom: 0;
+    }
+    {%- else -%}
+    #shopify-section-{{ section.id }} .bh2-media {
+      margin-top: 0;
+      margin-bottom: 2.4rem;
+    }
+    {%- endif -%}
+    /* Mobile section padding overrides the desktop values */
+    #shopify-section-{{ section.id }} {
+      --section-padding-top:    {{ beast_hero_settings.padding_top_mobile }}px;
+      --section-padding-bottom: {{ beast_hero_settings.padding_bottom_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .bh2-content {
+      width: var(--bh2-mobile-content-w);
+      max-width: 100%;
+      align-items: {{ mobile_align_map }};
+      text-align: {{ beast_hero_settings.mobile_alignment }};
+    }
+
+    /* Trust bar + buttons follow the mobile alignment too */
+    #shopify-section-{{ section.id }} .bh2-trust {
+      justify-content: {{ mobile_align_map }};
+      flex-wrap: wrap;
+      row-gap: 1.2rem;
+    }
+    {%- unless beast_hero_settings.buttons_full_width_mobile -%}
+    #shopify-section-{{ section.id }} .bh2-buttons {
+      justify-content: {{ mobile_align_map }};
+    }
+    {%- endunless -%}
+    {%- if beast_hero_settings.mobile_alignment == 'center' -%}
+    #shopify-section-{{ section.id }} .bh2-heading,
+    #shopify-section-{{ section.id }} .bh2-description {
+      margin-inline: auto;
+    }
+    {%- endif -%}
+    {%- comment -%}
+      Mobile vertical alignment. Default (center) collapses the inner to
+      content height. Top/bottom need a fixed height to align against, so
+      the hero height is applied and the single child is aligned within it.
+      Auto height has no fixed height, so alignment cannot apply there.
+    {%- endcomment -%}
+    {%- if beast_hero_settings.mobile_vertical_alignment == 'center' or beast_hero_settings.hero_height_auto -%}
+    #shopify-section-{{ section.id }} .bh2-inner { min-height: auto; }
+    {%- else -%}
+    #shopify-section-{{ section.id }} .bh2-inner {
+      min-height: var(--bh2-hero-height);
+      align-items: var(--bh2-mobvalign, center);
+    }
+    {%- endif -%}
+    #shopify-section-{{ section.id }} .bh2-trust-divider { min-height: 2.6rem; }
+
+    /*
+      Full width buttons on mobile — both states are declared explicitly so
+      neither relies on inherited base styles. The extra .bh2-buttons in the
+      selector raises specificity above any theme-level .btn rules that load
+      after this section's inline stylesheet.
+    */
+    {%- if beast_hero_settings.buttons_full_width_mobile -%}
+      #shopify-section-{{ section.id }} .bh2-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+      #shopify-section-{{ section.id }} .bh2-buttons a.btn {
+        width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+      }
+    {%- else -%}
+      #shopify-section-{{ section.id }} .bh2-buttons {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+      }
+      #shopify-section-{{ section.id }} .bh2-buttons a.btn {
+        width: auto;
+        min-width: calc(50% - 1rem);
+        max-width: calc(50% - 1rem);
+        flex: 0 1 auto;
+      }
+      #shopify-section-{{ section.id }} .bh2-buttons:not(:has(a.btn:nth-of-type(2))) a.btn {
+        width: 85%;
+        max-width:100%;
+      }
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+    #shopify-section-{{ section.id }} .{{ block.settings.heading_size }} { font-size: var(--font-{{ block.settings.heading_size }}-size); }
+    {%- endfor -%}
+  }
+</style>
+
+{% render 'divider',
+  show_divider: beast_hero_settings.show_section_divider,
+  divider_width: beast_hero_settings.divider_width
+%}
+
+<div
+  class="bh2-section section--padding color-{{ beast_hero_settings.color_scheme }}"
+>
+  {%- comment -%}
+    Background images are independent per breakpoint. The desktop wrapper
+    renders when the desktop type is image; the mobile wrapper renders when
+    the mobile type is image and the dedicated mobile background picker has
+    an image. Image (mobile) is never used here — it is strictly the hero.
+  {%- endcomment -%}
+  {%- if beast_hero_settings.background_type == 'image' and beast_hero_settings.background_image != blank -%}
+    <div class="bh2-bg-image bh2-bg-desktop">
+      {{ beast_hero_settings.background_image | image_url: width: 2000 | image_tag: loading: loading, fetchpriority: fetchpriority, sizes: '100vw', widths: '750, 1100, 1500, 2000' }}
+    </div>
+  {%- endif -%}
+
+  {%- if beast_show_mobile_bg_image -%}
+    <div class="bh2-bg-image bh2-bg-mobile">
+      {{ beast_hero_settings.background_image_mobile | image_url: width: 1100 | image_tag: loading: loading, fetchpriority: fetchpriority, sizes: '100vw', widths: '500, 750, 1100' }}
+    </div>
+  {%- endif -%}
+
+  {%- if beast_hero_settings.overlay_opacity > 0 -%}
+    <div class="bh2-overlay"></div>
+  {%- endif -%}
+
+  <div class="{% if beast_hero_settings.container == 'fixed' %}page-width{% endif %} bh2-inner">
+    <div class="bh2-grid" data-image-position="{{ beast_hero_settings.image_position }}">
+
+      <div class="bh2-content">
+
+        {%- if beast_hero_settings.pill_enabled and beast_hero_settings.pill_text != blank -%}
+          <div class="bh2-pill" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+            {%- if beast_hero_settings.pill_icon != blank -%}
+              {{ beast_hero_settings.pill_icon | image_url: width: 60 | image_tag: loading: 'lazy', alt: '' }}
+            {%- endif -%}
+            <span>{{ beast_hero_settings.pill_text }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if beast_hero_settings.heading != blank -%}
+          <div class="bh2-heading {{ beast_hero_settings.heading_size }}" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+            {{ beast_hero_settings.heading }}
+          </div>
+        {%- endif -%}
+
+        {%- if beast_hero_settings.description != blank -%}
+          <div class="bh2-description" style="font-size:{{ beast_hero_settings.description_font_size }}px" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+            {{ beast_hero_settings.description }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="bh2-trust" data-layout="{{ beast_hero_settings.trust_layout }}" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+            {%- for block in section.blocks -%}
+              {%- assign beast_trust_item = block.settings -%}
+              <div class="bh2-trust-item" {{ block.shopify_attributes }}>
+
+                {%- if beast_trust_item.item_type == 'rating' -%}
+                  <div class="bh2-stars" role="img" aria-label="{{ beast_trust_item.rating_value }} {{ 'out of' }} 5 stars">
+{%- assign full_stars = beast_trust_item.rating_value | floor -%}
+{%- assign remainder = beast_trust_item.rating_value | minus: full_stars -%}
+
+{%- comment %}
+  Snap fractional values to:
+  0%, 25%, 33%, 50%, 66%, 100%
+{%- endcomment -%}
+
+{%- if remainder < 0.125 -%}
+  {%- assign partial_fill = 0 -%}
+{%- elsif remainder < 0.29 -%}
+  {%- assign partial_fill = 25 -%}
+{%- elsif remainder < 0.41 -%}
+  {%- assign partial_fill = 33 -%}
+{%- elsif remainder < 0.58 -%}
+  {%- assign partial_fill = 50 -%}
+{%- elsif remainder < 0.79 -%}
+  {%- assign partial_fill = 66 -%}
+{%- else -%}
+  {%- assign partial_fill = 100 -%}
+{%- endif -%}
+
+{%- if partial_fill == 100 -%}
+  {%- assign full_stars = full_stars | plus: 1 -%}
+  {%- assign partial_fill = 0 -%}
+{%- endif -%}
+
+{%- assign partial_star = full_stars | plus: 1 -%}
+
+{%- for i in (1..5) -%}
+
+  {%- if i <= full_stars -%}
+
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>
+    </svg>
+
+  {%- elsif i == partial_star and partial_fill > 0 -%}
+
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <defs>
+      <clipPath id="bh2-star-clip-{{ section.id }}-{{ block.id }}-{{ i }}">
+        <rect
+          x="0"
+          y="0"
+          width="{{ partial_fill | times: 0.2 }}"
+          height="20" />
+      </clipPath>
+    </defs>
+
+    <!-- Dim background star -->
+    <path
+      d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"
+      fill="currentColor"
+      opacity="0.25" />
+
+    <!-- Bright clipped star -->
+    <path
+      clip-path="url(#bh2-star-clip-{{ section.id }}-{{ block.id }}-{{ i }})"
+      d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"
+      fill="currentColor" />
+  </svg>
+
+  {%- else -%}
+
+    <svg class="bh2-star-empty" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 1.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>
+    </svg>
+
+  {%- endif -%}
+
+{%- endfor -%}
+                  </div>
+                  <div class="bh2-rating-text">
+                    <span class="bh2-rating-value">{{ beast_trust_item.rating_value }}/5</span>
+                    {%- if beast_trust_item.review_count != blank -%}
+                      <span class="bh2-rating-count">{{ beast_trust_item.review_count }} {{ beast_trust_item.review_label }}</span>
+                    {%- endif -%}
+                  </div>
+
+                {%- else -%}
+                  {%- if beast_trust_item.stat_icon != blank -%}
+                    {{ beast_trust_item.stat_icon | image_url: width: 40 | image_tag: loading: 'lazy', class: 'bh2-stat-icon', alt: '' }}
+                  {%- endif -%}
+                  <div class="bh2-stat-text">
+                    {%- if beast_trust_item.stat_number != blank -%}<span class="bh2-stat-number">{{ beast_trust_item.stat_number }}</span>{%- endif -%}
+                    {%- if beast_trust_item.stat_label != blank -%}<span class="bh2-stat-label">{{ beast_trust_item.stat_label }}</span>{%- endif -%}
+                  </div>
+                {%- endif -%}
+
+              </div>
+
+              {%- if beast_trust_item.show_divider and forloop.last == false -%}
+                <div class="bh2-trust-divider" aria-hidden="true"></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if beast_hero_settings.primary_button_label != blank or beast_hero_settings.secondary_button_label != blank -%}
+          <div class="bh2-buttons {% if beast_hero_settings.primary_button_fixed -%}bh2-buttons-fixed{%- endif -%}" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+            {%- if beast_hero_settings.primary_button_label != blank -%}
+              <a
+                {% if beast_hero_settings.primary_button_link != blank %}href="{{ beast_hero_settings.primary_button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                class="btn {{ beast_hero_settings.primary_button_style }}"
+              >
+                {{ beast_hero_settings.primary_button_label }}
+              </a>
+            {%- endif -%}
+
+            {%- if beast_hero_settings.secondary_button_label != blank -%}
+              <a
+                {% if beast_hero_settings.secondary_button_link != blank %}href="{{ beast_hero_settings.secondary_button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                class="btn {{ beast_hero_settings.secondary_button_style }}"
+              >
+                {{ beast_hero_settings.secondary_button_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      </div>
+
+      {%- if has_image -%}
+        <div class="bh2-media" {% if beast_hero_settings.animation != 'none' %}data-bh2-animate="{{ beast_hero_settings.animation }}"{% endif %}>
+          <div class="bh2-media-frame">
+            {%- comment -%}
+              The <img> fallback uses the desktop image when present, otherwise
+              the mobile image — so a mobile-only image still renders. The
+              <source> only appears when both exist and there is something to
+              swap between.
+            {%- endcomment -%}
+            {%- liquid
+              if has_desktop_image
+                assign beast_media_base = beast_hero_settings.image
+              else
+                assign beast_media_base = beast_hero_settings.image_mobile
+              endif
+            -%}
+            <picture>
+              {%- if has_mobile_image and has_desktop_image -%}
+                <source
+                  media="(max-width: 767px)"
+                  sizes="100vw"
+                  srcset="{{ beast_hero_settings.image_mobile | image_url: width: 375 }} 375w,
+                          {{ beast_hero_settings.image_mobile | image_url: width: 550 }} 550w,
+                          {{ beast_hero_settings.image_mobile | image_url: width: 750 }} 750w,
+                          {{ beast_hero_settings.image_mobile | image_url: width: 1100 }} 1100w"
+                  width="{{ beast_hero_settings.image_mobile.width }}"
+                  height="{{ beast_hero_settings.image_mobile.height }}"
+                >
+              {%- endif -%}
+              {{ beast_media_base | image_url: width: 1600 | image_tag:
+                loading: loading,
+                fetchpriority: fetchpriority,
+                sizes: '(min-width: 768px) 50vw, 100vw',
+                widths: '500, 750, 1100, 1600',
+                alt: beast_media_base.alt | default: beast_hero_settings.heading,
+                width: beast_media_base.width,
+                height: beast_media_base.height
+              }}
+            </picture>
+          </div>
+
+          {%- if beast_hero_settings.badge_enabled -%}
+            <div class="bh2-badge" data-position="{{ beast_hero_settings.badge_position }}">
+              {%- if beast_hero_settings.badge_image != blank -%}
+                {{ beast_hero_settings.badge_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+              {%- endif -%}
+              {%- if beast_hero_settings.badge_text != blank -%}<span>{{ beast_hero_settings.badge_text }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{%- if beast_hero_settings.animation != 'none' -%}
+<script>
+  (function () {
+    function initBeastHero2Animations() {
+      var root = document.querySelector('#shopify-section-{{ section.id }}');
+      if (!root) return;
+      var targets = root.querySelectorAll('[data-bh2-animate]');
+      if (!targets.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('bh2-in-view'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry, index) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var delay = Array.prototype.indexOf.call(targets, el) * 80;
+            setTimeout(function () { el.classList.add('bh2-in-view'); }, delay);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBeastHero2Animations);
+    } else {
+      initBeastHero2Animations();
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Beast Hero 2.0",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:sections.all.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "hero_height_auto",
+      "label": "Auto height",
+      "info": "Hero fits its content instead of a fixed minimum height. When enabled, the Hero min height setting below is ignored.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Hero min height",
+      "info": "Ignored when Auto height is enabled.",
+      "min": 320,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 560,
+      "visible_if": "{{ section.settings.hero_height_auto == false }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_width",
+      "label": "Desktop content column width",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_width",
+      "label": "Mobile content width",
+      "min": 60,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "desktop_alignment",
+      "label": "Desktop content alignment",
+      "default": "left",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_alignment",
+      "label": "Mobile content alignment",
+      "default": "left",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical alignment",
+      "default": "center",
+      "options": [
+        { "value": "top",    "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_vertical_alignment",
+      "label": "Mobile vertical alignment",
+      "info": "Top and Bottom apply the hero height so there is room to align; ignored when Auto height is on.",
+      "default": "center",
+      "options": [
+        { "value": "top",    "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position (desktop)",
+      "default": "right",
+      "options": [
+        { "value": "left",  "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "Image position (mobile)",
+      "info": "Whether the image sits above or below the content when stacked.",
+      "default": "above",
+      "options": [
+        { "value": "above", "label": "Above content" },
+        { "value": "below", "label": "Below content" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Background type (desktop)",
+      "default": "color",
+      "options": [
+        { "value": "color",    "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" },
+        { "value": "image",    "label": "Image" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background_type_mobile",
+      "label": "Background type (mobile)",
+      "info": "None = no background layer (Image (mobile) still shows as the hero). Image uses the Background image (mobile) picker below and hides the hero on mobile.",
+      "default": "color",
+      "options": [
+        { "value": "none",     "label": "None" },
+        { "value": "color",    "label": "Solid color" },
+        { "value": "gradient", "label": "Gradient" },
+        { "value": "image",    "label": "Image" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F7F3EE"
+    },
+    {
+      "type": "color",
+      "id": "gradient_start",
+      "label": "Gradient start",
+      "default": "#F7F3EE"
+    },
+    {
+      "type": "color",
+      "id": "gradient_end",
+      "label": "Gradient end",
+      "default": "#EAE2D6"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "label": "Gradient angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "deg",
+      "default": 135
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image (desktop)",
+      "info": "Used when Background type (desktop) is Image."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background image (mobile)",
+      "info": "Used when Background type (mobile) is Background image. Hides the hero image on mobile."
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "Background position",
+      "default": "center_center",
+      "options": [
+        { "value": "top_left",      "label": "Top left" },
+        { "value": "top_center",    "label": "Top center" },
+        { "value": "top_right",     "label": "Top right" },
+        { "value": "center_left",   "label": "Center left" },
+        { "value": "center_center", "label": "Center" },
+        { "value": "center_right",  "label": "Center right" },
+        { "value": "bottom_left",   "label": "Bottom left" },
+        { "value": "bottom_center", "label": "Bottom center" },
+        { "value": "bottom_right",  "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background_size",
+      "label": "Background size",
+      "default": "cover",
+      "options": [
+        { "value": "cover",   "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Pill"
+    },
+    {
+      "type": "checkbox",
+      "id": "pill_enabled",
+      "label": "Show pill",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pill_text",
+      "label": "Pill text",
+      "default": "#1 rated Blender in the world"
+    },
+    {
+      "type": "image_picker",
+      "id": "pill_icon",
+      "label": "Pill icon"
+    },
+    {
+      "type": "color",
+      "id": "pill_background",
+      "label": "Pill background",
+      "default": "#EFE7DA"
+    },
+    {
+      "type": "color",
+      "id": "pill_border",
+      "label": "Pill border",
+      "default": "#DCD0BC"
+    },
+    {
+      "type": "color",
+      "id": "pill_color",
+      "label": "Pill text color",
+      "default": "#5B4E3A"
+    },
+    {
+      "type": "range",
+      "id": "pill_radius",
+      "label": "Pill corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Real results. Trusted by thousands.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_max_width",
+      "label": "Heading max width",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Best-in-class blending performance to make you strong inside™</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description font size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "label": "Description max width",
+      "min": 260,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 440
+    },
+    {
+      "type": "range",
+      "id": "description_spacing",
+      "label": "Space below description",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#5E5E5E"
+    },
+    {
+      "type": "header",
+      "content": "Trust bar"
+    },
+    {
+      "type": "select",
+      "id": "trust_layout",
+      "label": "Trust bar layout",
+      "default": "horizontal",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal" },
+        { "value": "wrapped",    "label": "Wrapped" },
+        { "value": "stacked",    "label": "Stacked" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "default": "#E8A93B"
+    },
+    {
+      "type": "color",
+      "id": "trust_divider_color",
+      "label": "Divider color",
+      "default": "#DEDEDE"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "primary_button_fixed",
+      "default": false,
+      "label": "Fix button to the bottom (Mobile only)"
+    },
+    {
+      "type": "select",
+      "id": "primary_button_style",
+      "label": "Primary button style",
+      "default": "btn--primary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--outline", "label": "Border" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Discover more"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "select",
+      "id": "secondary_button_style",
+      "label": "Secondary button style",
+      "default": "btn--secondary",
+      "options": [
+        { "value": "btn--primary",   "label": "Primary" },
+        { "value": "btn--secondary", "label": "Secondary" },
+        { "value": "btn--outline", "label": "Border" },
+        { "value": "btn--underline", "label": "Underline" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "buttons_full_width_mobile",
+      "label": "Full width buttons on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile)",
+      "info": "Optional. Falls back to the desktop image. If only this is set, the image shows on mobile only."
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_media_mobile",
+      "label": "Hide image on mobile",
+      "info": "Only applies when no separate mobile image is set.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_object_fit",
+      "label": "Image fit",
+      "default": "cover",
+      "options": [
+        { "value": "cover",   "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_object_position",
+      "label": "Image focal point",
+      "default": "center_center",
+      "options": [
+        { "value": "top_left",      "label": "Top left" },
+        { "value": "top_center",    "label": "Top center" },
+        { "value": "top_right",     "label": "Top right" },
+        { "value": "center_left",   "label": "Center left" },
+        { "value": "center_center", "label": "Center" },
+        { "value": "center_right",  "label": "Center right" },
+        { "value": "bottom_left",   "label": "Bottom left" },
+        { "value": "bottom_center", "label": "Bottom center" },
+        { "value": "bottom_right",  "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Image aspect ratio",
+      "default": "4 / 5",
+      "options": [
+        { "value": "1 / 1",  "label": "Square (1:1)" },
+        { "value": "4 / 5",  "label": "Portrait (4:5)" },
+        { "value": "3 / 4",  "label": "Portrait (3:4)" },
+        { "value": "4 / 3",  "label": "Landscape (4:3)" },
+        { "value": "16 / 9", "label": "Landscape (16:9)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "image_shadow",
+      "label": "Image drop shadow",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Image badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "badge_enabled",
+      "label": "Show floating badge",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Badge icon"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "30-day guarantee"
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "Badge position",
+      "default": "bottom-left",
+      "options": [
+        { "value": "top-left",     "label": "Top left" },
+        { "value": "top-right",    "label": "Top right" },
+        { "value": "bottom-left",  "label": "Bottom left" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Badge background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge text color",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Reveal animation",
+      "default": "fade",
+      "options": [
+        { "value": "none",  "label": "None" },
+        { "value": "fade",  "label": "Fade" },
+        { "value": "slide", "label": "Slide up" },
+        { "value": "scale", "label": "Scale" }
+      ],
+      "info": "Respects prefers-reduced-motion."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust-item",
+      "name": "Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "item_type",
+          "label": "Type",
+          "default": "rating",
+          "options": [
+            { "value": "rating", "label": "Star rating" },
+            { "value": "stat",   "label": "Stat (icon + number)" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Rating"
+        },
+        {
+          "type": "range",
+          "id": "rating_value",
+          "label": "Rating value",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "default": 4.9
+        },
+        {
+          "type": "text",
+          "id": "review_count",
+          "label": "Review count",
+          "default": "12,842"
+        },
+        {
+          "type": "text",
+          "id": "review_label",
+          "label": "Review label",
+          "default": "reviews"
+        },
+        {
+          "type": "header",
+          "content": "Stat"
+        },
+        {
+          "type": "image_picker",
+          "id": "stat_icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "stat_number",
+          "label": "Number",
+          "default": "250,000+"
+        },
+        {
+          "type": "text",
+          "id": "stat_label",
+          "label": "Label",
+          "default": "Units sold"
+        },
+        {
+          "type": "header",
+          "content": "Spacing"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_divider",
+          "label": "Show divider after this item",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beast Hero 2.0",
+      "blocks": [
+        {
+          "type": "trust-item",
+          "settings": {
+            "item_type": "rating",
+            "rating_value": 4.9,
+            "review_count": "12,842",
+            "review_label": "reviews"
+          }
+        },
+        {
+          "type": "trust-item",
+          "settings": {
+            "item_type": "stat",
+            "stat_number": "250,000+",
+            "stat_label": "Units sold"
+          }
+        },
+        {
+          "type": "trust-item",
+          "settings": {
+            "item_type": "stat",
+            "stat_number": "98%",
+            "stat_label": "Would recommend",
+            "show_divider": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

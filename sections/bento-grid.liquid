@@ -1,0 +1,1016 @@
+{%- comment -%}
+  sections/bento-grid.liquid
+
+  Desktop layout (CSS Grid, named areas):
+    Panel A (left by default): content top 25% + image bottom 75%
+    Panel B (right by default): image top 50% + image bottom 50%
+
+  Mobile layout:
+    Content panel full width (first)
+    3 images (img-main, img-rt, img-rb) as Swiper slider with dot navigation
+
+  Layout A/B or B/A is toggled via the `layout` setting — swaps the
+  grid-template-areas columns with no DOM reordering.
+{%- endcomment -%}
+
+{%- liquid
+  assign is_reversed = false
+  if section.settings.layout == 'ba'
+    assign is_reversed = true
+  endif
+
+  case section.settings.gap
+    when 'small'
+      assign gap_val = '0.5rem'
+    when 'medium'
+      assign gap_val = '1rem'
+    when 'large'
+      assign gap_val = '1.75rem'
+    else
+      assign gap_val = '1rem'
+  endcase
+
+  assign motion_delay = 50
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index < 2
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign cell_radius = section.settings.cell_radius
+
+  assign main_overlay_bg_alpha = section.settings.image_main_overlay_bg_opacity | divided_by: 100.0
+  assign main_overlay_bg       = section.settings.image_main_overlay_bg | color_modify: 'alpha', main_overlay_bg_alpha
+
+  assign rt_overlay_bg_alpha   = section.settings.image_rt_overlay_bg_opacity | divided_by: 100.0
+  assign rt_overlay_bg         = section.settings.image_rt_overlay_bg | color_modify: 'alpha', rt_overlay_bg_alpha
+
+  assign rb_overlay_bg_alpha   = section.settings.image_rb_overlay_bg_opacity | divided_by: 100.0
+  assign rb_overlay_bg         = section.settings.image_rb_overlay_bg | color_modify: 'alpha', rb_overlay_bg_alpha
+-%}
+
+<style>
+  /* ══ Section wrapper ══════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} {
+    --section-padding-top:    {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --bento-gap:    {{ gap_val }};
+    --cell-radius:  {{ cell_radius }}px;
+  }
+
+  /* ══ Desktop layout ══════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bento-desktop-grid {
+    display: flex;
+    flex-direction: {% if is_reversed %}row-reverse{% else %}row{% endif %};
+    align-items: stretch;
+    gap: var(--bento-gap);
+  }
+
+  #shopify-section-{{ section.id }} .bento-col {
+    flex: 0 0 calc(50% - var(--bento-gap) / 2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bento-gap);
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bento-cell--img-main {
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .bento-cell--content {
+    flex: 1 1 auto;
+  }
+
+  #shopify-section-{{ section.id }} .bento-cell--img-rt,
+  #shopify-section-{{ section.id }} .bento-cell--img-rb {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  /* ══ Cell base ═══════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bento-cell {
+    border-radius: var(--cell-radius);
+    overflow: hidden;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .bento-cell img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #shopify-section-{{ section.id }} .bento-cell .placeholder-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ══ Content cell ════════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bento-cell--content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 2.5rem 2.5rem 0;
+  }
+  #shopify-section-{{ section.id }} .bento-cell--content .rich-text__button {
+    margin-top: 1.5rem;
+  }
+  #shopify-section-{{ section.id }} .bento-cell--content .btn:not(.btn--underline) {
+    text-decoration: none;
+  }
+
+  /* ══ Show / hide: desktop vs mobile ════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bento-mobile-layout {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .bento-desktop-grid  { display: none; }
+    #shopify-section-{{ section.id }} .bento-mobile-layout { display: flex; }
+    #shopify-section-{{ section.id }} .bento-cell--content { padding-top:1rem; }
+    #shopify-section-{{ section.id }} .bento-cell--content .rich-text { text-align:center; }
+  }
+
+  /* ══ Mobile layout ═══════════════════════════════════════════════════════ */
+  #shopify-section-{{ section.id }} .bento-mobile-layout {
+    flex-direction: column;
+    gap: var(--bento-gap);
+  }
+
+  #shopify-section-{{ section.id }} .bento-mobile-layout .bento-cell--content {
+    width: 100%;
+    border-radius: var(--cell-radius);
+  }
+
+  /*
+    ── Mobile slider wrapper ──
+    The wrapper provides the border-radius + clip. The slider itself does NOT
+    have overflow:hidden so the pagination (which sits outside the swiper
+    container, below it in the DOM) is never clipped.
+  */
+  #shopify-section-{{ section.id }} .bento-mobile-slider-wrap {
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .bento-mobile-slider {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--cell-radius);
+  }
+
+  /* Mobile slides — fixed aspect ratio for consistent height */
+  #shopify-section-{{ section.id }} .bento-mobile-slider .swiper-slide {
+    {% case section.settings.mobile_slide_ratio %}
+      {% when '1/1'  %}aspect-ratio: 1 / 1;
+      {% when '4/3'  %}aspect-ratio: 4 / 3;
+      {% when '3/4'  %}aspect-ratio: 3 / 4;
+      {% when '16/9' %}aspect-ratio: 16 / 9;
+    {% endcase %}
+    overflow: hidden;
+    border-radius: var(--cell-radius);
+    position: relative;
+  }
+  #shopify-section-{{ section.id }} .bento-mobile-slider .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #shopify-section-{{ section.id }} .bento-mobile-slider .swiper-slide .placeholder-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /*
+    ── Dot pagination ──
+    Sits *outside* the overflow:hidden slider, so it is never clipped.
+    Override Swiper's default absolute positioning with static flow layout.
+  */
+  #shopify-section-{{ section.id }} .bento-mobile-pagination {
+    position: relative !important;
+    margin-top: 3rem;
+    text-align: center;
+    width: 100%;
+  }
+  #shopify-section-{{ section.id }} .bento-mobile-pagination .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+    background: none;
+    border: 1px solid #000;
+    opacity: 0.35;
+    overflow: hidden;
+  }
+
+  /* ══ Image cell overlays ═════════════════════════════════════════════════ */
+  /*
+    The overlay container fills the cell and acts as the flex positioner.
+    The inner text block receives the color scheme (background + text colour)
+    and stays at natural width. Pointer events are preserved on the text block
+    so links inside richtext remain tappable.
+  */
+  #shopify-section-{{ section.id }} .bento-cell__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    padding: 1.25rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Alignment variants */
+  #shopify-section-{{ section.id }} .bento-cell__overlay--top-left     { align-items: flex-start; justify-content: flex-start; }
+  #shopify-section-{{ section.id }} .bento-cell__overlay--top-right    { align-items: flex-start; justify-content: flex-end;   }
+  #shopify-section-{{ section.id }} .bento-cell__overlay--middle-left  { align-items: center;     justify-content: flex-start; }
+  #shopify-section-{{ section.id }} .bento-cell__overlay--middle-right { align-items: center;     justify-content: flex-end;   }
+  #shopify-section-{{ section.id }} .bento-cell__overlay--bottom-left  { align-items: flex-end;   justify-content: flex-start; }
+  #shopify-section-{{ section.id }} .bento-cell__overlay--bottom-right { align-items: flex-end;   justify-content: flex-end;   }
+
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text {
+    pointer-events: auto;
+    max-width: 85%;
+    padding: 1rem;
+    border-radius: calc(var(--cell-radius) * 0.5);
+  }
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text > * {
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text > * + * {
+    margin-top: 0.25em;
+  }
+
+  /* Right-aligned overlays: right-align the text inside the block */
+  #shopify-section-{{ section.id }} .bento-cell__overlay--top-right    .bento-cell__overlay-text,
+  #shopify-section-{{ section.id }} .bento-cell__overlay--middle-right .bento-cell__overlay-text,
+  #shopify-section-{{ section.id }} .bento-cell__overlay--bottom-right .bento-cell__overlay-text {
+    text-align: right;
+  }
+
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text p,
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text a {
+    color:{{ section.settings.image_main_overlay_text_color }} !important;
+    line-height: 125%;
+    font-weight: 300;
+  }
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text h2,
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text h3,
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text h4,
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text h5,
+  #shopify-section-{{ section.id }} .bento-cell__overlay-text h6 {
+    color:{{ section.settings.image_main_overlay_text_color }} !important;
+    line-height: 105%;
+    margin-bottom:7px;
+  }
+</style>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section--padding color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  id="shopify-section-{{ section.id }}"
+>
+  <div class="{% if section.settings.container == 'fixed' %}page-width{% endif %}">
+
+    <bento-grid class="bento-grid-component" data-section-id="{{ section.id }}">
+
+      {%- comment -%}
+        ═══════════════════════════════════════════════════════════════
+        DESKTOP LAYOUT — hidden on mobile
+        ═══════════════════════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="bento-desktop-grid">
+
+        <div class="bento-col bento-col--a">
+
+          <div class="bento-cell bento-cell--content color-{{ section.settings.content_cell_color_scheme }}">
+            <div class="rich-text">
+              {%- if section.settings.subheading != blank -%}
+                <motion-element
+                  data-motion="fade-up"
+                  data-motion-delay="{{ motion_delay }}"
+                  class="block rich-text__subheading text-subheading"
+                >
+                  {{ section.settings.subheading }}
+                </motion-element>
+                {%- assign motion_delay = motion_delay | plus: 50 -%}
+              {%- endif -%}
+
+              {%- if section.settings.heading != blank -%}
+                <h2 class="rich-text__heading inline-richtext {{ section.settings.heading_size }}">
+                  <motion-element class="block" data-motion="fade-up" data-motion-delay="{{ motion_delay }}">
+                    {% render 'highlight-text',
+                      text: section.settings.heading,
+                      style: section.settings.heading_highlight_style
+                    %}
+                  </motion-element>
+                </h2>
+                {%- assign motion_delay = motion_delay | plus: 50 -%}
+              {%- endif -%}
+
+              {%- if section.settings.description != blank -%}
+                <motion-element
+                  data-motion="fade-up"
+                  data-motion-delay="{{ motion_delay }}"
+                  class="block rich-text__text rte {{ section.settings.text_size }}"
+                >
+                  {{ section.settings.description }}
+                </motion-element>
+                {%- assign motion_delay = motion_delay | plus: 50 -%}
+              {%- endif -%}
+
+              {%- if section.settings.button_label != blank -%}
+                <motion-element
+                  data-motion="fade-up"
+                  data-motion-delay="{{ motion_delay }}"
+                  class="block rich-text__button"
+                >
+                  
+                    class="btn {{ section.settings.button_style }}"
+                    {% if section.settings.button_link != blank %}
+                      href="{{ section.settings.button_link }}"
+                    {% else %}
+                      aria-disabled="true"
+                    {% endif %}
+                  >
+                    {{- section.settings.button_label -}}
+                  </a>
+                </motion-element>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div class="bento-cell bento-cell--img-main">
+            {%- if section.settings.image_main != blank -%}
+              {{
+                section.settings.image_main
+                | image_url: width: 1500
+                | image_tag:
+                  loading: loading,
+                  fetchpriority: fetchpriority,
+                  class: 'motion-reduce',
+                  widths: '375, 550, 750, 1100, 1500',
+                  is: 'image-lazy',
+                  alt: section.settings.image_main.alt | default: shop.name | escape
+              }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if section.settings.image_main_overlay_text != blank -%}
+              <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_main_overlay_align }}">
+                <div class="bento-cell__overlay-text rte" style="background-color: {{ main_overlay_bg }};">
+                  {{ section.settings.image_main_overlay_text }}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+        </div>
+
+        <div class="bento-col bento-col--b">
+
+          <div class="bento-cell bento-cell--img-rt">
+            {%- if section.settings.image_right_top != blank -%}
+              {{
+                section.settings.image_right_top
+                | image_url: width: 1500
+                | image_tag:
+                  loading: loading,
+                  fetchpriority: fetchpriority,
+                  class: 'motion-reduce',
+                  widths: '375, 550, 750, 1100, 1500',
+                  is: 'image-lazy',
+                  alt: section.settings.image_right_top.alt | default: shop.name | escape
+              }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if section.settings.image_rt_overlay_text != blank -%}
+              <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_rt_overlay_align }}">
+                <div class="bento-cell__overlay-text rte" style="background-color: {{ rt_overlay_bg }};">
+                  {{ section.settings.image_rt_overlay_text }}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="bento-cell bento-cell--img-rb">
+            {%- if section.settings.image_right_bottom != blank -%}
+              {{
+                section.settings.image_right_bottom
+                | image_url: width: 1500
+                | image_tag:
+                  loading: loading,
+                  fetchpriority: fetchpriority,
+                  class: 'motion-reduce',
+                  widths: '375, 550, 750, 1100, 1500',
+                  is: 'image-lazy',
+                  alt: section.settings.image_right_bottom.alt | default: shop.name | escape
+              }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            {%- if section.settings.image_rb_overlay_text != blank -%}
+              <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_rb_overlay_align }}">
+                <div class="bento-cell__overlay-text rte" style="background-color: {{ rb_overlay_bg }};">
+                  {{ section.settings.image_rb_overlay_text }}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+        </div>
+
+      </div>{%- comment -%} /bento-desktop-grid {%- endcomment -%}
+
+      {%- comment -%}
+        ═══════════════════════════════════════════════════════════════
+        MOBILE LAYOUT — hidden on desktop
+        ═══════════════════════════════════════════════════════════════
+      {%- endcomment -%}
+      <div class="bento-mobile-layout">
+
+        <div class="bento-cell bento-cell--content color-{{ section.settings.content_cell_color_scheme }}">
+          <div class="rich-text">
+            {%- if section.settings.subheading != blank -%}
+              <p class="rich-text__subheading text-subheading">{{ section.settings.subheading }}</p>
+            {%- endif -%}
+            {%- if section.settings.heading != blank -%}
+              <h2 class="rich-text__heading inline-richtext {{ section.settings.heading_size }}">
+                {% render 'highlight-text',
+                  text: section.settings.heading,
+                  style: section.settings.heading_highlight_style
+                %}
+              </h2>
+            {%- endif -%}
+            {%- if section.settings.description != blank -%}
+              <div class="rich-text__text rte {{ section.settings.text_size }}">
+                {{ section.settings.description }}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.button_label != blank -%}
+              <div class="rich-text__button">
+                
+                  class="btn {{ section.settings.button_style }}"
+                  {% if section.settings.button_link != blank %}
+                    href="{{ section.settings.button_link }}"
+                  {% else %}
+                    aria-disabled="true"
+                  {% endif %}
+                >
+                  {{- section.settings.button_label -}}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment -%}
+          Slider wrapper: the overflow:hidden + border-radius live on
+          .bento-mobile-slider itself. The pagination div sits BELOW it in
+          normal document flow, completely outside the clipping context.
+        {%- endcomment -%}
+        <div class="bento-mobile-slider-wrap">
+
+          <div class="bento-mobile-slider swiper" data-bento-slider>
+            <div class="swiper-wrapper">
+
+              <div class="swiper-slide">
+                {%- if section.settings.image_main != blank -%}
+                  {{
+                    section.settings.image_main
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'motion-reduce',
+                      widths: '375, 550, 750, 800',
+                      is: 'image-lazy',
+                      alt: section.settings.image_main.alt | default: shop.name | escape
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                {%- if section.settings.image_main_overlay_text != blank -%}
+                  <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_main_overlay_align }}">
+                    <div class="bento-cell__overlay-text rte" style="background-color: {{ main_overlay_bg }};">
+                      {{ section.settings.image_main_overlay_text }}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="swiper-slide">
+                {%- if section.settings.image_right_top != blank -%}
+                  {{
+                    section.settings.image_right_top
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'motion-reduce',
+                      widths: '375, 550, 750, 800',
+                      is: 'image-lazy',
+                      alt: section.settings.image_right_top.alt | default: shop.name | escape
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                {%- if section.settings.image_rt_overlay_text != blank -%}
+                  <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_rt_overlay_align }}">
+                    <div class="bento-cell__overlay-text rte" style="background-color: {{ rt_overlay_bg }};">
+                      {{ section.settings.image_rt_overlay_text }}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="swiper-slide">
+                {%- if section.settings.image_right_bottom != blank -%}
+                  {{
+                    section.settings.image_right_bottom
+                    | image_url: width: 800
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'motion-reduce',
+                      widths: '375, 550, 750, 800',
+                      is: 'image-lazy',
+                      alt: section.settings.image_right_bottom.alt | default: shop.name | escape
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                {%- if section.settings.image_rb_overlay_text != blank -%}
+                  <div class="bento-cell__overlay bento-cell__overlay--{{ section.settings.image_rb_overlay_align }}">
+                    <div class="bento-cell__overlay-text rte" style="background-color: {{ rb_overlay_bg }};">
+                      {{ section.settings.image_rb_overlay_text }}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+
+            </div>
+          </div>
+
+          {%- comment -%}
+            Pagination is OUTSIDE .bento-mobile-slider so overflow:hidden
+            cannot clip it. Swiper is pointed at it via an external el ref.
+          {%- endcomment -%}
+          <div class="bento-mobile-pagination"></div>
+
+        </div>{%- comment -%} /bento-mobile-slider-wrap {%- endcomment -%}
+
+      </div>{%- comment -%} /bento-mobile-layout {%- endcomment -%}
+
+    </bento-grid>
+
+  </div>
+</div>
+
+<script>
+if (!customElements.get('bento-grid')) {
+  class BentoGrid extends HTMLElement {
+    connectedCallback() {
+      this._sliderEl = this.querySelector('[data-bento-slider]');
+      if (!this._sliderEl) return;
+
+      /*
+        FIX: connectedCallback fires synchronously when customElements.define
+        is called on an already-parsed element. At that point, theme.js
+        (deferred) has NOT yet run, so FoxTheme.Carousel is undefined.
+        Deferring to DOMContentLoaded guarantees all deferred scripts —
+        including theme.js which defines FoxTheme.Carousel — have executed.
+      */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => this._initSlider());
+      } else {
+        // DOMContentLoaded already fired (e.g. section injected by Theme Editor)
+        this._initSlider();
+      }
+    }
+
+    _initSlider() {
+      if (!window.FoxTheme?.Carousel) return;
+
+      /*
+        Pagination el points to the div OUTSIDE the overflow:hidden slider
+        container, so the bullets are never clipped.
+      */
+      const paginationEl = this.querySelector('.bento-mobile-pagination');
+
+      this._sliderInstance = new window.FoxTheme.Carousel(this._sliderEl, {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        pagination: {
+          el: paginationEl,
+          clickable: true,
+        },
+        navigation: false,
+        loop: false,
+        threshold: 2,
+      });
+
+      this._sliderInstance.init();
+
+      /* Theme Editor: clicking a block scrolls to that slide */
+      if (Shopify.designMode) {
+        document.addEventListener('shopify:block:select', (e) => {
+          if (!this.contains(e.target)) return;
+          const slide = e.target.closest('.swiper-slide');
+          if (!slide || !this._sliderInstance?.slider) return;
+          const idx = Array.from(
+            this._sliderEl.querySelectorAll('.swiper-slide')
+          ).indexOf(slide);
+          if (idx > -1) this._sliderInstance.slider.slideTo(idx);
+        });
+      }
+    }
+  }
+
+  customElements.define('bento-grid', BentoGrid);
+}
+</script>
+
+{% schema %}
+{
+  "name": "Bento Grid",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:sections.all.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "content_cell_color_scheme",
+      "label": "Content cell color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Bento Grid"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.highlight_text.header.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.highlight_text.paragraph.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_highlight_style",
+      "label": "t:sections.all.highlight_text.settings.highlight_style.label",
+      "default": "none",
+      "options": [
+        { "value": "none",      "label": "t:sections.all.highlight_text.settings.highlight_style.options__1.label" },
+        { "value": "underline", "label": "t:sections.all.highlight_text.settings.highlight_style.options__2.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.all.subheading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.description.label",
+      "default": "<p>Use this space to introduce your brand, highlight a key product, or share a message with your customers.</p>"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+        { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+        { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+        { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.all.button.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.all.button.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:sections.all.button.button_style.label",
+      "default": "btn--primary",
+      "options": [
+        { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+        { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+        { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Panel A image"
+    },
+    {
+      "type": "paragraph",
+      "content": "Panel A contains the content cell (top) and this image (bottom). The image is always displayed at 1:1 square ratio."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_main",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "richtext",
+      "id": "image_main_overlay_text",
+      "label": "Overlay text"
+    },
+    {
+      "type": "select",
+      "id": "image_main_overlay_align",
+      "label": "Overlay position",
+      "default": "bottom-left",
+      "options": [
+        { "value": "top-left",     "label": "Top left" },
+        { "value": "top-right",    "label": "Top right" },
+        { "value": "middle-left",  "label": "Middle left" },
+        { "value": "middle-right", "label": "Middle right" },
+        { "value": "bottom-left",  "label": "Bottom left" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "image_main_overlay_bg",
+      "label": "Overlay background color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "image_main_overlay_bg_opacity",
+      "label": "Overlay background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "image_main_overlay_text_color",
+      "label": "Overlay text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Panel B images"
+    },
+    {
+      "type": "paragraph",
+      "content": "Panel B contains two equal-height rectangle images (50% / 50%). Image height is driven by Panel A."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_top",
+      "label": "Top image"
+    },
+    {
+      "type": "richtext",
+      "id": "image_rt_overlay_text",
+      "label": "Top image overlay text"
+    },
+    {
+      "type": "select",
+      "id": "image_rt_overlay_align",
+      "label": "Top image overlay position",
+      "default": "bottom-left",
+      "options": [
+        { "value": "top-left",     "label": "Top left" },
+        { "value": "top-right",    "label": "Top right" },
+        { "value": "middle-left",  "label": "Middle left" },
+        { "value": "middle-right", "label": "Middle right" },
+        { "value": "bottom-left",  "label": "Bottom left" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "image_rt_overlay_bg",
+      "label": "Top image overlay background color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "image_rt_overlay_bg_opacity",
+      "label": "Top image overlay background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "image_rt_overlay_text_color",
+      "label": "Top image overlay text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right_bottom",
+      "label": "Bottom image"
+    },
+    {
+      "type": "richtext",
+      "id": "image_rb_overlay_text",
+      "label": "Bottom image overlay text"
+    },
+    {
+      "type": "select",
+      "id": "image_rb_overlay_align",
+      "label": "Bottom image overlay position",
+      "default": "bottom-left",
+      "options": [
+        { "value": "top-left",     "label": "Top left" },
+        { "value": "top-right",    "label": "Top right" },
+        { "value": "middle-left",  "label": "Middle left" },
+        { "value": "middle-right", "label": "Middle right" },
+        { "value": "bottom-left",  "label": "Bottom left" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "image_rb_overlay_bg",
+      "label": "Bottom image overlay background color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "image_rb_overlay_bg_opacity",
+      "label": "Bottom image overlay background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "image_rb_overlay_text_color",
+      "label": "Bottom image overlay text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Panel order",
+      "default": "ab",
+      "info": "A = content + large image. B = two images.",
+      "options": [
+        { "value": "ab", "label": "A left / B right" },
+        { "value": "ba", "label": "B left / A right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Gap between cells",
+      "default": "medium",
+      "options": [
+        { "value": "small",  "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large",  "label": "Large" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "cell_radius",
+      "label": "Cell corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile slider"
+    },
+    {
+      "type": "select",
+      "id": "mobile_slide_ratio",
+      "label": "Slide aspect ratio",
+      "default": "4/3",
+      "options": [
+        { "value": "1/1",  "label": "Square (1:1)" },
+        { "value": "4/3",  "label": "Landscape (4:3)" },
+        { "value": "3/4",  "label": "Portrait (3:4)" },
+        { "value": "16/9", "label": "Widescreen (16:9)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bento Grid"
+    }
+  ]
+}
+{% endschema %}

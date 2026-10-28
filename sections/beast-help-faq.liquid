@@ -1,0 +1,363 @@
+{% schema %}
+  {
+    "name": "Beast Help and FAQ",
+    "class": "beast_help_faq",
+    "settings": [
+      {
+        "type": "header",
+        "content": "FAQ"
+      }
+    ],
+    "blocks": [
+    { 
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title", 
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content", 
+          "label": "Content"
+        },
+        {
+          "type": "video",
+          "id": "faq_video", 
+          "label": "Video"
+        },
+        {
+          "type": "checkbox",
+          "id": "parent_id",
+          "label": "Parent Faq",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "uniq_q", 
+          "label": "Unique Hook",
+          "info": "Do not use this for a Parent Faq item."
+        }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Beast Help and FAQ"
+  }]
+}
+{% endschema %}
+
+{% style %}
+  #beast-faq-{{ section.id }} .faq-item__content {
+    display: none;
+  }
+{% endstyle %}
+
+<div class="faq__container" id="beast-faq-{{ section.id }}">
+  <div class="faq-search">
+    <input type="text" data-faq-search placeholder="Search FAQs..." />
+    <button data-faq-search-btn>Search</button>
+    <button class="search-close">Reset</button>
+  </div>
+
+  <div class="faq-main" data-accordions-container>
+    {% for block in section.blocks %}
+      {% if block.settings.parent_id == true %}
+        {% assign faq_parent_index = forloop.index0 %}
+        {% if faq_parent_index != 0 %} </div> {% endif %}
+        <div class="faq-item accordion" data-accordion>
+          <h2 class="faq-item__title accordion__title {% if faq_parent_index == 0 -%}accordion__open{%- endif %}" data-accordion-title>
+            <span>{{ block.settings.title }}</span>
+            <i class="icon-plus">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30.375" height="30.375" viewBox="0 0 30.375 30.375">
+                <path fill="#1c1c1c" d="M40.188 25a1.214 1.214 0 0 0-1.215 1.215v12.758H26.215a1.215 1.215 0 0 0 0 2.43h12.758V54.16a1.215 1.215 0 0 0 2.43 0V41.4H54.16a1.215 1.215 0 0 0 0-2.43H41.4V26.215A1.214 1.214 0 0 0 40.188 25z" transform="translate(-25 -25)"/>
+              </svg>
+            </i>
+            <i class="icon-minus">
+              <svg xmlns="http://www.w3.org/2000/svg" width="42.957" height="42.957" viewBox="0 0 42.957 42.957">
+                <path fill="#1c1c1c" d="M40.188 25a1.214 1.214 0 0 0-1.215 1.215v12.758H26.215a1.215 1.215 0 0 0 0 2.43h12.758V54.16a1.215 1.215 0 0 0 2.43 0V41.4H54.16a1.215 1.215 0 0 0 0-2.43H41.4V26.215A1.214 1.214 0 0 0 40.188 25z" transform="rotate(45 53.416 8.249)"/>
+              </svg>
+            </i>
+          </h2>
+      {% else %}
+        <div class="faq-item accordion subfaq" data-question="{{ block.settings.uniq_q }}" data-subaccordion>
+          <h3 class="faq-item__subtitle accordion__title" data-accordion-button>
+              <span>{{ block.settings.title }}</span>              
+          </h3>
+          <div class="faq-item__content accordion__content" data-accordion-content> 
+            {{ block.settings.content }}
+            {% if block.settings.faq_video != blank %}
+              {% assign faq_block_video = block.settings.faq_video %}
+              {% assign faq_video_poster_url = faq_block_video.preview_image | image_url: width: 1400 %}
+
+              {{
+                faq_block_video
+                | video_tag:
+                  poster: faq_video_poster_url,
+                  autoplay: false,
+                  loop: false,
+                  muted: false,
+                  controls: true,
+                  class: 'faq-video'
+              }}
+            {% endif %}
+          </div>
+          <div class="copy_faq" data-copy="https://thebeast.com/pages/faq#{{ block.settings.uniq_q }}"> Copy </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+    </div>
+    <div class="faq-item__sub">
+      <div class="faq-item__question">{{ set.title }}</div>
+      <a href="{{ set.url }}" class="faq-item__contact"><span  class="faq-item__button">{{ set.button }}</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    function initBeastFaq() {
+      const root = document.getElementById('beast-faq-{{ section.id }}');
+      if (!root) return;
+
+      // Helpers to show/hide elements
+      function showElement(el) {
+        if (!el) return;
+        el.style.display = 'block';
+      }
+
+      function hideElement(el) {
+        if (!el) return;
+        el.style.display = 'none';
+      }
+
+      // Collapse every sub-question first, regardless of any classes
+      // added by markup or by the theme's global accordion script.
+      function collapseAllSubQuestions() {
+        root.querySelectorAll('h3[data-accordion-button]').forEach(button => {
+          button.classList.remove('question__open');
+        });
+        root.querySelectorAll('div[data-subaccordion] [data-accordion-content]').forEach(content => {
+          hideElement(content);
+        });
+      }
+
+      collapseAllSubQuestions();
+
+      // On initial load, open only the first main accordion and close others
+      const allMainAccordions = root.querySelectorAll('.faq-main .faq-item.accordion[data-accordion]');
+      allMainAccordions.forEach((item, index) => {
+        const accordionTitle = item.querySelector('[data-accordion-title]');
+        const subAccordions = item.querySelectorAll('div[data-subaccordion]');
+
+        if (index === 0) {
+          // Open first accordion
+          if (accordionTitle) accordionTitle.classList.add('accordion__open');
+          subAccordions.forEach(sub => showElement(sub));
+        } else {
+          // Close others
+          if (accordionTitle) accordionTitle.classList.remove('accordion__open');
+          subAccordions.forEach(sub => hideElement(sub));
+        }
+      });
+
+      // Accordion toggles for main questions (h2[data-accordion-title])
+      root.querySelectorAll('h2[data-accordion-title]').forEach(title => {
+        title.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          const isOpen = title.classList.contains('accordion__open');
+          const parentItem = title.closest('.faq-item.accordion');
+          const subAccordions = parentItem.querySelectorAll('div[data-subaccordion]');
+
+          if (isOpen) {
+            title.classList.remove('accordion__open');
+            subAccordions.forEach(sub => hideElement(sub));
+            return;
+          }
+
+          // Close all others
+          root.querySelectorAll('h2[data-accordion-title]').forEach(t => t.classList.remove('accordion__open'));
+          root.querySelectorAll('div[data-subaccordion]').forEach(div => hideElement(div));
+
+          // Sub-questions inside a newly opened section start collapsed
+          collapseAllSubQuestions();
+
+          // Open clicked accordion
+          title.classList.add('accordion__open');
+          subAccordions.forEach(sub => showElement(sub));
+        });
+      });
+
+      // Accordion toggles for sub-questions (h3[data-accordion-button])
+      root.querySelectorAll('h3[data-accordion-button]').forEach(title => {
+        title.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          const isOpen = title.classList.contains('question__open');
+          const parentSubAccordion = title.closest('div[data-subaccordion]');
+          const content = parentSubAccordion ? parentSubAccordion.querySelector('[data-accordion-content]') : null;
+
+          if (isOpen) {
+            title.classList.remove('question__open');
+            if (content) hideElement(content);
+            return;
+          }
+
+          // Close all other sub-questions
+          collapseAllSubQuestions();
+
+          // Open clicked sub-question
+          title.classList.add('question__open');
+          if (content) showElement(content);
+        });
+      });
+
+      // FAQ Search filter function
+      function filterFAQs(searchQuery) {
+        const lowerCaseQuery = searchQuery.toLowerCase();
+
+        root.querySelectorAll('.faq-main .faq-item.accordion[data-accordion]').forEach(mainItem => {
+          const mainTitleSpan = mainItem.querySelector('.faq-item__title span');
+          const mainTitle = mainTitleSpan ? mainTitleSpan.textContent.toLowerCase() : '';
+
+          let matchedInMain = mainTitle.includes(lowerCaseQuery);
+          let matchedInChildren = false;
+
+          const subAccordions = mainItem.querySelectorAll('div[data-subaccordion]');
+
+          subAccordions.forEach(subItem => {
+            const subTitleSpan = subItem.querySelector('.faq-item__subtitle span');
+            const subTitle = subTitleSpan ? subTitleSpan.textContent.toLowerCase() : '';
+            const subContentDiv = subItem.querySelector('[data-accordion-content]');
+            const subContent = subContentDiv ? subContentDiv.textContent.toLowerCase() : '';
+
+            if (subTitle.includes(lowerCaseQuery) || subContent.includes(lowerCaseQuery)) {
+              showElement(subItem);
+              if (subContentDiv) showElement(subContentDiv);
+              const button = subItem.querySelector('[data-accordion-button]');
+              if (button) button.classList.add('question__open');
+              matchedInChildren = true;
+            } else {
+              if (subContentDiv) hideElement(subContentDiv);
+              const button = subItem.querySelector('[data-accordion-button]');
+              if (button) button.classList.remove('question__open');
+              hideElement(subItem);
+            }
+          });
+
+          const accordionTitle = mainItem.querySelector('[data-accordion-title]');
+          if (matchedInMain || matchedInChildren) {
+            if (accordionTitle) accordionTitle.classList.add('accordion__open');
+          } else {
+            if (accordionTitle) accordionTitle.classList.remove('accordion__open');
+            subAccordions.forEach(sub => hideElement(sub));
+          }
+        });
+      }
+
+      // Search button click
+      const searchBtn = root.querySelector('[data-faq-search-btn]');
+      const searchInput = root.querySelector('input[data-faq-search]');
+
+      if (searchBtn) {
+        searchBtn.addEventListener('click', function () {
+          if (searchInput) filterFAQs(searchInput.value);
+        });
+      }
+
+      // Search input enter keypress
+      if (searchInput) {
+        searchInput.addEventListener('keypress', function (evt) {
+          if (evt.key === 'Enter') {
+            filterFAQs(this.value);
+          }
+        });
+      }
+
+      // Reset search button
+      const resetBtn = root.querySelector('.search-close');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+
+          root.querySelectorAll('.faq-main .faq-item.accordion[data-accordion]').forEach(mainItem => {
+            const accordionTitle = mainItem.querySelector('[data-accordion-title]');
+            if (accordionTitle) accordionTitle.classList.remove('accordion__open');
+
+            mainItem.querySelectorAll('div[data-subaccordion]').forEach(sub => {
+              hideElement(sub);
+              const content = sub.querySelector('[data-accordion-content]');
+              if (content) hideElement(content);
+              const button = sub.querySelector('[data-accordion-button]');
+              if (button) button.classList.remove('question__open');
+            });
+          });
+        });
+      }
+
+      // Clipboard copy handler
+      root.querySelectorAll('.copy_faq').forEach(copyBtn => {
+        copyBtn.addEventListener('click', function () {
+          const dataCopyValue = this.getAttribute('data-copy');
+          if (!dataCopyValue) return;
+
+          navigator.clipboard.writeText(dataCopyValue).then(() => {
+            alert('Link successfully copied');
+          }).catch(err => {
+            console.error('Failed to copy link:', err);
+          });
+        });
+      });
+
+      // Handle URL hash for opening specific question
+      const hashValue = window.location.hash.substring(1);
+      if (!hashValue) return;
+
+      const targetDiv = root.querySelector(`div[data-question="${hashValue}"]`);
+      if (!targetDiv) return;
+
+      const accordionParentDiv = targetDiv.closest('div[data-accordion]');
+      if (!accordionParentDiv) return;
+
+      const hashAccordionTitle = accordionParentDiv.querySelector('h2[data-accordion-title]');
+      if (!hashAccordionTitle) return;
+
+      const container = hashAccordionTitle.closest('[data-accordions-container]');
+      if (container && container.getAttribute('data-accordions-mobile-only') === '1' && window.outerWidth > 989) {
+        // Mobile only, but window is wider than 989
+        return;
+      }
+
+      // Open the parent accordion
+      root.querySelectorAll('h2[data-accordion-title]').forEach(t => t.classList.remove('accordion__open'));
+      root.querySelectorAll('div[data-subaccordion]').forEach(sub => hideElement(sub));
+      hashAccordionTitle.classList.add('accordion__open');
+
+      // Open the sub-accordion that matches the hash
+      const targetSubAccordion = accordionParentDiv.querySelector(`div.subfaq[data-question="${hashValue}"]`);
+      if (!targetSubAccordion) return;
+
+      accordionParentDiv.querySelectorAll('div[data-subaccordion]').forEach(sub => showElement(sub));
+
+      const qTitle = targetSubAccordion.querySelector('h3[data-accordion-button]');
+      const qContent = targetSubAccordion.querySelector('[data-accordion-content]');
+      if (qTitle && qContent) {
+        qTitle.classList.add('question__open');
+        showElement(qContent);
+
+        // Scroll to the matched question
+        const scrollTop = qTitle.getBoundingClientRect().top + window.pageYOffset - 150;
+        window.scrollTo({ top: scrollTop, behavior: 'smooth' });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBeastFaq);
+    } else {
+      initBeastFaq();
+    }
+  })();
+</script>

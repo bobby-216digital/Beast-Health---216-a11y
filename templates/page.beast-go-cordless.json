@@ -1,0 +1,840 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_V6PEDq": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_XeW6zK": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "background": "shopify://shop_images/GO-Desktop-Banner-1.jpg",
+            "background_mobile": "shopify://shop_images/GO-Mobile-Banner-1.png",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "content_color": "#ffffff",
+            "title": "<p>Beast GO</p>",
+            "heading_size": "hd1",
+            "subheading": "Oprah's Favorite Things 2025",
+            "description": "<p>Cordless Blender</p>",
+            "description_size": "text-lg",
+            "button_label": "shop now",
+            "button_link": "shopify://products/beast-go-cordless",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_XeW6zK"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 768px) {.rich-text__subheading {margin-top: 0 !important; margin-left: 6px; } .rich-text__text {margin-top: 0 !important; margin-left: 6px; }}",
+        ".slideshow__text {width: 100%;}",
+        "@media only screen and (max-width: 767px) {.slideshow__buttons {bottom: 50px; width: 90%; margin: 0 auto; } .rich-text__subheading {margin-bottom: 0.5rem; } .rich-text__text {margin-top: 0 !important; }}"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Shop the Beast GO Cordless blender"
+      }
+    },
+    "custom_content_GPWkLF": {
+      "type": "custom-content",
+      "blocks": {
+        "video_w6JifF": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Beast_GO_Cordless.mp4",
+            "video_url": "",
+            "video_ratio": "1/1",
+            "description": "",
+            "enable_video_autoplay": true,
+            "enable_video_looping": true,
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        },
+        "text_H9NyzM": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<h2>Untethered Versatility</h2><p>From blended beverages, to sauces and dressings, and even grinding coffee beans and grating cheese, the GO delivers free-range functionality.</p><h2>Rechargeable Power</h2><p>The GO features a USB-C rechargeable, 3-cell 11.1V battery that's 50% stronger than average portable blenders, and lasts for 13 blending cycles on a single charge.</p><h2>Spill-Proof Portability</h2><p>With premium lids and drinking accessories, you can pack your GO with peace of mind.</p><h2>Corded Compatibility</h2><p>The GO works with the Blending Vessels sold with the Beast Mini and Mighty Blenders. Like a wireless hotspot for your corded kitchen companion.</p>",
+            "text_accordion": false,
+            "text_size": "text-inherit",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "content_alignment": "left",
+            "width": "50%",
+            "alignment": "center",
+            "block_custom_class": "mighty-50"
+          }
+        }
+      },
+      "block_order": [
+        "video_w6JifF",
+        "text_H9NyzM"
+      ],
+      "custom_css": [],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "medium",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_rzTKyd": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_tFd6ae": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1-Kitchen.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_3UrtNp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/5-Hike.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_QkXDaw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2-Gym.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_3PnzeU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/3-Pool.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_XQn3Bh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6-Salsa.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_YDwhT4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/4-Picnic.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        },
+        "image_fMdBy3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beast-Go-Camping.jpg",
+            "image_height": 400,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 200
+          }
+        }
+      },
+      "block_order": [
+        "image_tFd6ae",
+        "image_3UrtNp",
+        "image_QkXDaw",
+        "image_3PnzeU",
+        "image_XQn3Bh",
+        "image_YDwhT4",
+        "image_fMdBy3"
+      ],
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "container": "full",
+        "color_scheme": "",
+        "main-heading": "Oh, The Places You'll GO",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 16,
+        "v_spacing": 0,
+        "border_radius": 0,
+        "padding_top": 40,
+        "padding_bottom": 70,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "multicolumn_rFgTVU": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_bt4iU6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3-cell-battery_icon_ff3f51b5-eea2-4ea3-8ecd-ab17497070e2.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>3-cell battery, 50% stronger than average portable blenders</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_pPPXAH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/blending-cycles-icon.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>Up to 15 blending cycles per full charge, 30s each</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_xqGfzG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/usb_c-charging-icon.png",
+            "image_width": "extra-large",
+            "title": "",
+            "heading_size": "h4",
+            "text": "<p>Quick and easy charging with USB-C cord</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_bt4iU6",
+        "column_pPPXAH",
+        "column_xqGfzG"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Powerful and Rechargeable",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "extra-large",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 70,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cut The Cord",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Beast GO Cordless works with all the Blending Vessels sold with the Beast Mini and Beast Mighty Blenders, making it like a <span style=\"text-decoration:underline\"><strong>wireless blending hotspot for your favorite corded kitchen companion.</strong></span></p><p>Plus, with compatible vessels ranging from 415mL (14oz) to 785mL (26oz), the GO is uniquely adept at a whole host of jobs, from grinding coffee beans and grating cheese, to blending refreshing shareable beverages.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_rhNAcE": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop the GO motor base",
+            "button_link": "shopify://products/beast-go-motor-base",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U",
+        "button_rhNAcE"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Corded_Compatibility_Mighty_GO.gif",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_RKwPK3": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_zmWHxh": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_tdCnUH": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_9KDBNY": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_aXjEY3": {
+          "type": "column",
+          "settings": {
+            "image_width": "full",
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_zmWHxh",
+        "column_tdCnUH",
+        "column_9KDBNY",
+        "column_aXjEY3"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "heading_size": "h1",
+        "product_select": "beast-go-cordless",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 70,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_featured_product_e8Fd8p": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "badges_kXYGn8": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "okendo_star_rating_aRDgnQ": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "title_xyzP49": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "text_YErepY": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>3-Cell, 11.1V Cordless Base + Blade</li><li>670mL Easy Fill Blending Vessel</li><li>Drinking Lid + Carry Cap + Storage Lid</li><li>Straw Cap + 2 Straws</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "price_d6xDxp": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_6bDK6f": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_jcgm4N": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "badges_kXYGn8",
+        "okendo_star_rating_aRDgnQ",
+        "title_xyzP49",
+        "text_YErepY",
+        "price_d6xDxp",
+        "variant_picker_6bDK6f",
+        "buy_buttons_jcgm4N"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "beast-go-cordless",
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": false,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "This is custom text",
+        "padding_top": 50,
+        "padding_bottom": 80
+      }
+    },
+    "beast_recipe_carousel_FfAkLy": {
+      "type": "beast-recipe-carousel",
+      "custom_css": [
+        ".rich-text__text a {color: #f50;}"
+      ],
+      "name": "Beast Recipe Carousel",
+      "settings": {
+        "color_scheme": "",
+        "heading": "So Much More Than Smoothies",
+        "heading_alignment": "center",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Not sure where to start? <a href=\"https://thebeast.com/blogs/recipes\" title=\"Beast Blender Recipes\">Check out our blog</a> for hundreds of simple, delicious, healthy recipes.</p>",
+        "text_size": "text-lg",
+        "card_color_scheme": "",
+        "columns_desktop": 4,
+        "column_gap": "none",
+        "enable_slider": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 20,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_vs_other_Sd6liCf": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_m6cfqE": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Best-In-Class Blending",
+            "feature_description": "Handle heavy duty blending with no bits or chunks",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_LDDiKL": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Premium Materials",
+            "feature_description": "Built to last, with high-quality vessels and components",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_iGdX8X": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Compact + Convenient",
+            "feature_description": "Takes up less space without compromising performance",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_gwrPDw": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Designed to Keep Up",
+            "feature_description": "Blend, sip, and go from premium blending vessels",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_3pCGPD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Doubles as Decor",
+            "feature_description": "Designed to display proudly on your counter",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_JPyyYB": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless Cleanup",
+            "feature_description": "No mess. Dishwasher safe",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_m6cfqE",
+        "row_LDDiKL",
+        "row_iGdX8X",
+        "row_gwrPDw",
+        "row_3pCGPD",
+        "row_JPyyYB"
+      ],
+      "disabled": true,
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "How We Compare",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "",
+        "col1_image": "shopify://shop_images/Comp-MegaBeast.png",
+        "col1_img_width": 180,
+        "col1_name": "Your Brand",
+        "brand_logo": "shopify://shop_images/Logo.png",
+        "col1_bg_color": "#ece9e6",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop beast",
+        "col1_btn_link": "#shopify-section-template--20731780759743__beast_featured_product_e8Fd8p",
+        "col1_btn_style": "btn--primary",
+        "col2_image": "shopify://shop_images/Comp-Countertop.png",
+        "col2_img_width": 180,
+        "col2_name": "Bulky Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comp-Personal.png",
+        "col3_img_width": 180,
+        "col3_name": "Cheap Personal Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#e8eaea",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 40,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collapsible_tabs_FARXX5": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_erneir": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I turn the GO on + off?",
+            "content": "<p>The Beast GO has a travel lock feature to prevent it from turning on in transit. To turn the unit ON, press and hold the power switch for 2 seconds. When the indicator light is white, your Beast GO Blender is ready to use. </p><p>If the light is orange, the Motor Base and Blending Vessel are not properly connected. The machine will turn OFF after 90 seconds of inactivity. To turn OFF manually, disassemble the blender so the light is orange, and press Power Switch once.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_JNCdVm": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How long does the battery last?",
+            "content": "<p>The GO features a rechargeable 3-cell 11.1V battery and comes with a USB-C charging port and cable. The GO takes under 2 hours to charge, and a full charge will last for approximately 13x blending cycles (30-seconds each).</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_VMhbwL": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I clean the GO?",
+            "content": "<p>The Blending Vessels, Lids, and Caps are all top-rack dishwasher safe. DO NOT wash the Motor Base in the dishwasher. Cover the charging port and rinse the Motor Base + Blade under running water. Use the Blade Cleaning Brush to clean thoroughly with soap and water. <strong>DO NOT submerge the Motor Base.</strong></p>",
+            "faq_video": "shopify://files/videos/How-To-Clean-Your-Beast-GO-Cordless-Blender.mp4",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_TRxkMA": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What should I do if the charging port gets wet during cleaning?",
+            "content": "<p>Be careful to cover the charging port when cleaning the unit. The Motor Base can withstand some exposure to water. If it gets wet, pat it dry it with a cloth and then let it air-dry before you plug it in to charge.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_pmidqw": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How should I store the GO?",
+            "content": "<p>Ensure the Motor Base + Blade are dry and attach the Blade Cover for safe storage and transport.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Fq7pNB": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What should I make in the Beast GO?",
+            "content": "<p>The GO is perfect for protein shakes, fresh fruit smoothies, salad dressings, sauces, salsas, dips, baby food, and more. It's also incredibly useful for chopping and grinding jobs in the kitchen, like grating cheese or grinding coffee beans and spices. If you're looking for more inspiration, check out our recipes.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_34aeMp": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can the Beast GO blend ice and frozen ingredients?",
+            "content": "<p>Yes! However we always recommend using enough liquid to help the blending process. Please refer to the User Guide for best blending practices.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_L8gVEr": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Where can you use the Beast GO?",
+            "content": "<p>You can use the go in AND out of the kitchen. Take it poolside, mountainside, to the backyard or on a picnic. Use it to fuel right after a workout at the gym!</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_VX9DQi": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can you take the GO on an airplane?",
+            "content": "<p>Based on TSA guidelines, we recommend packing your GO in a checked bag. Please ensure the Blade Cover is securely attached to the Motor Base and that the base is not connected to a Blending Vessel to comply with airline safety regulations. We also recommend checking with your specific airline, as security guidelines may vary.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_erneir",
+        "collapsible_item_JNCdVm",
+        "collapsible_item_VMhbwL",
+        "collapsible_item_TRxkMA",
+        "collapsible_item_pmidqw",
+        "collapsible_item_Fq7pNB",
+        "collapsible_item_34aeMp",
+        "collapsible_item_L8gVEr",
+        "collapsible_item_VX9DQi"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-large",
+        "padding_top": 50,
+        "padding_bottom": 100,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_V6PEDq",
+    "custom_content_GPWkLF",
+    "scrolling_promotion_rzTKyd",
+    "multicolumn_rFgTVU",
+    "image_with_text_hwR3yP",
+    "beast_product_features_RKwPK3",
+    "beast_featured_product_e8Fd8p",
+    "beast_recipe_carousel_FfAkLy",
+    "beast_vs_other_Sd6liCf",
+    "collapsible_tabs_FARXX5"
+  ]
+}

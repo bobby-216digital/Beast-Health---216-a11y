@@ -1,0 +1,1220 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_with_text_overlay_ecWN3f": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_ejz78q": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "EXCLUSIVELY AVAILABLE IN @home"
+          }
+        },
+        "heading_JnfrE7": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Meet Beast.</h2><h2>Now Available in </h2><h2>South Africa</h2>",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_iGRVwB": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Starting at R 2,499</strong></p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_JLW4Lk": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop now",
+            "button_link": "https://bash.com/brands/beast",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_ejz78q",
+        "heading_JnfrE7",
+        "text_iGRVwB",
+        "button_JLW4Lk"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/Prime-Day-26-Banner-Desktop.png",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-1",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "image_mobile": "shopify://shop_images/Prime-Day-26-Banner-Mobile.png",
+        "mobile_height": "adapt",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 70,
+        "offset_right": 0,
+        "content_split": false,
+        "content_alignment_m": "center",
+        "content_position_m": "m_top-center",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "scrolling_promotion_6cy9Hv": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_kxpf9g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vice-logo-transparent.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        },
+        "image_XfjWmf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_Cut_logo_svg.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        },
+        "image_7MMGLj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Women_s_Health_Logo.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        },
+        "image_m3gMmJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/usa-today-logo-black-transparent.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        },
+        "image_8hP9my": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Harper_s_Bazaar_Logo_svg.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 25
+          }
+        },
+        "image_aVQBHX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ThingTestingTrans.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        },
+        "image_A9QytF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/daily_beast_logo_-_black.png",
+            "image_height": 48,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 20
+          }
+        }
+      },
+      "block_order": [
+        "image_kxpf9g",
+        "image_XfjWmf",
+        "image_7MMGLj",
+        "image_m3gMmJ",
+        "image_8hP9my",
+        "image_aVQBHX",
+        "image_A9QytF"
+      ],
+      "name": "Logo scroller",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-1",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 50,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 0,
+        "padding_bottom": 20,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "video_with_text_8EyAQD": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_jmJFb6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Exclusively in @home",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_Ai7DjF": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Beast is proud to be available at the leading destination for contemporary homeware, furniture, and premium appliances.</p><p>Thank you @home, for helping us bring the benefits of blending to a region so near and dear to our heart!</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_TcVPcT": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop Beast in @home",
+            "button_link": "https://bash.com/brands/beast",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jmJFb6",
+        "text_Ai7DjF",
+        "button_TcVPcT"
+      ],
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/BeastAvailablein@home.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "16/9",
+        "description": "Beast in South Africa: exclusively available in @home",
+        "small_video": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": false,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_accordion_FGYxHy": {
+      "type": "image-with-accordion",
+      "blocks": {
+        "accordion_item_xTD8Pg": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Exclusively in @home",
+            "title_size": "h4",
+            "description": "<p>Thanks to our friends at @home, best-in-class blending has landed in South Africa. Stop by a store near you and feel the Beast difference for yourself.  Smooth blends and healthy habits are just a few minutes away!</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": true,
+            "use_video": false,
+            "image": "shopify://shop_images/Staying_Marathon-Ready_After_Long-Haul_Travel_-COVER_50.jpg",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_mxpEJR": {
+          "type": "accordion_item",
+          "disabled": true,
+          "settings": {
+            "title": "How it works",
+            "title_size": "h4",
+            "description": "<p>Walk your customers through the process step by step. Make it easy to understand.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_9nDDxh": {
+          "type": "accordion_item",
+          "disabled": true,
+          "settings": {
+            "title": "Get started today",
+            "title_size": "h4",
+            "description": "<p>Add a clear call to action here and encourage visitors to take the next step.</p>",
+            "button_label": "Shop now",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_xTD8Pg",
+        "accordion_item_mxpEJR",
+        "accordion_item_9nDDxh"
+      ],
+      "disabled": true,
+      "name": "Image with Accordion",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-11",
+        "heading": "See the Beast for yourself",
+        "heading_size": "h1",
+        "heading_accordion": "",
+        "heading_size_accordion": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "reverse_layout": true,
+        "media_width": "50%",
+        "accordion_width": "50%",
+        "column_vertical_align": "center",
+        "enable_sticky_media": false,
+        "column_gap": "large",
+        "media_ratio": "1/1",
+        "text_size": "text-base",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_steel_glass_bcJd8P": {
+      "type": "beast_steel_glass",
+      "blocks": {
+        "column_KKrmBJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_compare_tritan.webp",
+            "image_width": "full",
+            "title": "American-made Tritan™, lightweight and transparent",
+            "heading_size": "h4",
+            "text": "<h6>SOFT TOUCH BASE</h6><h6>REINFORCED 12-RIB WALLS</h6><h6>LIGHTWEIGHT</h6><h6>FREE OF PFAS/ BPAS / BPS</h6><h6>CLEAN, MODERN AND MINIMAL</h6>",
+            "text_size": "text-base",
+            "button_label": "shop Tritan®",
+            "button_style": "btn--primary",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Y4NgWb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Beast_compare_stainless.webp",
+            "image_width": "full",
+            "title": "Pure blending environment that keeps blends cold for up to 12 hours",
+            "heading_size": "h4",
+            "text": "<h6>DOUBLE-WALL INSULATION</h6><h6>NON-REACTIVE</h6><h6>TOTAL BLACKOUT</h6><h6>FREE OF PFAS/ BPAS / BPS</h6><h6>SLEEK, ELEVATED AND ULTRA-PREMIUM</h6>",
+            "text_size": "text-base",
+            "button_label": "shop Stainless",
+            "button_style": "btn--primary",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_KKrmBJ",
+        "column_Y4NgWb"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".section__header {padding-bottom: 2rem;}",
+        "h6 {color: #454545; border-color: #454545; padding: 8px 20px 5px; margin: 6px;}",
+        "h6:last-child {background: #000; color: #fff; width: 90%; max-width: 350px; padding: 10px 20px 7px; justify-content: center;}",
+        ".multicolumn-card__title {border-bottom: 1px solid #cfcfcf; padding-bottom: 15px; margin-bottom: 15px; max-width: 90%; margin-inline: auto;}",
+        ".btn {margin-top: 4.5rem;}"
+      ],
+      "name": "Beast Steel or Glass",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Tritan or Stainless?",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Choose the vessel material that suits your lifestyle.</p>",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 2,
+        "column_gap": "none",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 50,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_compare_lite_4NKpMX": {
+      "type": "beast-compare-lite",
+      "blocks": {
+        "compare_item_fh3MEL": {
+          "type": "compare-item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "card_title": "\"I blend daily and want a blender that can do everything\"",
+            "image": "shopify://shop_images/B85MSH-BL.png",
+            "product_title": "Beast Mighty 850",
+            "heading_size": "h4",
+            "product_description": "<p>Everyday family smoothies, great all-rounder</p>",
+            "bar1_title": "Power",
+            "bar1_text": "",
+            "bar1_value": 85,
+            "bar2_title": "Serving Size",
+            "bar2_text": "1-2",
+            "bar2_value": 85,
+            "bar3_title": "",
+            "bar3_text": "",
+            "bar3_value": 80,
+            "icon_1": "shopify://shop_images/Convenient_Icon_f5411d33-ad10-4d0b-8994-b8f674899b0a.webp",
+            "icon_title_1": "Smallest footprint",
+            "icon_2": "shopify://shop_images/Simple_Icon_13505003-1d8d-465d-a324-4878a20288a7.webp",
+            "icon_title_2": "Personal blending",
+            "icon_3": "shopify://shop_images/Leak_Resist_Icon_36f02982-7330-493e-9fff-6e0b23f32b83.webp",
+            "icon_title_3": "Easy to clean",
+            "button_label": "shop mighty",
+            "button_link": "",
+            "button_style": "btn--primary"
+          }
+        },
+        "compare_item_VPG3FC": {
+          "type": "compare-item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "card_title": "\"I regularly blend and often for multiple people\"",
+            "image": "shopify://shop_images/B12MSH-SG.png",
+            "product_title": "Beast Mega 1200",
+            "heading_size": "h4",
+            "product_description": "<p>Heavy daily use, meal prep, for the whole family.</p>",
+            "bar1_title": "Power",
+            "bar1_text": "",
+            "bar1_value": 100,
+            "bar2_title": "Serving Size",
+            "bar2_text": "3-4",
+            "bar2_value": 100,
+            "bar3_title": "",
+            "bar3_text": "",
+            "bar3_value": 80,
+            "icon_1": "shopify://shop_images/Convenient_Icon_f5411d33-ad10-4d0b-8994-b8f674899b0a.webp",
+            "icon_title_1": "Smallest footprint",
+            "icon_2": "shopify://shop_images/Simple_Icon_13505003-1d8d-465d-a324-4878a20288a7.webp",
+            "icon_title_2": "Personal blending",
+            "icon_3": "shopify://shop_images/Leak_Resist_Icon_36f02982-7330-493e-9fff-6e0b23f32b83.webp",
+            "icon_title_3": "Easy to clean",
+            "button_label": "shop mega",
+            "button_link": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "compare_item_fh3MEL",
+        "compare_item_VPG3FC"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".bcl-card {padding-top: 2rem;}",
+        ".bcl-card__title {display: none;}"
+      ],
+      "name": "Beast Compare Lite",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-11",
+        "mobile_compressed": true,
+        "bar_color": "#000000",
+        "padding_top": 50,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_product_features_Xr68jH": {
+      "type": "beast-product-features",
+      "blocks": {
+        "column_eCw4QB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Premium_Components.gif",
+            "image_width": "extra-large",
+            "title": "Premium Materials",
+            "heading_size": "h4",
+            "text": "<p>Built with stainless steel gearing and blades, and ultra-thick Tritan™ Blending Vessels for durability and performance</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_kQG7hq": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendCycle.gif",
+            "image_width": "extra-large",
+            "title": "Simple to Use",
+            "heading_size": "h4",
+            "text": "<p>With a single button and a timed blending cycle, you get consistently smooth results with less guesswork</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_EEdhk9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/BlendSipGoShort.gif",
+            "image_width": "extra-large",
+            "title": "Conveniently Portable",
+            "heading_size": "h4",
+            "text": "<p>With the drinking lid and straw system, your blending cup becomes your drinking cup for spill-proof satisfaction on-the-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yBLB77": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SmoothBlendsNew.gif",
+            "image_width": "extra-large",
+            "title": "Smooth Blends",
+            "heading_size": "h4",
+            "text": "<p>Ribbed vessels produce more turbulence and smoother blends: say goodbye to bits and chunks in your smoothies</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_eCw4QB",
+        "column_kQG7hq",
+        "column_EEdhk9",
+        "column_yBLB77"
+      ],
+      "name": "Beast Product Features",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Why Beast is Better",
+        "heading_size": "h1",
+        "product_select": "",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-inherit",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "large",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_vs_other_A9KijB": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_m6cfqE": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Smoother Blends",
+            "feature_description": "Handle heavy duty blending with no bits or chunks",
+            "col1_result": "yes",
+            "col2_result": "yes",
+            "col3_result": "no"
+          }
+        },
+        "row_LDDiKL": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Premium Materials",
+            "feature_description": "Built to last, with high-quality vessels and components",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_iGdX8X": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Compact + Convenient",
+            "feature_description": "Takes up less space without compromising performance",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "yes"
+          }
+        },
+        "row_gwrPDw": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Designed to Keep Up",
+            "feature_description": "Blend, sip, and go from premium blending vessels",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        },
+        "row_3pCGPD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Doubles as Decor",
+            "feature_description": "Designed to display proudly on your counter",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_JPyyYB": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless Cleanup",
+            "feature_description": "No mess. Dishwasher safe",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_m6cfqE",
+        "row_LDDiKL",
+        "row_iGdX8X",
+        "row_gwrPDw",
+        "row_3pCGPD",
+        "row_JPyyYB"
+      ],
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "heading": "How We Compare",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "",
+        "col1_image": "shopify://shop_images/Comp-MegaBeast.png",
+        "col1_img_width": 180,
+        "col1_name": "Your Brand",
+        "brand_logo": "shopify://shop_images/Logo.png",
+        "col1_bg_color": "#ece9e6",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop beast",
+        "col1_btn_link": "https://bash.com/brands/beast",
+        "col1_btn_style": "btn--primary",
+        "col2_image": "shopify://shop_images/Comp-Countertop.png",
+        "col2_img_width": 180,
+        "col2_name": "Bulky Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comp-Personal.png",
+        "col3_img_width": 180,
+        "col3_name": "Cheap Personal Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#e8eaea",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 20,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_ejiFPG": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_9LiWCm": {
+          "type": "heading",
+          "settings": {
+            "heading": "About Beast",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_KhJw4e": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Backed by over 25 years of blending experience, Beast Health was created to help you effortlessly enjoy more of nature's food. </p><p>Our award-winning personal blenders combine powerful performance, permium materials, and countertop-worthy designs to help you consume more whole foods every day.</p><p>Now we're partnering with the Springbok's own \"Beast\" to bring our best-in-class blenders to South Africa!</p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9LiWCm",
+        "text_KhJw4e"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-11",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Screenshot_2026-07-08_at_12.32.50_PM.png",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_reviews_2_NVnT7y": {
+      "type": "beast-reviews-2",
+      "blocks": {
+        "review_PqTd9x": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/UGC-RSA-LP-3.jpg",
+            "tag1": "Aesthetic",
+            "tag2": "Quiet",
+            "tag3": "",
+            "title": "<h4>Truly Love my Beast</h4>",
+            "content": "<p>\"... it's also the smoothest, quietest, and straightforward blender as well. I truly love my Beast and would never go back.\"</p>",
+            "author": "Pat Miles",
+            "video": "shopify://files/videos/UGC-Vid-1-Short.mp4",
+            "youtube_url": "",
+            "vimeo_url": "",
+            "autoplay": true,
+            "loop": true,
+            "muted": true
+          }
+        },
+        "review_E4DVdP": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/UGC-RSA-LP-1.jpg",
+            "tag1": "Quality",
+            "tag2": "Colors",
+            "tag3": "Design",
+            "title": "<h4>The Best Appliance</h4>",
+            "content": "<p>\"This is easily the best appliance I have ever owned. I use it every day... Great quality, cool look, just awesome...\"</p>",
+            "author": "Allise B.",
+            "video": "shopify://files/videos/UGC-Vid-2-Short.mp4",
+            "youtube_url": "",
+            "vimeo_url": "",
+            "autoplay": true,
+            "loop": true,
+            "muted": true
+          }
+        },
+        "review_YwfURC": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Whipped_Green_Goddess_Spinach_Dip.png",
+            "tag1": "Smooth Blends",
+            "tag2": "Powerful",
+            "tag3": "Beautiful",
+            "title": "<h4>Makes The Perfect Smoothie</h4>",
+            "content": "<p>\"I love this blender! It makes the perfect smoothie so quickly- super smooth consistency very time.\"</p>",
+            "author": "Iryna K",
+            "video": "shopify://files/videos/Beast Mini Sand AL.MOV",
+            "youtube_url": "",
+            "vimeo_url": "",
+            "autoplay": true,
+            "loop": true,
+            "muted": true
+          }
+        }
+      },
+      "block_order": [
+        "review_PqTd9x",
+        "review_E4DVdP",
+        "review_YwfURC"
+      ],
+      "name": "Beast Reviews 2.0",
+      "settings": {
+        "color_scheme": "scheme-11",
+        "star_rating": 5,
+        "title": "<h2>Discover the Beast Difference</h2><p>Don't just take our word for it. Take it from our thousands of happy customers. Or better yet, find out for yourself!</p>",
+        "padding_top": 60,
+        "padding_bottom": 12
+      }
+    },
+    "beast_product_group_ygtKX3": {
+      "type": "beast-product-group",
+      "blocks": {
+        "tab_PGdC79": {
+          "type": "tab",
+          "settings": {
+            "title": "Mighty 850",
+            "tag": "mighty"
+          }
+        },
+        "tab_QCqCke": {
+          "type": "tab",
+          "settings": {
+            "title": "Mega 1200",
+            "tag": "mega"
+          }
+        },
+        "card_gTYyWY": {
+          "type": "card",
+          "settings": {
+            "tag": "mighty",
+            "color_scheme": "scheme-1",
+            "subheading": "Single-Serve",
+            "heading": "Beast® Mighty 850 Blender",
+            "heading_size": "h4",
+            "price": "R 2,499",
+            "pill": "MIGHTY 850",
+            "image": "shopify://shop_images/Comp-B6MR-BL.png",
+            "feature_1": "850W Blender Base + Blade",
+            "feature_2": "640ml Vessel + Storage Lid",
+            "feature_3": "Straw Cap + Straws",
+            "feature_4": "",
+            "feature_5": "",
+            "description": "",
+            "button_label": "shop mighty 850",
+            "button_link": "https://bash.com/beast-mighty-blender-850-carbon-black-153301abeg7/p",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_gfY9D9": {
+          "type": "card",
+          "settings": {
+            "tag": "mighty",
+            "color_scheme": "scheme-1",
+            "subheading": "MULTI-SERVING",
+            "heading": "Beast® Mega 1200 Plus",
+            "heading_size": "h4",
+            "price": "R 3,999",
+            "pill": "",
+            "image": "shopify://shop_images/Comp-B12MH-SG.png",
+            "feature_1": "1200W Blender Base + Blade",
+            "feature_2": "1200mL Vessel + Drinking Lid",
+            "feature_3": "1000mL Vessel + Storage Lid",
+            "feature_4": "500mL Vessel + Storage Lid",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "",
+            "button_label": "shop mega 1200 plus",
+            "button_link": "https://bash.com/beast-mega-blender-1200-plus-sage-153301abeg3/p",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_6WEAnM": {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-1",
+            "subheading": "Single-Serve",
+            "heading": "Beast® Mighty 850 Blender",
+            "heading_size": "h4",
+            "price": "R 2,499",
+            "pill": "",
+            "image": "shopify://shop_images/Comp-B85MR-BE.png",
+            "feature_1": "850W Blender Base + Blade",
+            "feature_2": "640ml Vessel + Storage Lid",
+            "feature_3": "Straw Cap + Straws",
+            "feature_4": "",
+            "feature_5": "",
+            "description": "",
+            "button_label": "shop mighty 850",
+            "button_link": "https://bash.com/beast-mighty-blender-850-carbon-black-153301abeg7/p",
+            "button_style": "btn--primary"
+          }
+        },
+        "card_kdzVzK": {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-1",
+            "subheading": "MULTI-SERVING",
+            "heading": "Beast® Mega 1200 Plus",
+            "heading_size": "h4",
+            "price": "R 3,999",
+            "pill": "MEGA 1200",
+            "image": "shopify://shop_images/Comp-B12MH-SG.png",
+            "feature_1": "1200W Blender Base + Blade",
+            "feature_2": "1200mL Vessel + Drinking Lid",
+            "feature_3": "1000mL Vessel + Storage Lid",
+            "feature_4": "500mL Vessel + Storage Lid",
+            "feature_5": "Carry Cap, Straw Cap + Straws",
+            "description": "",
+            "button_label": "shop mega 1200 plus",
+            "button_link": "https://bash.com/beast-mega-blender-1200-plus-sage-153301abeg3/p",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "tab_PGdC79",
+        "tab_QCqCke",
+        "card_gTYyWY",
+        "card_gfY9D9",
+        "card_6WEAnM",
+        "card_kdzVzK"
+      ],
+      "custom_css": [
+        ".pcg-card {border: 1px solid #f9f6ed;}",
+        ".pcg-card__image-wrap {margin-top: 2rem;}"
+      ],
+      "name": "Product card group",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-11",
+        "heading": "Blend like a Beast",
+        "heading_size": "hd1",
+        "description": "<p>The only blenders that combine performance, convenience and nutrient protection into a tool you’ll love to use, every day.</p>",
+        "text_size": "text-lg",
+        "gap": "medium",
+        "card_radius": 16,
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_myLQtq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_CDnzbz": {
+          "type": "heading",
+          "settings": {
+            "heading": "Exclusively available in @home",
+            "heading_size": "hd1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CDnzbz"
+      ],
+      "custom_css": [
+        ".rich-text__text {max-width: 640px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "padding_top": 50,
+        "padding_bottom": 20,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_UcHGnT": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"locator-widget\">\n  <div data-stockist-widget-tag=\"u18454\">Loading store locator from\n    <a href=\"https://stockist.co\">Stockist store locator</a>...</div>\n\n  <script>\n\nwindow.__stockist_pre_selected_query = 'South Africa';\n    window.stockistPreselectedFilters = ['flt_np7ywv6p'];\n  </script>\n\n  <script>\n    (function(s,t,o,c,k){c=s.createElement(t);c.src=o;c.async=1;\n    k=s.getElementsByTagName(t)[0];k.parentNode.insertBefore(c,k);\n    })(document,'script','//stockist.co/embed/v1/widget.min.js');\n  </script>\n</div>",
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 50
+      }
+    },
+    "beast_help_faq_m843hH": {
+      "type": "beast-help-faq",
+      "blocks": {
+        "faq_pWNYFJ": {
+          "type": "faq",
+          "settings": {
+            "title": "About Beast Blenders",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_BxYXQp": {
+          "type": "faq",
+          "settings": {
+            "title": "What’s the difference between the Mighty 850 and the Mega 1200 Plus?",
+            "content": "<p>Both blenders deliver Beast's signature smooth blending performance. The main differences are power, capacity, and the blending vessels included.<br/><br/>The Mighty 850 is our most versatile blender, ideal for everyday smoothies, protein shakes, and frozen ingredients. It comfortably makes 1–2 servings.<br/><br/>The Mega 1200+ is our most powerful blender, designed for larger blends, thicker recipes, batch prep, and families. It comfortably makes 2–3 servings and includes both a 1200 mL Blending Vessel and a 500 mL Blending Vessel for added versatility.</p>",
+            "parent_id": false,
+            "uniq_q": "c1q1"
+          }
+        },
+        "faq_qUqR3c": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the Blending Vessels made of?",
+            "content": "<p>Beast blending vessels are made of ultra-durable, BPA-free Tritan™ plastic. These vessels are uniquely designed to be about 2.5 times thicker than standard blending vessels to prevent warping and leaking. They also feature a grippy TPE overmold and internal ribs for better blending turbulence. </p>",
+            "parent_id": false,
+            "uniq_q": "c1q2b"
+          }
+        },
+        "faq_PMeLXq": {
+          "type": "faq",
+          "settings": {
+            "title": "In what order should I fill my Blending Vessel?",
+            "content": "<p>For the smoothest blend, start with your liquids then move to ice and produce. Next, add your leafy greens and top with powders, nuts, nut butter, seeds, or honey. We promise it makes a difference – try it for yourself!</p>",
+            "parent_id": false,
+            "uniq_q": "c1q2"
+          }
+        },
+        "faq_DGXLYM": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I pulse ingredients?",
+            "content": "<p>To pulse, press and release the Blend button in short intervals until you've reached your desired texture. Pulsing is ideal for chopping ingredients, creating chunkier textures, or controlling the consistency of your blend.</p>",
+            "parent_id": false,
+            "uniq_q": "c1q3"
+          }
+        },
+        "faq_qm6bLV": {
+          "type": "faq",
+          "settings": {
+            "title": "What do the lights on the front of the unit mean?",
+            "content": "<p>The LED lights communicate your blender's status throughout the blending process.<br/><br/>Solid white: Ready to blend.<br/>Pulsing light: Blending cycle in progress.<br/>Flashing lights: The blender may not be assembled correctly or the motor has activated a safety feature. Check that the vessel is securely attached and refer to the user manual if needed.</p>",
+            "parent_id": false,
+            "uniq_q": "c1q4"
+          }
+        },
+        "faq_XxdLVL": {
+          "type": "faq",
+          "settings": {
+            "title": "Where can I find the user manual for my blender?",
+            "content": "<p>A printed user manual is included in the box with every Beast blender. You can also access the latest digital version on the Beast website by visiting the Support section and selecting your blender model.</p>",
+            "parent_id": false,
+            "uniq_q": "c1q5"
+          }
+        },
+        "faq_jHgLkH": {
+          "type": "faq",
+          "settings": {
+            "title": "Care + Cleaning",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_4dXPte": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I clean and care for my Beast® blender?",
+            "content": "<p>We recommend washing your blender blade with warm soapy water and a brush after every use. The Blending Vessels, lids, caps, and other accessories are all top-rack dishwashwer safe. Do not put the blender base in the dishwasher.<br/><br/>For more detailed care instructions for each Beast® Blender, please refer to the user manual that came with your product. You can also download the user manual for your respective blender above.</p>",
+            "parent_id": false,
+            "uniq_q": "c2q1"
+          }
+        },
+        "faq_QPRJbT": {
+          "type": "faq",
+          "settings": {
+            "title": "How often should I replace the blade?",
+            "content": "<p>We recommend replacing your blade every 6-12 months. To shop the blade compatible with your Beast® Blender, please visit this page.</p>",
+            "parent_id": false,
+            "uniq_q": "c2q2"
+          }
+        },
+        "faq_kn9fKe": {
+          "type": "faq",
+          "settings": {
+            "title": "Are the Mighty 850 and Mega 1200+ dishwasher safe?",
+            "content": "<p>Blending Vessels, Lids, Caps, and other accessories can be washed on the top rack of the dishwasher. Do not wash the Blender Base in the dishwasher. We recommend cleaning your blender blade with warm soapy water and a brush after every use. All components of the Hydration Bottles can be washed on the top rack of the dishwasher.<br/><br/>For more detailed care instructions, please refer to the user manual that came with your product. You can also download the user manual for your respective blender below.</p>",
+            "parent_id": false,
+            "uniq_q": "c2q3"
+          }
+        },
+        "faq_kxyGxM": {
+          "type": "faq",
+          "settings": {
+            "title": "Troubleshooting",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_3Gkfeg": {
+          "type": "faq",
+          "settings": {
+            "title": "Why isn’t my blender blending?",
+            "content": "<p>If the indicator light is off, please ensure the blender is plugged in and use the orange power switch to turn the unit on. If the indicator light is on, the color of the light will reflect the state of the blender. If the indicator light is amber or orange, the blender is detecting that the unit is not properly assembled.<br/><br/>Please confirm that the Blade is firmly threaded onto the Blending Vessel, and then confirm that the Blade and Vessel are securely connected to the Blender Base by twisting onto the base until it clicks into place. At this point the indicator light should be solid white, which means the unit is ready to blend.</p>",
+            "parent_id": false,
+            "uniq_q": "c3q1"
+          }
+        },
+        "faq_dkrAVf": {
+          "type": "faq",
+          "settings": {
+            "title": "Why am I having trouble removing the Blade from the Blending Vessel?",
+            "content": "<p>This can happen because blending creates pressure inside the Blending Vessel, particularly when the Blending Vessel is over-filled. Be careful not to over-fill your Blending Vessel, and mind the max fill line.<br/><br/>If you're having issues removing the blade from the vessel, please set it down, allow your blend to settle, and try a few minutes later. If you are facing this issue repeatedly, please consider purchasing our wrench that will give you additional leverage when assembling or dis-assembling the blade and Blending Vessel.</p>",
+            "parent_id": false,
+            "uniq_q": "c3q2"
+          }
+        },
+        "faq_p9ifGE": {
+          "type": "faq",
+          "settings": {
+            "title": "Why are my ingredients not fully blended?",
+            "content": "<p>The most common reasons that ingredients may not be fully blended are 1) lack of sufficient liquid and 2) an over-filled Blending Vessel.<br/><br/>For best results, we recommend that at least 1/3 of your ingredients are liquid. When filling your Blending Vessel, be mindful not to fill past the max fill line, and add your ingredients in the following order: 1) liquids 2) ice 3) fresh or frozen produce 4) leafy greens 5) powders, seeds, and nut butters.<br/><br/>Upon assembling the Blade and flipping the Blending Vessel, the heavy ingredients added first will weigh down the ingredients that were added last, and the ingredients added last will interact with the Blade first. We also recommend pulsing ingredients 2-3 times with fresh ingredients or 3-5 times with frozen ingredients before initiating a blend cycle.</p>",
+            "parent_id": false,
+            "uniq_q": "c3q3"
+          }
+        },
+        "faq_9FNyra": {
+          "type": "faq",
+          "settings": {
+            "title": "Safety",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_wVBDWr": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I blend hot ingredients, particularly liquids, in my Beast Blender?",
+            "content": "<p>NEVER BLEND HOT INGREDIENTS.<br/><br/>Doing so may cause excessive steam and pressure to build up in the Vessel, resulting in the potential risk of the Vessel and Blender Base separating and thereby possibly resulting in personal injury and/or property damage.<br/><br/>For more details and information on which ingredients are safe to blend, and other safety warnings, please refer to the Safety Warnings in the user manual.</p>",
+            "parent_id": false,
+            "uniq_q": "c4q2"
+          }
+        },
+        "faq_YigJeV": {
+          "type": "faq",
+          "settings": {
+            "title": "Are Blending Vessels microwave safe?",
+            "content": "<p>No, Beast Health™ Vessels and accessories are not intended to be used in the microwave, which may result in damage to the accessories.</p>",
+            "parent_id": false,
+            "uniq_q": "c4q1"
+          }
+        },
+        "faq_cfM8KC": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I blend carbonated ingredients or rising agents in my Beast Blender?",
+            "content": "<p>NEVER BLEND CARBONATED INGREDIENTS OR RISING AGENTS IN THE BEAST® BLENDER.<br/><br/>These ingredients incorporate air bubbles that produce foam and cause breads and cakes to rise. Blending these ingredients may cause excessive pressure buildup in the container and may cause personal injury to the user or property damage. Common leavening agents such as baking powder, baking soda, cream of tartar, cultured or fermented ingredients, egg whites, salt of hartshorn, whey protein, sesa moss, and yeast should not be blended in the Beast® Blender.<br/><br/>For more details and information on which ingredients are safe to blend, and other safety warnings, please refer to the Safety Warnings in the user manual.</p>",
+            "parent_id": false,
+            "uniq_q": "c4q3"
+          }
+        },
+        "faq_NCATzV": {
+          "type": "faq",
+          "settings": {
+            "title": "Help + Other",
+            "content": "",
+            "parent_id": true,
+            "uniq_q": ""
+          }
+        },
+        "faq_KAHAJy": {
+          "type": "faq",
+          "settings": {
+            "title": "I need more help. Who do I reach out to for customer service help?",
+            "content": "<p>Please email us at help@thebeast.com and we'll try to get back to you as soon as possible!</p>",
+            "parent_id": false,
+            "uniq_q": "c5q1"
+          }
+        }
+      },
+      "block_order": [
+        "faq_pWNYFJ",
+        "faq_BxYXQp",
+        "faq_qUqR3c",
+        "faq_PMeLXq",
+        "faq_DGXLYM",
+        "faq_qm6bLV",
+        "faq_XxdLVL",
+        "faq_jHgLkH",
+        "faq_4dXPte",
+        "faq_QPRJbT",
+        "faq_kn9fKe",
+        "faq_kxyGxM",
+        "faq_3Gkfeg",
+        "faq_dkrAVf",
+        "faq_p9ifGE",
+        "faq_9FNyra",
+        "faq_wVBDWr",
+        "faq_YigJeV",
+        "faq_cfM8KC",
+        "faq_NCATzV",
+        "faq_KAHAJy"
+      ],
+      "name": "Beast Help and FAQ",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "image_with_text_overlay_ecWN3f",
+    "scrolling_promotion_6cy9Hv",
+    "video_with_text_8EyAQD",
+    "image_with_accordion_FGYxHy",
+    "beast_steel_glass_bcJd8P",
+    "beast_compare_lite_4NKpMX",
+    "beast_product_features_Xr68jH",
+    "beast_vs_other_A9KijB",
+    "image_with_text_ejiFPG",
+    "beast_reviews_2_NVnT7y",
+    "beast_product_group_ygtKX3",
+    "rich_text_myLQtq",
+    "custom_liquid_UcHGnT",
+    "beast_help_faq_m843hH",
+    "main"
+  ]
+}

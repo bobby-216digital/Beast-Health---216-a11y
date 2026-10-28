@@ -1,0 +1,585 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "custom_css": [],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "slideshow_AxHhbA": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_WFXQpw": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Activate_Your_Warranty_Hero.webp",
+            "background_mobile": "shopify://shop_images/Activate_Your_Warranty_Hero_Mobile.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#ffffff",
+            "title": "<h1>Activate Your Warranty</h1>",
+            "heading_size": "hd1",
+            "subheading": "Getting Started",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "register your product",
+            "button_link": "https://thebeast.com/apps/redo/returns-portal/login?register_only=true",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_WFXQpw"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Activate Your Warranty"
+      }
+    },
+    "rich_text_VFkYEe": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_BtC7ym": {
+          "type": "heading",
+          "settings": {
+            "heading": "Welcome to Beast Health.",
+            "heading_size": "h4"
+          }
+        },
+        "text_yGtaTc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Congratulations on making such an excellent decision for your health. Your mother is very proud.</p><p>After you <a href=\"https://thebeast.com/apps/redo/returns-portal/login?register_only=true\" target=\"_blank\" title=\"https://thebeast.com/apps/redo/returns-portal/login?register_only=true\">register your product</a> for your 2-year warranty, check out the recipes, tips, and tricks below.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BtC7ym",
+        "text_yGtaTc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_fyYFpD": {
+      "type": "custom-content",
+      "blocks": {
+        "text_card_with_image_NqYCQd": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Tips_for_Smoothest_Results.webp",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>Tips for Smoothest Results</p>",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<ul><li><strong>Don't overfill your vessel!</strong> Mind the max line.</li></ul><p></p><ul><li><strong>Add liquid first, and plenty of it.</strong> Roughly 1/3 of your ingredients (or more) should be liquid.</li></ul><p></p><ul><li><strong>Next add heavy ingredients, like ice.</strong> Add seeds, powders, and nut butters last, so that they engage with the blade first.*</li></ul><p></p><ul><li><strong>Pulse a few times to mix ingredients</strong> before initiating the blending cycle.</li></ul><p></p><ul><li><strong>Use ice or frozen fruit for a creamier, smoother texture.</strong> Ingredients like avocado or frozen cauliflower can also achieve a similar effect.</li></ul><p></p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "width": "50%",
+            "alignment": "start",
+            "full_column_height": false,
+            "block_custom_class": ""
+          }
+        },
+        "text_card_with_image_BRyVTb": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/How_to_Clean_Your_Beast.webp",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>How To Clean Your Beast</p>",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<ul><li>Use warm water, dish soap, and a bottle brush to clean your Blending Vessel and Blade after every use.</li></ul><p></p><ul><li>For a deeper clean, all parts of the blender <em>except the blender base</em> are dishwasher safe.</li></ul><p></p><ul><li>Always allow all components to fully dry before reassembling.</li></ul><p></p><p><strong>Tip:</strong> For a quick light clean, rinse your Blending Vessel, then fill it with a little soap and 1-2 cups of warm water and run a 60-second blending cycle.</p>",
+            "text_size": "text-base",
+            "button_label": "watch the video",
+            "button_link": "#video",
+            "button_style": "btn--secondary",
+            "width": "50%",
+            "alignment": "start",
+            "full_column_height": false,
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_card_with_image_NqYCQd",
+        "text_card_with_image_BRyVTb"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "extra-small",
+        "row_gap": "none",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 20,
+        "padding_bottom": 40,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "slideshow_N4GaDQ": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_MYecdz": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Welcome_Nutritional_Guidance.webp",
+            "overlay_background": "linear-gradient(#000000, #000000)",
+            "content_background": "",
+            "content_position": "top-left",
+            "text_alignment": "left",
+            "content_color": "#000000",
+            "title": "<p>Beast Living</p>",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>Beast Health is not a blender brand, it's a lifestyle. Visit our blog to learn more about the power of nature's foods from nutritionists, dietitians, and other experts.</p>",
+            "description_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--secondary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MYecdz"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "fixed",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Beast Health Nutritional Guidance"
+      }
+    },
+    "custom_content_7yeCrB": {
+      "type": "custom-content",
+      "blocks": {
+        "article_list_6e7Nq8": {
+          "type": "article_list",
+          "settings": {
+            "blog_list": "journal",
+            "blog_list_show_date": false,
+            "blog_list_show_excerpt": false,
+            "blog_list_show_author": true,
+            "blog_list_show_button": false,
+            "blog_list_title_size": "h4",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "article_list_6e7Nq8"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_PVPNpc": {
+      "type": "custom-content",
+      "blocks": {
+        "text_card_with_image_DYJApr": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Accessories_and_Parts.webp",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>Accessories & Parts</p>",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Need extra vessels, lids, straws? Perhaps a new blade? Shop compatible parts & accessories for your Beast Blender at the link below.</p>",
+            "text_size": "text-base",
+            "button_label": "shop accessories",
+            "button_link": "https://thebeast.com/collections/accessories?view=accessories",
+            "button_style": "btn--secondary",
+            "width": "50%",
+            "alignment": "start",
+            "full_column_height": false,
+            "block_custom_class": ""
+          }
+        },
+        "text_card_with_image_rmYxn3": {
+          "type": "text_card_with_image",
+          "settings": {
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Fuel_Up.webp",
+            "image_ratio": "adapt",
+            "image_width": 100,
+            "heading": "<p>Read <em>Fuel Up</em></p>",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Simple, easy, and powerful advice to help you cheat your way to good health using a tool that 90 percent of households already own</p>",
+            "text_size": "text-base",
+            "button_label": "get your copy",
+            "button_link": "shopify://products/fuel-up",
+            "button_style": "btn--secondary",
+            "width": "50%",
+            "alignment": "start",
+            "full_column_height": false,
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_card_with_image_DYJApr",
+        "text_card_with_image_rmYxn3"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "extra-small",
+        "row_gap": "none",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "slideshow_c4e8Y4": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_Yfz6Fq": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Starter_Recipes_Desktop.webp",
+            "background_mobile": "shopify://shop_images/Starter_Recipes_Mobile.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "content_color": "#ffffff",
+            "title": "<p>Recipes To Get You Started</p>",
+            "heading_size": "h1",
+            "subheading": "",
+            "description": "<p>If you're not sure where to start, visit our blog for inspiration and ideas.</p>",
+            "description_size": "text-base",
+            "button_label": "view all recipes",
+            "button_link": "shopify://blogs/recipes",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_Yfz6Fq"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "fixed",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Beast Health Nutritional Guidance"
+      }
+    },
+    "custom_content_9aGQ33": {
+      "type": "custom-content",
+      "blocks": {
+        "blog_JVjm6t": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/berry-blend",
+            "featured_blog": false,
+            "featured_blog_bg": "#f6f2ee",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_CnrXhR": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/colins-dessert-blend",
+            "featured_blog": false,
+            "featured_blog_bg": "#f6f2ee",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_JQpykU": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/romesco-dip",
+            "featured_blog": false,
+            "featured_blog_bg": "#f6f2ee",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h5",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        },
+        "blog_XNMhV6": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/green-refresh-smoothie",
+            "featured_blog": false,
+            "featured_blog_bg": "#f6f2ee",
+            "featured_blog_text": "#000000",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": false,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h6",
+            "width": "25%"
+          }
+        }
+      },
+      "block_order": [
+        "blog_JVjm6t",
+        "blog_CnrXhR",
+        "blog_JQpykU",
+        "blog_XNMhV6"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "extra-small",
+        "row_gap": "small",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_Y8afcb": {
+      "type": "video",
+      "custom_css": [
+        ".section-video {max-width: 960px; margin: 0 auto;}"
+      ],
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "full",
+        "video_url": "https://www.youtube.com/watch?v=1znh-KdhWcw",
+        "cover_image": "shopify://shop_images/Beast_Maintenance_Video_Cover.jpg",
+        "video_ratio": "adapt",
+        "description": "How to clean your Beast Blender",
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 30,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_QNYnHk": {
+      "type": "custom-content",
+      "blocks": {
+        "text_LnKwyW": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p><strong>*Note</strong>: If you are using the GO Cordless Blender with the Easy Fill Vessel, you should add liquid first, followed by seeds, powders, and nut butters next. Heavy ingredients like ice should be added last. and an extra splash of liquid never hurt.</p>",
+            "text_accordion": false,
+            "text_size": "text-sm",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "content_alignment": "left",
+            "width": "100%",
+            "alignment": "center",
+            "block_custom_class": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_LnKwyW"
+      ],
+      "custom_css": [
+        ".rich-text {max-width: 760px; margin: 0 auto; font-weight: 400; color: #555;}"
+      ],
+      "name": "t:sections.custom-content.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_liquid_dqCyge": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        "iframe {width: 100%; margin: 0 auto;}"
+      ],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"activation\" class=\"register__beast\">\n    <iframe src=\"https://docs.google.com/forms/d/e/1FAIpQLScJ3d7r2DMWEUEYBuCf8S0QkP1h1YtJooep9URVei3Ex7fDqw/viewform?embedded=true\" width=\"640\" height=\"3500\" frameborder=\"0\" marginheight=\"0\" marginwidth=\"0\">Loading…</iframe>\n</div>",
+        "color_scheme": "scheme-2",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_AxHhbA",
+    "rich_text_VFkYEe",
+    "custom_content_fyYFpD",
+    "slideshow_N4GaDQ",
+    "custom_content_7yeCrB",
+    "custom_content_PVPNpc",
+    "slideshow_c4e8Y4",
+    "custom_content_9aGQ33",
+    "video_Y8afcb",
+    "custom_content_QNYnHk",
+    "custom_liquid_dqCyge"
+  ]
+}

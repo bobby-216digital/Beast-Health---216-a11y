@@ -1,0 +1,679 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_B6Apzf": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_aKHj6z": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/recipe_page_hero_desktop.webp",
+            "background_mobile": "shopify://shop_images/recipe_page_hero_mobile.webp",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "content_color": "#000000",
+            "title": "",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "",
+            "description_size": "text-base",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_aKHj6z"
+      ],
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": ""
+      }
+    },
+    "recipe_category_carousel_rQTCBJ": {
+      "type": "recipe-category-carousel",
+      "blocks": {
+        "column_J6bRGL": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Patricia_s_Simple_Pea_Spread.png",
+            "image_width": "full",
+            "title": "Holiday Party Prep",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Holiday-Party-Prep",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_FX9tkt": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image_width": "full",
+            "title": "Feel-Good Favorites",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "add tag",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_h4TX8j": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image_width": "full",
+            "title": "Weekday Staples",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "add tag",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_jEHcTg": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Pineapple_Mint_Smoothie.png",
+            "image_width": "full",
+            "title": "Beat the Heat",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_BeatHeat",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_yrJqUy": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Veggie_Cottage_Cheese_Scramble.png",
+            "image_width": "full",
+            "title": "Post Workout Fuel",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Post-Workout-Fuel",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_d4a3Y4": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Gingerbread_Latte_Smoothie.png",
+            "image_width": "full",
+            "title": "Festive Flavors",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Fall-Flavors",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_mNnCFw": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Toddle_Brain_Booster_Smoothie.png",
+            "image_width": "full",
+            "title": "Winter Wellness",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Immunity-Boosting",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ggGCix": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Berry_Mango_Smoothie.png",
+            "image_width": "full",
+            "title": "Kid-Friendly",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Kid-Friendly",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_gT9CVG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_8_fc5f8f57-d8ab-4f0b-a965-ef61fc29938a-3324455.webp",
+            "image_width": "full",
+            "title": "Fall Smoothies",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_FallSmoothies",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_y7AFJf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Creamy_Tomato_Basil_Soup-906302-4695543_4607e577-071a-4c92-9ab9-c7412f7d7fa4-7126960.webp",
+            "image_width": "full",
+            "title": "Autumnal Savory Staples",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Autumn-Staples",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_nWLHrX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Pumpkin_Chia_Mousse_Pudding-326193-8297585-1888134-9317020_a4f97a65-2917-4f61-af17-26af2bc9f370-3318629.webp",
+            "image_width": "full",
+            "title": "Cozy Cafe-Style",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Cozy-Cafe",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_aHPxhK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Kiwi_Spinach_Citrus_Smoothie.png",
+            "image_width": "full",
+            "title": "Reset + Refresh",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Reset&Refresh",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Rb7YwM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_12_c52744d5-7b45-4e14-b5ae-a3d52857d394.jpg",
+            "image_width": "full",
+            "title": "Al Fresco",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_AlFresco",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_zYt4nr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_1_b3c84be0-0e82-4540-9b4c-424aa6b0cfb1.jpg",
+            "image_width": "full",
+            "title": "High Fiber",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_High-Fiber",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_VAzjTW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Matcha_Coconut_Pudding.png",
+            "image_width": "full",
+            "title": "Morning Rituals",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Morning-Rituals",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_JP4Q4j": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/high_protein.webp",
+            "image_width": "full",
+            "title": "High Protein",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_High-Protein",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_xnfXYH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/gut_friendly.webp",
+            "image_width": "full",
+            "title": "Gut Friendly",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Gut-Friendly",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_gKQWV6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/fuel_up_72dbb870-bbc2-4323-b2ce-26ba4c35ff07.webp",
+            "image_width": "full",
+            "title": "From <em>Fuel Up</em>",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Featured_Fuel-Up-Blends",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_J6bRGL",
+        "column_FX9tkt",
+        "column_h4TX8j",
+        "column_jEHcTg",
+        "column_yrJqUy",
+        "column_d4a3Y4",
+        "column_mNnCFw",
+        "column_ggGCix",
+        "column_gT9CVG",
+        "column_y7AFJf",
+        "column_nWLHrX",
+        "column_aHPxhK",
+        "column_Rb7YwM",
+        "column_zYt4nr",
+        "column_VAzjTW",
+        "column_JP4Q4j",
+        "column_xnfXYH",
+        "column_gKQWV6"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "heading": "Featured Recipes",
+        "heading_size": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 6,
+        "column_gap": "medium",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 80,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_iq9LaM": {
+      "type": "custom-content",
+      "blocks": {
+        "blog_Wdpqjy": {
+          "type": "blog",
+          "settings": {
+            "article": "journal/why-your-blender-might-be-the-missing-piece-in-your-gut-routine",
+            "featured_blog": true,
+            "featured_blog_bg": "#6e8d84",
+            "featured_blog_text": "#ffffff",
+            "heading_title": "From The Journal",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": true,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h5",
+            "width": "33%"
+          }
+        },
+        "blog_HBFKjW": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/the-ultimate-beast-smoothie",
+            "featured_blog": false,
+            "featured_blog_bg": "",
+            "featured_blog_text": "",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": true,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h5",
+            "width": "33%"
+          }
+        },
+        "blog_MDynrD": {
+          "type": "blog",
+          "settings": {
+            "article": "recipes/the-gut-healing-smoothie",
+            "featured_blog": false,
+            "featured_blog_bg": "",
+            "featured_blog_text": "",
+            "heading_title": "",
+            "blog_heading_size": "h3",
+            "blog_show_date": false,
+            "blog_show_excerpt": true,
+            "blog_show_button": false,
+            "portrait_img": false,
+            "card_title_size": "h5",
+            "width": "33%"
+          }
+        }
+      },
+      "block_order": [
+        "blog_Wdpqjy",
+        "blog_HBFKjW",
+        "blog_MDynrD"
+      ],
+      "name": "Featured Blog",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "small",
+        "row_gap": "inherit",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "custom_content_6qJqLJ": {
+      "type": "custom-content",
+      "blocks": {
+        "image_card_4M3YLg": {
+          "type": "image_card",
+          "name": "Banner",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/Fuel-Up-Desktop.webp",
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 0,
+            "heading": "Fuel Up",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Simple, easy, and powerful advice to help you cheat your way to good health</p>",
+            "button_label": "get your copy today",
+            "button_style": "btn--primary",
+            "content_position": "middle-center",
+            "content_alignment": "center",
+            "content_spacing": "small",
+            "card_link": "shopify://products/fuel-up",
+            "color_scheme_mobile": "scheme-1",
+            "image_mobile": "shopify://shop_images/Fuel-Up-Mobile.webp",
+            "show_text_below": false,
+            "content_alignment_mobile": "center",
+            "width": "100%",
+            "alignment": "center",
+            "block_custom_class": "recipe-fuelup-hero"
+          }
+        }
+      },
+      "block_order": [
+        "image_card_4M3YLg"
+      ],
+      "name": "Wide Banner",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "enable_sticky_column": false,
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "column_gap": "medium",
+        "row_gap": "large",
+        "column_alignment": "left",
+        "row_alignment": "center",
+        "swipe_on_mobile": false,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "recipe_blogs_carousel_cJL8fj": {
+      "type": "Recipe-blogs-carousel",
+      "blocks": {
+        "column_ggVb77": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/smoothies.webp",
+            "image_width": "full",
+            "title": "Smoothies",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Smoothies",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_UttyWV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/sauces_dressings.jpg",
+            "image_width": "full",
+            "title": "Sauces + Dressings",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Dressings-and-Sauces",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_dcBtFT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/juices_infusions.jpg",
+            "image_width": "full",
+            "title": "Juices + Infusions",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Juices-and-Infusions",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_pKYWPH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/cocktails.jpg",
+            "image_width": "full",
+            "title": "Cocktails",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Cocktails",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_XW9GiK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/dips_spreads.webp",
+            "image_width": "full",
+            "title": "Dips + Spreads",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Dips-and-Spreads",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_WDxQhf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/breakfast.webp",
+            "image_width": "full",
+            "title": "Breakfast",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Breakfast",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_p63TkD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/desserts.webp",
+            "image_width": "full",
+            "title": "Desserts",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Desserts",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_gDCAKQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/beyond_blending.webp",
+            "image_width": "full",
+            "title": "Beyond Blending",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Beyond-Blending",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Qk97Kq": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/functional_Drinks.jpg",
+            "image_width": "full",
+            "title": "Functional Drinks",
+            "heading_size": "h5",
+            "text": "",
+            "text_size": "text-base",
+            "tag_link": "Category_Functional-Drinks",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_ggVb77",
+        "column_UttyWV",
+        "column_dcBtFT",
+        "column_pKYWPH",
+        "column_XW9GiK",
+        "column_WDxQhf",
+        "column_p63TkD",
+        "column_gDCAKQ",
+        "column_Qk97Kq"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 6,
+        "column_gap": "small",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "recipe_app_RAQ8mt": {
+      "type": "recipe-app",
+      "name": "Recipes App",
+      "settings": {
+        "recipes_bg": "#f8f3ec",
+        "show_recipes_heading": false,
+        "recipes_title": "Recipes",
+        "heading_size": "hd2",
+        "post_limit": 12,
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "row_gap": "large",
+        "card_title_size": "h3",
+        "show_date": false,
+        "show_excerpt": true,
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "disabled": true,
+      "settings": {
+        "heading_size": "h1",
+        "post_limit": 12,
+        "post_offset": 0,
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "card_title_size": "h4",
+        "show_author": false,
+        "show_date": true,
+        "show_excerpt": true,
+        "show_button": false,
+        "padding_top": 36,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "slideshow_B6Apzf",
+    "recipe_category_carousel_rQTCBJ",
+    "custom_content_iq9LaM",
+    "custom_content_6qJqLJ",
+    "recipe_blogs_carousel_cJL8fj",
+    "recipe_app_RAQ8mt",
+    "main"
+  ]
+}

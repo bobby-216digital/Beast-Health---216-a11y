@@ -1,0 +1,278 @@
+{% comment %}
+  GSAP Image Sequence — Shopify Native (Block Based)
+{% endcomment %}
+
+{% assign is_fullscreen = false %}
+{% if section.settings.height_mode == 'fullscreen' %}
+  {% assign is_fullscreen = true %}
+{% endif %}
+
+<section
+  id="gsap-image-sequence-{{ section.id }}"
+  class="gsap-image-sequence{% if is_fullscreen %} is-fullscreen{% endif %}"
+  {% unless is_fullscreen %}
+    style="height: {{ section.settings.section_height }}px;"
+  {% endunless %}
+>
+  <canvas id="gsap-canvas-{{ section.id }}"></canvas>
+
+  {% if section.settings.show_caption %}
+    <div class="gsap-sequence-caption">
+      {{ section.settings.caption_text }}
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  #gsap-image-sequence-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    top: 0 !important;
+    z-index:-1;
+  }
+
+  #gsap-image-sequence-{{ section.id }}.is-fullscreen {
+    height: 100vh;
+  }
+
+  #gsap-image-sequence-{{ section.id }} canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  #gsap-image-sequence-{{ section.id }} .gsap-sequence-caption {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: {{ section.settings.caption_color }};
+    font-size: {{ section.settings.caption_size }}px;
+    font-weight: 600;
+    z-index: 10;
+    pointer-events: none;
+    text-align: center;
+  }
+</style>
+
+<script>
+  if (!window.__GSAP_LOADED__) {
+    window.__GSAP_LOADED__ = true;
+
+    const gsapScript = document.createElement("script");
+    gsapScript.src = "{{ 'gsap.min.js' | asset_url }}";
+
+    gsapScript.onload = () => {
+      const stScript = document.createElement("script");
+      stScript.src = "{{ 'ScrollTrigger.min.js' | asset_url }}";
+      document.head.appendChild(stScript);
+    };
+
+    document.head.appendChild(gsapScript);
+  }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const sectionId = "{{ section.id }}";
+  const section = document.getElementById(`gsap-image-sequence-${sectionId}`);
+  const canvas = document.getElementById(`gsap-canvas-${sectionId}`);
+  const ctx = canvas.getContext("2d");
+
+  const isFullscreen = {{ is_fullscreen | json }};
+
+  const frameSources = [
+    {% for block in section.blocks %}
+      {% if block.settings.image %}
+        "{{ block.settings.image | image_url: width: 2000 }}",
+      {% endif %}
+    {% endfor %}
+  ];
+
+  if (!frameSources.length) return;
+
+  const images = [];
+  const state = { frame: 0 };
+
+  frameSources.forEach(src => {
+    const img = new Image();
+    img.src = src;
+    images.push(img);
+  });
+
+    function getHeaderOffset() {
+    const headers = document.querySelectorAll('.shopify-section-group-header-group');
+    let totalHeight = 0;
+
+    headers.forEach(header => {
+        totalHeight += header.offsetHeight || 0;
+    });
+
+    return totalHeight;
+    }
+
+  function setFullscreenHeight() {
+    if (!isFullscreen) return;
+
+    const headerOffset = getHeaderOffset();
+    const viewportHeight = window.innerHeight;
+    const adjustedHeight = viewportHeight - headerOffset;
+
+    section.style.setProperty(
+      '--gsap-viewport-height',
+      `${Math.max(adjustedHeight, 0)}px`
+    );
+  }
+
+  function resizeCanvas() {
+    const img = images[0];
+    if (!img.complete) return;
+
+    canvas.width = img.width;
+    canvas.height = img.height;
+    drawFrame(0);
+  }
+
+  function drawFrame(index) {
+    const img = images[index];
+    if (!img) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+  }
+
+    function getSectionHeight() {
+    if (isFullscreen) {
+        return window.innerHeight;
+    }
+    return {{ section.settings.section_height }};
+    }
+
+  function init() {
+    if (!window.gsap || !window.ScrollTrigger) {
+      requestAnimationFrame(init);
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    setFullscreenHeight();
+    resizeCanvas();
+
+    window.addEventListener("resize", () => {
+      setFullscreenHeight();
+      resizeCanvas();
+      ScrollTrigger.refresh();
+    });
+
+    const totalFrames = images.length;
+
+    gsap.to(state, {
+    frame: totalFrames - 1,
+    snap: "frame",
+    ease: "none",
+    scrollTrigger: {
+        trigger: section,
+        start: () => {
+        if (!isFullscreen) return "top top";
+        return `top-=${getHeaderOffset()} top`;
+        },
+        end: () => "+=" + (getSectionHeight() * totalFrames),
+        scrub: {{ section.settings.scrub }},
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        markers: {{ section.settings.show_markers }}
+    },
+    onUpdate: () => drawFrame(state.frame)
+    });
+  }
+
+  init();
+});
+</script>
+
+{% schema %}
+{
+  "name": "GSAP Image Sequence",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Section Height Mode",
+      "options": [
+        { "value": "fixed", "label": "Fixed (px)" },
+        { "value": "fullscreen", "label": "Full Screen" }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "number",
+      "id": "section_height",
+      "label": "Section Height (px)",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "scrub",
+      "label": "Scroll Scrub",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_markers",
+      "label": "Show Scroll Markers",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caption",
+      "label": "Show Caption",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "caption_text",
+      "label": "Caption Text",
+      "default": "Scroll to animate"
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "Caption Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "caption_size",
+      "label": "Caption Font Size (px)",
+      "default": 22
+    }
+  ],
+  "blocks": [
+    {
+      "type": "frame",
+      "name": "Frame",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Frame Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GSAP Image Sequence",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,485 @@
+{% assign set = section.settings %}
+{% if set.show_compare %}
+
+  {% comment %}
+  =====================================================================
+  AGENTIC / JSON-LD LAYER
+  - schema.org ItemList > Product for each blender in the comparison
+  - Consumed by: Google AI Overviews, Bing, ChatGPT Browse, Claude
+    web search, and any LLM agent that fetches this page
+  =====================================================================
+  {% endcomment %}
+
+  {% assign blender_blocks = section.blocks | where: "type", "blender" %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Beast Blender Comparison",
+    "description": "Side-by-side comparison of Beast personal blenders, including motor power, vessel size, available colors, pricing, and bundles, to help shoppers choose the right model.",
+    "url": "{{ shop.url }}{{ page.url }}",
+    "numberOfItems": {{ blender_blocks | size }},
+    "itemListElement": [
+      {% for block in blender_blocks %}
+        {% assign bset = block.settings %}
+        {% assign product = bset.product %}
+
+        {% comment %} Build color display names from slugs {% endcomment %}
+        {% assign color_display = bset.product_colors
+          | replace: 'cloud-white', 'Cloud White'
+          | replace: 'pebble-grey', 'Pebble Grey'
+          | replace: 'carbon-black', 'Carbon Black'
+          | replace: 'forest-green', 'Forest Green'
+          | replace: 'mist', 'Mist'
+          | replace: 'terra', 'Terra'
+          | replace: 'sand', 'Sand'
+          | replace: 'lilac', 'Lilac'
+          | replace: 'navy', 'Navy'
+          | replace: 'sage', 'Sage'
+          | replace: 'charcoal', 'Charcoal'
+          | replace: 'mocha', 'Mocha'
+          | replace: ',', ', ' %}
+
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "item": {
+            "@type": "Product",
+            "@id": "{{ shop.url }}{{ product.url }}",
+            "name": {{ product.title | replace: '®', '' | strip | json }},
+            "description": {{ bset.product_summary | replace: '®', '' | strip_html | strip | json }},
+            "url": "{{ shop.url }}{{ product.url }}",
+            "brand": {
+              "@type": "Brand",
+              "name": "Beast"
+            },
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": {{ product.price | divided_by: 100.0 }},
+              "availability": "https://schema.org/InStock",
+              "url": "{{ shop.url }}{{ product.url }}"
+            },
+            "isSimilarTo": [
+              {% assign first_similar = true %}
+              {% for other_block in blender_blocks %}
+                {% unless other_block.id == block.id %}
+                  {% assign other_product = other_block.settings.product %}
+                  {% unless first_similar %},{% endunless %}
+                  {
+                    "@type": "Product",
+                    "@id": "{{ shop.url }}{{ other_product.url }}",
+                    "name": {{ other_product.title | replace: '®', '' | strip | json }}
+                  }
+                  {% assign first_similar = false %}
+                {% endunless %}
+              {% endfor %}
+            ],
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Motor Power",
+                "unitCode": "WTT",
+                "value": {{ bset.power_spec | replace: '®', '' | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | replace: '</p><p>', ' ' | replace: '</p>', ' ' | strip_html | strip | replace: 'motor ', 'Motor: ' | replace: 'battery ', 'Battery: ' | json }}
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Largest Vessel",
+                "value": {{ bset.lv_text | replace: '®', '' | replace: '</p><p>', ' ' | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | replace: '</h3>', ' ' | replace: '</h4>', ' ' | replace: '</h5>', ' ' | replace: '</h6>', ' ' | replace: '</p>', '' | strip_html | strip | json }}
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Perfect For",
+                "value": {{ bset.perfect_for | replace: '®', '' | replace: '</p><p>', ', ' | replace: '<br />', ', ' | replace: '<br/>', ', ' | replace: '<br>', ', ' | replace: '</p>', '' | strip_html | strip | json }}
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Available Colors",
+                "value": {{ color_display | json }}
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Bundles & Variants",
+                "value": {{ bset.bundle_var | replace: '®', '' | replace: '</p><p>', ', ' | replace: '<br />', ', ' | replace: '<br/>', ', ' | replace: '<br>', ', ' | replace: '</p>', '' | strip_html | strip | json }}
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Warranty",
+                "value": {% if bset.product_warranty %}"2 Year Warranty"{% else %}"None"{% endif %}
+              }
+            ]
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  </script>
+
+  {% comment %}
+  =====================================================================
+  JSON DATA ISLAND
+  - A plain <script type="application/json"> block that any agent or
+    script can grab with: JSON.parse(document.getElementById
+    ('beast-compare-data').textContent)
+  - Keeps the full comparison payload in one predictable location,
+    independent of visual markup changes
+  =====================================================================
+  {% endcomment %}
+
+  <script type="application/json" id="beast-compare-data">
+  {
+    "section": "product-comparison",
+    "title": {{ set.comparison_title | replace: '®', '' | strip_html | strip | json }},
+    "pageUrl": "{{ shop.url }}{{ page.url }}",
+    "generatedAt": "{{ 'now' | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "products": [
+      {% for block in blender_blocks %}
+        {% assign bset = block.settings %}
+        {% assign product = bset.product %}
+
+        {% comment %} Build color display names from slugs {% endcomment %}
+        {% assign color_display = bset.product_colors
+          | replace: 'cloud-white', 'Cloud White'
+          | replace: 'pebble-grey', 'Pebble Grey'
+          | replace: 'carbon-black', 'Carbon Black'
+          | replace: 'forest-green', 'Forest Green'
+          | replace: 'mist', 'Mist'
+          | replace: 'terra', 'Terra'
+          | replace: 'sand', 'Sand'
+          | replace: 'lilac', 'Lilac'
+          | replace: 'navy', 'Navy'
+          | replace: 'sage', 'Sage'
+          | replace: 'charcoal', 'Charcoal'
+          | replace: 'mocha', 'Mocha'
+          | replace: ',', ', ' %}
+
+        {
+          "position": {{ forloop.index }},
+          "id": {{ product.id | json }},
+          "title": {{ product.title | replace: '®', '' | strip | json }},
+          "url": "{{ shop.url }}{{ product.url }}",
+          "summary": {{ bset.product_summary | replace: '®', '' | replace: '</p><p>', ' ' | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | replace: '</p>', '' | strip_html | strip | json }},
+          "perfectFor": {{ bset.perfect_for | replace: '®', '' | replace: '</p><p>', ', ' | replace: '<br />', ', ' | replace: '<br/>', ', ' | replace: '<br>', ', ' | replace: '</p>', '' | strip_html | strip | json }},
+          "power": {{ bset.power_spec | replace: '®', '' | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | replace: '</p><p>', ' ' | replace: '</p>', ' ' | strip_html | strip | replace: 'motor ', 'Motor: ' | replace: 'battery ', 'Battery: ' | json }},
+          "priceDisplay": {% if bset.product_price.size > 1 %}{{ bset.product_price | replace: '®', '' | strip_html | strip | json }}{% else %}{{ product.price | money | json }}{% endif %},
+          "priceAmount": {{ product.price | divided_by: 100.0 }},
+          "priceCurrency": "USD",
+          "colors": {{ color_display | json }},
+          "largestVessel": {{ bset.lv_text | replace: '®', '' | replace: '</p><p>', ' ' | replace: '<br />', ' ' | replace: '<br/>', ' ' | replace: '<br>', ' ' | replace: '</h3>', ' ' | replace: '</h4>', ' ' | replace: '</h5>', ' ' | replace: '</h6>', ' ' | replace: '</p>', '' | strip_html | strip | json }},
+          "bundles": {{ bset.bundle_var | replace: '®', '' | replace: '</p><p>', ', ' | replace: '<br />', ', ' | replace: '<br/>', ', ' | replace: '<br>', ', ' | replace: '</p>', '' | strip_html | strip | json }},
+          "warranty": {% if bset.product_warranty %}true{% else %}false{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  </script>
+
+  {% comment %}
+  =====================================================================
+  VISUAL SECTION
+  data-* attributes mirror the JSON island on each product column so
+  agents parsing the live DOM get structured values without scraping
+  the rendered text nodes
+  =====================================================================
+  {% endcomment %}
+
+  <div id="beast-compare-blenders" aria-label="{{ set.comparison_title | strip_html | strip | escape }}">
+
+    <div id="compare_title" {% if set.sub_title %}style="padding-bottom:1rem;"{% endif %}>
+      {{ set.comparison_title }}
+    </div>
+    <div class="quiz_title">
+      {{ set.sub_title }}
+      <a class="btn btn--primary" href="{{ set.subtitle_btn_link }}">{{ set.subtitle_btn_title }}</a>
+    </div>
+
+    <div id="select_wrap_bc">
+      <select id="compare_1_select">
+        {% for block in blender_blocks %}
+          {% assign selset_1 = block.settings %}
+          {% assign selprod_1 = selset_1.product %}
+          <option value="{{ selprod_1.id }}">{{ selprod_1.title }}</option>
+        {% endfor %}
+      </select>
+
+      <select id="compare_2_select">
+        {% for block in blender_blocks %}
+          {% assign selset_2 = block.settings %}
+          {% assign selprod_2 = selset_2.product %}
+          <option value="{{ selprod_2.id }}">{{ selprod_2.title }}</option>
+        {% endfor %}
+      </select>
+
+      <select id="compare_3_select">
+        {% for block in blender_blocks %}
+          {% assign selset_3 = block.settings %}
+          {% assign selprod_3 = selset_3.product %}
+          <option value="{{ selprod_3.id }}">{{ selprod_3.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div id="beast_compare" class="grid-container" role="list" aria-label="Blender comparison columns">
+
+      {% for block in blender_blocks %}
+        {% assign bset = block.settings %}
+        {% assign product = bset.product %}
+
+        {% comment %} Resolve display price once for use in data-* and display {% endcomment %}
+        {% if bset.product_price.size > 1 %}
+          {% assign display_price = bset.product_price | strip_html | strip %}
+        {% else %}
+          {% assign display_price = product.price | money %}
+        {% endif %}
+
+        <article
+          class="beast_compare_col"
+          role="listitem"
+          data-prod="{{ product.id }}"
+          data-product-name="{{ product.title | escape }}"
+          data-product-url="{{ shop.url }}{{ product.url }}"
+          data-power="{{ bset.power_spec | strip_html | strip | escape }}"
+          data-price-amount="{{ product.price | divided_by: 100.0 }}"
+          data-price-currency="USD"
+          data-price-display="{{ display_price | escape }}"
+          data-vessel="{{ bset.lv_text | strip_html | strip | escape }}"
+          data-warranty="{{ bset.product_warranty }}"
+          data-colors="{{ bset.product_colors | escape }}"
+          data-perfect-for="{{ bset.perfect_for | strip_html | strip | escape }}"
+          data-bundles="{{ bset.bundle_var | strip_html | strip | escape }}">
+
+          <div class="grid_line product_imgs">
+            {% assign selected_product = product.metafields.custom.compare.value %}
+            {% if selected_product %}
+              {% for image_url in selected_product %}
+                <img
+                  loading="lazy"
+                  fetchpriority="high"
+                  class="cb_img"
+                  data-color="{{ image_url.alt }}"
+                  src="{{ image_url | image_url: height: 650 }}"
+                  width="233"
+                  height="350"
+                  alt="{{ image_url.alt }}" />
+              {% endfor %}
+            {% else %}
+              <p>No comparison images available.</p>
+            {% endif %}
+          </div>
+
+          <div class="grid_line product_title"><h3>{{ product.title }}</h3></div>
+          <div class="grid_line product_summary"><p>{{ bset.product_summary }}</p></div>
+
+          <div class="grid_line product_colors">
+            {% if bset.product_colors contains 'mist' %}
+              <div data-swatch="Mist" class="beast_color_block mist_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'terra' %}
+              <div data-swatch="Terra" class="beast_color_block terra_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'sand' %}
+              <div data-swatch="Sand" class="beast_color_block sand_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'cloud-white' %}
+              <div data-swatch="Cloud White" class="beast_color_block cloud_white_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'pebble-grey' %}
+              <div data-swatch="Pebble Grey" class="beast_color_block pebble_grey_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'carbon-black' %}
+              <div data-swatch="Carbon Black" class="beast_color_block carbon_black_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'forest-green' %}
+              <div data-swatch="Forest Green" class="beast_color_block forest_green_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'lilac' %}
+              <div data-swatch="Lilac" class="beast_color_block lilac_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'navy' %}
+              <div data-swatch="Navy" class="beast_color_block navy_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'sage' %}
+              <div data-swatch="Sage" class="beast_color_block sage_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'charcoal' %}
+              <div data-swatch="Charcoal" class="beast_color_block charcoal_swatch"></div>
+            {% endif %}
+            {% if bset.product_colors contains 'mocha' %}
+              <div data-swatch="Mocha" class="beast_color_block mocha_swatch"></div>
+            {% endif %}
+          </div>
+
+          <div class="grid_line product_cta">
+            <a class="btn btn--primary" href="{{ product.url }}">{{ bset.product_link_text | strip_html }}</a>
+          </div>
+          <div class="grid_line product_perfect">
+            <p class="grid_header"><b>Perfect for:</b></p>
+            <p>{{ bset.perfect_for }}</p>
+          </div>
+          <div class="grid_line product_power"><p>{{ bset.power_spec }}</p></div>
+          <div class="grid_line product_price">
+            <p>
+              {% if bset.product_price.size > 1 %}
+                {{ bset.product_price }}
+              {% else %}
+                <span>price</span><h4>{{ product.price | money }}</h4>
+              {% endif %}
+            </p>
+          </div>
+          <div class="grid_line product_bundle">
+            <p class="grid_header"><b>Bundles / Variants:</b></p>
+            <p>{{ bset.bundle_var }}</p>
+          </div>
+          <div class="grid_line product_vessel_text">
+            <p class="grid_header"><b>Largest vessel:</b></p>
+            <p>{{ bset.lv_text }}</p>
+          </div>
+          <div class="grid_line product_vessel">
+            <div class="vessel_img">
+              {% if bset.lv_img %}
+                <img
+                  loading="lazy"
+                  fetchpriority="high"
+                  src="{{ bset.lv_img | image_url: height: 400 }}"
+                  width="180"
+                  height="473"
+                  alt="Largest Vessel for the {{ product.title }}" />
+              {% endif %}
+            </div>
+          </div>
+          <div class="grid_line product_warranty">
+            {% if bset.product_warranty %}
+              2 Year Warranty
+              <img
+                loading="lazy"
+                fetchpriority="high"
+                src="{{ 'check_green.webp' | file_url }}"
+                height="18"
+                width="18"
+                alt="The {{ product.title }} has a 2 year warranty" />
+            {% endif %}
+          </div>
+
+        </article>
+      {% endfor %}
+
+    </div>
+  </div>
+
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Beast Blender Compare",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_compare",
+        "label": "Show section",
+        "default": true
+      },
+      {
+        "type": "richtext",
+        "id": "comparison_title",
+        "label": "Section Title",
+        "default": "<h2>Which Beast Is Right For You?</h2>"
+      },
+      {
+        "type": "richtext",
+        "id": "sub_title",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_btn_title",
+        "label": "Subtitle button title",
+        "default": "Need help? Get a rec"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_btn_link",
+        "label": "Subtitle button link",
+        "default": "https://thebeast.com/pages/take-the-quiz"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "blender",
+        "name": "Beast Blender",
+        "limit": 3,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "product_img",
+            "label": "Product Image"
+          },
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Select Blender"
+          },
+          {
+            "type": "richtext",
+            "id": "product_summary",
+            "label": "Product Summary"
+          },
+          {
+            "type": "richtext",
+            "id": "product_link_text",
+            "label": "Product Link Text"
+          },
+          {
+            "type": "richtext",
+            "id": "perfect_for",
+            "label": "Perfect For"
+          },
+          {
+            "type": "richtext",
+            "id": "power_spec",
+            "label": "Product Power (Wattage)"
+          },
+          {
+            "type": "richtext",
+            "id": "product_price",
+            "label": "Product Price",
+            "info": "Leave blank to get price from product"
+          },
+          {
+            "type": "checkbox",
+            "id": "product_warranty",
+            "label": "Product Warranty",
+            "default": true
+          },
+          {
+            "type": "text",
+            "id": "product_colors",
+            "label": "Product Colors",
+            "info": "Comma separated list: mist,carbon-black"
+          },
+          {
+            "type": "image_picker",
+            "id": "lv_img",
+            "label": "Largest Vessel Image"
+          },
+          {
+            "type": "richtext",
+            "id": "lv_text",
+            "label": "Largest Vessel Text"
+          },
+          {
+            "type": "richtext",
+            "id": "bundle_var",
+            "label": "Bundles / Variations",
+            "info": "EG: Beast Mini Blender: $99"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Beast Blender Compare"
+      }
+    ]
+  }
+{% endschema %}

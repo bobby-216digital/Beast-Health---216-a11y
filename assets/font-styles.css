@@ -1,0 +1,129 @@
+ /* --------------- FONTS --------------- */
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-UltraLight.woff2?v=30035283333388313951792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-UltraLight.woff?v=47824062823481358511792685814') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-UltraLightItalic.woff2?v=140307635729372294001792685815') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-UltraLightItalic.woff?v=103555978339545212811792685815') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-ExtraLight.woff2?v=49802797705743396601792685815') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-ExtraLight.woff?v=108333714454487933301792685815') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-ExtraLightItalic.woff2?v=17269826037836914011792685816') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-ExtraLightItalic.woff?v=106836653408968180001792685815') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Light.woff2?v=40912672903276003531792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Light.woff?v=173915597080784313521792685813') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-LightItalic.woff2?v=26147709982351413491792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-LightItalic.woff?v=83125412008667762821792685814') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro.woff2?v=156167945954846996871792685815') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro.woff?v=3271608705828244411792685815') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Italic.woff2?v=50125432829401077291792685813') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Italic.woff?v=57575572493990458951792685813') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Medium.woff2?v=164442330747182098941792685815') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Medium.woff?v=133712514710180331581792685814') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-MediumItalic.woff2?v=99275510500491646851792685815') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-MediumItalic.woff?v=118256772445129369911792685815') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-SemiBold.woff2?v=174805454919085441601792685813') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-SemiBold.woff?v=44582747089438600571792685813') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-SemiBoldItalic.woff2?v=93827563595630192881792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-SemiBoldItalic.woff?v=90408115941818100051792685814') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Bold.woff2?v=125469244362547484221792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Bold.woff?v=77454281006417414581792685814') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-BoldItalic.woff2?v=19707309358499456751792685814') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-BoldItalic.woff?v=162732874656848330851792685814') format('woff');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Black.woff2?v=179705131905597442981792685816') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-Black.woff?v=156183221660435038781792685815') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Sofia Pro';
+    src: url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-BlackItalic.woff2?v=121743366045344215541792685813') format('woff2'),
+        url('//thebeast.com/cdn/shop/t/289/assets/SofiaPro-BlackItalic.woff?v=181283322556604124171792685813') format('woff');
+    font-weight: 800;
+    font-style: italic;
+    font-display: swap;
+  }

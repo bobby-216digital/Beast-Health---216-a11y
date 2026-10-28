@@ -1,0 +1,195 @@
+{%- liquid
+  unless limit
+    assign limit = menu.links.size
+  endunless
+  unless offset
+    assign offset = 0
+  endunless
+
+  assign logo = settings.logo
+  assign logo_mobile = settings.logo_mobile
+  assign menu = section.settings.menu
+  assign menu_mobile = section.settings.menu_mobile
+
+  assign logo_mobile_width = settings.logo_width_mobile
+  assign logo_mobile_width_2x = logo_mobile_width | times: 2
+
+  if logo_mobile == blank
+    assign logo_mobile = logo
+  endif
+
+  if menu_mobile == blank
+    assign menu_mobile = menu
+  endif
+-%}
+
+{% style %}
+  #MenuDrawer {
+    --logo-width: {{ settings.logo_width }}px;
+    --logo-width-mobile: {{ settings.logo_width_mobile }}px;
+  }
+{% endstyle %}
+
+<menu-drawer id="MenuDrawer" class="menu-drawer drawer drawer--left" hidden>
+    <div class="fixed-overlay" aria-controls="MenuDrawer"></div>
+    <div class="drawer__inner flex flex-col w-full h-full overflow-hidden">
+
+        <div class="drawer__header menu-drawer__header flex items-center justify-between">
+            <a
+                href="{{ routes.root_url }}"
+                class="h3 relative flex{% unless logo_mobile %} header__logo--text{% else %} header__logo--image{% endunless %}"
+            >
+                {%- if logo_mobile != blank -%}
+                <img
+                    srcset="{{ logo_mobile | image_url: width: logo_mobile_width }} 1x, {{ logo_mobile | image_url: width: logo_mobile_width_2x }} 2x"
+                    src="{{ logo_mobile | image_url: width: logo_mobile_width }}"
+                    loading="eager"
+                    width="{{ logo_mobile.width }}"
+                    height="{{ logo_mobile.height }}"
+                    alt="{{ logo_mobile.alt | default: shop.name | escape }}"
+                >
+                {%- else -%}
+                {{ shop.name }}
+                {%- endif -%}
+            </a>
+            <button class="drawer__close btn btn--inherit" aria-controls="MenuDrawer">
+                {%- render 'icon-close', size: 'large' -%}
+            </button>
+        </div>
+
+        <div class="drawer__content menu-drawer__content flex-grow flex flex-col h-full w-full">
+            <nav class="overflow-hidden flex-grow" role="navigation">
+                <ul class="menu-drawer__menus v-scrollable relative w-full h-full" data-parent>
+
+                    {%- for link in menu.links limit: limit offset: offset -%}
+                        <li class="menu-drawer__item check-2">
+                            {%- liquid
+                                assign enable_mega_menu = false
+                                assign link_title_handle = link.title | handle
+                                for block in blocks
+                                assign menu_title_handle = block.settings.menu_title | handle
+                                if menu_title_handle == link_title_handle
+                                    assign enable_mega_menu = true
+                                    assign mega_menu_block = block
+                                    break
+                                endif
+                                endfor
+                            -%}
+                            
+                            {%- if enable_mega_menu -%}
+                                {% render 'm-mega-menu', link: link, block: mega_menu_block %}
+                            {%- endif -%}
+                        </li>
+                    {%- endfor -%}
+
+                    {% liquid
+                        for block in blocks
+                            case block.type
+                                when 'mobile_trust'
+                                    assign trust_pad_top = block.settings.trust_pad_top
+                                    assign trust_pad_bot = block.settings.trust_pad_bot
+                                    assign trust_img_1 = block.settings.trust_img_1
+                                    assign trust_title_1 = block.settings.trust_title_1
+                                    assign trust_copy_1 = block.settings.trust_copy_1
+                                    assign trust_img_2 = block.settings.trust_img_2
+                                    assign trust_title_2 = block.settings.trust_title_2
+                                    assign trust_copy_2 = block.settings.trust_copy_2
+                                    assign trust_img_3 = block.settings.trust_img_3
+                                    assign trust_title_3 = block.settings.trust_title_3
+                                    assign trust_copy_3 = block.settings.trust_copy_3
+                                when 'mobile_lifetsyle'
+                                    assign lifestyle_pad_top = block.settings.lifestyle_pad_top
+                                    assign lifestyle_pad_bot = block.settings.lifestyle_pad_bot
+                                    assign lifestyle_img = block.settings.mobile_lifestyle
+                            endcase
+                        endfor
+                    %}
+
+                    <li class="menu-drawer__item trust_blocks">
+                        <details is="menu-drawer-details" level="top">
+                            <summary class="menu-drawer__item-link flex items-center justify-between">
+                                <div class="menu_trust_block" style="padding-top:{{ trust_pad_top }}px;padding-bottom:{{ trust_pad_bot }}px;">
+                                    <div class="menu_trust_item">
+                                        {{ trust_img_1 | image_url: width: 120 | image_tag }}
+                                        <h6>{{ trust_title_1 }}</h6>
+                                        <p>{{ trust_copy_1 }}</p>
+                                    </div>
+                                    <div class="menu_trust_item">
+                                        {{ trust_img_2 | image_url: width: 120 | image_tag }}
+                                        <h6>{{ trust_title_2 }}</h6>
+                                        <p>{{ trust_copy_2 }}</p>
+                                    </div>
+                                    <div class="menu_trust_item">
+                                        {{ trust_img_3 | image_url: width: 120 | image_tag }}
+                                        <h6>{{ trust_title_3 }}</h6>
+                                        <p>{{ trust_copy_3 }}</p>
+                                    </div>
+                                </div>
+                            </summary>
+                        </details>
+                    </li>
+
+                    <li class="menu-drawer__item mobile_lifestyle_image">
+                        <details is="menu-drawer-details" level="top">
+                            <summary class="menu-drawer__item-link flex items-center justify-between">
+                                <div class="menu_image_block" style="padding-top:{{ lifestyle_pad_top }}px;padding-bottom:{{ lifestyle_pad_bot }}px;">
+                                {{ lifestyle_img | image_url: width: 800 | image_tag }}
+                                </div>
+                            </summary>
+                        </details>
+                    </li>
+
+                    <li class="menu-drawer__item shop_btn">
+                        <details is="menu-drawer-details" level="top">
+                            <summary class="menu-drawer__item-link flex items-center justify-between">
+                                <a class="btn btn--primary" href="https://thebeast.com/collections/blenders">Shop blenders</a>
+                            </summary>
+                        </details>
+                    </li>
+
+                </ul>
+            </nav>
+
+            {% comment %}
+            <div class="drawer__footer menu-drawer__footer flex justify-center flex-col gap-y-5">
+                <div class="grid gap-3">
+                    {%- if section.settings.enable_language_selector or section.settings.enable_country_selector -%}
+                    <div class="menu-drawer__localization-form flex justify-center flex-wrap gap-x-6 gap-y-4">
+                        {%- liquid
+                        if section.settings.enable_country_selector
+                            render 'country-selector', position: 'up'
+                        endif
+                        if section.settings.enable_language_selector
+                            render 'language-selector', position: 'up'
+                        endif
+                        -%}
+                    </div>
+                    {%- endif -%}
+                    {%- if shop.customer_accounts_enabled -%}
+                    <a
+                        href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                        class="account-button btn btn--primary"
+                    >
+                        <span>
+                        {%- liquid
+                            if customer
+                            echo 'customer.account_fallback' | t
+                            else
+                            echo 'customer.log_in' | t
+                            endif
+                        -%}
+                        </span>
+                    </a>
+                    {%- endif -%}
+                </div>
+                {%- if section.settings.show_social_media_icons -%}
+                    <div class="menu-drawer__social-icons">
+                    {% render 'social-icons', size: 'large', class: 'justify-center' %}
+                    </div>
+                {%- endif -%}
+            </div>
+            {% endcomment %}
+
+        </div>
+    </div>
+</menu-drawer>

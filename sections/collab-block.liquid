@@ -1,0 +1,378 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+{% liquid
+  assign motion_delay = 50
+  assign motion_delay = motion_delay | plus: 50 
+%}
+
+<div
+  class="section section--padding collaboration color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div class="collab__items f-grid f-grid-1-cols md:f-grid-2-cols lg:f-grid-2-cols {% if section.settings.collab-switch %}video__first{% else %}copy__first{% endif %}">
+      
+    <!-- Swiper Gallery Component -->
+    <collab-gallery-component
+    class="collab-gallery collab__column"
+    data-section-id="{{ section.id }}"
+    data-enable-slider="true"
+    >
+        <div class="collab__swiper-container swiper">
+          <div class="collab__gallery-wrapper swiper-wrapper" id="collab__gallery-{{ section.id }}">
+            {% for block in section.blocks %}
+              {% if block.type == 'media_block' %}
+                <div class="swiper-slide collab__media-item" data-block-id="{{ block.id }}" data-index="{{ forloop.index0 }}">
+                  {% assign hosted_video = block.settings.shopify_video %}
+                  {% assign external_video = block.settings.external_video_url %}
+                  {% assign image = block.settings.image %}
+
+                  {% if hosted_video %}
+                    <div class="video-hosted vertical">
+                        <video autoplay loop muted playsinline preload="auto">
+                        {% for source in hosted_video.sources %}
+                            {% if source.format == 'mp4' %}
+                            <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                            {% endif %}
+                        {% endfor %}
+                        </video>
+                    </div>
+
+                  {% elsif external_video %}
+                    {% assign youtube_match = external_video | split: "youtube.com/watch?v=" %}
+                    {% assign youtube_short_match = external_video | split: "youtu.be/" %}
+                    {% assign vimeo_match = external_video | split: "vimeo.com/" %}
+
+                    <div class="video-embed vertical">
+                      {% if youtube_match.size > 1 %}
+                        {% assign youtube_id = youtube_match[1] | split: "&" | first %}
+                        <iframe src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+
+                      {% elsif youtube_short_match.size > 1 %}
+                        {% assign youtube_id = youtube_short_match[1] | split: "?" | first %}
+                        <iframe src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+
+                      {% elsif vimeo_match.size > 1 %}
+                        {% assign vimeo_id = vimeo_match[1] | split: "/" | first %}
+                        <iframe src="https://player.vimeo.com/video/{{ vimeo_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+
+                      {% else %}
+                        <p>Invalid video URL</p>
+                      {% endif %}
+                    </div>
+
+                  {% elsif image %}
+                    <div class="media-wrapper" style="--aspect-ratio: {{ image.aspect_ratio | default: 1.0 }};">
+                      <img
+                        src="{{ image | image_url: width: 600 }}"
+                        alt="{{ image.alt | escape }}"
+                        width="600"
+                        height="{{ 600 | divided_by: image.aspect_ratio | round }}"
+                        loading="lazy"
+                      >
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="swiper-pagination swiper-pagination-{{ section.id }}"></div>
+        </div>
+    </collab-gallery-component>
+
+      <!-- Content Column -->
+      <div class="f-column collab__content collab__column">
+        {% if section.settings.collab-logo != blank %}
+          {% assign image = section.settings.collab-logo %}
+          <motion-element data-motion="zoom-out" class="block w-full">
+            <div class="image-with-text__media logo__media media-wrapper" style="--aspect-ratio: {{ image.aspect_ratio | default: 1.0 }};">
+              <img
+                src="{{ image | image_url: width: 300 }}"
+                alt="{{ image.alt | escape }}"
+                srcset="
+                  {{ image | image_url: width: 300 }} 300w,
+                  {{ image | image_url: width: 400 }} 400w,
+                  {{ image | image_url: width: 500 }} 500w,
+                  {{ image | image_url: width: 600 }} 600w
+                "
+                width="300"
+                height="{{ 300 | divided_by: image.aspect_ratio | round }}"
+                loading="lazy"
+                sizes="min(300px, 100vw)"
+                class="hover-scale-up"
+              >
+            </div>
+          </motion-element>
+        {% endif %}
+
+        <motion-element
+          class="collab_header block hd2 text-center"
+          data-motion="fade-up"
+          data-motion-delay="{{ motion_delay }}"
+        >
+          {{- section.settings.collab-header -}}
+        </motion-element>
+
+        <motion-element
+          class="collab_copy block text-base text-center"
+          data-motion="fade-up"
+          data-motion-delay="{{ motion_delay }}"
+        >
+          {{- section.settings.collab-subtitle -}}
+        </motion-element>
+
+        {% if section.settings.collab-image != blank %}
+          {% assign image = section.settings.collab-image %}
+          <motion-element data-motion="zoom-out" class="block w-full">
+            <div class="image-with-text__media image__media media-wrapper" style="--aspect-ratio: {{ image.aspect_ratio | default: 1.0 }};">
+              <img
+                src="{{ image | image_url: width: 300 }}"
+                alt="{{ image.alt | escape }}"
+                srcset="
+                  {{ image | image_url: width: 300 }} 300w,
+                  {{ image | image_url: width: 400 }} 400w,
+                  {{ image | image_url: width: 500 }} 500w,
+                  {{ image | image_url: width: 600 }} 600w
+                "
+                width="300"
+                height="{{ 300 | divided_by: image.aspect_ratio | round }}"
+                loading="lazy"
+                sizes="min(300px, 100vw)"
+                class="hover-scale-up"
+              >
+            </div>
+          </motion-element>
+        {% endif %}
+
+        {% if section.settings.collab-url %}
+          <motion-element data-motion="fade-up" data-motion-delay="50" class="block rich-text__button">
+            <a class="btn btn--secondary collab_link" href="{{ section.settings.collab-url }}">{{ section.settings.collab-btn }}</a>
+          </motion-element>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% assign paragraphs = section.settings.collab-subtitle | split: "</p>" %}
+{% assign paragraphs = paragraphs | slice: 1, paragraphs.size %}
+{% assign cleaned_subtitle = paragraphs | join: "</p>" | strip_newlines | strip %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ section.settings.collab-header | strip_html | escape }}",
+  "description": "{{ cleaned_subtitle | strip_html | escape }}",
+  "image": "{{ section.settings.collab-logo | image_url: width: 800 }}",
+  "author": {
+    "@type": "Organization",
+    "url": "{{ shop.url }}{{ request.path }}",
+    "name": "{{ shop.name | escape }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }}
+    {% if settings.logo %},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }}
+    }
+    {% endif %}
+  },
+  "url": "{{ section.settings.collab-url }}"
+}
+</script>
+
+{% schema %}
+  {
+    "name": "Collaboration Block",
+    "settings": [
+        {
+        "type": "header",
+        "content": "t:sections.all.general.name"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.all.colors.label",
+            "default": "scheme-1"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.all.padding.section_padding_heading"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 50
+        },
+        {
+            "type": "header",
+            "content": "Collaborator"
+        },
+        {
+            "type": "checkbox",
+            "id": "collab-switch",
+            "default": true,
+            "label": "Video first",
+            "info": "Select to set the video first or unckeck for the copy first"
+        },
+        {
+            "type": "image_picker",
+            "id": "collab-logo",
+            "label": "Logo"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "collab-header",
+            "label": "Header"
+        },
+        {
+            "type": "richtext",
+            "id": "collab-subtitle",
+            "label": "Copy"
+        },
+        {
+            "type": "image_picker",
+            "id": "collab-image",
+            "label": "Image"
+        },
+        {
+            "type": "text",
+            "id": "collab-btn",
+            "label": "Button text"
+        },
+        {
+            "type": "url",
+            "id": "collab-url",
+            "label": "Button URL"
+        }
+    ],
+    "blocks": [
+    {
+        "type": "media_block",
+        "name": "Media Block",
+        "settings": [
+        {
+            "type": "video",
+            "id": "shopify_video",
+            "label": "Shopify Hosted Video",
+            "info": "Only use one media type per block. Leave the other fields empty."
+        },
+        {
+            "type": "video_url",
+            "id": "external_video_url",
+            "accept": ["youtube", "vimeo"],
+            "label": "Vimeo / YouTube Video URL",
+            "info": "Only use one media type per block. Leave the other fields empty."
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Only use one media type per block. Leave the other fields empty."
+        }
+        ]
+    }
+    ],
+    "presets": [
+      {
+        "name": "Collaboration Block"
+      }
+    ]
+  }
+{% endschema %}
+
+<script>
+  if (!customElements.get('collab-gallery-component')) {
+
+    if (Shopify.designMode) {
+      document.addEventListener('shopify:section:load', (event) => {
+        const section = event.target;
+        const components = section.querySelectorAll('collab-gallery-component');
+        components.forEach((component) => {
+          if (typeof component.initialize === 'function') {
+            component.initialize(); // safer than calling connectedCallback
+          }
+        });
+      });
+    }
+
+    class CollabGallery extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.initialize();
+      }
+
+      initialize() {
+        this.sliderWrapper = this.querySelector('.collab__gallery-wrapper');
+        this.swiperContainer = this.querySelector('.collab__swiper-container');
+        this.nextBtn = this.querySelector('.swiper-btn-next');
+        this.prevBtn = this.querySelector('.swiper-btn-prev');
+
+        const sectionId = this.dataset.sectionId;
+        this.sectionId = sectionId;
+        this.enableSlider = this.dataset.enableSlider === 'true';
+
+        if (!this.enableSlider || !this.sliderWrapper || !this.swiperContainer) return;
+
+        this.initSlider();
+      }
+
+      initSlider() {
+        if (this.swiperContainer && !this.swiperContainer.classList.contains('swiper-initialized')) {
+          this.sliderInstance = new Swiper(this.swiperContainer, {
+            slidesPerView: 1,
+            loop: true,
+            pagination: {
+              el: `.swiper-pagination-${this.sectionId}`,
+              clickable: true,
+            }
+          });
+          this.swiperContainer.classList.add('swiper-initialized');
+          //console.log(`[Swiper Init] Section ID: ${this.sectionId}`);
+        }
+
+        if (Shopify.designMode) {
+          document.addEventListener('shopify:block:select', (e) => {
+            if (e.detail.sectionId !== this.sectionId) return;
+            const index = Number(e.target.dataset.index);
+            this.sliderInstance.slideToLoop(index);
+          });
+        }
+      }
+    }
+
+    customElements.define('collab-gallery-component', CollabGallery);
+  }
+// intialize all sliders
+    document.addEventListener('DOMContentLoaded', () => {
+    const components = document.querySelectorAll('collab-gallery-component');
+    components.forEach((component) => {
+        if (typeof component.initialize === 'function') {
+        component.initialize();
+        }
+    });
+    });
+</script>

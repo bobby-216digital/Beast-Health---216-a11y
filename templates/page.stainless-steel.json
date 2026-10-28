@@ -1,0 +1,1706 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "image_with_text_overlay_yy39NX": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_D8NCwf": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "New — Blended in Steel™ collection"
+          }
+        },
+        "heading_W7YULk": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>5 Reasons Stainless is being called <em>The Future of Blending</em></p>",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_R6bmx6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Cooler blends, purer materials, and a routine that doesn’t stop at home.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_nxFWBz": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop now",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_D8NCwf",
+        "heading_W7YULk",
+        "text_R6bmx6",
+        "button_nxFWBz"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/NV-Desktop-1.png",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "scheme-6",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "image_mobile": "shopify://shop_images/NV-Mobile-2.png",
+        "mobile_height": "adapt",
+        "offset_top": 0,
+        "offset_bottom": 0,
+        "offset_left": 30,
+        "offset_right": 0,
+        "content_split": true,
+        "content_alignment_m": "left",
+        "content_position_m": "m_middle-left",
+        "offset_top_m": 0,
+        "offset_bottom_m": 0,
+        "offset_left_m": 0,
+        "offset_right_m": 0,
+        "button_bottom": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "scrolling_promotion_6cy9He": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_kxpf9g": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vice-logo-transparent.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_XfjWmf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_Cut_logo_svg.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_7MMGLj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Women_s_Health_Logo.png",
+            "image_height": 44,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_m3gMmJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/usa-today-logo-black-transparent.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_8hP9my": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Harper_s_Bazaar_Logo_svg.png",
+            "image_height": 32,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_aVQBHX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/ThingTestingTrans.png",
+            "image_height": 60,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        },
+        "image_A9QytF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/daily_beast_logo_-_black.png",
+            "image_height": 48,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "image_kxpf9g",
+        "image_XfjWmf",
+        "image_7MMGLj",
+        "image_m3gMmJ",
+        "image_8hP9my",
+        "image_aVQBHX",
+        "image_A9QytF"
+      ],
+      "name": "Logo scroller",
+      "settings": {
+        "container": "full",
+        "color_scheme": "scheme-1",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "auto",
+        "manual_items": 4,
+        "pause_on_hover": false,
+        "speed": 0.1,
+        "h_spacing": 50,
+        "v_spacing": 10,
+        "border_radius": 0,
+        "padding_top": 30,
+        "padding_bottom": 60,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "beast_split_hero_4GTdxR": {
+      "type": "beast-split-hero",
+      "blocks": {
+        "heading_WrbVjg": {
+          "type": "heading",
+          "settings": {
+            "heading": "It’s not just <em>what</em> you blend. It’s what you blend <em>in</em>.",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_eeMatj": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At Beast, we looked beyond ingredients - and focused on the <em>environment</em> they’re blended in.<br/><br/>Because from the moment blending stops, factors like temperature, light, and material begin to shape what’s inside.<br/><br/><strong>So we created the Nutrient Vault™.</strong></p>",
+            "text_size": "text-base"
+          }
+        }
+      },
+      "block_order": [
+        "heading_WrbVjg",
+        "text_eeMatj"
+      ],
+      "disabled": true,
+      "name": "Beast Split Hero",
+      "settings": {
+        "container": "full",
+        "section_bg_color": "rgba(0,0,0,0)",
+        "content_bg_color": "#f7f7f7",
+        "reverse_layout": true,
+        "image_width": "45%",
+        "content_width": "90%",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "image": "shopify://shop_images/What_you_blend_in.webp",
+        "image_height": "adapt",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_image_height": "adapt",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_with_text_6B4cdA": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_qHBTHR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Refreshingly cool, by design.",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_jerA7q": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Delicate vitamins and nutrients like Vitamin C and Vitamin B2 are sensitive to heat.</p><p>The Nutrient Vault™’s double-wall vacuum insulation protects your blend from ambient heat, keeps your smoothie cold and helps preserve the nutritional value of your ingredients.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_d3Pwqg": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20677117903039__beast_featured_product_HtDLnK",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_qHBTHR",
+        "text_jerA7q",
+        "button_d3Pwqg"
+      ],
+      "disabled": true,
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "video": "shopify://files/videos/Cooler blends video_2.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "adapt",
+        "description": "",
+        "small_video": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": false,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "full"
+      }
+    },
+    "video_with_text_6X7de3": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_pKYDh7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Less light. More nutrients.",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_CLUQBD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Light is a silent catalyst for oxidation and can quietly break down nutrients in your smoothie before you even take a sip.</p><p>Unlike transparent vessels, the Nutrient Vault™ blocks light shielding your smoothie from photo-degradation.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_yfPrGT": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20677117903039__beast_featured_product_HtDLnK",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pKYDh7",
+        "text_CLUQBD",
+        "button_yfPrGT"
+      ],
+      "disabled": true,
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/Less light video.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "adapt",
+        "description": "",
+        "small_video": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": false,
+        "video_placement": "second",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_with_text_p9dpNi": {
+      "type": "video-with-text",
+      "blocks": {
+        "heading_z67HjF": {
+          "type": "heading",
+          "settings": {
+            "heading": "Every blend, as intended.",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_awKKRH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Cheaper materials can retain flavors, odors, and surface interactions over time - especially with frequent use.</p><p>The Nutrient Vault™ is crafted from non-reactive stainless steel, designed to handle everything from fresh greens to more acidic ingredients without interference.</p><p>A pure blending environment. For every blend.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_VE7bWc": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20677117903039__beast_featured_product_HtDLnK",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_z67HjF",
+        "text_awKKRH",
+        "button_VE7bWc"
+      ],
+      "disabled": true,
+      "name": "t:sections.video-with-text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "video": "shopify://files/videos/Every blend video.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_ratio": "adapt",
+        "description": "",
+        "small_video": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_video_controls": false,
+        "video_placement": "first",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "text_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 80,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_fpHarh": {
+      "type": "image-with-text",
+      "blocks": {
+        "subheading_Bxty9h": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "1"
+          }
+        },
+        "heading_4W6nKV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your morning routine, done in 60 seconds",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_TTRzE8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Powerful stainless blade and vessel delivers consistently smooth results - whether you’re working with frozen fruit, greens, or protein.<br/><br/>All in 60 seconds.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_8iV796": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_Bxty9h",
+        "heading_4W6nKV",
+        "text_TTRzE8",
+        "button_8iV796"
+      ],
+      "custom_css": [
+        ".image-with-text__inner {position: relative;}",
+        ".rich-text__heading {border-bottom: 1px solid #7d7d7d; padding-bottom: 10px; margin-bottom: 20px;}",
+        ".rich-text__subheading {position: absolute; top: -10px; left: 0; background: #243f55; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 600; color: #fff; border-radius: 5px 0;}",
+        "@media only screen and (max-width: 767px) {.rich-text__subheading {top: -30px; }}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Morning_Routine.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_E69GcC": {
+      "type": "image-with-text",
+      "blocks": {
+        "subheading_TDw4wk": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "2"
+          }
+        },
+        "heading_NqdTMh": {
+          "type": "heading",
+          "settings": {
+            "heading": "the purest blending enviroment",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_M8phBP": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Stainless steel creates a more stable, non-reactive environment for your ingredients - helping avoid flavor carryover or unwanted interaction over time.<br/><br/>So every blend tastes clean, balanced, and true to what you put in.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_ddXqaw": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_TDw4wk",
+        "heading_NqdTMh",
+        "text_M8phBP",
+        "button_ddXqaw"
+      ],
+      "custom_css": [
+        ".image-with-text__inner {position: relative;}",
+        ".rich-text__heading {border-bottom: 1px solid #7d7d7d; padding-bottom: 10px; margin-bottom: 20px;}",
+        ".rich-text__subheading {position: absolute; top: -10px; right: 0; background: #243f55; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 600; color: #fff; border-radius: 0 5px;}",
+        "@media only screen and (max-width: 767px) {.rich-text__subheading {top: -30px; right: unset; left: 0; border-radius: 5px 0; }}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Purest_Blending.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_gQ78Uf": {
+      "type": "image-with-text",
+      "blocks": {
+        "subheading_9TL6hd": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "3"
+          }
+        },
+        "heading_cMX7dw": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cold + Refreshing, for longer",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_gBjDMc": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Double-wall insulation helps maintain temperature throughout your day - not just straight after blending.<br/><br/>From your first sip to your last, your blend stays refreshingly cool and consistent.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_amPa7a": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_9TL6hd",
+        "heading_cMX7dw",
+        "text_gBjDMc",
+        "button_amPa7a"
+      ],
+      "custom_css": [
+        ".image-with-text__inner {position: relative;}",
+        ".rich-text__heading {border-bottom: 1px solid #7d7d7d; padding-bottom: 10px; margin-bottom: 20px;}",
+        ".rich-text__subheading {position: absolute; top: -10px; left: 0; background: #243f55; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 600; color: #fff; border-radius: 5px 0;}",
+        "@media only screen and (max-width: 767px) {.rich-text__subheading {top: -30px; }}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Cold_for_longer.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_pgHtwR": {
+      "type": "image-with-text",
+      "blocks": {
+        "subheading_hibz8W": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "4"
+          }
+        },
+        "heading_68EBMm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Made To Move With You",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_pqUwCN": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Designed as a complete system - so you can blend, sip, and take your drink with you in one seamless flow.<br/><br/>No transfers. No extra steps. Just a routine that fits into your day.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_Hjbx9e": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_hibz8W",
+        "heading_68EBMm",
+        "text_pqUwCN",
+        "button_Hjbx9e"
+      ],
+      "custom_css": [
+        ".image-with-text__inner {position: relative;}",
+        ".rich-text__heading {border-bottom: 1px solid #7d7d7d; padding-bottom: 10px; margin-bottom: 20px;}",
+        ".rich-text__subheading {position: absolute; top: -10px; right: 0; background: #243f55; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 600; color: #fff; border-radius: 0 5px;}",
+        "@media only screen and (max-width: 767px) {.rich-text__subheading {top: -30px; right: unset; left: 0; border-radius: 5px 0; }}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Move_with_you.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_Npf6G9": {
+      "type": "image-with-text",
+      "blocks": {
+        "subheading_AqUx6x": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "5"
+          }
+        },
+        "heading_iNyJU6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Once people switch, they rarely go back",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_arUdqM": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For people who care about quality, serious performance and convenience, these sleek stainless blenders are changing the game.</p>",
+            "text_size": "text-base"
+          }
+        },
+        "button_nJecJA": {
+          "type": "button",
+          "settings": {
+            "button_label": "shop stainless",
+            "button_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_AqUx6x",
+        "heading_iNyJU6",
+        "text_arUdqM",
+        "button_nJecJA"
+      ],
+      "custom_css": [
+        ".image-with-text__inner {position: relative;}",
+        ".rich-text__heading {border-bottom: 1px solid #7d7d7d; padding-bottom: 10px; margin-bottom: 20px;}",
+        ".rich-text__subheading {position: absolute; top: -10px; left: 0; background: #243f55; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 600; color: #fff; border-radius: 5px 0;}",
+        "@media only screen and (max-width: 767px) {.rich-text__subheading {top: -30px; } .page-width {padding-bottom: 10px; }}"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/People_Switch.webp",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_HFUJrR": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_d4M8pF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Nutrient_Vault_Feature_1.webp",
+            "image_width": "extra-large",
+            "title": "Nutrient Protection",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_pkwpcb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Nutrient_Vault_Feature_2.webp",
+            "image_width": "extra-large",
+            "title": "Premium Materials",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_z4K6XY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Nutrient_Vault_Feature_3.webp",
+            "image_width": "extra-large",
+            "title": "Versatile + Convenient",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_kmjpYy": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Nutrient_Vault_Feature_4.webp",
+            "image_width": "extra-large",
+            "title": "Powerful Blending",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_d4M8pF",
+        "column_pkwpcb",
+        "column_z4K6XY",
+        "column_kmjpYy"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 4,
+        "column_gap": "extra-large",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_vs_other_dLXWXK": {
+      "type": "beast-vs-other",
+      "blocks": {
+        "row_99pKHx": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Temperature insulation",
+            "feature_description": "Keeps your blend cold after blending (up to 12 hours)",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_gTNNda": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Portable & travel-ready",
+            "feature_description": "Blend and go without transferring",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "yes"
+          }
+        },
+        "row_GG6rLd": {
+          "type": "row",
+          "settings": {
+            "feature_title": "No flavor or odor retention",
+            "feature_description": "Stays neutral between every blend and can handle years of blending.",
+            "col1_result": "yes",
+            "col2_result": "partial",
+            "col3_result": "no"
+          }
+        },
+        "row_eeimmD": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Nutrient protection",
+            "feature_description": "Shields against heat, light & material leaching",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "no"
+          }
+        },
+        "row_XABNLK": {
+          "type": "row",
+          "settings": {
+            "feature_title": "Effortless cleanup",
+            "feature_description": "Dishwasher safe, no lingering residue",
+            "col1_result": "yes",
+            "col2_result": "no",
+            "col3_result": "partial"
+          }
+        }
+      },
+      "block_order": [
+        "row_99pKHx",
+        "row_gTNNda",
+        "row_GG6rLd",
+        "row_eeimmD",
+        "row_XABNLK"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.color-scheme-2 {margin-top: 0; }}"
+      ],
+      "name": "Compare Table",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Blend like a Beast",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "description": "<p>The only blender that combines performance, convenience and nutrient protection into a tool you’ll love to use, every day.</p>",
+        "col1_image": "shopify://shop_images/Comparison-Beast.png",
+        "col1_img_width": 150,
+        "col1_name": "Beast®",
+        "brand_logo": "shopify://shop_images/upcart_header_logo_1740749152081.jpg",
+        "col1_bg_color": "#ffffff",
+        "col1_check_color": "#ffd45d",
+        "col1_btn_label": "shop stainless",
+        "col1_btn_link": "#shopify-section-template--20793983598783__beast_featured_product_HtDLnK",
+        "col1_btn_style": "btn--secondary",
+        "col2_image": "shopify://shop_images/Comparison-Countertop.png",
+        "col2_img_width": 150,
+        "col2_name": "Large Countertop Blenders",
+        "col2_check_color": "#1f3438",
+        "col2_btn_label": "",
+        "col2_btn_link": "",
+        "col2_btn_style": "btn--secondary",
+        "col3_image": "shopify://shop_images/Comparison-Personal.png",
+        "col3_img_width": 150,
+        "col3_name": "Personal + Portable Blenders",
+        "col3_check_color": "#1f3438",
+        "col3_btn_label": "",
+        "col3_btn_link": "",
+        "col3_btn_style": "btn--secondary",
+        "cross_color": "#1f3438",
+        "partial_empty_color": "#d9d9d9",
+        "partial_fill_color": "#1f3438",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_video_V8KdcP": {
+      "type": "multicolumn-video",
+      "blocks": {
+        "column_Q6gTTy": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "shopify",
+            "shopify_video": "shopify://files/videos/The Beast Stainless Steel Blender.mp4",
+            "youtube_id": "",
+            "vimeo_id": "",
+            "video_ratio": "9-16",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_KNMzYH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/UGC_Jacob1.jpg",
+            "image_width": "full",
+            "video_source": "shopify",
+            "youtube_id": "",
+            "vimeo_id": "",
+            "video_ratio": "9-16",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_Ppz7Vk": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "shopify",
+            "shopify_video": "shopify://files/videos/UGC1_Website.mp4",
+            "youtube_id": "",
+            "vimeo_id": "",
+            "video_ratio": "9-16",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_CGrNMN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Kiwi_Spinach_Citrus_Smoothie_Feature_7.jpg",
+            "image_width": "full",
+            "video_source": "shopify",
+            "youtube_id": "",
+            "vimeo_id": "",
+            "video_ratio": "9-16",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_tYXqVT": {
+          "type": "column",
+          "settings": {
+            "image_width": "medium",
+            "video_source": "shopify",
+            "shopify_video": "shopify://files/videos/Rebecca_UGC1.mp4",
+            "youtube_id": "",
+            "vimeo_id": "",
+            "video_ratio": "9-16",
+            "video_size": "large",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "",
+            "heading_size": "h4",
+            "text": "",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_Q6gTTy",
+        "column_KNMzYH",
+        "column_Ppz7Vk",
+        "column_CGrNMN",
+        "column_tYXqVT"
+      ],
+      "name": "Multicolumn Video",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "See stainless in action",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "extra-small",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_97HPXf": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_ChRG7U": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Our smoothies are blended better than our old (yet expensive) blender. They’re light and frothy. My daughter, who has never been one for smoothies, has asked for one everyday!</p>",
+            "author": "\"Surpassed all expectations\"",
+            "bio": "Morgan B",
+            "product": "",
+            "icon": "5-stars"
+          }
+        },
+        "testimonial_LLBQpY": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>After years of using standard blenders I stumbled across the Beast... I was SHOCKED to see how fast my smoothie was ready... no clumpy spinach, no bits of frozen fruit.. best smoothie maker ever!</p>",
+            "author": "\"Made my life easier\"",
+            "bio": "Mike J.",
+            "product": "",
+            "icon": "5-stars"
+          }
+        },
+        "testimonial_4i8nCB": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>But I had to for this blender bc it's officially changed my life. It's the easiest and most fun appliance in my home, and I literally can't wait to wake up in the morning and make my smoothie.</p>",
+            "author": "\"I never write reviews\"",
+            "bio": "Kait M.",
+            "product": "",
+            "icon": "5-stars"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_ChRG7U",
+        "testimonial_LLBQpY",
+        "testimonial_4i8nCB"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "container": "fixed",
+        "border_radius": 0,
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "",
+        "card_layout": "1",
+        "content_size": "text-md",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "enable_slider": true,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_AG7XQU": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RaqedD": {
+          "type": "heading",
+          "settings": {
+            "heading": "Experience purer blending with the Nutrient Vault™",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RaqedD"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 30,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_featured_product_HtDLnK": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "okendo_star_rating_CFy98V": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "icon_with_text_FnEMAp": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h6",
+            "icon_1": "heart",
+            "image_1": "shopify://shop_images/Truck_1.png",
+            "icon_img_width_1": 40,
+            "heading_1": "Fast + Free Shipping",
+            "copy_1": "On all orders over $85",
+            "icon_2": "gift",
+            "image_2": "shopify://shop_images/Guarantee.png",
+            "icon_img_width_2": 40,
+            "heading_2": "2-Year Warranty",
+            "copy_2": "Quality, guaranteed",
+            "icon_3": "package",
+            "image_3": "shopify://shop_images/Package.png",
+            "icon_img_width_3": 40,
+            "heading_3": "30-Day Returns",
+            "copy_3": "No strings attached"
+          }
+        },
+        "badges_gnAqVC": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "title_xWKcnj": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price_9aLJ3D": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_UqggA4": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_yWcGyG": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "feature_pills_JbXF47": {
+          "type": "feature_pills",
+          "settings": {
+            "feature_pill_1": "<p>Silky smooth blends</p>",
+            "feature_pill_2": "<p>Stays cold, stays fresh</p>",
+            "feature_pill_3": "<p>Premium materials</p>",
+            "feature_pill_4": "<p>Compact + powerful</p>"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_CFy98V",
+        "icon_with_text_FnEMAp",
+        "badges_gnAqVC",
+        "title_xWKcnj",
+        "price_9aLJ3D",
+        "variant_picker_UqggA4",
+        "buy_buttons_yWcGyG",
+        "feature_pills_JbXF47"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "beast-mega-stainless",
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "beast_featured_product_EWpUUN": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "okendo_star_rating_menrWX": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "icon_with_text_Yt77nD": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h6",
+            "icon_1": "heart",
+            "image_1": "shopify://shop_images/Truck_1.png",
+            "icon_img_width_1": 40,
+            "heading_1": "Fast + Free Shipping",
+            "copy_1": "On all orders over $85",
+            "icon_2": "gift",
+            "image_2": "shopify://shop_images/Guarantee.png",
+            "icon_img_width_2": 40,
+            "heading_2": "2-Year Warranty",
+            "copy_2": "Quality, guaranteed",
+            "icon_3": "package",
+            "image_3": "shopify://shop_images/Package.png",
+            "icon_img_width_3": 40,
+            "heading_3": "30-Day Returns",
+            "copy_3": "No strings attached"
+          }
+        },
+        "badges_T8Vecn": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "title_hYBARN": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price_BNN64i": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_7axVkk": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_c7WCYy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_menrWX",
+        "icon_with_text_Yt77nD",
+        "badges_T8Vecn",
+        "title_hYBARN",
+        "price_BNN64i",
+        "variant_picker_7axVkk",
+        "buy_buttons_c7WCYy"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "steel-mighty",
+        "color_scheme": "",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "beast_featured_product_8iNtwJ": {
+      "type": "beast-featured-product",
+      "blocks": {
+        "okendo_star_rating_cbbLKG": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "icon_with_text_cBY9n9": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h6",
+            "icon_1": "heart",
+            "image_1": "shopify://shop_images/Truck_1.png",
+            "icon_img_width_1": 40,
+            "heading_1": "Fast + Free Shipping",
+            "copy_1": "On all orders over $85",
+            "icon_2": "gift",
+            "image_2": "shopify://shop_images/Guarantee.png",
+            "icon_img_width_2": 40,
+            "heading_2": "2-Year Warranty",
+            "copy_2": "Quality, guaranteed",
+            "icon_3": "package",
+            "image_3": "shopify://shop_images/Package.png",
+            "icon_img_width_3": 40,
+            "heading_3": "30-Day Returns",
+            "copy_3": "No strings attached"
+          }
+        },
+        "badges_e9xDtD": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "percentage"
+          }
+        },
+        "title_GTNzPC": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price_pDjTBQ": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_zJtCbj": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 28,
+            "size_title": "Size",
+            "size_chart_from_page": ""
+          }
+        },
+        "buy_buttons_Nk9MUe": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_cbbLKG",
+        "icon_with_text_cBY9n9",
+        "badges_e9xDtD",
+        "title_GTNzPC",
+        "price_pDjTBQ",
+        "variant_picker_zJtCbj",
+        "buy_buttons_Nk9MUe"
+      ],
+      "name": "Beast Featured Product",
+      "settings": {
+        "product": "steel-mini",
+        "color_scheme": "",
+        "enable_sticky_info": true,
+        "media_size": "small",
+        "gift-xsell-product": "",
+        "gift-xsell-price": "",
+        "gift-xsell-message": "",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "testimonials_QBFDBy": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_LP97DL": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Oprah_Logo.webp",
+            "image_ratio": "1/1",
+            "image_width": "small",
+            "text": "<p><strong>\"Smoothies on the go? Easy. Margaritas at a picnic? Done. Just load the cup, press one button - You're all set.\"</strong></p><p>(Oprah's Favorite Things 2025)</p>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_b7rNez": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Good_HouseKeeping_Logo.webp",
+            "image_ratio": "1/1",
+            "image_width": "small",
+            "text": "<p><strong>\"Our best overall personal blender\"</strong></p>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_8FhcH6": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Forbes_Logo.webp",
+            "image_ratio": "1/1",
+            "image_width": "small",
+            "text": "<p><strong>\"The Porsche of Personal Blenders\"</strong></p>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_jKPyzH": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/CNET_Logo-01.png",
+            "image_ratio": "1/1",
+            "image_width": "small",
+            "text": "<p><strong>\"...Looks and feels like the sort of blender you might expect if Apple started creating countertop appliances\"</strong></p>",
+            "author": "",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_LP97DL",
+        "testimonial_b7rNez",
+        "testimonial_8FhcH6",
+        "testimonial_jKPyzH"
+      ],
+      "custom_css": [
+        ".section-testimonials {max-width: 1360px; margin-left: auto; margin-right: auto; border-radius: 10px; overflow: hidden;}",
+        "@media (max-width: 767px) {.section-testimonials {border-radius: 0; }}",
+        ".page-width {padding-inline: 3rem;}",
+        ".rich-text__heading {text-align: center; margin-bottom: 20px;}",
+        ".testimonial__image {text-align: center;}",
+        ".testimonial__image img {max-width: 150px; max-height: 75px;}",
+        ".testimonial__content {text-align: center; padding-inline: 1rem;}",
+        ".testimonial__content strong {font-weight: 600;}"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "container": "fixed",
+        "border_radius": 0,
+        "color_scheme": "scheme-2",
+        "heading": "The #1 blender for 700,000 Americans",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "scheme-2",
+        "card_layout": "1",
+        "content_size": "text-md",
+        "columns_desktop": 4,
+        "column_gap": "extra-small",
+        "enable_slider": false,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collapsible_tabs_eLN6mA": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_E6DxHM": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "1. Why choose a stainless vessel?",
+            "content": "<p>Stainless steel creates a more controlled blending environment.</p><p>The Nutrient Vault™ is designed with an opaque, insulated, stainless steel interior - helping reduce exposure to light, limit temperature change after blending, and avoid interaction with reactive surfaces.</p><p>For those who want to prioritise stability, purity, and temperature control in their blends, stainless offers an added layer of protection.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_D8rpU3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "2. How is this different from Beast’s Tritan vessels?",
+            "content": "<p>Both vessels are designed for high-performance blending and everyday use.</p><p>Tritan vessels are lightweight, durable, and transparent - making them ideal for convenience, visibility, and versatility.</p><p>The stainless steel Nutrient Vault™ offers a different experience: an insulated, opaque environment with a stainless interior. It’s designed for those who want additional control over light exposure, temperature, and surface interaction.</p><p>It’s not about one replacing the other - but choosing what suits your routine.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_74kC7d": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "3. Will I notice a difference in my blends?",
+            "content": "<p>The blending performance remains the same - what changes is the environment your blend sits in after it’s made.</p><p>With the Nutrient Vault™, your blend stays colder for longer, is protected from light exposure, and comes into contact only with stainless steel surfaces.</p><p>For many, that means a blend that feels fresher for longer - especially when you’re not drinking it immediately.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_g8DAKR": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "4. Is stainless steel safe for all ingredients?",
+            "content": "<p>Yes - high-quality stainless steel is widely used in food preparation because it is non-porous, durable, and resistant to absorbing flavours or odours.</p><p>It doesn’t react with ingredients, making it suitable for everything from fruits and greens to more acidic blends.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_HqXGDr": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "5. Who is the Nutrient Vault™ best suited for?",
+            "content": "<p>The Nutrient Vault™ is ideal for those who are intentional about their nutrition and routine.</p><p>If you’re regularly making smoothies, prepping blends ahead of time, or looking for a more controlled, insulated environment - it’s designed with that in mind.</p><p>It’s also a great option for those who prefer stainless steel for its durability, purity, and temperature performance.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_E6DxHM",
+        "collapsible_item_D8rpU3",
+        "collapsible_item_74kC7d",
+        "collapsible_item_g8DAKR",
+        "collapsible_item_HqXGDr"
+      ],
+      "custom_css": [
+        ".section--collapsible-tabs {margin-top: 80px;}",
+        ".section__heading {text-align: center;}",
+        "@media only screen and (max-width: 767px) {.section--collapsible-tabs {margin-top: 20px; }}"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "scheme-2",
+        "header_layout": "vertical",
+        "heading": "Questions, answered.",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "",
+        "item_heading_font": "body",
+        "item_heading_size": "h5",
+        "item_icon_size": "large",
+        "padding_top": 50,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "1779874137c70af74a": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_yy39NX",
+    "scrolling_promotion_6cy9He",
+    "beast_split_hero_4GTdxR",
+    "video_with_text_6B4cdA",
+    "video_with_text_6X7de3",
+    "video_with_text_p9dpNi",
+    "image_with_text_fpHarh",
+    "image_with_text_E69GcC",
+    "image_with_text_gQ78Uf",
+    "image_with_text_pgHtwR",
+    "image_with_text_Npf6G9",
+    "multicolumn_HFUJrR",
+    "beast_vs_other_dLXWXK",
+    "multicolumn_video_V8KdcP",
+    "testimonials_97HPXf",
+    "rich_text_AG7XQU",
+    "beast_featured_product_HtDLnK",
+    "beast_featured_product_EWpUUN",
+    "beast_featured_product_8iNtwJ",
+    "testimonials_QBFDBy",
+    "collapsible_tabs_eLN6mA",
+    "1779874137c70af74a"
+  ]
+}

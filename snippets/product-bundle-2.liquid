@@ -1,0 +1,143 @@
+{% assign secondryPrice = product.metafields.bundle.secondary_price %}
+{% assign bundle_shortname = bundle_product.metafields.global.title %}
+
+{%- assign acf_product_a = product.metafields.bundle.single_product[0] -%}
+{%- assign acf_product_b = product.metafields.bundle.single_product[1] -%}
+{%- assign acf_product_c = product.metafields.bundle.single_product[2] -%}
+{%- assign acf_product_d = product.metafields.bundle.single_product[3] -%}
+
+{%- assign bundle_product_a = all_products[acf_product_a] -%}
+{%- assign bundle_product_b = all_products[acf_product_b] -%}
+{%- assign bundle_product_c = all_products[acf_product_c] -%}
+{%- assign bundle_product_d = all_products[acf_product_d] -%}
+
+{%- assign product_handles = product.handle | append: ',' -%}
+{%- if bundle_product_a -%}
+  {%- assign product_handles = product_handles | append: bundle_product_a.handle | append: ',' -%}
+{%- endif -%}
+{%- if bundle_product_b -%}
+  {%- assign product_handles = product_handles | append: bundle_product_b.handle | append: ',' -%}
+{%- endif -%}
+{%- if bundle_product_c -%}
+  {%- assign product_handles = product_handles | append: bundle_product_c.handle | append: ',' -%}
+{%- endif -%}
+{%- if bundle_product_d -%}
+  {%- assign product_handles = product_handles | append: bundle_product_d.handle | append: ',' -%}
+{%- endif -%}
+
+{%- assign handle_array = product_handles | split: ',' | uniq -%}
+
+{%- assign sorted_handles = '' -%}
+
+{% for handle in handle_array %}
+  {% assign p = all_products[handle] %}
+  {% if p and p.title != blank %}
+
+    {% assign inserted = false %}
+    {% assign temp = '' %}
+    {% assign current_sorted = sorted_handles | split: ',' %}
+
+    {% for sh in current_sorted %}
+      {% assign sp = all_products[sh] %}
+      {% if sp and inserted == false and p.price < sp.price %}
+        {% assign temp = temp | append: p.handle | append: ',' %}
+        {% assign inserted = true %}
+      {% endif %}
+      {% if sh != blank %}
+        {% assign temp = temp | append: sh | append: ',' %}
+      {% endif %}
+    {% endfor %}
+
+    {% if inserted == false %}
+      {% assign temp = temp | append: p.handle | append: ',' %}
+    {% endif %}
+
+    {% assign sorted_handles = temp %}
+
+  {% endif %}
+{% endfor %}
+
+{%- assign handle_array = sorted_handles | split: ',' -%}
+{%- assign array_count = handle_array | size -%}
+
+{% if array_count >= 5 %}
+
+  <div class="product__block product__block--bundle select__bundle" id="product-bundle">
+    <div class="dropdown-toggle" id="bundle-toggle">
+      {{ product.metafields.global.title }}
+      <div class="compare_price_wrap">
+        <span>{{ product.price | money_without_trailing_zeros }}</span>
+        {% if secondryPrice contains 'Regular with compare' %}
+          <span class="strikeout_price">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <ul>
+      {% for handle in handle_array %}
+        {% assign current_product = all_products[handle] %}
+        {% if current_product.title != blank %}
+          <li class="{% if current_product.handle == product.handle %}active_bundle{% endif %}"
+              data-url="{{ current_product.url }}"
+              data-title="{{ current_product.metafields.global.title }}">
+            <div class="compare_select_wrap">
+              <a href="{{ current_product.url }}">
+                <input type="radio" {% if current_product.handle == product.handle %}checked{% endif %}>
+                {{ current_product.metafields.global.title }}
+              </a>
+            </div>
+            <div class="compare_price_wrap">
+              <span>{{ current_product.price | money_without_trailing_zeros }}</span>
+              {% if secondryPrice contains 'Regular with compare' %}
+                <span class="strikeout_price">{{ current_product.compare_at_price | money_without_trailing_zeros }}</span>
+              {% endif %}
+            </div>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+
+{% else %}
+
+  <div class="product__block product__block--bundle radio__bundle" id="product-bundle">
+    
+    <legend class="form__label">
+      <div class="flex flex-wrap gap-2">
+        <span class="font-body-bold">Select size:</span>
+      </div>
+    </legend>
+ 
+    <div class="bundle__wrap">
+      {% for handle in handle_array %}
+        {% assign current_product = all_products[handle] %}
+        {% if current_product.title != blank %}
+          <li class="{% if current_product.handle == product.handle %}active_bundle{% endif %}">
+            <div class="compare_select_wrap">
+              <a href="{{ current_product.url }}">
+                <div class="bundle__copy">
+                  <div class="bundle__title"><div class="bundle__radio{% if current_product.handle == product.handle %}bundle__checked{% endif %}"></div> {{ current_product.metafields.global.title }}</div>
+                </div>
+                <div class="bundle__prices">
+                  <div class="bundle_badge_wrap">
+                    {% if current_product.metafields.custom.product_tag %} 
+                      <div class="bundle__badge"> {{ current_product.metafields.custom.product_tag }} </div>
+                    {% endif %}
+                    {% if current_product.metafields.custom.savingsbadge %} 
+                      <div class="bundle__badge"> {{ current_product.metafields.custom.savingsbadge }} </div>
+                    {% endif %}
+                  </div>
+                  <div class="bundle__money">
+                    <div class="bundle__cap">{{ current_product.compare_at_price | money_without_trailing_zeros }}</div>
+                    <div class="bundle__pwtz">{{ current_product.price | money_without_trailing_zeros }}</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+{% endif %}

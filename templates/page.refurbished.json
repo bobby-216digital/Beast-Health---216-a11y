@@ -1,0 +1,289 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "slideshow_UnCCYV": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_QJPyUi": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Refurb-Desktop-Hero-2.jpg",
+            "background_mobile": "shopify://shop_images/Refurb-Mobile-Hero-1.jpg",
+            "overlay_background": "",
+            "content_background": "",
+            "content_position": "middle-left",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "<p>Beast ReNew™</p>",
+            "heading_size": "hd1",
+            "subheading": "Save big on sustainable shopping",
+            "description": "<p>Rigorously inspected + refurbished.</p>",
+            "description_size": "text-base",
+            "button_label": "shop now",
+            "button_link": "shopify://collections/refurbished",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_QJPyUi"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "show_text_below": false,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Save big on sustainable shopping with Beast ReNew. Refurbished blenders"
+      }
+    },
+    "image_with_text_hwR3yP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kxfre7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why Beast ReNew",
+            "heading_size": "hd1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_yeq73U": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We reduce waste by taking Beast Blenders destined for landfills, refurbishing them, and offering them at unbeatable prices.</p><p></p><p>Our refurbished blenders are rigorously inspected to ensure they meet Beast's quality standards and are repackaged with new replacement parts. No wear, or tear, or visual imperfections. Same Beast blending performance.</p><p>All Beast ReNew products are final sale and backed by our 2-year warranty.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kxfre7",
+        "text_yeq73U"
+      ],
+      "custom_css": [],
+      "settings": {
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Why_Beast_Renew.jpg",
+        "image_height": "adapt",
+        "small_image": false,
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "column_ratio": "50",
+        "padding_top": 70,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "multicolumn_ne68UG": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_zPCN3p": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/shield-converter.webp",
+            "image_width": "small",
+            "title": "<strong>Certified Quality</strong>",
+            "heading_size": "h4",
+            "text": "<p>Thoroughly inspected, refurbished units with quality you can trust.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_RPAATe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/eco_blending-converter.webp",
+            "image_width": "small",
+            "title": "<strong>Sustainability</strong>",
+            "heading_size": "h4",
+            "text": "<p>Reduce waste and give our refurbished blenders a loving home. </p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_ymCi77": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/price_tag-converter.webp",
+            "image_width": "small",
+            "title": "<strong>Reduced Prices</strong>",
+            "heading_size": "h4",
+            "text": "<p>Premium blending performance for unbeatable value.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_zPCN3p",
+        "column_RPAATe",
+        "column_ymCi77"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_gap": "small",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 60,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_f6pkzP": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_AfHMzK": {
+          "type": "heading",
+          "settings": {
+            "heading": "Beast ReNew Products",
+            "heading_size": "hd1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_AfHMzK"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "show_section_divider": true,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_JmekYT": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_pkLL9M": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "refurbished"
+          }
+        }
+      },
+      "block_order": [
+        "tab_pkLL9M"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "header_layout": "vertical",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 12,
+        "columns": 4,
+        "column_gap": "small",
+        "row_gap": "extra-large",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "show_all_button_on_top": false,
+        "button_label": "shop all blenders",
+        "button_link": "shopify://collections/blenders",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 6,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "rich_text_MKHEXn": {
+      "type": "rich-text",
+      "blocks": {
+        "text_FWVdJG": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Do note: </strong>Beast ReNew products are final sale and backed by a 2-Year Warranty. We do not accept returns through beast ReNew.</p>",
+            "text_size": "text-sm"
+          }
+        }
+      },
+      "block_order": [
+        "text_FWVdJG"
+      ],
+      "custom_css": [
+        "p {color: #777777;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "center",
+        "padding_top": 0,
+        "padding_bottom": 70,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "slideshow_UnCCYV",
+    "image_with_text_hwR3yP",
+    "multicolumn_ne68UG",
+    "rich_text_f6pkzP",
+    "product_tabs_JmekYT",
+    "rich_text_MKHEXn"
+  ]
+}

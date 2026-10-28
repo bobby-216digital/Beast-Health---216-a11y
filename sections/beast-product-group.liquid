@@ -1,0 +1,925 @@
+{%- liquid
+  assign tab_blocks  = section.blocks | where: 'type', 'tab'
+  assign card_blocks = section.blocks | where: 'type', 'card'
+
+  assign active_tag = ''
+  for b in tab_blocks
+    assign active_tag = b.settings.tag | strip | downcase
+    break
+  endfor
+
+  assign motion_delay = 50
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.index < 2
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  case section.settings.gap
+    when 'small'
+      assign gap_val = '1rem'
+    when 'medium'
+      assign gap_val = '1.5rem'
+    when 'large'
+      assign gap_val = '2.25rem'
+    else
+      assign gap_val = '1.5rem'
+  endcase
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --pcg-gap: {{ gap_val }};
+    --pcg-card-radius: {{ section.settings.card_radius }}px;
+    --pcg-muted-text: #737373;
+    --pcg-card-heading: #000000;
+  }
+
+  /* Header */
+  #shopify-section-{{ section.id }} .pcg-header {
+    text-align: center;
+    max-width: 720px;
+    margin-inline: auto;
+    margin-bottom: 6rem;
+  }
+  #shopify-section-{{ section.id }} .pcg-header__heading { margin: 0 0 0.75rem; }
+  #shopify-section-{{ section.id }} .pcg-header__description.rte > * { margin: 0; }
+
+  /* Tabs */
+  #shopify-section-{{ section.id }} .pcg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 7rem;
+  }
+  #shopify-section-{{ section.id }} .pcg-tab {
+    appearance: none;
+    cursor: pointer;
+    border: 1px solid #777777;
+    background: transparent;
+    color: inherit;
+    border-radius: 5px;
+    min-width: 120px;
+    padding: 01rem 1.6rem;
+    height: auto;
+    font: inherit;
+    line-height: 1;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  #shopify-section-{{ section.id }} .pcg-tab:hover { background: #000; border-color: #000; color: #fff; }
+  #shopify-section-{{ section.id }} .pcg-tab[aria-selected="true"] { background: #ffd45d; border-color: #ffd45d; color: #000; }
+  #shopify-section-{{ section.id }} .pcg-tab:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+  /* Panels */
+  #shopify-section-{{ section.id }} .pcg-panels { position: relative; max-width: 1000px; margin: 0 auto; }
+  #shopify-section-{{ section.id }} .pcg-panel { display: none; }
+  #shopify-section-{{ section.id }} .pcg-panel.is-active { display: block; }
+
+  #shopify-section-{{ section.id }} .pcg-panel.is-active {
+    animation: pcg-fade-{{ section.id }} 0.35s ease both;
+  }
+  @keyframes pcg-fade-{{ section.id }} {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .pcg-panel.is-active { animation: none; }
+  }
+
+  /* Cards layout */
+  /*
+    On desktop the slider isn't a carousel, but it still carries the .swiper
+    class whose base stylesheet sets overflow:hidden — that clips the pill that
+    overhangs the card top. Force visible overflow and reserve pill space here.
+    (The mobile media query re-clips it with its own padding-based pill fix.)
+  */
+  #shopify-section-{{ section.id }} .pcg-slider {
+    overflow: visible;
+    padding-top: 1.5rem;
+  }
+  #shopify-section-{{ section.id }} .pcg-cards {
+    display: flex;
+    gap: var(--pcg-gap);
+    align-items: stretch;
+    justify-content: center;
+  }
+  #shopify-section-{{ section.id }} .pcg-card {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--pcg-card-radius);
+    padding: 2.25rem 3rem 2.25rem;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  /* Card pieces */
+  #shopify-section-{{ section.id }} .pcg-card__pill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1f3a52;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 3rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__subheading {
+    color: var(--pcg-muted-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.5rem;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__heading { color: var(--pcg-card-heading); margin: 0 0 0.25rem; }
+  #shopify-section-{{ section.id }} .pcg-card__price { color: var(--pcg-muted-text); margin: 0 0 1.5rem; }
+
+  #shopify-section-{{ section.id }} .pcg-card__image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__image-wrap img,
+  #shopify-section-{{ section.id }} .pcg-card__image-wrap .placeholder-svg {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__image-wrap img { mix-blend-mode: darken; }
+
+  /* Feature line items */
+  #shopify-section-{{ section.id }} .pcg-card__features { list-style: none; margin: 0 0 2rem; padding: 0; }
+  #shopify-section-{{ section.id }} .pcg-card__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.85rem 0;
+    color: var(--pcg-card-heading);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-weight: 300;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__feature svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 0.15rem; }
+
+  #shopify-section-{{ section.id }} .pcg-card__desc.rte {
+    color: var(--pcg-muted-text);
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+  #shopify-section-{{ section.id }} .pcg-card__desc.rte > * { margin: 0; }
+
+  #shopify-section-{{ section.id }} .pcg-card__cta { margin-inline: auto; }
+  #shopify-section-{{ section.id }} .pcg-card__cta .btn { width: 100%; max-width: 300px; text-decoration: none; }
+
+  /* Mobile pagination hidden on desktop */
+  #shopify-section-{{ section.id }} .pcg-pagination { display: none; }
+
+  /* Mobile: each panel becomes a Swiper carousel of its cards */
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .pcg-header { margin-bottom: 3rem; }
+    #shopify-section-{{ section.id }} .pcg-header__heading { margin-bottom: 1.5rem; }
+    #shopify-section-{{ section.id }} .pcg-tabs { gap: 1rem; margin-bottom: 4rem; }
+    #shopify-section-{{ section.id }} .pcg-card { padding: 2.25rem 2rem 2.25rem; }
+    #shopify-section-{{ section.id }} .pcg-card__price { margin-bottom: 0; }
+    #shopify-section-{{ section.id }} .pcg-card__desc.rte { margin-bottom: 2rem; }
+    #shopify-section-{{ section.id }} .pcg-card:has(.pcg-card__pill) .pcg-card__subheading { padding-top: 2.5rem; }
+    #shopify-section-{{ section.id }} .pcg-tab { min-width: 100px; }
+
+    /*
+      Swiper's stylesheet forces overflow:hidden on .swiper, which would clip
+      the pill that sits above the card. We reserve space with padding-top on
+      the slider and keep the pill fully INSIDE that padded area (positive top,
+      no negative offset), so it is never outside the clip region.
+    */
+    #shopify-section-{{ section.id }} .pcg-slider {
+      overflow: hidden;
+      padding-top: 1.5rem;
+    }
+    /*
+      Reset the desktop CSS gap to 0 on mobile. .pcg-cards is Swiper's wrapper
+      here, and Swiper already adds its own spaceBetween (16px) as slide
+      margin. A CSS gap on top double-counts the spacing — Swiper translates by
+      slideWidth+16 but the slide actually sits slideWidth+16+gap away, so the
+      next card lands short and gets cut off on the right.
+    */
+    #shopify-section-{{ section.id }} .pcg-cards {
+      gap: 0;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+    #shopify-section-{{ section.id }} .pcg-card {
+      flex: none;
+      max-width: none;
+      height: auto;
+    }
+    /*
+      Swiper stretches .swiper-slide to the wrapper height (tallest slide).
+      Making the card fill that height lets the internal flex spacer push the
+      CTA to the bottom, so both cards match and the shorter one gains the gap.
+    */
+    #shopify-section-{{ section.id }} .swiper-slide.pcg-card {
+      height: auto;
+      align-self: stretch;
+    }
+    #shopify-section-{{ section.id }} .pcg-card__pill { 
+        top: 2px; 
+        transform: translate(-50%, -50%);
+    }
+
+    #shopify-section-{{ section.id }} .pcg-pagination {
+      display: block;
+      position: relative !important;
+      margin-top: 2rem;
+      text-align: center;
+      width: 100%;
+    }
+    #shopify-section-{{ section.id }} .pcg-pagination .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+      background: none;
+      border: 1px solid #000;
+      opacity: 0.35;
+    }
+  }
+</style>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section--padding color-{{ section.settings.color_scheme }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  id="shopify-section-{{ section.id }}"
+>
+  <div class="{% if section.settings.container == 'fixed' %}page-width{% endif %}">
+
+    <product-card-group class="pcg-component" data-section-id="{{ section.id }}">
+
+      {%- comment -%} Header {%- endcomment -%}
+      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+        <div class="pcg-header">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="pcg-header__heading inline-richtext {{ section.settings.heading_size }}">
+              <motion-element class="block" data-motion="fade-up" data-motion-delay="{{ motion_delay }}">
+                {{ section.settings.heading }}
+              </motion-element>
+            </h2>
+            {%- assign motion_delay = motion_delay | plus: 50 -%}
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <motion-element
+              data-motion="fade-up"
+              data-motion-delay="{{ motion_delay }}"
+              class="block pcg-header__description rte {{ section.settings.text_size }}"
+            >
+              {{ section.settings.description }}
+            </motion-element>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Tabs {%- endcomment -%}
+      {%- if tab_blocks.size > 0 -%}
+        <div class="pcg-tabs" role="tablist">
+          {%- for block in tab_blocks -%}
+            {%- assign btag = block.settings.tag | strip | downcase -%}
+            <button
+              type="button"
+              class="pcg-tab"
+              role="tab"
+              data-pcg-tab="{{ btag }}"
+              id="pcg-tab-{{ section.id }}-{{ forloop.index }}"
+              aria-controls="pcg-panel-{{ section.id }}-{{ btag }}"
+              aria-selected="{% if btag == active_tag %}true{% else %}false{% endif %}"
+              tabindex="{% if btag == active_tag %}0{% else %}-1{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.title }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Panels — one per tab, each a mobile Swiper {%- endcomment -%}
+      <div class="pcg-panels">
+        {%- for tab in tab_blocks -%}
+          {%- assign panel_tag = tab.settings.tag | strip | downcase -%}
+          <div
+            class="pcg-panel{% if panel_tag == active_tag %} is-active{% endif %}"
+            role="tabpanel"
+            id="pcg-panel-{{ section.id }}-{{ panel_tag }}"
+            data-pcg-panel="{{ panel_tag }}"
+            aria-labelledby="pcg-tab-{{ section.id }}-{{ forloop.index }}"
+            {% if panel_tag != active_tag %}hidden{% endif %}
+          >
+            {%- comment -%}
+              .pcg-slider = swiper container (overflow:hidden on mobile)
+              .pcg-cards  = swiper-wrapper (track)
+              .pcg-card   = swiper-slide
+              pagination sits OUTSIDE .pcg-slider so it is never clipped
+            {%- endcomment -%}
+            <div class="pcg-slider swiper" data-pcg-slider>
+              <div class="pcg-cards swiper-wrapper">
+                {%- for card in card_blocks -%}
+                  {%- assign card_tag = card.settings.tag | strip | downcase -%}
+                  {%- if card_tag != panel_tag -%}
+                    {%- continue -%}
+                  {%- endif -%}
+
+                  <div
+                    class="pcg-card swiper-slide color-{{ card.settings.color_scheme }}"
+                    {{ card.shopify_attributes }}
+                  >
+                    {%- if card.settings.pill != blank -%}
+                      <span class="pcg-card__pill">{{ card.settings.pill }}</span>
+                    {%- endif -%}
+
+                    {%- if card.settings.subheading != blank -%}
+                      <p class="pcg-card__subheading">{{ card.settings.subheading }}</p>
+                    {%- endif -%}
+
+                    {%- if card.settings.heading != blank -%}
+                      <h3 class="pcg-card__heading {{ card.settings.heading_size }}">{{ card.settings.heading }}</h3>
+                    {%- endif -%}
+
+                    {%- if card.settings.price != blank -%}
+                      <p class="pcg-card__price">{{ card.settings.price }}</p>
+                    {%- endif -%}
+
+                    <div class="pcg-card__image-wrap">
+                      {%- if card.settings.image != blank -%}
+                        {{
+                          card.settings.image
+                          | image_url: width: 800
+                          | image_tag:
+                            loading: loading,
+                            fetchpriority: fetchpriority,
+                            widths: '300, 450, 600, 800',
+                            alt: card.settings.image.alt | default: card.settings.heading | escape
+                        }}
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </div>
+
+                    {%- comment -%} Five feature line items {%- endcomment -%}
+                    {%- assign features = card.settings.feature_1 | append: '|||' | append: card.settings.feature_2 | append: '|||' | append: card.settings.feature_3 | append: '|||' | append: card.settings.feature_4 | append: '|||' | append: card.settings.feature_5 -%}
+                    {%- assign feature_list = features | split: '|||' -%}
+                    {%- assign has_features = false -%}
+                    {%- for f in feature_list -%}
+                      {%- if f != blank -%}{%- assign has_features = true -%}{%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if has_features -%}
+                      <ul class="pcg-card__features">
+                        {%- for feature in feature_list -%}
+                          {%- if feature != blank -%}
+                            <li class="pcg-card__feature">
+                              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M16.5 5.5L8 14L3.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                              <span>{{ feature }}</span>
+                            </li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+
+                    {%- if card.settings.description != blank -%}
+                      <div class="pcg-card__desc rte">{{ card.settings.description }}</div>
+                    {%- endif -%}
+
+                    {%- if card.settings.button_label != blank -%}
+                      <div class="pcg-card__cta">
+                        <a
+                          class="btn {{ card.settings.button_style }}"
+                          {% if card.settings.button_link != blank %}
+                            href="{{ card.settings.button_link }}"
+                          {% else %}
+                            aria-disabled="true"
+                          {% endif %}
+                        >
+                          {{- card.settings.button_label -}}
+                        </a>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- comment -%} Pagination — outside .pcg-slider, never clipped {%- endcomment -%}
+            <div class="pcg-pagination" data-pcg-pagination></div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </product-card-group>
+
+  </div>
+</div>
+
+
+<script>
+if (!customElements.get('product-card-group')) {
+  class ProductCardGroup extends HTMLElement {
+    connectedCallback() {
+      this.tabs = Array.from(this.querySelectorAll('[data-pcg-tab]'));
+      this.panels = Array.from(this.querySelectorAll('[data-pcg-panel]'));
+      if (!this.tabs.length) return;
+
+      this.sliders = new Map();
+      this.mobile = window.matchMedia('(max-width: 767px)');
+
+      this.tabs.forEach((tab) =>
+        tab.addEventListener('click', () => this.activate(tab.dataset.pcgTab, tab))
+      );
+      this.addEventListener('keydown', (e) => this.onKeydown(e));
+
+      this.whenReady(() => this.refresh());
+      this.mobile.addEventListener('change', () => this.refresh());
+
+      if (window.Shopify && Shopify.designMode) {
+        document.addEventListener('shopify:block:select', (e) => {
+          if (!this.contains(e.target)) return;
+          const tag = e.target.dataset.pcgTab || e.target.closest('[data-pcg-panel]')?.dataset.pcgPanel;
+          if (tag) this.activate(tag, this.tabs.find((t) => t.dataset.pcgTab === tag));
+        });
+      }
+    }
+
+    /* FoxTheme.Swiper loads as a deferred module separate from FoxTheme.Carousel,
+       so poll briefly until both are present before initialising any carousel. */
+    whenReady(cb) {
+      const ready = () => window.FoxTheme && FoxTheme.Carousel && FoxTheme.Swiper && FoxTheme.Swiper.Swiper;
+      if (ready()) return cb();
+      let tries = 0;
+      const id = setInterval(() => {
+        if (ready() || tries++ > 60) {
+          clearInterval(id);
+          if (ready()) cb();
+        }
+      }, 50);
+    }
+
+    activePanel() {
+      return this.panels.find((p) => p.classList.contains('is-active'));
+    }
+
+    /* Rebuild for the current breakpoint: mobile = carousels, desktop = static
+       cards with equalised height. */
+    refresh() {
+      if (this.mobile.matches) {
+        this.clearEqualHeight();
+        const panel = this.activePanel();
+        if (panel) this.initSlider(panel);
+      } else {
+        this.destroySliders();
+        this.panels.forEach((p) => this.equaliseHeights(p));
+      }
+    }
+
+    /* ── Mobile carousel ─────────────────────────────────────────────── */
+    initSlider(panel) {
+      if (!this.mobile.matches) return;
+
+      const tag = panel.dataset.pcgPanel;
+      if (this.sliders.has(tag)) {
+        this.sliders.get(tag).slider?.update();
+        return;
+      }
+
+      const el = panel.querySelector('[data-pcg-slider]');
+      if (!el || el.querySelectorAll('.swiper-slide').length < 2) return;
+
+      const carousel = new FoxTheme.Carousel(el, {
+        slidesPerView: 1.1,
+        spaceBetween: 16,
+        pagination: { el: panel.querySelector('[data-pcg-pagination]'), clickable: true },
+        navigation: false,
+        loop: false,
+      });
+      carousel.init();
+      this.sliders.set(tag, carousel);
+    }
+
+    destroySliders() {
+      this.sliders.forEach((c) => c.slider?.destroy(true, true));
+      this.sliders.clear();
+    }
+
+    /* ── Desktop equal height ────────────────────────────────────────── */
+    /* Both cards stretch to equal box height via CSS already; this aligns the
+       CTA by adding the height difference as margin-top on the shorter card's
+       CTA, so the gap opens between the description and the button. */
+    equaliseHeights(panel) {
+      const cards = Array.from(panel.querySelectorAll('.pcg-card'));
+      if (cards.length < 2) return;
+
+      cards.forEach((c) => {
+        const cta = c.querySelector('.pcg-card__cta');
+        if (cta) cta.style.marginTop = '';
+      });
+
+      // Measure each card's natural content height (without forced stretch).
+      const contentHeights = cards.map((c) => {
+        const cta = c.querySelector('.pcg-card__cta');
+        // Height from card top to the top of the CTA = content above the button.
+        return cta ? cta.offsetTop : c.offsetHeight;
+      });
+
+      const tallest = Math.max(...contentHeights);
+      cards.forEach((c, i) => {
+        const cta = c.querySelector('.pcg-card__cta');
+        if (!cta) return;
+        const diff = tallest - contentHeights[i];
+        cta.style.marginTop = diff > 0 ? diff + 'px' : '';
+      });
+    }
+
+    clearEqualHeight() {
+      this.querySelectorAll('.pcg-card__cta').forEach((cta) => (cta.style.marginTop = ''));
+    }
+
+    /* ── Tabs ────────────────────────────────────────────────────────── */
+    activate(tag, tabEl) {
+      this.tabs.forEach((tab) => {
+        const on = tab.dataset.pcgTab === tag;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      this.panels.forEach((panel) => {
+        const on = panel.dataset.pcgPanel === tag;
+        panel.classList.toggle('is-active', on);
+        panel.toggleAttribute('hidden', !on);
+      });
+
+      const panel = this.panels.find((p) => p.dataset.pcgPanel === tag);
+      if (panel) {
+        if (this.mobile.matches) this.initSlider(panel);
+        else this.equaliseHeights(panel);
+      }
+      if (tabEl) tabEl.focus();
+    }
+
+    onKeydown(e) {
+      const i = this.tabs.indexOf(document.activeElement);
+      if (i === -1) return;
+      let next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % this.tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + this.tabs.length) % this.tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = this.tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        this.activate(this.tabs[next].dataset.pcgTab, this.tabs[next]);
+      }
+    }
+  }
+
+  customElements.define('product-card-group', ProductCardGroup);
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product card group",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:sections.all.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" },
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Choose your Beast"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+        { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+        { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+        { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+        { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+        { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" },
+        { "value": "hd3", "label": "t:sections.all.text_size.options__hd3.label" },
+        { "value": "hd2", "label": "t:sections.all.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:sections.all.text_size.options__hd1.label" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.description.label",
+      "default": "<p>Pick the model that fits how you blend.</p>"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:sections.all.text_size.description.label",
+      "default": "text-base",
+      "options": [
+        { "value": "text-sm",      "label": "t:sections.all.text_size.options__small.label" },
+        { "value": "text-base",    "label": "t:sections.all.text_size.options__base.label" },
+        { "value": "text-lg",      "label": "t:sections.all.text_size.options__large.label" },
+        { "value": "text-inherit", "label": "t:sections.all.text_size.options__inherit.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Cards layout"
+    },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Gap between cards",
+      "default": "medium",
+      "options": [
+        { "value": "small",  "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large",  "label": "Large" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.divider.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:sections.all.divider.settings.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "default": "fixed",
+      "label": "t:sections.all.divider.settings.divider_width.label",
+      "options": [
+        { "value": "fixed", "label": "t:sections.all.container.options__fixed.label" },
+        { "value": "full",  "label": "t:sections.all.container.options__full.label" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab title",
+          "default": "Mega"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "info": "Matches cards with the same tag. Keep it short, e.g. mega.",
+          "default": "mega"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "info": "Must match a tab's tag for this card to appear under that tab.",
+          "default": "mega"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Card color scheme",
+          "default": "scheme-1"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "BASE MODEL"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Beast® Mega 1200 Blender"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "default": "h4",
+          "options": [
+            { "value": "h6",  "label": "t:sections.all.text_size.options__h6.label" },
+            { "value": "h5",  "label": "t:sections.all.text_size.options__h5.label" },
+            { "value": "h4",  "label": "t:sections.all.text_size.options__h4.label" },
+            { "value": "h3",  "label": "t:sections.all.text_size.options__h3.label" },
+            { "value": "h2",  "label": "t:sections.all.text_size.options__h2.label" },
+            { "value": "h1",  "label": "t:sections.all.text_size.options__h1.label" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$184"
+        },
+        {
+          "type": "text",
+          "id": "pill",
+          "label": "Pill label",
+          "info": "Leave blank to hide. e.g. BEST VALUE"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Displayed at max 300px height."
+        },
+        {
+          "type": "header",
+          "content": "Feature line items"
+        },
+        {
+          "type": "text",
+          "id": "feature_1",
+          "label": "Feature 1"
+        },
+        {
+          "type": "text",
+          "id": "feature_2",
+          "label": "Feature 2"
+        },
+        {
+          "type": "text",
+          "id": "feature_3",
+          "label": "Feature 3"
+        },
+        {
+          "type": "text",
+          "id": "feature_4",
+          "label": "Feature 4"
+        },
+        {
+          "type": "text",
+          "id": "feature_5",
+          "label": "Feature 5"
+        },
+        {
+          "type": "header",
+          "content": "Footer"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.all.button.button_label.label",
+          "default": "shop now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.all.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.all.button.button_style.label",
+          "default": "btn--primary",
+          "options": [
+            { "value": "btn--primary",   "label": "t:sections.all.button.button_style.options__1.label" },
+            { "value": "btn--secondary", "label": "t:sections.all.button.button_style.options__2.label" },
+            { "value": "btn--underline", "label": "t:sections.all.button.button_style.options__4.label" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product card group",
+      "blocks": [
+        { "type": "tab",  "settings": { "title": "Mega", "tag": "mega" } },
+        {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-1",
+            "subheading": "BASE MODEL",
+            "heading": "Beast® Mega 1200 Blender",
+            "price": "$184",
+            "feature_1": "1200W Blender base + blade",
+            "feature_2": "1000ml vessel + storage lid",
+            "feature_3": "Straw cap + straws",
+            "feature_4": "Cleaning brushes"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "tag": "mega",
+            "color_scheme": "scheme-1",
+            "subheading": "PLUS MODEL",
+            "heading": "Beast® Mega 1200 Plus",
+            "price": "$219",
+            "pill": "BEST VALUE",
+            "feature_1": "Everything in the base model",
+            "feature_2": "1200ml blending vessel + storage lid",
+            "feature_3": "Drinking lid + carry cap",
+            "feature_4": "Cleaning brush + spatula"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,103 @@
+.article-list-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  width: 100%;
+  box-sizing: border-box; /* padding is now included in the JS-assigned height */
+  overflow: hidden;
+}
+
+.article-list-grid--2-col {
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 3rem;
+}
+
+@media screen and (max-width: 749px) {
+  .article-list-grid--2-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.article-card-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.article-card-list__index {
+  color: #1f3438;
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+  opacity: 0.15;
+  font-weight: 900;
+  font-size: 20px;
+  transition: 1s all;
+}
+
+.article-card-list:hover .article-card-list__index{
+  opacity: 1;
+  transition: 1s all;
+}
+
+.article-card-list__media {
+  flex: 0 0 auto;
+  align-self: stretch; /* fills the explicit row height set by article-list-sync.js */
+  aspect-ratio: 1;     /* width follows the stretched height, staying square */
+  height: 100%;
+  overflow: hidden;
+  border-radius:6px;
+}
+
+.article-card-list__media-inner,
+.article-card-list__image {
+  position: relative !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-card-list__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: anchor-center;
+}
+
+.article-card-list__excerpt {
+  line-height: 140%;
+  font-weight: 300;
+  font-size: 14px;
+  color: #666666;
+  margin: 0.7rem 0;
+}
+
+.article-card-list__author {
+  line-height: 140%;
+  font-weight: 300;
+  font-size: 14px;
+  color: #666666;
+}
+
+.article-card-list__tags {
+  color: var(--color-accent, #6b7a4f);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.article-card-list__title {
+  margin: 0;
+  overflow: hidden;
+  line-height: 135%;
+  color: #333;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 749px) {
+  .article-list-grid .article-card-list:nth-child(n + 4) {
+    display: none;
+  }
+}

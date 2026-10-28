@@ -1,0 +1,76 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+
+<div class="page-width page-width--narrow section--padding">
+  <h1 class="main-page-title page-title h1 text-center">
+    <motion-element class="inline-flex" data-motion="fade-up">
+      {% if page.metafields.global.title_tag != blank %}
+        {{ page.metafields.global.title_tag }}
+      {% else %}
+        {{ page.title | escape }}
+      {% endif %}
+    </motion-element>
+  </h1>
+  <div class="page__content rte">
+    {{ page.content }}
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": {{ request.origin | append: page.url | json }},
+  "description": {{ page.metafields.global.description_tag | escape | json }},
+  "name": {{ page.metafields.global.title_tag | default: page.title | escape | json }},
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }}
+    {% if settings.logo %},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }}
+    }
+    {% endif %}
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+  ]
+}
+{% endschema %}

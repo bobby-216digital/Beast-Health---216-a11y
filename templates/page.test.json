@@ -1,0 +1,964 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gallery_with_accordion_U8dyh6": {
+      "type": "gallery-with-accordion",
+      "blocks": {
+        "accordion_item_rb8Ard": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step one",
+            "title_size": "h4",
+            "description": "<p>Describe the first step or feature here.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": true,
+            "use_video": false,
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_ettqAX": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Accordion item",
+            "title_size": "h4",
+            "description": "<p>Add details about this item here. Use this space to explain features, answer questions, or tell a story.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "image": "shopify://shop_images/Untitled_design_7_b360ee6b-43b5-4c6e-80b0-8a779a4c79c3.png",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_BryA4d": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step two",
+            "title_size": "h4",
+            "description": "<p>Describe the second step or feature here.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": true,
+            "video": "shopify://files/videos/Cooler blends video_2.mp4",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_EPzxcb": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Step three",
+            "title_size": "h4",
+            "description": "<p>Describe the third step or feature here.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": true,
+            "video": "shopify://files/videos/Nutrient Vault™ video_2.mp4",
+            "video_url": "",
+            "show_video_controls": false,
+            "enable_video_autoplay": true,
+            "enable_video_looping": true
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_rb8Ard",
+        "accordion_item_ettqAX",
+        "accordion_item_BryA4d",
+        "accordion_item_EPzxcb"
+      ],
+      "disabled": true,
+      "name": "Gallery with Accordion",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "heading": "Gallery with accordion",
+        "heading_size": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "reverse_layout": false,
+        "media_width": "41%",
+        "accordion_width": "50%",
+        "column_vertical_align": "center",
+        "enable_sticky_media": false,
+        "column_gap": "large",
+        "media_ratio": "1/1",
+        "show_dots": true,
+        "text_size": "text-base",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_accordion_WwXbD4": {
+      "type": "image-with-accordion",
+      "blocks": {
+        "accordion_item_fG3KGW": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Why choose us?",
+            "title_size": "h4",
+            "description": "<p>Share the highlights of your brand or product here. Give customers a clear reason to trust you.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": true,
+            "use_video": false,
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_VRQAyV": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "How it works",
+            "title_size": "h4",
+            "description": "<p>Walk your customers through the process step by step. Make it easy to understand.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": false,
+            "image": "shopify://shop_images/SS_LP2_Banner_1.webp",
+            "video_url": "",
+            "show_video_controls": true,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        },
+        "accordion_item_xgVGbC": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Get started today",
+            "title_size": "h4",
+            "description": "<p>Add a clear call to action here and encourage visitors to take the next step.</p>",
+            "button_label": "Shop now",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": true,
+            "video": "shopify://files/videos/Nutrient Vault™ video_2.mp4",
+            "video_url": "",
+            "show_video_controls": false,
+            "enable_video_autoplay": true,
+            "enable_video_looping": true
+          }
+        },
+        "accordion_item_Axmmnb": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Accordion item",
+            "title_size": "h4",
+            "description": "<p>Add details about this item here. Use this space to explain features, answer questions, or tell a story.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "open_by_default": false,
+            "use_video": true,
+            "video": "shopify://files/videos/Beast MIni Terra HR.MOV",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "cover_image": "shopify://shop_images/SS_LP2_Banner_1.webp",
+            "show_video_controls": false,
+            "enable_video_autoplay": false,
+            "enable_video_looping": false
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_fG3KGW",
+        "accordion_item_VRQAyV",
+        "accordion_item_xgVGbC",
+        "accordion_item_Axmmnb"
+      ],
+      "disabled": true,
+      "name": "Image with Accordion",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "heading": "Image with accordion",
+        "heading_size": "h2",
+        "heading_accordion": "Image with accordion",
+        "heading_size_accordion": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "subheading",
+        "description": "<p>This is a description</p>",
+        "reverse_layout": true,
+        "media_width": "50%",
+        "accordion_width": "50%",
+        "column_vertical_align": "center",
+        "enable_sticky_media": false,
+        "column_gap": "large",
+        "media_ratio": "1/1",
+        "text_size": "text-base",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "testimonials_cL9nqh": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_Bm9NYK": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "image_ratio": "1/1",
+            "image_width": "large",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_YKdKqc": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Blend_smarter.webp",
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_zdjrJt": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_gcrTEN": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_Fw8LtN": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        },
+        "testimonial_ccnxPz": {
+          "type": "testimonial",
+          "settings": {
+            "image_ratio": "1/1",
+            "image_width": "medium",
+            "text": "<p>Add customer reviews and testimonials to showcase your store’s happy customers.</p>",
+            "author": "Author's name",
+            "bio": "",
+            "product": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_Bm9NYK",
+        "testimonial_YKdKqc",
+        "testimonial_zdjrJt",
+        "testimonial_gcrTEN",
+        "testimonial_Fw8LtN",
+        "testimonial_ccnxPz"
+      ],
+      "disabled": true,
+      "name": "Testimonials",
+      "settings": {
+        "container": "fixed",
+        "border_radius": 20,
+        "color_scheme": "scheme-2",
+        "heading": "Testimonials",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "card_color_scheme": "scheme-2",
+        "card_layout": "1",
+        "content_size": "text-md",
+        "columns_desktop": 5,
+        "column_gap": "small",
+        "enable_slider": true,
+        "navigation_style": "arrows",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "scrolling_promotion_biNgDh": {
+      "type": "scrolling-promotion",
+      "blocks": {
+        "image_NtWTXB": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        },
+        "image_Qc7Jxd": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        },
+        "image_GAbx7U": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        },
+        "image_7jPLEj": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        },
+        "image_qDhiP6": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        },
+        "image_ArB6DU": {
+          "type": "image",
+          "settings": {
+            "image_height": 120,
+            "image_rounded": false,
+            "text_img": "",
+            "image_link": "",
+            "image_height_mobile": 90
+          }
+        }
+      },
+      "block_order": [
+        "image_NtWTXB",
+        "image_Qc7Jxd",
+        "image_GAbx7U",
+        "image_7jPLEj",
+        "image_qDhiP6",
+        "image_ArB6DU"
+      ],
+      "disabled": true,
+      "name": "t:sections.scrolling-promotion.presets.name",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-2",
+        "main-heading": "",
+        "main_heading_size": "h1",
+        "heading_highlight_style": "none",
+        "check_smoothscroll": false,
+        "vertical_alignment": "center",
+        "direction": "left",
+        "enable_scroller": true,
+        "scroll_mode": "manual",
+        "manual_items": 5,
+        "pause_on_hover": true,
+        "speed": 0.1,
+        "h_spacing": 50,
+        "v_spacing": 10,
+        "border_radius": 10,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "show_divider": false,
+        "divider_layout": "vertical"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "beast_reviews_2_x3dWHk": {
+      "type": "beast-reviews-2",
+      "blocks": {
+        "review_CVaaL4": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "tag1": "Fresh",
+            "tag2": "Smooth",
+            "tag3": "Nutritious",
+            "title": "<h4>Refreshingly cool, by design.</h4>",
+            "content": "<p>Delicate vitamins and nutrients like Vitamin C and Vitamin B2 are sensitive to heat.  </p><p>The Nutrient Vault™’s double-wall vacuum insulation protects your blend from ambient heat, keeps your smoothie cold and helps preserve the nutritional value of your ingredients.</p>",
+            "author": "Jenny Thomson",
+            "video": "shopify://files/videos/2024.06.28 Student Page Video (Young People Vibing) - 1x1.mp4",
+            "youtube_url": "",
+            "vimeo_url": "",
+            "autoplay": true,
+            "loop": true,
+            "muted": true
+          }
+        },
+        "review_raNLtG": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/Blend_smarter.webp",
+            "tag1": "Fresh",
+            "tag2": "Smooth",
+            "tag3": "Nutritious",
+            "title": "<h4>Less light. More nutrients.</h4>",
+            "content": "<p>Light is a silent catalyst for oxidation and can quietly break down nutrients in your smoothie before you even take a sip.</p><p>Unlike transparent vessels, the Nutrient Vault™ blocks light shielding your smoothie from photo-degradation.</p>",
+            "author": "Tim Tam",
+            "video": "shopify://files/videos/Beast Mini Sand AL.MOV",
+            "youtube_url": "",
+            "vimeo_url": "",
+            "autoplay": true,
+            "loop": true,
+            "muted": true
+          }
+        }
+      },
+      "block_order": [
+        "review_CVaaL4",
+        "review_raNLtG"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "Beast Reviews 2.0",
+      "settings": {
+        "color_scheme": "",
+        "star_rating": 5,
+        "title": "<h2>Blended in Steel</h2><h5>Materials that match your lifestyle</h5>",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "beast_steel_glass_DMfMKY": {
+      "type": "beast_steel_glass",
+      "blocks": {
+        "column_HXFqbx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "image_width": "full",
+            "title": "Item",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p><p><strong>Features:</strong></p><h6>pill 1</h6><h6>Pill 2</h6><h6>Pill 3</h6>",
+            "text_size": "text-base",
+            "button_label": "Button label",
+            "button_style": "btn--secondary",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_mkHRFR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4_Banner.webp",
+            "image_width": "full",
+            "title": "Item",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p><p><strong>Features:</strong></p><h6>This 1</h6><h6>This 2</h6><h6>This 3</h6><p></p><p><strong>Another Section</strong></p><p>Some cool content here to talk about</p><p></p>",
+            "text_size": "text-base",
+            "button_label": "Button label",
+            "button_style": "btn--primary",
+            "button_link": "",
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_HXFqbx",
+        "column_mkHRFR"
+      ],
+      "disabled": true,
+      "name": "Beast Steel or Glass",
+      "settings": {
+        "color_scheme": "",
+        "heading": "Some Title",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 2,
+        "column_gap": "extra-small",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_image_with_text_column_PDYxnM": {
+      "type": "beast-image-with-text-column",
+      "blocks": {
+        "column_DDFp86": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "image_width": "extra-large",
+            "title": "Column 1",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post.<br/> Add details on availability, style.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_qeH9CL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/SSLP4_Banner.webp",
+            "image_width": "extra-large",
+            "title": "Column 2",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post.<br/> Add details on availability, style.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_YpxYxP": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Total_blackout.webp",
+            "image_width": "extra-large",
+            "title": "Column 3",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post.<br/> Add details on availability, style.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        },
+        "column_zeYCfW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Cooler_blends.webp",
+            "image_width": "extra-large",
+            "title": "Column 4",
+            "heading_size": "h4",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post.<br/> Add details on availability, style.</p>",
+            "text_size": "text-base",
+            "keep_open": false
+          }
+        }
+      },
+      "block_order": [
+        "column_DDFp86",
+        "column_qeH9CL",
+        "column_YpxYxP",
+        "column_zeYCfW"
+      ],
+      "disabled": true,
+      "name": "Beast image & text column",
+      "settings": {
+        "color_scheme": "",
+        "layout_gap": "medium",
+        "content_alignment": "center",
+        "open_first": false,
+        "image": "shopify://shop_images/SS_LP2_Banner_1.webp",
+        "image_position": "image_first",
+        "heading": "Image with text columns",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "Add a tag line",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 2,
+        "column_gap": "small",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "collage_tabs_HnB6j9": {
+      "type": "collage-tabs",
+      "blocks": {
+        "tab_GeWprD": {
+          "type": "tab",
+          "settings": {
+            "content_color_scheme": "",
+            "navigation_title": "First tab",
+            "image": "shopify://shop_images/SSLP4b_Hero.webp",
+            "heading": "Collage tab heading 1",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "Subheading",
+            "description": "<p>Fill in the text content of the tab item here. You can provide details information tab item here.</p>",
+            "text_size": "text-base",
+            "text_alignment": "left",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style": "btn--secondary"
+          }
+        },
+        "tab_nrBWMf": {
+          "type": "tab",
+          "settings": {
+            "content_color_scheme": "scheme-6",
+            "navigation_title": "Second tab",
+            "image": "shopify://shop_images/SSLP4_Banner.webp",
+            "heading": "Collage tab heading 2",
+            "heading_size": "h1",
+            "heading_highlight_style": "none",
+            "subheading": "",
+            "description": "<p>Fill in the text content of the tab item here. You can provide details information tab item here.</p>",
+            "text_size": "text-base",
+            "text_alignment": "center",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "tab_GeWprD",
+        "tab_nrBWMf"
+      ],
+      "disabled": true,
+      "name": "t:sections.collage-tabs.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading_size": "h4",
+        "desktop_navigation_alignment": "center",
+        "desktop_image_position": "left",
+        "desktop_image_width": 50,
+        "image_aspect_ratio": "adapt",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "feature_list_gY3gEm": {
+      "type": "feature-list",
+      "blocks": {
+        "feature_item_XNhCjD": {
+          "type": "feature_item",
+          "settings": {
+            "color_scheme": "",
+            "icon": "seal-check",
+            "icon_style": "btn--primary",
+            "text": "Good Feature"
+          }
+        },
+        "feature_item_3H38by": {
+          "type": "feature_item",
+          "settings": {
+            "color_scheme": "",
+            "icon": "check-circle",
+            "icon_style": "btn--secondary",
+            "text": "Feature"
+          }
+        },
+        "feature_item_cjCMYz": {
+          "type": "feature_item",
+          "settings": {
+            "color_scheme": "",
+            "icon": "check",
+            "icon_style": "btn--secondary",
+            "text": "Feature"
+          }
+        }
+      },
+      "block_order": [
+        "feature_item_XNhCjD",
+        "feature_item_3H38by",
+        "feature_item_cjCMYz"
+      ],
+      "disabled": true,
+      "name": "Feature list",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "subheading": "subheading if you need it",
+        "heading": "Feature list",
+        "heading_size": "h2",
+        "heading_highlight_style": "none",
+        "description": "<p>Some content here</p>",
+        "text_size": "text-base",
+        "item_alignment": "left",
+        "icon_size": "extra-small",
+        "swipe_on_mobile": true,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "card_images_M4W9qw": {
+      "type": "card-images",
+      "blocks": {
+        "image_card_TUzFyx": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "",
+            "image_overlay_opacity": 0,
+            "heading": "Image card",
+            "heading_size": "hd2",
+            "subheading": "",
+            "description": "<p>Tell your brand's story through images</p>",
+            "description_size": "text-lg",
+            "button_label": "Button label",
+            "button_style": "btn--primary",
+            "content_position": "middle-left",
+            "content_alignment": "left",
+            "content_spacing": "large",
+            "card_link": "",
+            "content_position_mobile": "top-center",
+            "content_alignment_mobile": "center"
+          }
+        },
+        "image_card_DqA8FU": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "",
+            "image_overlay_opacity": 0,
+            "heading": "Image card",
+            "heading_size": "hd2",
+            "subheading": "",
+            "description": "<p>Tell your brand's story through images</p>",
+            "description_size": "text-lg",
+            "button_label": "Button label",
+            "button_style": "btn--primary",
+            "content_position": "middle-left",
+            "content_alignment": "left",
+            "content_spacing": "large",
+            "card_link": "",
+            "content_position_mobile": "top-center",
+            "content_alignment_mobile": "center"
+          }
+        },
+        "image_card_RzMNab": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "",
+            "image_overlay_opacity": 0,
+            "heading": "Image card",
+            "heading_size": "hd2",
+            "subheading": "",
+            "description": "<p>Tell your brand's story through images</p>",
+            "description_size": "text-lg",
+            "button_label": "Button label",
+            "button_style": "btn--primary",
+            "content_position": "middle-left",
+            "content_alignment": "left",
+            "content_spacing": "large",
+            "card_link": "",
+            "content_position_mobile": "top-center",
+            "content_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_card_TUzFyx",
+        "image_card_DqA8FU",
+        "image_card_RzMNab"
+      ],
+      "disabled": true,
+      "name": "t:sections.card-images.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Card images",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "description": "",
+        "description_size": "text-base",
+        "image_ratio": "adapt",
+        "enable_equal_height": false,
+        "columns_desktop": 2,
+        "column_gap": "extra-small",
+        "fixed_right": false,
+        "enable_slider": true,
+        "columns_mobile": "1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "beast_video_hero_PVq3aL": {
+      "type": "beast-video-hero",
+      "disabled": true,
+      "name": "Beast Video Hero",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/ad84bba322ec4d02bd21fda9ef49112d.mp4",
+        "video_url_mobile": "",
+        "hero_title": "<p>Premium blending performance <br/>to make you Strong Inside™</p>",
+        "hero_copy": "",
+        "text_color": "#ffffff",
+        "content_valign": "bottom_valign",
+        "content_valign_m": "m_middle_valign",
+        "v_offset": 80,
+        "v_offset_m": 0,
+        "content_halign": "left_halign",
+        "content_halign_m": "m_left_halign",
+        "h_offset": 0,
+        "h_offset_m": 0,
+        "button_label": "Shop now",
+        "button_style": "btn--primary",
+        "button_link": "shopify://collections/blenders"
+      }
+    },
+    "slideshow_QVUCPC": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_ntmb3w": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/Staying_Marathon-Ready_After_Long-Haul_Travel_34.jpg",
+            "background_mobile": "shopify://shop_images/Staying_Marathon-Ready_After_Long-Haul_Travel_-COVER_50.jpg",
+            "overlay_background": "",
+            "content_background": "#adcabd",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#ffffff",
+            "title": "<h2>Main Title</h2>",
+            "heading_size": "hd1",
+            "subheading": "We can add a Subheading",
+            "description": "<p>And some copy to add to the slide</p>",
+            "description_size": "text-base",
+            "button_label": "Primary button",
+            "button_link": "shopify://collections/all",
+            "button_style": "btn--secondary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--primary"
+          }
+        },
+        "slide_b4ymBM": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "",
+            "background": "shopify://shop_images/LP_desktop_722125de-4f64-44d9-afec-8d1e547f52be.png",
+            "background_mobile": "shopify://shop_images/LP_mobile_7334a759-988c-47fe-a5bd-901aa1c1af60.png",
+            "overlay_background": "linear-gradient(133deg, rgba(0, 0, 0, 0.25) 100%, rgba(0, 0, 0, 1) 100%)",
+            "content_background": "rgba(0,0,0,0)",
+            "content_position": "middle-center",
+            "text_alignment": "center",
+            "content_color": "#000000",
+            "title": "<h2>Main Title</h2>",
+            "heading_size": "hd1",
+            "subheading": "We can add a Subheading",
+            "description": "<p>And some copy to add to the slide</p>",
+            "description_size": "text-base",
+            "button_label": "Primary button",
+            "button_link": "shopify://collections/all",
+            "button_style": "btn--primary",
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_2": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "slide_ntmb3w",
+        "slide_b4ymBM"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": true,
+        "autoplay": true,
+        "autoplay_delay": 10,
+        "controls_position": "bottom",
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": ""
+      }
+    }
+  },
+  "order": [
+    "gallery_with_accordion_U8dyh6",
+    "image_with_accordion_WwXbD4",
+    "testimonials_cL9nqh",
+    "scrolling_promotion_biNgDh",
+    "main",
+    "beast_reviews_2_x3dWHk",
+    "beast_steel_glass_DMfMKY",
+    "beast_image_with_text_column_PDYxnM",
+    "collage_tabs_HnB6j9",
+    "feature_list_gY3gEm",
+    "card_images_M4W9qw",
+    "beast_video_hero_PVq3aL",
+    "slideshow_QVUCPC"
+  ]
+}

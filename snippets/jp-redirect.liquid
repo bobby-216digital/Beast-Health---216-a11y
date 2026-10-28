@@ -1,0 +1,61 @@
+{% comment %}
+  Redirects visitors detected in Japan to beasthealth.jp.
+  Uses Shopify's localization discovery endpoint (GeoIP), not the market context.
+  Escape hatch: append ?stay=1 to stay on this store for the session.
+  Allowlisted IPs (v4 or v6) are never redirected.
+{% endcomment %}
+
+{% unless request.design_mode %}
+  <script>
+    (function () {
+      var BOT_PATTERN = /bot|google|baidu|bing|msn|duckduckbot|teoma|slurp|crawler|spider/i;
+      var STAY_KEY = 'bh_skip_jp_redirect';
+      var ALLOWED_IPS = ['211.16.235.137'];
+      var TARGET = 'https://beasthealth.jp';
+
+      if (BOT_PATTERN.test(navigator.userAgent)) return;
+
+      try {
+        if (new URLSearchParams(window.location.search).has('stay')) {
+          sessionStorage.setItem(STAY_KEY, '1');
+        }
+        if (sessionStorage.getItem(STAY_KEY)) return;
+      } catch (storageError) {
+        // Private mode / storage blocked — carry on without the opt-out.
+      }
+
+      function lookupIp(endpoint) {
+        return fetch(endpoint)
+          .then(function (ipResponse) { return ipResponse.json(); })
+          .then(function (ipData) { return ipData.ip ? ipData.ip.toLowerCase() : null; })
+          .catch(function () { return null; });
+      }
+
+      fetch('/browsing_context_suggestions.json?country[enabled]=true')
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          var detectedCountry = data && data.detected_values && data.detected_values.country
+            ? data.detected_values.country.handle
+            : null;
+
+          if (detectedCountry !== 'JP') return;
+
+          return Promise.all([
+            lookupIp('https://api.ipify.org?format=json'),
+            lookupIp('https://api6.ipify.org?format=json')
+          ]).then(function (addresses) {
+            var isAllowed = addresses.some(function (address) {
+              return address && ALLOWED_IPS.indexOf(address) !== -1;
+            });
+
+            if (!isAllowed) {
+              window.location.replace(TARGET);
+            }
+          });
+        })
+        .catch(function () {
+          // Detection failed — leave the visitor where they are.
+        });
+    })();
+  </script>
+{% endunless %}

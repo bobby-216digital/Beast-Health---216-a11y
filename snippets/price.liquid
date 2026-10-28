@@ -1,0 +1,284 @@
+{% comment %}
+  Renders a list of product's price (regular, sale)
+
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+  - show_sale_badge: {Boolean} Renders 'Sale' badge if the product matches the condition (optional)
+  - show_soldout_badge: {Boolean} Renders 'Sold Out' badge if the product matches the condition (optional)
+  - price_class: {String} Adds a price class to the price element (optional)
+
+  Usage:
+  {% render 'price', product: product %}
+{% endcomment %}
+
+{% comment %} Start - copied from card-products.liquid {% endcomment %}
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  if use_variant
+    assign target = selected_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign available = target.available | default: false
+  assign money_price = price | money_without_trailing_zeros
+  if settings.currency_code_enabled
+    assign money_price = price | money_without_trailing_zeros
+  endif
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+-%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign compare_at_price = variant.compare_at_price
+  assign price = variant.price
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+
+  assign show_soldout = settings.pcard_show_badge_soldout
+  assign show_on_sale_badge = settings.pcard_show_sale_badge
+  assign show_color_swatches = settings.pcard_enable_color_swatches
+
+  unless on_sale
+    assign show_on_sale_badge = false
+  endunless
+
+  if show_vendor == null
+    assign show_vendor = settings.pcard_show_vendor
+  endif
+
+  if show_type == null
+    assign show_type = settings.pcard_show_type
+  endif
+
+  if show_product_option == null
+    assign show_product_option = settings.pcard_show_color_swatch
+  endif
+
+  assign first_media_type = product.featured_media.media_type
+  assign featured_media = product.featured_media
+
+  if first_media_type == 'model' or first_media_type == 'video'
+    assign featured_media = product.featured_media.preview_image
+  endif
+
+  if image_ratio == blank
+    assign image_ratio = settings.pcard_image_ratio | default: '1'
+  endif
+  if image_ratio == 'adapt'
+    if featured_media != blank
+      assign image_ratio = featured_media.aspect_ratio
+    else
+      assign image_ratio = '1'
+    endif
+  endif
+
+  assign second_image = ''
+  if settings.pcard_show_second_img and product.images.size > 1 and product.images[1] != blank
+    assign second_image = product.images[1]
+  endif
+
+  if enable_quick_add == null
+    assign enable_quick_add = settings.pcard_show_cart_button
+  endif
+
+  if enable_quick_view == null
+    assign enable_quick_view = settings.pcard_show_quickview_button
+  endif
+
+  assign mobile_hide_quick_add = settings.pcard_mobile_hide_quick_add
+
+  assign custom_tags = product.tags | where: 'tag__'
+
+  assign atc_button_tag = 'a'
+  unless settings.pcard_choose_options_actions == 'product_page'
+    assign atc_button_tag = 'button'
+  endunless
+
+  assign product_url = product.url
+
+  if remove_params
+    assign product_url = product_url | split: '?' | first
+  endif
+
+  assign card_wrapper_class = ''
+  if custom_class != blank
+    assign card_wrapper_class = card_wrapper_class | append: ' ' | append: custom_class
+  endif
+  if mobile_hide_quick_add
+    assign card_wrapper_class = card_wrapper_class | append: ' mobile-hide-quick-add'
+  endif
+
+  assign quick_view_suffix = quick_view_suffix | default: ''
+  assign quick_view_modal_id = 'QuickView-' | append: product.id | append: '-' | append: section.id | append: quick_view_suffix
+
+  assign loading = 'lazy'
+  assign fetchpriority = 'low'
+  if section_index < 3 and index == 1
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+
+  assign image_sizes = image_sizes | default: '450px'
+  assign image_widths = '70, 140, 165, 355, 450, 535, 710, 900, 1070, 1420'
+-%}
+{% comment %} End - copied from card-products.liquid {% endcomment %}
+
+<div
+  class="
+    f-price
+    {%- if alignment %} f-price--{{ alignment }}{% endif -%}
+    {%- if price_class %} {{ price_class }}{% endif -%}
+    {%- if available == false %} f-price--sold-out {% endif -%}
+    {%- if compare_at_price > price %} f-price--on-sale {% endif -%}
+    {%- if target.price_varies == false and target.compare_at_price_varies %} f-price--no-compare{% endif -%}
+  "
+>
+  {%- comment -%}
+    Explanation of description list:
+      - div.price__regular: Displayed when there are no variants on sale
+      - div.price__sale: Displayed when a variant is a sale
+  {%- endcomment -%}
+  <div class="f-price__regular{% if price_regular_class %} {{ price_regular_class }}{% endif %}">
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+    <span class="f-price-item f-price-item--regular">
+      {{ money_price }}
+    </span>
+    {% comment %} {% assign savingsBadge = product.metafields.custom.savingsbadge %}
+    {% if savingsBadge != blank %}
+      <span class="f-badge f-badge--discount" aria-hidden="true">{{ savingsBadge }}</span>
+    {% endif %} {% endcomment %}
+  </div>
+  <div class="f-price__sale P5 {% if price_sale_class %} {{ price_sale_class }}{% endif %}">
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+    <span class="f-price-item f-price-item--sale">
+      {{ money_price }}
+    </span>
+    <span class="f-price-item f-price-item--regular product__tab_price"><s>
+       {{ compare_at_price | money_without_trailing_zeros }}
+     </s></span>
+    {%- unless target.price_varies == false and target.compare_at_price_varies %}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="f-price-item f-price-item--regular">
+        <s>
+          {% if settings.currency_code_enabled %}
+            {{ compare_at_price | money_without_trailing_zeros }}
+          {% else %}
+            {{ compare_at_price | money_without_trailing_zeros }}
+          {% endif %}
+        </s>
+      </span>
+    {%- endunless -%}
+    {% assign savingsBadge = product.metafields.custom.savingsbadge %}
+    {% if savingsBadge != blank %}
+      <span class="f-badge f-badge--discount" data-badge="{{ savingsBadge | escape }}" aria-hidden="true">{{ savingsBadge }}</span>
+    {% endif %}
+  </div>
+  
+  <div class="f-price__unit-wrapper{% if selected_variant.unit_price_measurement == nil %} hidden{% endif %}">
+    <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+    <div class="f-price__unit">
+      {%- capture unit_price_separator -%}
+        <span aria-hidden="true">/</span><span class="visually-hidden">{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+      {%- endcapture -%}
+      {%- capture unit_price_base_unit -%}
+        <span data-unit-price-base-unit>
+            {%- if selected_variant.unit_price_measurement -%}
+              {%- if selected_variant.unit_price_measurement.reference_value != 1 -%}
+                {{- selected_variant.unit_price_measurement.reference_value -}}
+              {%- endif -%}
+              {{ selected_variant.unit_price_measurement.reference_unit }}
+            {%- endif -%}
+          </span>
+      {%- endcapture -%}
+      <span data-unit-price>{{ selected_variant.unit_price | money_without_trailing_zeros }}</span>
+      {{- unit_price_separator -}}
+      {{- unit_price_base_unit -}}
+    </div>
+  </div>
+
+  {% if show_sale_badge or show_soldout_badge %}
+    <div class="f-price__badges">
+      {% if show_sale_badge %}
+        {% liquid
+          assign sale_badge = ''
+          assign amount = 0
+          case sale_badge_type
+            when 'percentage'
+              if compare_at_price > price
+                assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price | append: '%'
+              endif
+              assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
+            when 'fixed_amount'
+              if compare_at_price > price
+                assign amount = compare_at_price | minus: price | money_without_trailing_zeros
+              endif
+              assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
+            else
+              assign sale_badge = 'products.product.on_sale' | t
+          endcase
+        %}
+        <div class="f-price__badge-sale" data-type="{{ sale_badge_type }}">
+          {% comment %} 
+          original theme badge: 
+          <span class="f-badge f-badge--sale">{{ sale_badge }}</span>
+          {% endcomment %}
+        </div>
+      {% endif %}
+      {% if show_soldout_badge %}
+        <div class="f-price__badge-sold-out">
+          <span class="f-badge f-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% comment %} Badges - originally in card-product.liquid {% endcomment %}
+    {%- if product.available == false or on_sale or custom_tags.size > 0 -%}
+      <div class="product-card__badge">
+        {%- if product.available == false and show_soldout -%}
+          <span class="f-badge f-badge--soldout" aria-hidden="true">
+            {{- 'products.product.sold_out' | t -}}
+          </span>
+        {%- endif -%}
+        {%- if show_on_sale_badge and product.available -%}
+          {%- liquid
+            assign sale_badge = ''
+            assign amount = 0
+            case settings.pcard_sale_badge_type
+              when 'show_percentage'
+                if compare_at_price > price
+                  assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price
+                endif
+                assign sale_badge = amount | times: -1 | append: '%'
+              when 'show_amount'
+                if compare_at_price > price
+                  assign amount = compare_at_price | minus: price | money_without_trailing_zeros
+                endif
+                assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
+              else
+                assign sale_badge = 'products.product.on_sale' | t
+            endcase
+          -%}
+          {% comment %}
+          <span class="f-badge f-badge--sale" aria-hidden="true">{{- sale_badge | remove: "-" }} OFF</span>
+          {% endcomment %}
+        {%- endif -%}
+        {%- for tag in custom_tags -%}
+          {%- liquid
+            assign tag_content = tag | split: '__' | last
+            assign type = tag_content | split: '_' | first
+            assign tag_name = tag_content | split: '_' | last
+          -%}
+          <span class="f-badge f-badge--{{ type }}">{{ tag_name }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+</div>

@@ -1,0 +1,662 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
+    "main": {
+      "type": "main-product-2",
+      "blocks": {
+        "okendo_star_rating_xzri9e": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "badges_em3Kye": {
+          "type": "badges",
+          "settings": {
+            "show_soldout_badge": true,
+            "show_sale_badge": true,
+            "sale_badge_type": "text"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "disabled": true,
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 20,
+            "show_inventory_quantity": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_type": "color_swatch",
+            "button_style": "circle",
+            "button_size": 26,
+            "size_title": "",
+            "size_chart_from_page": ""
+          }
+        },
+        "compatibility_7tbV3F": {
+          "type": "compatibility",
+          "settings": {
+            "enable_compat": false,
+            "works_with": "",
+            "compat_title": "I confirm this is compatible with my blender (learn more)",
+            "compat_check": "B6",
+            "compat_yes": "<p>This part will work with your blender</p>",
+            "compat_now": "<p>We don't recognize that model number, or it may not be compatible with this part. Read more about the model number above.</p>",
+            "compat_text2": "<p><strong>Option 1:</strong></p><p>Look for the model number on bottom of your Beast blenders base and paste the code. It should be one of: B3C, B6, B6M, B85M, B10, B12, or B12M. You can search compatible parts + accessories by model number <a href=\"https://thebeast.com/pages/accessories\" target=\"_blank\" title=\"https://thebeast.com/pages/accessories\">on this page.</a></p>",
+            "compat_text1": "<p><strong>Option 2:<br/></strong><br/>If your blender blade features a little round silver sensor on the inner surface of the blade assembly, you're in the right place. </p><p>If not, you are probably looking for this part instead.</p>",
+            "compat_img1": "shopify://shop_images/compat_sample.webp"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "custom_btn_showon": "",
+            "custom_btn_title": "",
+            "custom_btn_class": "",
+            "custom_btn_link": "",
+            "custom_btn_bg": "",
+            "custom_btn_text": "",
+            "custom_btn_target": false
+          }
+        },
+        "back_in_stock_Ad4dCW": {
+          "type": "back_in_stock",
+          "settings": {}
+        },
+        "icon_with_text_n3Pw3Y": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "title_font": "heading",
+            "title_size": "h5",
+            "icon_1": "truck",
+            "heading_1": "Fast + Free Shipping",
+            "icon_2": "check-circle",
+            "heading_2": "2-Year Warranty",
+            "icon_3": "package",
+            "heading_3": "30-Day Returns"
+          }
+        },
+        "upsell_by_amp_embedded_product_hqCfQR": {
+          "type": "shopify://apps/post-purchase-upsell-by-amp/blocks/embedded-product/04a7ddf7-3a4c-4228-9a44-33ba2380f058",
+          "settings": {
+            "override_url": ""
+          }
+        },
+        "collapsible_tab_79xWhQ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "content": "{{ product.description }}",
+            "video_content": "",
+            "page": "",
+            "default_open": true
+          }
+        },
+        "collapsible_tab_DqgrnY": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and Maintenance",
+            "icon": "none",
+            "content": "",
+            "video_content": "https://www.youtube.com/watch?v=1znh-KdhWcw",
+            "page": "",
+            "default_open": false
+          }
+        }
+      },
+      "block_order": [
+        "okendo_star_rating_xzri9e",
+        "badges_em3Kye",
+        "title",
+        "price",
+        "inventory",
+        "variant_picker",
+        "compatibility_7tbV3F",
+        "buy_buttons",
+        "back_in_stock_Ad4dCW",
+        "icon_with_text_n3Pw3Y",
+        "upsell_by_amp_embedded_product_hqCfQR",
+        "collapsible_tab_79xWhQ",
+        "collapsible_tab_DqgrnY"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "gallery_layout": "vertical-carousel",
+        "mobile_thumbnails": "show",
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 100
+      }
+    },
+    "multicolumn_RJpmNQ": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Xe8UYg": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Smooth_Blends_Icon_d59ef624-f620-4435-a904-1501986f853e.webp",
+            "image_width": "large",
+            "title": "<strong>Smooth blends</strong>",
+            "heading_size": "h4",
+            "text": "<p>Innovative 12-rib vessels</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_6m8tTW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Leak_Resist_Icon_36f02982-7330-493e-9fff-6e0b23f32b83.webp",
+            "image_width": "large",
+            "title": "<strong>Leak-resistant</strong>",
+            "heading_size": "h4",
+            "text": "<p>No spills here</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_r3DTiY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Simple_Icon_13505003-1d8d-465d-a324-4878a20288a7.webp",
+            "image_width": "large",
+            "title": "<strong>Simple</strong>",
+            "heading_size": "h4",
+            "text": "<p>Timed blend</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_7qNiWq": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Intelligent_Icon_67094dd1-74e4-4c73-bd81-b3c56ffb0735.webp",
+            "image_width": "large",
+            "title": "<strong>Intelligent</strong>",
+            "heading_size": "h4",
+            "text": "<p>A blade with a brain</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        },
+        "column_83WacD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Convenient_Icon_f5411d33-ad10-4d0b-8994-b8f674899b0a.webp",
+            "image_width": "large",
+            "title": "<strong>Convenient</strong>",
+            "heading_size": "h4",
+            "text": "<p>Take it to-go</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "link_check": false,
+            "mobile_layout": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "column_Xe8UYg",
+        "column_6m8tTW",
+        "column_r3DTiY",
+        "column_7qNiWq",
+        "column_83WacD"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-base",
+        "column_alignment": "center",
+        "columns_desktop": 5,
+        "column_gap": "large",
+        "enable_desktop_carousel": false,
+        "pagination_style": "dots",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "video_eBTYN3": {
+      "type": "video",
+      "name": "t:sections.video.name",
+      "settings": {
+        "container": "fixed",
+        "video_url": "https://vimeo.com/872725195",
+        "cover_image": "shopify://shop_images/Beastmode_by_Beast_Video_Cover.webp",
+        "video_ratio": "adapt",
+        "description": "Beastmode by Beast",
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_N6EBtn": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_XnmGfM": {
+          "type": "heading",
+          "settings": {
+            "heading": "Beastmode Starts From Within",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_CJJFpp": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Strong Inside. Beastmode.</strong></p><p>Whatever you call it, it starts with how we fuel our bodies.</p><p>Fuel better, feel better.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XnmGfM",
+        "text_CJJFpp"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/My_project-1_7.jpg",
+        "image_height": "medium",
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 50,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_mfXEyH": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_HJigKm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Don't Fumble Your Health",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_WM3LTQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>There's no substitute for nature's foods.</p>",
+            "text_size": "text-lg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HJigKm",
+        "text_WM3LTQ"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/resized_Marshawn.png",
+        "image_height": "medium",
+        "mobile_image_height": "adapt",
+        "layout": "image_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "image_with_text_pm74m9": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_RKwQpz": {
+          "type": "heading",
+          "settings": {
+            "heading": "WILL IT BLEND?!",
+            "heading_size": "h1",
+            "heading_highlight_style": "none"
+          }
+        },
+        "text_iyFTdb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>1200-watts is too much power for a toy.</p><p>Want to see how the Beastmode Blender stacks up against the hardest foods known to nature?</p><p>What about rare earthly minerals? What about unnatural pseudo-scientific food experiments gone awry?</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_JJh8hD": {
+          "type": "button",
+          "settings": {
+            "button_label": "watch now on YouTube",
+            "button_link": "https://www.youtube.com/playlist?list=PL1kY5990ScnDhK3tjvEiyq20AQj58Jhhh",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RKwQpz",
+        "text_iyFTdb",
+        "button_JJh8hD"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image": "shopify://shop_images/Untitled_design_12.png",
+        "image_height": "medium",
+        "mobile_image_height": "adapt",
+        "layout": "text_first",
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "mobile_content_alignment": "left",
+        "padding_top": 30,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "product_tabs_DhDgiJ": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_pJRVyQ": {
+          "type": "tab",
+          "settings": {
+            "title": "",
+            "collection": "cs_beast_base"
+          }
+        }
+      },
+      "block_order": [
+        "tab_pJRVyQ"
+      ],
+      "name": "t:sections.product-tabs.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Parts & Accessories",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "limit": 4,
+        "columns": 4,
+        "column_gap": "medium",
+        "row_gap": "inherit",
+        "grid_layout": "standard",
+        "pcard_image_ratio": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "show_all_button_on_top": false,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "tabs_nav_style": "design-1",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    },
+    "174662229168305818": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_DfMdGD": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_DfMdGD"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_tabs_M9EJH9": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "collapsible_item_dVBzWf": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What is Beastmode?",
+            "content": "<p>Beastmode is taking things to the next level - unlocking the strongest version of yourself. It’s the Marshawn Lynch way. With this limited edition blender, we supercharged something that was already great. </p><p>The Beastmode by Beast Blender is the perfect tool to step up your nutrition game, fuel your life, and help you become a Beast.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": true
+          }
+        },
+        "collapsible_item_wppFx3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Why did Marshawn Lynch make a blender?",
+            "content": "<p>As Marshawn always says, “Take Care Of Yo’ Bodies”. Caring for ourselves starts with the foods we consume, which is why Marshawn partnered with Beast to create the baddest blender on the market that can make it easier to consume more of nature’s foods.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_XHAN8U": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What makes the Beastmode By Beast Blender different?",
+            "content": "<p>The original Beast Health Blender is loaded with technology to provide a perfect blending experience, such as our patented 12-rib vessel, electronic interlock system, temperature-sensing Beast Performance Blade, timed blending program, single-button operation, and a robust, sturdy base, and 1000W motor. We took our award-winning powerhouse blender and supercharged it with a 1200W motor for Marshawn Lynch.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_aWPac4": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What’s the difference between 1000W and 1200W?",
+            "content": "<p>A 1000W motor will crush ingredients into fine, silky smoothies in under 60 seconds. 1200W gets it done in 30. We built a motor that could lift a thousand-pound load and put it in a sexy blender to pulverize fresh whole foods into delicious blends, over, and over, and over, and over...</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_a44TCV": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Can I blend and/or pulse frozen ingredients in the Beast Blender?",
+            "content": "<p>Absolutely. In fact, we encourage it to make your blend extra delicious. If you need any recipes including frozen ingredients, check out our Recipes page.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_Q3UicK": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How should I store my Beast Blender?",
+            "content": "<p>Straight up. On the counter.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_YKqqkJ": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I care for my Beast® Health products?",
+            "content": "<p>Blender Base: clean periodically with damp towel. All other Components: dishwasher safe - top rack only.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_6z3fh3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "In what order should I fill my Blending Vessel?",
+            "content": "<p>Add your preferred ingredients to the vessel in the following order for the best results: liquids; ice; produce; leafy greens; powders, seeds, nuts, nut butters, honey.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_hd7eH4": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I make my blend extra smooth and creamy?",
+            "content": "<p>We’re not overexaggerating here, we really created the best blender technology could offer so all you have to do is kick back, relax, and enjoy the Beast Blender show. BUT here’s an insider tip: approximately ⅓ of your ingredients should be liquid to ensure a smooth blend.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        },
+        "collapsible_item_yEwwmM": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "What's the return policy?",
+            "content": "<p>We truly believe you’ll love all of your Beast Health™ products, but if for some reason you’re not completely satisfied with your order, we will offer you a full refund excluding the return shipping cost, as long as you contact us and ship the return back to us within 30 days of your initial purchase. </p><p>You, the customer, are responsible for all return shipping costs associated with your order. To initiate a return, reach out to our contact form in the footer of this webpage.</p>",
+            "custom_liquid": "",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_item_dVBzWf",
+        "collapsible_item_wppFx3",
+        "collapsible_item_XHAN8U",
+        "collapsible_item_aWPac4",
+        "collapsible_item_a44TCV",
+        "collapsible_item_Q3UicK",
+        "collapsible_item_YKqqkJ",
+        "collapsible_item_6z3fh3",
+        "collapsible_item_hd7eH4",
+        "collapsible_item_yEwwmM"
+      ],
+      "name": "t:sections.collapsible-tabs.presets.name",
+      "settings": {
+        "container": "narrow",
+        "color_scheme": "",
+        "header_layout": "vertical",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "",
+        "text_size": "text-sm",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "btn--primary",
+        "column_gap": "none",
+        "row_gap": "none",
+        "item_style": "standard",
+        "item_color_scheme": "scheme-1",
+        "item_heading_font": "heading",
+        "item_heading_size": "h5",
+        "item_icon_size": "extra-small",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "show_section_divider": false,
+        "divider_width": "fixed"
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "multicolumn_RJpmNQ",
+    "video_eBTYN3",
+    "image_with_text_N6EBtn",
+    "image_with_text_mfXEyH",
+    "image_with_text_pm74m9",
+    "product_tabs_DhDgiJ",
+    "174662229168305818",
+    "collapsible_tabs_M9EJH9"
+  ]
+}
