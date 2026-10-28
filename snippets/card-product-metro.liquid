@@ -303,7 +303,7 @@
       {%- if enable_quick_view -%}
         <button
           class="product-card__quickview btn btn--icon-circle {{ settings.quickview_button_style }} no-js-hidden"
-          aria-label="{{ 'products.product.quick_view' | t }}"
+          aria-label="{{ 'products.product.quick_view' | t }}: {{ product.title | escape }}"
           aria-controls="{{ quick_view_modal_id }}"
           aria-haspopup="dialog"
         >
@@ -350,6 +350,7 @@
               <span class="product-card__atc-text product-card__action-text">
                 {{- 'products.product.choose_options' | t -}}
               </span>
+              <span class="visually-hidden">: {{ product.title | escape }}</span>
             </{{ atc_button_tag }}>
           </div>
         {%- else -%}
@@ -377,7 +378,7 @@
               {% if variant.available == false %}
                 disabled
               {% endif %}
-              aria-label="{{ 'products.product.add_to_cart' | t }}"
+              aria-label="{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}: {{ product.title | escape }}"
               class="product-card__atc product-card__action-button btn {{ settings.pcard_button_style }}"
             >
               <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">

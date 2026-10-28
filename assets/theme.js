@@ -33,13 +33,19 @@ FoxTheme.config = {
       );
     },
     trapFocus: (container, elementToFocus = container) => {
-      var elements = FoxTheme.a11y.getFocusableElements(container);
-      var first = elements[0];
-      var last = elements[elements.length - 1];
+      var first, last;
+      // Content can change while open (e.g. search results), so recalculate the bounds each time
+      var updateBounds = function () {
+        var elements = FoxTheme.a11y.getFocusableElements(container).filter((el) => el.getClientRects().length);
+        first = elements[0];
+        last = elements[elements.length - 1];
+      };
+      updateBounds();
 
       FoxTheme.a11y.removeTrapFocus();
 
       FoxTheme.a11y.trapFocusHandlers.focusin = (event) => {
+        updateBounds();
         if (event.target !== container && event.target !== last && event.target !== first) return;
 
         document.addEventListener('keydown', FoxTheme.a11y.trapFocusHandlers.keydown);
@@ -51,6 +57,7 @@ FoxTheme.config = {
 
       FoxTheme.a11y.trapFocusHandlers.keydown = function (event) {
         if (event.code.toUpperCase() !== 'TAB') return; // If not TAB key
+        updateBounds();
         // On the last focusable element and tab forward, focus the first element.
         if (event.target === last && !event.shiftKey) {
           event.preventDefault();

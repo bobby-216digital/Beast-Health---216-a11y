@@ -238,13 +238,11 @@
       <a
         href="{{ routes.cart_url }}"
         class="cart-drawer-button flex items-center justify-center relative"
-        aria-controls="CartDrawer"
       >
         {%- render 'icon-cart', size: 'large', name: settings.cart_icon -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         <cart-count
           class="cart-count cart-count--absolute font-body-bolder{% if cart.item_count > 99 %} cart-count--small-medium{% endif %}"
-          aria-label="{{ 'general.cart.cart_count' | t: count: cart.item_count | escape }}"
           {% if cart == empty %}
             hidden
           {% endif %}
@@ -261,6 +259,7 @@
           class="menu-drawer-button btn btn--inherit flex items-center justify-center lg:hidden{% if logo_mobile_position == 'center' %} hidden{% endif %}"
           aria-controls="MenuDrawer"
           aria-expanded="false"
+          aria-label="{{ 'accessibility.menu_drawer' | t }}"
         >
           {%- render 'icon-hamburger', size: 'large' -%}
         </button>
@@ -1774,6 +1773,12 @@
           "label": "Select image"
         },
         {
+          "type": "text",
+          "id": "custom_img_alt_1",
+          "label": "Image alt text",
+          "info": "Describe the image, including any text shown in it."
+        },
+        {
           "type": "url",
           "id": "custom_url_1",
           "label": "Image Link 1"
@@ -1810,6 +1815,12 @@
           "label": "Select image"
         },
         {
+          "type": "text",
+          "id": "custom_img_alt_2",
+          "label": "Image alt text",
+          "info": "Describe the image, including any text shown in it."
+        },
+        {
           "type": "url",
           "id": "custom_url_2",
           "label": "Image Link 2"
@@ -1844,6 +1855,12 @@
           "type": "image_picker",
           "id": "custom_img_3",
           "label": "Select image"
+        },
+        {
+          "type": "text",
+          "id": "custom_img_alt_3",
+          "label": "Image alt text",
+          "info": "Describe the image, including any text shown in it."
         },
         {
           "type": "url",

@@ -28,24 +28,24 @@
             <input type="hidden" name="return_to" value="{{ request.path }}?comment_posted=true#beast__comments">
             <div class="beast-fields">
                 <div class="beast_field_row">
-                    <label>Name</label>
-                    <input type="text" name="comment[author]" value="{{ form.author }}">
+                    <label for="CommentAuthor">Name</label>
+                    <input type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name">
                 </div>
                 <div class="beast_field_row">
-                    <label>Email</label>
-                    <input type="email" name="comment[email]" value="{{ form.email }}">
+                    <label for="CommentEmail">Email</label>
+                    <input type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email">
                 </div>
             </div>
             <div class="beast_row">
-                <label>Comment</label>
-                <textarea name="comment[body]">{{ form.body }}</textarea>
+                <label for="CommentBody">Comment</label>
+                <textarea id="CommentBody" name="comment[body]">{{ form.body }}</textarea>
             </div>
             <input class="btn btn--secondary" type="submit" value="post comment">
 
             {% if form.posted_successfully? %}
-                <p>Thank you for your comment!</p>
+                <p role="status">Thank you for your comment!</p>
             {% elsif form.errors %}
-                <p>Error: {{ form.errors | default_errors }}</p>
+                <p role="alert">Error: {{ form.errors | default_errors }}</p>
             {% endif %}
 
             {% endform %}

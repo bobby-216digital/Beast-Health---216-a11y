@@ -202,4 +202,7 @@
     }
   }
 </style>
+{%- if badge_url.alt != blank -%}
+  <p class="visually-hidden">{{ badge_url.alt | escape }}</p>
+{%- endif -%}
 {% endif %}

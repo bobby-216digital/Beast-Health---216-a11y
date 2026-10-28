@@ -343,3 +343,10 @@
   }
 </style>
 {% endif %}
+{%- if pdp_image_badge_url or pdp_text_badge_left != '' or pdp_text_badge_right != '' -%}
+  <ul class="visually-hidden">
+    {%- if pdp_image_badge_url.alt != blank -%}<li>{{ pdp_image_badge_url.alt | escape }}</li>{%- endif -%}
+    {%- for badge_item in product.metafields.custom.pdp_media_badge_left.value -%}<li>{{ badge_item | escape }}</li>{%- endfor -%}
+    {%- for badge_item in product.metafields.custom.pdp_media_badge_right.value -%}<li>{{ badge_item | escape }}</li>{%- endfor -%}
+  </ul>
+{%- endif -%}

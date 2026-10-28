@@ -111,7 +111,9 @@
     </div>
     <div class="faq-item__sub">
       <div class="faq-item__question">{{ set.title }}</div>
-      <a href="{{ set.url }}" class="faq-item__contact"><span  class="faq-item__button">{{ set.button }}</span></a>
+      {%- if set.button != blank -%}
+        <a href="{{ set.url }}" class="faq-item__contact"><span  class="faq-item__button">{{ set.button }}</span></a>
+      {%- endif -%}
     </div>
   </div>
 </div>

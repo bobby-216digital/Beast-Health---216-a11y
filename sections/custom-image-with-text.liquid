@@ -148,7 +148,7 @@
                     <div class="video-container">
                       {% if video_content contains "youtube.com" or video_content contains "youtu.be" %}
                         {% assign yt_id = video_content | split: 'v=' | last | split: '&' | first %}
-                        <iframe
+                        <iframe title="Video"
                           class="video-iframe"
                           src="https://www.youtube.com/embed/{{ yt_id }}?rel=0&autoplay={%- if autoplay -%}1{%- else -%}0{%- endif -%}&mute=1&loop=1&playlist={{ yt_id }}"
                           frameborder="0"

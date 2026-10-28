@@ -50,6 +50,17 @@
     step_error: {{ 'sections.quick_order_list.step_error' | t: step: '[step]' | json }},
   };
 
+  FoxTheme.searchStrings = {
+    resultsOne: {{ 'templates.search.results_with_count.one' | t: count: '[count]' | json }},
+    resultsOther: {{ 'templates.search.results_with_count.other' | t: count: '[count]' | json }},
+    noResults: {{ 'templates.search.no_results_text' | t: terms: '[terms]' | json }},
+  };
+
+  FoxTheme.cartStrings = {
+    itemAdded: {{ 'general.cart.item_added' | t | json }},
+    error: {{ 'accessibility.error' | t | json }},
+  };
+
   FoxTheme.accessibilityStrings = {
     imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
     shareSuccess: `{{ 'general.share.copied' | t }}`,

@@ -284,7 +284,7 @@
                         </div>
                       {% elsif block.settings.youtube_url != blank %}
                         <div class="beast-card__video">
-                          <iframe
+                          <iframe title="{{ block.settings.title | strip_html | escape | default: 'Video' }}"
                           src="https://www.youtube.com/embed/{{ block.settings.youtube_url.id }}?autoplay={{ block.settings.autoplay | default: false | replace: 'true','1' }}&mute=1&loop={{ block.settings.loop | default: false | replace: 'true','1' }}&playlist={{ block.settings.youtube_url.id }}&controls=1"
                           frameborder="0"
                           allow="autoplay; encrypted-media"
@@ -293,7 +293,7 @@
                         </div>
                       {% elsif block.settings.vimeo_url != blank %}
                         <div class="beast-card__video">
-                          <iframe
+                          <iframe title="{{ block.settings.title | strip_html | escape | default: 'Video' }}"
                           src="https://player.vimeo.com/video/{{ block.settings.vimeo_url.id }}?autoplay={{ block.settings.autoplay }}&loop={{ block.settings.loop }}&muted=1&controls=1"
                           frameborder="0"
                           allow="autoplay; fullscreen"

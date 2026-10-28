@@ -166,7 +166,12 @@ Scrolling Timer Promo Section
 
     // Clone items until we have enough width
     while (totalWidth < section.offsetWidth * 2) {
-      items.forEach(item => fragment.appendChild(item.cloneNode(true)));
+      items.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button, input, [tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
+        fragment.appendChild(clone);
+      });
       totalWidth = track.scrollWidth + fragment.childNodes.length * items[0].offsetWidth;
     }
 
@@ -179,6 +184,13 @@ Scrolling Timer Promo Section
     track.style.setProperty('--scroll-width', totalWidth / 2 + 'px');
     track.style.animationDuration = `${duration}s`;
     track.classList.add('is-animated');
+
+    section.addEventListener('focusin', () => {
+      track.style.animationPlayState = 'paused';
+    });
+    section.addEventListener('focusout', (event) => {
+      if (!section.contains(event.relatedTarget)) track.style.animationPlayState = 'running';
+    });
 
     {% if section.settings.pause_on_hover %}
     section.querySelector('.scrolling-timer-promo').addEventListener('mouseenter', () => {

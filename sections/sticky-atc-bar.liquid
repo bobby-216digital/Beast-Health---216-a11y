@@ -60,6 +60,7 @@
           <select
             name="id"
             class="sticky-atc-bar__variant-select form-control form-control--select"
+            aria-label="{{ 'products.product.product_variants' | t }}: {{ product.title | escape }}"
           >
             {%- for variant in product.variants -%}
               {%- liquid
@@ -106,6 +107,7 @@
                 type="number"
                 name="quantity"
                 id="Quantity-{{ section.id }}"
+                aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
                 data-cart-quantity="{{ cart_qty }}"
                 step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
                 value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"

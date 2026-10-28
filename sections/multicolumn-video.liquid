@@ -130,7 +130,7 @@
                             preload: 'metadata'
                         }}
                       {% elsif block.settings.video_source == 'youtube' %}
-                        <iframe
+                        <iframe title="Video"
                           src="https://www.youtube.com/embed/{{ block.settings.youtube_id }}?
                           playsinline=1
                           &autoplay={% if block.settings.video_autoplay %}1{% else %}0{% endif %}
@@ -140,7 +140,7 @@
                           &rel=0
                           &modestbranding=1"></iframe>
                       {% elsif block.settings.video_source == 'vimeo' %}
-                        <iframe
+                        <iframe title="Video"
                           src="https://player.vimeo.com/video/{{ block.settings.vimeo_id }}?
                           autoplay={% if block.settings.video_autoplay %}1{% else %}0{% endif %}
                           &muted={% if block.settings.video_muted %}1{% else %}0{% endif %}

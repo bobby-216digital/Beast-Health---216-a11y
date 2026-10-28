@@ -133,14 +133,13 @@ class DetailsDropdown extends HTMLDetailsElement {
     this._open = this.hasAttribute('open');
 
     // Event listeners for summary element
+    // Screen readers simulate the press with detail 0, a real mouse press has detail >= 1
+    this.summaryElement.addEventListener('mousedown', (event) => {
+      this.pointerPressed = event.detail > 0;
+    });
     this.summaryElement.addEventListener('click', this.handleSummaryClick.bind(this));
 
     if (this.trigger === 'hover') {
-      this.summaryElement.addEventListener('focusin', (event) => {
-        if (event.target === this.summaryElement) {
-          this.open = true;
-        }
-      });
       this.summaryElement.addEventListener('focusout', (event) => {
         if (!this.contentElement.contains(event.relatedTarget)) {
           this.open = false;
@@ -205,8 +204,12 @@ class DetailsDropdown extends HTMLDetailsElement {
     // Prevent the default action of the event
     event.preventDefault();
 
+    // Only a pointer click follows the link; keyboard and assistive tech activation toggles the menu
+    const fromPointer = this.pointerPressed;
+    this.pointerPressed = false;
+
     // Check if the device is not touch-enabled and the trigger type is 'hover'
-    if (!FoxTheme.config.isTouch && this.trigger === 'hover' && this.summaryElement.hasAttribute('data-link')) {
+    if (!FoxTheme.config.isTouch && this.trigger === 'hover' && this.summaryElement.hasAttribute('data-link') && fromPointer) {
       // If conditions are met, navigate to the URL specified in 'data-link'
       window.location.href = this.summaryElement.getAttribute('data-link');
     } else {
@@ -321,6 +324,7 @@ class DetailsDropdown extends HTMLDetailsElement {
       const targetMenu = event.target.closest('details[open]');
       if (targetMenu) {
         targetMenu.open = false;
+        targetMenu.querySelector('summary')?.focus();
       }
     }
   }

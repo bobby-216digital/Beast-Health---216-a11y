@@ -106,9 +106,9 @@
   class="product-card product-card-style-{{ settings.pcard_style }}{% if settings.pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}"
 >
   
-  {% assign pdp_badge = product.metafields.custom.pdp_badge | media_tag %}
+  {% assign pdp_badge = product.metafields.custom.pdp_badge.value %}
   {% if pdp_badge %}
-    <div class="plp__badge">{{ pdp_badge }}</div>
+    <div class="plp__badge">{{ pdp_badge | image_url: width: 300 | image_tag: alt: pdp_badge.alt }}</div>
   {% endif %}
 
   <div class="product-card__wrapper h-full">
@@ -154,7 +154,7 @@
 
           {% assign savingBadge = product.metafields.custom.savingsbadge %}
           {% if savingBadge %}
-            <span class="f-badge f-badge--discount" aria-hidden="true">{{ savingBadge }}</span>
+            <span class="f-badge f-badge--discount">{{ savingBadge }}</span>
           {% endif %}
         </div>
       {%- endif -%}
@@ -260,7 +260,7 @@
       {%- if enable_quick_view -%}
         <button
           class="product-card__quickview btn btn--icon-circle {{ settings.quickview_button_style }} no-js-hidden"
-          aria-label="{{ 'products.product.quick_view' | t }}"
+          aria-label="{{ 'products.product.quick_view' | t }}: {{ product.title | escape }}"
           aria-controls="{{ quick_view_modal_id }}"
           aria-haspopup="dialog"
         >
@@ -307,6 +307,7 @@
               <span class="product-card__atc-text product-card__action-text">
                 {{- 'products.product.choose_options' | t -}}
               </span>
+              <span class="visually-hidden">: {{ product.title | escape }}</span>
             </{{ atc_button_tag }}>
           </div>
         {%- else -%}
@@ -334,7 +335,7 @@
               {% if variant.available == false %}
                 disabled
               {% endif %}
-              aria-label="{{ 'products.product.add_to_cart' | t }}"
+              aria-label="{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}: {{ product.title | escape }}"
               class="product-card__atc product-card__action-button btn {{ settings.pcard_button_style }}"
             >
               <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">
@@ -396,15 +397,15 @@
           {% for pt in producttags %}
             {% case pt %}
               {% when 'acc_mega' %}
-                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-mega-1200"> Mega </a>
+                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-mega-1200"> <span class="visually-hidden">Compatible with </span>Mega </a>
               {% when 'acc_mighty' %}
-                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-mighty-850"> Mighty </a>
+                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-mighty-850"> <span class="visually-hidden">Compatible with </span>Mighty </a>
               {% when 'acc_mini' %}
-                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/the-mini-by-beast"> Mini </a>
+                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/the-mini-by-beast"> <span class="visually-hidden">Compatible with </span>Mini </a>
               {% when 'acc_go' %}
-                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-go-cordless"> GO </a>
+                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-go-cordless"> <span class="visually-hidden">Compatible with </span>GO </a>
               {% when 'acc_original' %}
-                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-blender-tonal"> Original </a>
+                <a class="compatibility_tab" target="_self" href="https://thebeast.com/products/beast-blender-tonal"> <span class="visually-hidden">Compatible with </span>Original </a>
             {% endcase %}
           {% endfor %}
         {% endif %}
@@ -413,7 +414,7 @@
 
       {% comment %} Add to Cart Button {% endcomment %}
         {% if product.tags contains 'confirm_fitment' %}
-          <a href="{{ variant.url }}" target="_self" class="view-pdp btn"> View product </a>
+          <a href="{{ variant.url }}" target="_self" class="view-pdp btn"> View product<span class="visually-hidden">: {{ product.title | escape }}</span> </a>
         {% else %}
           <button
             class="add-to-cart btn btn--primary"
@@ -422,11 +423,14 @@
             data-variant-lineitem="{{ variant.metafields.custom.ships_on }}"
             {% if all_variants_soldout %}disabled{% endif %}
           >
-            {%- if all_variants_soldout -%}
-              {{ 'products.product.sold_out' | t }}
-            {%- else -%}
-              Add to Cart
-            {%- endif -%}
+            <span class="add-to-cart__text">
+              {%- if all_variants_soldout -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- else -%}
+                Add to Cart
+              {%- endif -%}
+            </span>
+            <span class="visually-hidden">: {{ product.title | escape }}</span>
           </button>
         {% endif %}
     </div>

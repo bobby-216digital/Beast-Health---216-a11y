@@ -62,7 +62,7 @@
         -}}
       {%- else -%}
         {%- if video_url_type == 'youtube' -%}
-          <iframe class="youtube__video"
+          <iframe title="Video" class="youtube__video"
             src="https://www.youtube.com/embed/{{ video_url_id }}?playsinline=1{% if controls %}&controls=1{% else %}&controls=0{% endif %}{% if autoplay %}&autoplay=1{% endif %}{% if muted %}&mute=1{% endif %}{% if loop %}&loop=1{% endif %}&playlist={{ video_url_id }}&enablejsapi=1&rel=0&modestbranding=1&origin={{ 'https://' | append: request.host | url_encode }}"
             allow="autoplay; encrypted-media"
             allowfullscreen="allowfullscreen"

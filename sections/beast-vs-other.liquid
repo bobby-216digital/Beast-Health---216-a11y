@@ -330,16 +330,16 @@
 
         {%- comment -%} ── Header row ───────────────────────────────── {%- endcomment -%}
         <div role="row" style="display: contents;">
-          <div class="ct-cell ct-cell--header ct-cell--feature" role="columnheader"></div>
+          <div class="ct-cell ct-cell--header ct-cell--feature" role="columnheader"><span class="visually-hidden">Feature</span></div>
 
           <div class="ct-cell ct-cell--header ct-cell--col1" role="columnheader">
             {%- if section.settings.col1_image != blank -%}
               <img src="{{ section.settings.col1_image | image_url: width: 400 }}"
-                   alt="{{ section.settings.col1_image.alt | default: section.settings.col1_name | escape }}"
+                   alt="{% if section.settings.brand_logo == blank and section.settings.col1_name == blank %}{{ section.settings.col1_image.alt | escape }}{% endif %}"
                    class="compare-table__brand-img" loading="lazy" width="212" height="145">
             {%- endif -%}
             {%- if section.settings.brand_logo != blank -%}
-              <img src="{{ section.settings.brand_logo | image_url: width: 400 }}" class="compare-table__brand-logo" loading="lazy">
+              <img src="{{ section.settings.brand_logo | image_url: width: 400 }}" alt="{{ section.settings.brand_logo.alt | default: shop.name | escape }}" class="compare-table__brand-logo" loading="lazy">
             {%- elsif section.settings.col1_name != blank -%}
               <p class="compare-table__brand-name">{{ section.settings.col1_name }}</p>
             {%- endif -%}
@@ -348,7 +348,7 @@
           <div class="ct-cell ct-cell--header ct-cell--col2" role="columnheader">
             {%- if section.settings.col2_image != blank -%}
               <img src="{{ section.settings.col2_image | image_url: width: 400 }}"
-                   alt="{{ section.settings.col2_image.alt | default: section.settings.col2_name | escape }}"
+                   alt="{% if section.settings.col2_name == blank %}{{ section.settings.col2_image.alt | escape }}{% endif %}"
                    class="compare-table__brand-img" loading="lazy" width="212" height="145">
             {%- endif -%}
             {%- if section.settings.col2_name != blank -%}
@@ -360,7 +360,7 @@
             <div class="ct-cell ct-cell--header ct-cell--col3" role="columnheader">
               {%- if section.settings.col3_image != blank -%}
                 <img src="{{ section.settings.col3_image | image_url: width: 400 }}"
-                     alt="{{ section.settings.col3_image.alt | default: section.settings.col3_name | escape }}"
+                     alt="{% if section.settings.col3_name == blank %}{{ section.settings.col3_image.alt | escape }}{% endif %}"
                      class="compare-table__brand-img" loading="lazy" width="212" height="145">
               {%- endif -%}
               {%- if section.settings.col3_name != blank -%}

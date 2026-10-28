@@ -47,15 +47,15 @@
                     <div class="video-embed vertical">
                       {% if youtube_match.size > 1 %}
                         {% assign youtube_id = youtube_match[1] | split: "&" | first %}
-                        <iframe src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                        <iframe title="Video" src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
 
                       {% elsif youtube_short_match.size > 1 %}
                         {% assign youtube_id = youtube_short_match[1] | split: "?" | first %}
-                        <iframe src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                        <iframe title="Video" src="https://www.youtube.com/embed/{{ youtube_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
 
                       {% elsif vimeo_match.size > 1 %}
                         {% assign vimeo_id = vimeo_match[1] | split: "/" | first %}
-                        <iframe src="https://player.vimeo.com/video/{{ vimeo_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                        <iframe title="Video" src="https://player.vimeo.com/video/{{ vimeo_id }}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
 
                       {% else %}
                         <p>Invalid video URL</p>

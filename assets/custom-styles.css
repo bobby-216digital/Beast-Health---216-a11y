@@ -1,6 +1,3 @@
-*:focus-visible {
-  outline:none !important;
-}
 h4, .h4, h5, .h5, h6, .h6 { font-weight:500; }
 .hd1, .hd2, .hd3, .hd4, hd5, hd6, .hd1 p, .hd2 p, .hd3 p, .hd4 p, hd5 p, hd6 p {
   margin:0 !important;
@@ -875,9 +872,9 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     font-weight:600 !important;
   }
   .amp-cart__variant-selector-button { border:none !important; }
-  .amp-cart__variant-selector-button:focus,
-  .amp-cart__upsell-item-button:focus,
-  .amp-cart__footer-checkout-button:focus { outline:none !important; }
+  .amp-cart__variant-selector-button:focus:not(:focus-visible),
+  .amp-cart__upsell-item-button:focus:not(:focus-visible),
+  .amp-cart__footer-checkout-button:focus:not(:focus-visible) { outline:none !important; }
   .amp-cart__footer-checkout-button { 
     font-size:20px !important;
     transition:0.3s all;
@@ -887,7 +884,6 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     color:#fff !important;
     transition:0.3s all;
   }
-  .amp-cart__variant-selector-option-select select:focus-visible { outline:none !important; }
   .amp-cart__footer-row { border-bottom:none !important; }
   .amp-cart__upsell-item-details-bottom { align-items: start !important; }
   .amp-cart__upsell-item-button { 
@@ -2930,7 +2926,6 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
   #beast-compare-blenders select#compare_1_select:focus-visible,
   #beast-compare-blenders select#compare_2_select:focus-visible,
   #beast-compare-blenders select#compare_3_select:focus-visible{
-    outline: none;
     box-shadow: none;
   }
   #beast-compare-blenders #compare_title { padding: 3rem 0 1.5rem; }
@@ -3222,7 +3217,7 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     font-weight: 600;
     height:40px;
   }
-  .collection-template.accessories #acc_select:focus { 
+  .collection-template.accessories #acc_select:focus:not(:focus-visible) { 
     border:none;
     outline:none;
   }
@@ -3349,8 +3344,7 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
       padding: 5px;
   }
   #beast__comments form#comment_form input:focus-visible,
-  #beast__comments form#comment_form textarea:focus-visible { 
-    outline: none !important;
+  #beast__comments form#comment_form textarea:focus-visible {
     width:100%;
   }
 
@@ -3488,7 +3482,7 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     padding: 10px 15px;
     border-radius: 7px;
   }
-  .beast_help_faq .faq-search input:focus {
+  .beast_help_faq .faq-search input:focus:not(:focus-visible) {
     outline: none;
     box-shadow: none;
   }
@@ -3513,7 +3507,7 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     background-color: #000;
     transition: 0.3s all;
   }
-  .beast_help_faq .faq-search button[data-faq-search-btn]:focus { 
+  .beast_help_faq .faq-search button[data-faq-search-btn]:focus:not(:focus-visible) { 
     outline: none;
     box-shadow: none;
   }
@@ -3533,7 +3527,7 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     background-color: #000;
     transition: 0.3s all;
   }
-  .beast_help_faq .faq-search button.search-close:focus { 
+  .beast_help_faq .faq-search button.search-close:focus:not(:focus-visible) { 
     outline: none;
     box-shadow: none;
   }
@@ -3708,7 +3702,6 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
       align-items: center;
     }
     .product-template .compatibility__modal .comp_block:not(.multicolumn__items) .model_comp .model_comp_input { height:36px; } 
-    .product-template .compatibility__modal .comp_block:not(.multicolumn__items) .model_comp .model_comp_input:focus-visible { outline:none; }
     .product-template .compatibility__modal .comp_block { align-items: center; }
     .product-template .compatibility__modal .drawer__inner h2 { margin-bottom: 30px; }
     .product-template .compatibility__modal .comp_block .f-column:has(img) { text-align:center; }
@@ -7323,7 +7316,6 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
     font-size: 18px;
     background: #ffd45d;
     border: none;
-    outline: none;
     padding: 8px 15px 3px;
     border-radius: 4px;
     font-weight: 500;
@@ -7429,11 +7421,11 @@ motion-element.block:not(.product__info-wrapper):has(.btn) {
   .shopify-pc__prefs__header-actions button {
     padding: 12px 25px;
   }
-  .shopify-pc__banner__dialog button:focus,
+  .shopify-pc__banner__dialog button:focus:not(:focus-visible),
   .shopify-pc__prefs__header-actions button:focus,
-  .shopify-pc__prefs__header-close:focus,
-  .shopify-pc__banner__dialog button:focus,
-  .shopify-pc__banner__dialog button.shopify-pc__banner__btn-manage-prefs:focus span {
+  .shopify-pc__prefs__header-close:focus:not(:focus-visible),
+  .shopify-pc__banner__dialog button:focus:not(:focus-visible),
+  .shopify-pc__banner__dialog button.shopify-pc__banner__btn-manage-prefs:focus:not(:focus-visible) span {
     outline: none !important;
     box-shadow: none !important;
   }

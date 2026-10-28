@@ -371,11 +371,12 @@
                   {%- assign motion_delay = motion_delay | plus: 50 -%}
 
                 {% when 'heading' %}
-                  <h2 class="rich-text__heading {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
+                  {% if block.settings.heading contains '<h' %}{% assign heading_tag = 'div' %}{% else %}{% assign heading_tag = 'h2' %}{% endif %}
+                  <{{ heading_tag }} class="rich-text__heading {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
                     <motion-element data-motion="fade-up" data-motion-delay="{{ motion_delay }}" class="block">
                       {{ block.settings.heading }}
                     </motion-element>
-                  </h2>
+                  </{{ heading_tag }}>
                   {%- assign motion_delay = motion_delay | plus: 50 -%}
 
                 {% when 'text' %}

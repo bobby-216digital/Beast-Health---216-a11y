@@ -81,8 +81,8 @@
               data-url="{{ current_product.url }}"
               data-title="{{ current_product.metafields.global.title }}">
             <div class="compare_select_wrap">
-              <a href="{{ current_product.url }}">
-                <input type="radio" {% if current_product.handle == product.handle %}checked{% endif %}>
+              <a href="{{ current_product.url }}"{% if current_product.handle == product.handle %} aria-current="page"{% endif %}>
+                <input type="radio" tabindex="-1" aria-hidden="true" {% if current_product.handle == product.handle %}checked{% endif %}>
                 {{ current_product.metafields.global.title }}
               </a>
             </div>
@@ -108,13 +108,13 @@
       </div>
     </legend>
  
-    <div class="bundle__wrap">
+    <ul class="bundle__wrap">
       {% for handle in handle_array %}
         {% assign current_product = all_products[handle] %}
         {% if current_product.title != blank %}
           <li class="{% if current_product.handle == product.handle %}active_bundle{% endif %}">
             <div class="compare_select_wrap">
-              <a href="{{ current_product.url }}">
+              <a href="{{ current_product.url }}"{% if current_product.handle == product.handle %} aria-current="page"{% endif %}>
                 <div class="bundle__copy">
                   <div class="bundle__title"><div class="bundle__radio{% if current_product.handle == product.handle %}bundle__checked{% endif %}"></div> {{ current_product.metafields.global.title }}</div>
                 </div>
@@ -137,7 +137,7 @@
           </li>
         {% endif %}
       {% endfor %}
-    </div>
+    </ul>
   </div>
 
 {% endif %}

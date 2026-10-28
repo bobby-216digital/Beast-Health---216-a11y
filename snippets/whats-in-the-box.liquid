@@ -1,6 +1,6 @@
 {% comment %} Rendered in snippets/product-information-blocks.liquid line #552 {% endcomment %}
 <div class="product__block product__block--collapsible_tab witb_tab">
-  <details id="Details-collapsible_tab_witb__main" class="accordion-details" is="accordion-group" aria-expanded="false" aria-controls="" style="overflow: visible; height: auto;">
+  <details id="Details-collapsible_tab_witb__main" class="accordion-details" is="accordion-group" aria-expanded="false" style="overflow: visible; height: auto;">
     <summary class="accordion-details__summary flex items-center justify-between">
       <div class="flex items-center gap-2">
         <h2 class="h4 inline-richtext"> What's in the box </h2>
@@ -15,7 +15,9 @@
     <div class="accordion-details__content rte" style="opacity: 0; transform: translateY(0px);"> 
 
       {%- if product -%}
-        {% render 'product-whats-included' product: product %}
+        <ul class="list-unstyled">
+          {% render 'product-whats-included' product: product %}
+        </ul>
       {%- endif -%}
       
     </div>

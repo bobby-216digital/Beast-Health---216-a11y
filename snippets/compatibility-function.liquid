@@ -5,14 +5,14 @@
     {{ shopify_attributes }}
   >
     <div class="compatibility__check btn--secondary">
-      <input class="comp_check" type="checkbox" disabled>
+      <input class="comp_check" type="checkbox" aria-labelledby="CompatTitle-{{ block_id }}" disabled>
       <div class="comp_title">
-        <a class="trigger_accept" aria-controls="PopupModal-{{ block_id }}" aria-haspopup="dialog">{{ compat_title }}</a>
+        <a id="CompatTitle-{{ block_id }}" class="trigger_accept" role="button" tabindex="0" aria-controls="PopupModal-{{ block_id }}" aria-haspopup="dialog">{{ compat_title }}</a>
       </div>
     </div>
   </div>
 
-  <basic-modal id="PopupModal-{{ block_id }}" class="compatibility__modal drawer modal" style="--modal-width: 77rem;">
+  <basic-modal id="PopupModal-{{ block_id }}" class="compatibility__modal drawer modal" style="--modal-width: 77rem;" role="dialog" aria-modal="true" aria-labelledby="CompatModalTitle-{{ block_id }}" hidden>
     <div class="fixed-overlay" aria-controls="PopupModal-{{ block_id }}"></div>
     <div class="drawer__inner">
       <button
@@ -23,16 +23,18 @@
         {% render 'icon-close' %}
       </button>
       <div class="drawer__body v-scrollable h-full">
-        <h2 class="h2">{{  compat_product.title }} Blade Compatibility</h2>
+        <h2 id="CompatModalTitle-{{ block_id }}" class="h2">{{  compat_product.title }} Blade Compatibility</h2>
         <div class="comp_block">
           {{ compat_text2 }}
           <div class="model_comp">
-            <p>Model Number:</p>
-            <input class="model_comp_input" type="text">
+            <p id="CompatModelLabel-{{ block_id }}">Model Number:</p>
+            <input class="model_comp_input" type="text" aria-labelledby="CompatModelLabel-{{ block_id }}">
             <button class="model-validate btn btn--secondary">Validate</button>
           </div>
-          <div class="model__valid">{{ compat_yes }}</div>
-          <div class="model__notvalid">{{ compat_now }}</div>
+          <div role="status">
+            <div class="model__valid">{{ compat_yes }}</div>
+            <div class="model__notvalid">{{ compat_now }}</div>
+          </div>
         </div>
         <div class="comp_block multicolumn__items f-grid f-grid-2-cols md:f-grid-2-cols lg:f-grid-2-cols">
           <div class="f-column"> {{ compat_text1 }} </div>
@@ -158,6 +160,16 @@
       observer.observe(targetNode, {
         childList: true,
         subtree: true,
+      });
+    }
+
+    if (!window.compatTriggerKeys) {
+      window.compatTriggerKeys = true;
+      document.addEventListener('keydown', function (event) {
+        const trigger = event.target.closest && event.target.closest('.trigger_accept');
+        if (!trigger || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        trigger.click();
       });
     }
 

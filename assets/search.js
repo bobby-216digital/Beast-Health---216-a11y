@@ -113,12 +113,28 @@ setupURL() {
       if (contentElement) {
         this.searchContent?.classList.remove('hidden');
         targetElement.innerHTML = contentElement.innerHTML;
+        this.announceResults(targetElement);
       } else {
         console.error(`Element with id '${id}' not found in the parsed response.`);
       }
     } else {
       console.error(`Element with id '${id}' not found in the document.`);
     }
+  }
+
+  announceResults(targetElement) {
+    const status = this.querySelector('[data-predictive-search-status]');
+    if (!status) return;
+    const strings = FoxTheme.searchStrings || {};
+    const count = targetElement.querySelectorAll('li').length;
+    let message;
+    if (count === 0) {
+      message = (strings.noResults || '').replace('[terms]', this.getQuery());
+    } else {
+      message = (count === 1 ? strings.resultsOne : strings.resultsOther) || '';
+      message = message.replace('[count]', count);
+    }
+    status.textContent = message;
   }
 
   handleClickOutside(event) {

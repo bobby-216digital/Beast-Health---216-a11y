@@ -25,12 +25,16 @@
       aria-controls="{{ color_gallery_id }}"
       aria-haspopup="dialog"
     >
-      <span>View all colors</span> <img width=20 height=20 src="https://cdn.shopify.com/s/files/1/0489/8376/9247/files/dots-6-horizontal.svg?v=1791919412">
+      <span>View all colors</span> <img width=20 height=20 src="https://cdn.shopify.com/s/files/1/0489/8376/9247/files/dots-6-horizontal.svg?v=1791919412" alt="">
     </button>
 
     <basic-modal
       id="{{ color_gallery_id }}"
       class="drawer modal product-color-gallery__modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="All colors"
+      hidden
     >
       <div class="fixed-overlay" aria-controls="{{ color_gallery_id }}"></div>
       <div class="drawer__inner">
@@ -102,7 +106,7 @@
                         loading: 'lazy',
                         widths: '400, 600, 800',
                         sizes: '(max-width: 749px) 50vw, 33vw',
-                        alt: color
+                        alt: ''
                     }}
                   </div>
                   <span class="product-color-gallery__name">

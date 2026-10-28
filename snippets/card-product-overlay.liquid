@@ -154,7 +154,7 @@
                 aria-haspopup="dialog"
               {% endif %}
               class="pcard__actions hidden md:inline-flex shrink-0 pcard__atc btn btn--icon-circle btn--secondary"
-              aria-label="{{- 'products.product.choose_options' | t -}}"
+              aria-label="{{- 'products.product.choose_options' | t -}}: {{ product.title | escape }}"
             >
               {% render 'icon-cart', name: settings.cart_icon, size: 'medium' %}
             </{{ atc_button_tag }}>
@@ -190,9 +190,8 @@
                 {% if variant.available == false %}
                   disabled
                 {% endif %}
-                aria-label="{{ 'products.product.add_to_cart' | t }}"
+                aria-label="{{ button_label }}: {{ product.title | escape }}"
                 class="pcard__atc btn btn--icon-circle btn--secondary"
-                aria-label="{{ button_label }}"
               >
                 {% render 'icon-cart', name: settings.cart_icon, size: 'medium' %}
                 {% render 'loading-spinner' %}
