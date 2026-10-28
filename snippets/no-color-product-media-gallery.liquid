@@ -202,7 +202,9 @@
     }
   }
 </style>
-{%- if badge_url.alt != blank -%}
-  <p class="visually-hidden">{{ badge_url.alt | escape }}</p>
+{%- assign badge_alt = badge_url.alt -%}
+{%- if badge_alt == blank -%}
+  {%- assign badge_alt = badge_url | image_url: width: 1 | split: '?' | first | split: '/' | last | split: '.' | first | replace: '_', ' ' | replace: '-', ' ' -%}
 {%- endif -%}
+<p class="visually-hidden">{{ badge_alt | escape }}</p>
 {% endif %}

@@ -108,7 +108,11 @@
   
   {% assign pdp_badge = product.metafields.custom.pdp_badge.value %}
   {% if pdp_badge %}
-    <div class="plp__badge">{{ pdp_badge | image_url: width: 300 | image_tag: alt: pdp_badge.alt }}</div>
+    {%- assign pdp_badge_alt = pdp_badge.alt -%}
+    {%- if pdp_badge_alt == blank -%}
+      {%- assign pdp_badge_alt = pdp_badge | image_url: width: 1 | split: '?' | first | split: '/' | last | split: '.' | first | replace: '_', ' ' | replace: '-', ' ' -%}
+    {%- endif -%}
+    <div class="plp__badge">{{ pdp_badge | image_url: width: 300 | image_tag: alt: pdp_badge_alt }}</div>
   {% endif %}
 
   <div class="product-card__wrapper h-full">

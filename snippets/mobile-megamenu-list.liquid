@@ -97,7 +97,7 @@
         <div class="swiper-slide beast-menu-item beast__img_card {% if space_1 -%}beast__spacer{%- endif -%}">
             {% if img_1 %}
             <div class="card-media card-media--content-below card-media-- relative overflow-hidden color-scheme-1 hover-wrapper">
-                {%- assign img_alt_1 = alt_1 | default: img_1.alt -%}
+                {%- assign img_alt_1 = alt_1 | default: img_1.alt | default: '' -%}
                 <a {% if target_1 == true %}target="_blank"{% endif %} href="{{ url_1 }}" class="custom-card__wrapper flex flex-col">
                 <div class="custom-card__media media-wrapper hover-wrapper">
                     {{
@@ -132,7 +132,7 @@
         <div class="swiper-slide beast-menu-item beast__img_card {% if space_2 -%}beast__spacer{%- endif -%}">
             {% if img_2 %}
             <div class="card-media card-media--content-below card-media-- relative overflow-hidden color-scheme-1 hover-wrapper">
-                {%- assign img_alt_2 = alt_2 | default: img_2.alt -%}
+                {%- assign img_alt_2 = alt_2 | default: img_2.alt | default: '' -%}
                 <a {% if target_2 == true %}target="_blank"{% endif %} href="{{ url_2 }}" class="custom-card__wrapper flex flex-col">
                 <div class="custom-card__media media-wrapper hover-wrapper">
                     {{
@@ -167,7 +167,7 @@
         <div class="swiper-slide beast-menu-item beast__img_card {% if space_3 -%}beast__spacer{%- endif -%}">
             {% if img_3 %}
             <div class="card-media card-media--content-below card-media-- relative overflow-hidden color-scheme-1 hover-wrapper">
-                {%- assign img_alt_3 = alt_3 | default: img_3.alt -%}
+                {%- assign img_alt_3 = alt_3 | default: img_3.alt | default: '' -%}
                 <a {% if target_3 == true %}target="_blank"{% endif %} href="{{ url_3 }}" class="custom-card__wrapper flex flex-col">
                 <div class="custom-card__media media-wrapper hover-wrapper">
                     {{

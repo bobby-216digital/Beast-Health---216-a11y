@@ -333,7 +333,7 @@ document.body.addEventListener('click', function(event) {
         $('.accessories_title').hide();
       } else {
         $('.accessories_title').fadeIn();
-        $('.accessories_title h3').text('Shop ' + selectedTitle + ' Accessories');
+        $('.accessories_title h3').text('Shop ' + selectedTitle + ' Accessories').prop('hidden', false);
       }
     });
   });

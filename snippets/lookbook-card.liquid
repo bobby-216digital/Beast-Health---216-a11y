@@ -114,7 +114,7 @@
                 </h3>
                 <div class="lbcard__product-price">{% render 'price', product: prod %}</div>
               </div>
-              <a href="{{ prod.url }}" class="btn btn--icon-circle btn--secondary">
+              <a href="{{ prod.url }}" class="btn btn--icon-circle btn--secondary" aria-label="{{ prod.title | escape }}">
                 {% render 'icon-caret-right', size: 'extra-small icon--thick' %}
               </a>
             </div>

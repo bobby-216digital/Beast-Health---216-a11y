@@ -187,11 +187,18 @@
                   {% comment %} Lifestyle / Merchandising Tile {% endcomment %}
                   {%- assign lt_image = collection.metafields.custom.lifestyle_tile_desktop -%}
                   {%- assign lt_link = collection.metafields.custom.lifestyle_tile_url -%}
+                  {%- liquid
+                    assign lt_alt = lt_image.alt
+                    if lt_alt == blank and lt_link contains '/collections/'
+                      assign lt_handle = lt_link | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                      assign lt_alt = collections[lt_handle].title
+                    endif
+                  -%}
                   {%if lt_image %}
                     <div class="product-cell-wrap merch_img_wrap">
                       {% if lt_link != blank %}<a href="{{ lt_link }}">{% endif %}
-                        <img class="merch_collm_img" src="{{ lt_image | image_url }}" alt="{{ lt_image.alt | escape }}">
-                        <img class="merch_colld_img" src="{{ lt_image | image_url }}" alt="{{ lt_image.alt | escape }}">
+                        <img class="merch_collm_img" src="{{ lt_image | image_url }}" alt="{{ lt_alt | escape }}">
+                        <img class="merch_colld_img" src="{{ lt_image | image_url }}" alt="{{ lt_alt | escape }}">
                       {% if lt_link != blank %}</a>{% endif %}
                     </div>
                   {% endif %}
