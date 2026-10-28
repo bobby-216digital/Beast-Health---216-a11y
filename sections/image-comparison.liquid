@@ -74,13 +74,14 @@
                 style="--aspect-ratio: {{ aspect_ratio }}; --aspect-ratio-mobile: {{ aspect_ratio_mobile }}"
               {% endif %}
             >
+              {%- assign comparison_alt = image.alt | default: heading | strip_html | default: '' -%}
               {%- if image != blank -%}
                 {{
                   image
                   | image_url: width: image.width
                   | image_tag:
                     loading: 'lazy',
-                    alt: image.alt,
+                    alt: comparison_alt,
                     class: 'motion-reduce image-comparison--image-desktop',
                     widths: '375, 550, 750, 1100, 1170, 1410, 1500, 2340, 2820',
                     sizes: image_desktop_sizes,
@@ -94,12 +95,13 @@
                 }}
               {%- endif -%}
               {%- if image_mobile != blank -%}
+                {%- assign comparison_mobile_alt = image_mobile.alt | default: comparison_alt -%}
                 {{
                   image_mobile
                   | image_url: width: image_mobile.width
                   | image_tag:
                     loading: 'lazy',
-                    alt: image_mobile.alt,
+                    alt: comparison_mobile_alt,
                     class: 'motion-reduce image-comparison--image-mobile',
                     widths: '375, 550, 750, 1500',
                     sizes: 'calc(100vw - 30px)',

@@ -363,6 +363,7 @@
 
                     <div class="pcg-card__image-wrap">
                       {%- if card.settings.image != blank -%}
+                        {%- assign pcg_image_alt = card.settings.image.alt | default: '' -%}
                         {{
                           card.settings.image
                           | image_url: width: 800
@@ -370,7 +371,7 @@
                             loading: loading,
                             fetchpriority: fetchpriority,
                             widths: '300, 450, 600, 800',
-                            alt: card.settings.image.alt | default: card.settings.heading | escape
+                            alt: pcg_image_alt
                         }}
                       {%- else -%}
                         {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
