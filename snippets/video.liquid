@@ -17,8 +17,8 @@
   endif
 
   assign video_id = video.id | default: video_url_id
-  assign video_alt = video.alt | default: description
-  assign alt = 'accessibility.load_video' | t: description: video_alt | escape
+  assign video_alt = video_alt | default: video.alt | default: description
+  assign alt = 'accessibility.load_video' | t: description: video_alt
   if cover_image != blank
     assign preview_image = cover_image
   elsif video != blank

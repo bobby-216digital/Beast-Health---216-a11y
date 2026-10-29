@@ -92,7 +92,7 @@
                         <img
                           class=""
                           src="{{ product.featured_media | image_url: width: 150 }}"
-                          alt="{{ product.featured_media.alt }}"
+                          alt="{% render 'media-alt', media: product.featured_media, product: product, escape_output: true %}"
                           width="100"
                           is="image-lazy"
                           loading="lazy"
@@ -175,7 +175,7 @@
                                 <img
                                   class=""
                                   src="{{ product.featured_media | image_url: width: 150 }}"
-                                  alt="{{ product.featured_media.alt }}"
+                                  alt="{% render 'media-alt', media: product.featured_media, product: product, escape_output: true %}"
                                   loading="lazy"
                                   width="100"
                                   is="image-lazy"

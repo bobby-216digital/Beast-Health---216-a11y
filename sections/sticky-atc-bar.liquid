@@ -32,10 +32,9 @@
               class="motion-reduce"
               width="90"
               height="90"
-              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              alt=""
               data-default-src="{{ product.featured_image | image_url: width: 180 }}"
               data-product-image="{{ product.featured_image | image_url: width: 180 }}"
-              data-product-image-alt="{{ product.featured_image.alt | default: product.title | escape }}"
             >
           {%- else -%}
             {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}

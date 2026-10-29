@@ -131,14 +131,11 @@ if (!customElements.get('sticky-atc-bar')) {
         if (imageElement) {
           if (variantImage && variantImage.src) {
             imageElement.src = variantImage.src;
-            imageElement.alt = variantImage.alt || this.currentVariant.title;
           } else {
             // Use product-level default image if no variant image is available
             const productImage = imageElement.dataset.productImage; // This must be set in your HTML
-            const productImageAlt = imageElement.dataset.productImageAlt || 'Product image';
 
             imageElement.src = productImage || imageElement.dataset.defaultSrc;
-            imageElement.alt = productImageAlt;
           }
         }
 

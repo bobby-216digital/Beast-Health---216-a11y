@@ -146,6 +146,7 @@
       <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1">
         <motion-element data-motion="zoom-out-sm" class="block">
           {%- assign variant_media = product.selected_or_first_available_variant.featured_media -%}
+          {%- capture card_media_alt -%}{% render 'media-alt', media: variant_media, product: product %}{%- endcapture -%}
       
           {%- if variant_media -%}
             {%- unless variant_media.media_type == 'video' or variant_media.media_type == 'external_video' -%}
@@ -162,12 +163,14 @@
                     fetchpriority: fetchpriority,
                     class: 'motion-reduce',
                     widths: first_image_widths,
-                    sizes: image_sizes
+                    sizes: image_sizes,
+                    alt: card_media_alt
                 }}
               </div>
             {%- endunless -%}
           {%- else -%}
             {%- assign variant_media = product.featured_media -%}
+            {%- capture card_media_alt -%}{% render 'media-alt', media: variant_media, product: product %}{%- endcapture -%}
             {%- unless variant_media.media_type == 'video' or variant_media.media_type == 'external_video' -%}
               <div
                 class="media-wrapper product-card__image product-card__image--main"
@@ -182,7 +185,8 @@
                     fetchpriority: fetchpriority,
                     class: 'motion-reduce',
                     widths: first_image_widths,
-                    sizes: image_sizes
+                    sizes: image_sizes,
+                    alt: card_media_alt
                 }}
               </div>
             {%- endunless -%}
@@ -206,7 +210,7 @@
                     {{ base_image_url }}?{{ version }}width=600 600w
                   "
                   sizes="(max-width: 768px) 270px, 450px"
-                  alt="{{ variant.title | escape }}"
+                  alt=""
                   class="motion-reduce"
                   loading="lazy"
                   fetchpriority="high"
@@ -228,7 +232,8 @@
                   fetchpriority: fetchpriority,
                   class: 'motion-reduce',
                   widths: first_image_widths,
-                  sizes: image_sizes
+                  sizes: image_sizes,
+                  alt: ''
               }}
             </div>
           {%- endif -%}
