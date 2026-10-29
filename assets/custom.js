@@ -221,8 +221,6 @@ document.addEventListener('DOMContentLoaded', function() {
 /* ------ PLP ------ */
   // Script to replace the swatch click from redirect to rather display the variant image
   $('body').on('click', '.product-card__swatches ul.swatches--product-card li', function(event) {
-    event.preventDefault();
-
     // Get the ATC button
     var atcButton = $(this).closest('.product-card').find('button.add-to-cart');
     // Get the swatch variant ID
@@ -586,4 +584,26 @@ document.body.addEventListener('click', function(event) {
     select2.addEventListener('change', updateSelectOptions);
     select3.addEventListener('change', updateSelectOptions);
   });
+})();
+
+// Reduced motion: stop autoplaying videos and let the user start them with native controls
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function stopAutoplayVideos() {
+    if (!reduceMotion.matches) return;
+    document.querySelectorAll('video[autoplay]').forEach(function (video) {
+      video.removeAttribute('autoplay');
+      video.autoplay = false;
+      video.pause();
+      video.controls = true;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', stopAutoplayVideos);
+  } else {
+    stopAutoplayVideos();
+  }
+  reduceMotion.addEventListener('change', stopAutoplayVideos);
 })();

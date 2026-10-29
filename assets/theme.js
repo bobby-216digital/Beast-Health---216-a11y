@@ -1293,7 +1293,7 @@ class VideoElement extends HTMLElement {
       this.posterElement.addEventListener('click', this.handlePosterClick.bind(this));
     }
 
-    if (this.autoplay) {
+    if (this.autoplay && !FoxTheme.config.motionReduced) {
       FoxTheme.Motion.inView(this, () => {
         if (!this.paused) {
           this.play();

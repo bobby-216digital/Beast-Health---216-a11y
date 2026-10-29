@@ -52,6 +52,12 @@ Scrolling Timer Promo Section
 }
 {% endif %}
 
+@media (prefers-reduced-motion: reduce) {
+  .scrolling-timer-track.is-animated {
+    animation: none;
+  }
+}
+
 @keyframes scrollPromo {
   from { transform: translate3d(0,0,0); }
   to { transform: translate3d(calc(-1 * var(--scroll-width)),0,0); }

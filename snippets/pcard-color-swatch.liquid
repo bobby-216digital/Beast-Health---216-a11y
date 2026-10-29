@@ -47,6 +47,10 @@
             assign swatch_input_id_m = swatch_input_id | append: '-m'
             assign swatch_input_name_d = swatch_input_name | append: '-d'
             assign swatch_input_name_m = swatch_input_name | append: '-m'
+            assign swatch_selected = false
+            if value == product.selected_or_first_available_variant.options[option_index]
+              assign swatch_selected = true
+            endif
 
             assign swatch = blank
             if value.swatch != blank
@@ -74,7 +78,8 @@
                 file_extension: swatch_file_extension,
                 swatch: swatches,
                 tooltip: value,
-                swatch_stock:swatch_stock
+                swatch_stock:swatch_stock,
+                selected: swatch_selected
               -%}
             </li>
           {%- endif -%}
@@ -91,7 +96,8 @@
                 file_extension: swatch_file_extension,
                 swatch: swatches,
                 tooltip: value,
-                swatch_stock:swatch_stock
+                swatch_stock:swatch_stock,
+                selected: swatch_selected
               -%}
             </li>
           {%- endif -%}
