@@ -280,7 +280,7 @@
                     <div class="beast-card__right">
                       {% if block.settings.video != blank %}
                         <div class="beast-card__video">
-                          {{ block.settings.video | video_tag: autoplay: block.settings.autoplay, loop: block.settings.loop, muted: true, controls: true, playsinline: true }}
+                          {{ block.settings.video | video_tag: autoplay: block.settings.autoplay, loop: block.settings.loop, muted: true, controls: true, playsinline: true | replace: '<img ', '<img alt="" ' }}
                         </div>
                       {% elsif block.settings.youtube_url != blank %}
                         <div class="beast-card__video">

@@ -128,6 +128,7 @@
                             muted: block.settings.video_muted,
                             controls: block.settings.video_controls,
                             preload: 'metadata'
+                          | replace: '<img ', '<img alt="" '
                         }}
                       {% elsif block.settings.video_source == 'youtube' %}
                         <iframe title="Video"
