@@ -112,14 +112,14 @@
 <div id="shopify-section-{{ section.id }}">
   <div class="gsap-section gsap-section-1">
     <div class="gsap-background">
-      <img src="{{ section.settings.bg-image-1 | image_url: width: 2000 }}" class="gsap-bg-img img1" />
-      <img src="{{ section.settings.bg-image-2 | image_url: width: 2000 }}" class="gsap-bg-img img2" />
+      <img src="{{ section.settings.bg-image-1 | image_url: width: 2000 }}" class="gsap-bg-img img1" alt="" />
+      <img src="{{ section.settings.bg-image-2 | image_url: width: 2000 }}" class="gsap-bg-img img2" alt="" />
     </div>
     <div class="section-1-content">
       <h5> {{ section.settings.subtitle_1 | remove:'<p>' | remove:'</p>'}} </h5>
       <h2> {{ section.settings.title_1 | remove:'<p>' | remove:'</p>' }} </h2>
       {% if page.handle == 'beastmode' %}
-        <div class="beastmode_sig"> <img src="{{ 'sig.png' | asset_url }}" /> </div>
+        <div class="beastmode_sig"> <img src="{{ 'sig.png' | asset_url }}" alt="" /> </div>
       {% endif %}
     </div>
   </div>

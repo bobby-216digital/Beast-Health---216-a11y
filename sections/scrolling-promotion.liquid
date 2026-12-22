@@ -172,6 +172,7 @@
 
     <div class="section__header">
     <div class="rich-text md:text-center text-center">
+      {%- if section.settings.main-heading != blank -%}
       <h2 class="rich-text__heading inline-richtext overflow-hidden {{ section.settings.main_heading_size }}">
         <motion-element class="block" data-motion="fade-up" data-motion-delay="50" style="transform: translateY(0px); opacity: 1;">
           {% render 'highlight-text',
@@ -180,6 +181,7 @@
           %}
         </motion-element>
       </h2>
+      {%- endif -%}
     </div>
   </div>
 
@@ -229,7 +231,7 @@
                 {% if block.settings.image_link != blank -%}
                   href="{{ block.settings.image_link }}"
                 {% endif %}
-                aria-label="{{ shop.name }}"
+                {% if tag == 'a' and block.settings.image.alt == blank %}aria-label="{{ shop.name | escape }}"{% endif %}
                 class="block promotion__item-wrap {% if block.settings.image_rounded %} blocks-radius-circle{% else %} blocks-radius{% endif %}"
               >
                 {%- if block.settings.image != blank -%}

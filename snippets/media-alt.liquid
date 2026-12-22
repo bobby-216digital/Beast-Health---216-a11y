@@ -1,0 +1,32 @@
+{%- comment -%}
+  Outputs display alt text for a product media item.
+  Media alts are stored as "SKU | Color" so galleries can filter by variant;
+  that stored value is turned into "Product title - Color" for the rendered alt.
+
+  Accepts:
+  - media: {Object} Product media object
+  - product: {Object} Product the media belongs to
+  - escape_output: {Boolean} Escape the text for use directly inside an HTML attribute (optional)
+
+  Usage:
+  {%- capture media_display_alt -%}{% render 'media-alt', media: media, product: product %}{%- endcapture -%}
+{%- endcomment -%}
+
+{%- liquid
+  if media.alt contains '|'
+    assign media_alt_color = media.alt | split: '|' | last | strip
+    if product.title != blank
+      assign media_display_alt = product.title | append: ' - ' | append: media_alt_color
+    else
+      assign media_display_alt = media_alt_color
+    endif
+  else
+    assign media_display_alt = media.alt | default: product.title
+  endif
+
+  if escape_output
+    echo media_display_alt | escape
+  else
+    echo media_display_alt
+  endif
+-%}

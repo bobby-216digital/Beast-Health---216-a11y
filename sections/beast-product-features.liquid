@@ -148,8 +148,10 @@
               <div class="multicolumn-card__info">
                 {%- if block.settings.title != blank -%}
                   <h3 class="multicolumn-card__title {{ block.settings.heading_size }}"> {{ block.settings.title }} </h3>
-                {%- else -%}
+                {%- elsif product.metafields.feature.item_title[forloop.index0] != blank -%}
                   <h3 class="multicolumn-card__title {{ block.settings.heading_size }}"> {{ product.metafields.feature.item_title[forloop.index0] }} </h3>
+                {%- else -%}
+                  <div class="multicolumn-card__title {{ block.settings.heading_size }}"></div>
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
                   <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}"> {{ block.settings.text }} </div>

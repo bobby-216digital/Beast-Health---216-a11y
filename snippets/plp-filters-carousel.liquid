@@ -11,11 +11,12 @@
         {% for link in filter_menu.links %}
           {% assign filter_value = link.url %}
           <div class="swiper-slide">
-            <a href="javascript:void(0);"
+            <button type="button"
                class="btn btn--grey"
+               aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
                data-filter="{{ filter_value | escape }}">
               {{ link.title }}
-            </a>
+            </button>
           </div>
         {% endfor %}
       </div>
@@ -132,8 +133,12 @@
         const filterValue = this.dataset.filter;
 
         // Active state
-        buttons.forEach(btn => btn.classList.remove('active_plp_filter'));
+        buttons.forEach(btn => {
+          btn.classList.remove('active_plp_filter');
+          btn.setAttribute('aria-pressed', 'false');
+        });
         this.classList.add('active_plp_filter');
+        this.setAttribute('aria-pressed', 'true');
 
         // Shopify size filter sync
         const sizeFilter = document.querySelector('details[data-filter-type="Size"]');

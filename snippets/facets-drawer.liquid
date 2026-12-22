@@ -34,15 +34,15 @@
     </span>
     {%- render 'loading-spinner', size: 'small' -%}
   </button>
-  <drawer-component id="FacetDrawer" role="dialog" class="drawer drawer--left" hidden>
+  <drawer-component id="FacetDrawer" role="dialog" aria-modal="true" aria-labelledby="FacetDrawerHeading" class="drawer drawer--left" hidden>
     <div class="fixed-overlay" aria-controls="FacetDrawer"></div>
     <div class="drawer__inner">
-      <button class="drawer__close-btn z-1" aria-controls="FacetDrawer" type="button">
+      <button class="drawer__close-btn z-1" aria-controls="FacetDrawer" type="button" aria-label="{{ 'accessibility.close' | t }}">
         {% render 'icon-close', size: 'large' %}
       </button>
       <div class="drawer__content flex flex-col h-full w-full">
         <div class="drawer__header facet-drawer__header flex items-center">
-          <h2 class="drawer__heading h3 flex items-center gap-3">
+          <h2 id="FacetDrawerHeading" class="drawer__heading h3 flex items-center gap-3">
             <span>{{ 'products.facets.filter_button' | t }}</span>
           </h2>
         </div>

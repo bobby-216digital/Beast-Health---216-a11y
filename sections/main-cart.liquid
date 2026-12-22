@@ -228,7 +228,8 @@
                         <div class="flex items-start gap-4">
                           {%- if item.image -%}
                             <a class="cart-item__media blocks-radius-sm media-wrapper" href="{{ item.url }}" tabindex="-1">
-                              {{- item.image | image_url: width: item.image.width | image_tag: loading: 'lazy', widths: '180,360,540', is: 'image-lazy' -}}
+                              {%- capture cart_item_alt -%}{% render 'media-alt', media: item.image, product: item.product %}{%- endcapture -%}
+                              {{- item.image | image_url: width: item.image.width | image_tag: loading: 'lazy', widths: '180,360,540', is: 'image-lazy', alt: cart_item_alt -}}
                             </a>
                           {%- endif -%}
                           <div class="cart-item__product--info flex flex-col items-start gap-2 flex-grow">

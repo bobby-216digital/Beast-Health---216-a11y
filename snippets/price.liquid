@@ -161,7 +161,7 @@
     <span class="f-price-item f-price-item--sale">
       {{ money_price }}
     </span>
-    <span class="f-price-item f-price-item--regular product__tab_price"><s>
+    <span class="f-price-item f-price-item--regular product__tab_price"><span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span><s>
        {{ compare_at_price | money_without_trailing_zeros }}
      </s></span>
     {%- unless target.price_varies == false and target.compare_at_price_varies %}
@@ -178,7 +178,7 @@
     {%- endunless -%}
     {% assign savingsBadge = product.metafields.custom.savingsbadge %}
     {% if savingsBadge != blank %}
-      <span class="f-badge f-badge--discount" data-badge="{{ savingsBadge | escape }}" aria-hidden="true">{{ savingsBadge }}</span>
+      <span class="f-badge f-badge--discount" data-badge="{{ savingsBadge | escape }}">{{ savingsBadge }}</span>
     {% endif %}
   </div>
   

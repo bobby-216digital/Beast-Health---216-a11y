@@ -93,9 +93,6 @@
     {% comment %} Custom metafield for head tag like GTag tracking {% endcomment %}
     {{ shop.metafields.foxtheme.code_head.value }}
 
-    {% comment %} Consent-gated — preferences {% endcomment %}
-    <script src="{{ 'accessibe.js' | asset_url }}" defer></script>
-
     {% comment %} Consent-gated — analytics / marketing {% endcomment %}
     <script src="{{ 'aspire-tracking.js' | asset_url }}" defer></script>
     <script src="{{ 'shopmy-tracking.js' | asset_url }}" defer></script>
@@ -113,6 +110,8 @@
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
+
+    <div id="CartStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
     {%- liquid
       if settings.enable_page_transition

@@ -43,6 +43,7 @@
   (max-width: 768px) calc(100vw - 3rem), calc(((min({{ settings.page_width | plus: 30 }}px, 100vw) * {{ media_width }}) - 4.5rem) / {{ desktop_columns }})
   {%- endif -%}
   {%- endcapture -%}
+  {%- capture media_display_alt -%}{% render 'media-alt', media: media, product: product %}{%- endcapture -%}
 
   <div
     role="listitem"
@@ -74,7 +75,8 @@
                   loading: loading,
                   fetchpriority: fetchpriority,
                   sizes: sizes,
-                  widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960'
+                  widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960',
+                  alt: media_display_alt
               }}
               <span class="deferred-media__poster-button motion-reduce">
                 <span class="visually-hidden">{{ 'products.product.media.play_model' | t }}</span>
@@ -101,6 +103,7 @@
         {%- when 'video' -%}
           {%- render 'video',
             video: media,
+            video_alt: media_display_alt,
             muted: true,
             autoplay: true,
             controls: true,
@@ -113,6 +116,7 @@
             video_url_type: media.host,
             video_url_id: media.external_id,
             cover_image: media.preview_image,
+            video_alt: media_display_alt,
             muted: true,
             autoplay: true,
             controls: true,
@@ -129,7 +133,8 @@
                 loading: loading,
                 fetchpriority: fetchpriority,
                 sizes: sizes,
-                widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960'
+                widths: '400, 620, 690, 810, 980, 1240, 1380, 1620, 1960',
+                alt: media_display_alt
             }}
           </motion-element>
           {%- if enable_image_zoom -%}

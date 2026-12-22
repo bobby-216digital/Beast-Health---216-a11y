@@ -199,6 +199,12 @@ class FacetForm extends HTMLFormElement {
   }
 
   beforeRenderSection() {
+    // Remember the focused filter control so focus isn't lost when the filters re-render
+    const active = document.activeElement;
+    this.focusedControl = active && active !== document.body
+      ? { id: active.id, name: active.getAttribute('name'), value: active.getAttribute('value') }
+      : null;
+
     const container = document.getElementById('ProductGridContainer');
     const loadings = document.querySelectorAll('[data-facet-loading]');
     const translateY = FoxTheme.config.motionReduced ? 0 : 50;
@@ -220,6 +226,17 @@ class FacetForm extends HTMLFormElement {
   }
 
   afterRenderSection() {
+    const focused = this.focusedControl;
+    if (focused && (!document.activeElement || document.activeElement === document.body)) {
+      let target = focused.id ? document.getElementById(focused.id) : null;
+      if (!target && focused.name) {
+        target = Array.from(document.querySelectorAll(`[name="${CSS.escape(focused.name)}"]`)).find(
+          (el) => el.getAttribute('value') === focused.value
+        );
+      }
+      if (target) target.focus();
+    }
+
     const container = document.getElementById('ProductGridContainer');
     const items = container.querySelectorAll('.product-card');
     const loadings = document.querySelectorAll('[data-facet-loading]');

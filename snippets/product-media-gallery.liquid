@@ -88,6 +88,7 @@
             {% assign position = position | plus: 1 %}
             {% render 'product-thumbnail',
               media: media,
+              product: product,
               media_count: media_count,
               position: position,
               desktop_layout: media_layout,
@@ -162,6 +163,7 @@
               data-media-position="{{ media_index }}"
               data-color="{{ get_color }}"
             >
+              {%- capture thumb_display_alt -%}{% render 'media-alt', media: media, product: product %}{%- endcapture -%}
               <div class="product__thumbs-container medium-blocks-radius media-wrapper">
                 <div class="product__thumbs-inner" style="--aspect-ratio: 1">
                   {{
@@ -171,7 +173,7 @@
                       widths: '70, 100, 140, 150, 200, 300, 400',
                       sizes: '(max-width: 767px) calc((100vw - 30px) / 4), (max-width: 1023px) 70px, 150px',
                       id: thumbnail_id,
-                      alt: media.alt
+                      alt: thumb_display_alt
                     | escape
                   }}
                 </div>
@@ -343,3 +345,16 @@
   }
 </style>
 {% endif %}
+{%- if pdp_image_badge_url or pdp_text_badge_left != '' or pdp_text_badge_right != '' -%}
+  <ul class="visually-hidden">
+    {%- if pdp_image_badge_url -%}
+      {%- assign pdp_badge_alt = pdp_image_badge_url.alt -%}
+      {%- if pdp_badge_alt == blank -%}
+        {%- assign pdp_badge_alt = pdp_image_badge_url | image_url: width: 1 | split: '?' | first | split: '/' | last | split: '.' | first | replace: '_', ' ' | replace: '-', ' ' -%}
+      {%- endif -%}
+      <li>{{ pdp_badge_alt | escape }}</li>
+    {%- endif -%}
+    {%- for badge_item in product.metafields.custom.pdp_media_badge_left.value -%}<li>{{ badge_item | escape }}</li>{%- endfor -%}
+    {%- for badge_item in product.metafields.custom.pdp_media_badge_right.value -%}<li>{{ badge_item | escape }}</li>{%- endfor -%}
+  </ul>
+{%- endif -%}

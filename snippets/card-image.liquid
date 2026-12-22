@@ -28,7 +28,9 @@
   <a
     href="{{ link }}"
     class="card-media--link focus-inset"
-    aria-label="{{ heading | default: shop.name }}"
+    {% if heading == blank and description == blank and button_label == blank and subheading == blank %}
+      aria-label="{{ image.alt | default: shop.name | escape }}"
+    {% endif %}
   >
 {%- endif -%}
 <div class="card-media card-media--content-{{ content_position }} card-media--{{ content_spacing }}{% if show_text_below %} card-media--mobile-content-below{% if card_mobile_color_inherit %} card-media--mobile-color-inherit{% endif %}{% endif %}{% if content_position != 'below' %} blocks-radius{% endif %} relative overflow-hidden color-{{ color_scheme }}{% if color_scheme_mobile %} mobile-color-{{ color_scheme_mobile }}{% endif %} hover-wrapper">
@@ -89,14 +91,13 @@
         </div>
         {%- if button_label != blank -%}
           <div class="card-media__button">
-            <button
-              class="btn {{ button_style }}"
-              {% unless link %}
-                disabled
-              {% endunless %}
-            >
-              {{ button_label }}
-            </button>
+            {%- if link -%}
+              <span class="btn {{ button_style }}">{{ button_label }}</span>
+            {%- else -%}
+              <button class="btn {{ button_style }}" disabled>
+                {{ button_label }}
+              </button>
+            {%- endif -%}
           </div>
         {%- endif -%}
       </div>

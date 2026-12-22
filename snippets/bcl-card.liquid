@@ -43,6 +43,7 @@
     </div>
   {%- endif -%}
 
+  {%- assign bcl_image_alt = b.image.alt | default: '' -%}
   {%- unless compressed -%}
     <div class="bcl-card__image"> 
     {{
@@ -53,7 +54,7 @@
         fetchpriority: fetchpriority,
         widths: '375, 550, 800',
         is: 'image-lazy',
-        alt: b.image.alt | default: b.product_title | escape
+        alt: bcl_image_alt
     }}
     </div>
   {%- endunless -%}
@@ -82,7 +83,7 @@
           fetchpriority: fetchpriority,
           widths: '375, 550, 800',
           is: 'image-lazy',
-          alt: b.image.alt | default: b.product_title | escape
+          alt: bcl_image_alt
       }}
       </div>
 
@@ -164,7 +165,7 @@
       {%- if b.icon_1 != blank or b.icon_title_1 != blank -%}
         <div class="bcl-icon-item">
           {%- if b.icon_1 != blank -%}
-            {{ b.icon_1 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_1 | escape }}
+            {{ b.icon_1 | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
           {%- endif -%}
           {%- if b.icon_title_1 != blank -%}
             <span class="bcl-icon-item__title">{{ b.icon_title_1 | escape }}</span>
@@ -175,7 +176,7 @@
       {%- if b.icon_2 != blank or b.icon_title_2 != blank -%}
         <div class="bcl-icon-item">
           {%- if b.icon_2 != blank -%}
-            {{ b.icon_2 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_2 | escape }}
+            {{ b.icon_2 | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
           {%- endif -%}
           {%- if b.icon_title_2 != blank -%}
             <span class="bcl-icon-item__title">{{ b.icon_title_2 | escape }}</span>
@@ -186,7 +187,7 @@
       {%- if b.icon_3 != blank or b.icon_title_3 != blank -%}
         <div class="bcl-icon-item">
           {%- if b.icon_3 != blank -%}
-            {{ b.icon_3 | image_url: width: 120 | image_tag: loading: 'lazy', alt: b.icon_title_3 | escape }}
+            {{ b.icon_3 | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
           {%- endif -%}
           {%- if b.icon_title_3 != blank -%}
             <span class="bcl-icon-item__title">{{ b.icon_title_3 | escape }}</span>

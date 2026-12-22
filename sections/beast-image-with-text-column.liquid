@@ -109,16 +109,22 @@
                   <div class="multicolumn-card__info">
                     {% if block.settings.title != blank %}
                       <h3 class="multicolumn-card__title {{ block.settings.heading_size }}">
-                        {{ block.settings.title }}
+                        {%- if block.settings.keep_open -%}
+                          {{ block.settings.title }}
+                        {%- else -%}
+                          <span role="button" tabindex="0" aria-controls="ColumnText-{{ block.id }}" aria-expanded="{% if forloop.index == 1 and section.settings.open_first %}true{% else %}false{% endif %}">
+                            {{- block.settings.title -}}
+                          </span>
+                        {%- endif -%}
                       </h3>
                     {% endif %}
                     {% if block.settings.text != blank %}
                         {% if forloop.index == 1 %}
-                          <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size}} {% if section.settings.open_first %}beast_active_slide{% endif %}" >
+                          <div id="ColumnText-{{ block.id }}" class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size}} {% if section.settings.open_first %}beast_active_slide{% endif %}" >
                             {{ block.settings.text }}
                           </div>
                         {% else %}
-                          <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}">
+                          <div id="ColumnText-{{ block.id }}" class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}">
                             {{ block.settings.text }}
                           </div>
                         {% endif %}
@@ -700,13 +706,15 @@
   .beast-image-text-section .f-column:not(.row__open) .multicolumn-card .multicolumn-card__text {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
+    visibility: hidden;
+    transition: max-height 0.3s ease, visibility 0s linear 0.3s;
     margin-bottom: 0;
   }
   .beast-image-text-section .f-column:not(.row__open) .multicolumn-card .multicolumn-card__text.beast_active_slide {
     max-height: 200px; /* large enough to show full content */
     margin-bottom: 1rem;
-    transition: max-height 0.3s ease;
+    visibility: visible;
+    transition: max-height 0.3s ease, visibility 0s;
   }
   .beast-image-text-section .f-column .multicolumn-card .multicolumn-card__text p a { color:#f50; }
   .beast-image-text-section .section__inner .section__header motion-element.rich-text__subheading { text-transform: inherit; }
@@ -743,6 +751,19 @@
         if (!isActive) {
           textSection.classList.add('beast_active_slide');
         }
+
+        document.querySelectorAll('.f-column:not(.row__open) .multicolumn-card__title [aria-expanded]').forEach(toggle => {
+          const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+          toggle.setAttribute('aria-expanded', panel && panel.classList.contains('beast_active_slide') ? 'true' : 'false');
+        });
+      });
+    });
+
+    document.querySelectorAll('.f-column:not(.row__open) .multicolumn-card__title [role="button"]').forEach(toggle => {
+      toggle.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        toggle.click();
       });
     });
   });

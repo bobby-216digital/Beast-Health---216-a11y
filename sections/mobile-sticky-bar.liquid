@@ -103,13 +103,11 @@
               <a
                 href="{{ routes.cart_url }}"
                 class="f-column cart-drawer-button mobile-sticky-bar__link mobile-sticky-bar__{{ block.type }} flex flex-col items-center justify-center"
-                aria-controls="CartDrawer"
               >
                 <span class="cart-icon-wrap relative flex justify-center">
                   {%- render 'icon-cart', size: 'large', name: settings.cart_icon -%}
                   <cart-count
                     class="cart-count cart-count--absolute font-body-bolder{% if cart.item_count > 99 %} cart-count--small-medium{% endif %}"
-                    aria-label="{{ 'general.cart.cart_count' | t: count: cart.item_count | escape }}"
                     {% if cart == empty %}
                       hidden
                     {% endif %}

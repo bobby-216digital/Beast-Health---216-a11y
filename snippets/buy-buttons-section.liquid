@@ -424,7 +424,7 @@
   {% endif %}
 
   {% if show_button %}
-    <a class="custom_buy_btn btn {% if custom_class %}{{ custom_class }}{% endif %}" style="{% if custom_color %}background: {{ custom_color }} !important;{% endif %}{% if custom_text %}color: {{ custom_text }};{% endif %}" {% if custom_target %}target="_blank"{% endif %} href="{{ custom_url }}"><span>{{ custom_title }}</span>{% if custom_img %}<img width="30" height="30" src="{{ custom_img | image_url: width: 70, height: 70 }}">{% endif %}</a>
+    <a class="custom_buy_btn btn {% if custom_class %}{{ custom_class }}{% endif %}" style="{% if custom_color %}background: {{ custom_color }} !important;{% endif %}{% if custom_text %}color: {{ custom_text }};{% endif %}" {% if custom_target %}target="_blank"{% endif %} href="{{ custom_url }}"><span>{{ custom_title }}</span>{% if custom_img %}<img width="30" height="30" src="{{ custom_img | image_url: width: 70, height: 70 }}" alt="">{% endif %}</a>
   {% endif %}
 {% endif %}
 

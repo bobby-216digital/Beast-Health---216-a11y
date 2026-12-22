@@ -18,12 +18,14 @@
   ">
     <div class="video-hero__content-wrapper relative z-1 rich-text text-left">
 
-      {% if section.settings.hero_title %}
-        <h2 class="rich-text__heading hd2" {% if section.settings.text_color %}style="color:{{ section.settings.text_color }}"{% endif %}>
+      {% assign hero_title_text = section.settings.hero_title | strip_html | strip %}
+      {% if hero_title_text != blank %}
+        {% if section.settings.hero_title contains '<h' %}{% assign hero_title_tag = 'div' %}{% else %}{% assign hero_title_tag = 'h2' %}{% endif %}
+        <{{ hero_title_tag }} class="rich-text__heading hd2" {% if section.settings.text_color %}style="color:{{ section.settings.text_color }}"{% endif %}>
           <motion-element data-motion="fade-up" data-motion-delay="100" class="block">
             {{ section.settings.hero_title }}
           </motion-element>
-        </h2>
+        </{{ hero_title_tag }}>
       {% endif %}
 
       {% if section.settings.hero_copy %}

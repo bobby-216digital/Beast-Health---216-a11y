@@ -261,7 +261,7 @@
                   src="{{ image_url | image_url: height: 650 }}"
                   width="233"
                   height="350"
-                  alt="{{ image_url.alt }}" />
+                  alt="{{ product.title | escape }} - {{ image_url.alt | escape }}" />
               {% endfor %}
             {% else %}
               <p>No comparison images available.</p>

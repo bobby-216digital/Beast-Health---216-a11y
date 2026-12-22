@@ -25,7 +25,7 @@
     assign max_swatch_count_mobile = 4
   -%}
   <div class="product-card__swatches flex flex-wrap items-center gap-2">
-    <ul class="swatches swatches--product-card flex flex-wrap items-center{% if settings.pcard_swatches_type == 'variant_image' %} swatches--variant-image{% endif %}">
+    <ul class="swatches swatches--product-card flex flex-wrap items-center{% if settings.pcard_swatches_type == 'variant_image' %} swatches--variant-image{% endif %}" aria-label="{{ product.title | escape }} - {{ option.name | escape }}">
       {%- for variant in product.variants -%}
         {%- liquid
           assign value = variant.options[option_index]
@@ -41,6 +41,16 @@
             assign colormatch = swatch_title | split:"-" | last | strip
             assign swatch_img = variant.featured_image
             assign swatch_hover = variant.metafields.global.variant_img | split: '/' | last | split: '?' | first
+            assign swatch_input_name = 'PcardSwatch-' | append: section.id | append: '-' | append: product.id
+            assign swatch_input_id = swatch_input_name | append: '-' | append: variant.id
+            assign swatch_input_id_d = swatch_input_id | append: '-d'
+            assign swatch_input_id_m = swatch_input_id | append: '-m'
+            assign swatch_input_name_d = swatch_input_name | append: '-d'
+            assign swatch_input_name_m = swatch_input_name | append: '-m'
+            assign swatch_selected = false
+            if value == product.selected_or_first_available_variant.options[option_index]
+              assign swatch_selected = true
+            endif
 
             assign swatch = blank
             if value.swatch != blank
@@ -56,40 +66,41 @@
               assign swatches = ''
             endif
           -%}
-           <div class="desktop__swatch">
-            {%- if swatch_count <= max_swatch_count -%}
-              <li data-tooltip data-variant="{{ colormatch }}" data-variant-id="{{ swatch_id }}" data-variant-img="{{ swatch_img }}" data-variant-hover="{{ swatch_hover }}" data-stock="{{ swatch_stock }}">
-                {% comment %}to add the link back onto the swatch add above title: swatch-title - href: swatch_url,{% endcomment %}
-                {% comment %} Script in custom.js {% endcomment %}
-                {%- render 'swatch',
-                  title: swatch_title,
-                  value: value,
-                  file_extension: swatch_file_extension,
-                  swatch: swatches,
-                  tooltip: value,
-                  swatch_stock:swatch_stock
-                -%}
-              </li>
-            {%- endif -%}
-          </div>
+          {%- if swatch_count <= max_swatch_count -%}
+            <li class="desktop__swatch" data-tooltip data-variant="{{ colormatch }}" data-variant-id="{{ swatch_id }}" data-variant-img="{{ swatch_img }}" data-variant-hover="{{ swatch_hover }}" data-stock="{{ swatch_stock }}">
+              {% comment %}to add the link back onto the swatch add above title: swatch-title - href: swatch_url,{% endcomment %}
+              {% comment %} Script in custom.js {% endcomment %}
+              {%- render 'swatch',
+                id: swatch_input_id_d,
+                name: swatch_input_name_d,
+                title: swatch_title,
+                value: value,
+                file_extension: swatch_file_extension,
+                swatch: swatches,
+                tooltip: value,
+                swatch_stock:swatch_stock,
+                selected: swatch_selected
+              -%}
+            </li>
+          {%- endif -%}
 
-          <div class="mobile__swatch">
-            {%- if swatch_count <= max_swatch_count_mobile -%}
-              <li data-tooltip data-variant="{{ colormatch }}" data-variant-id="{{ swatch_id }}" data-variant-img="{{ swatch_img }}" data-variant-hover="{{ swatch_hover }}" data-stock="{{ swatch_stock }}">
-                {% comment %}to add the link back onto the swatch add above title: swatch-title - href: swatch_url,{% endcomment %}
-                {% comment %} Script in custom.js {% endcomment %}
-                {%- render 'swatch',
-                  title: swatch_title,
-                  value: value,
-                  file_extension: swatch_file_extension,
-                  swatch: swatches,
-                  tooltip: value,
-                  swatch_stock:swatch_stock
-                -%}
-              </li>
-            {%- endif -%}
-          </div>
-
+          {%- if swatch_count <= max_swatch_count_mobile -%}
+            <li class="mobile__swatch" data-tooltip data-variant="{{ colormatch }}" data-variant-id="{{ swatch_id }}" data-variant-img="{{ swatch_img }}" data-variant-hover="{{ swatch_hover }}" data-stock="{{ swatch_stock }}">
+              {% comment %}to add the link back onto the swatch add above title: swatch-title - href: swatch_url,{% endcomment %}
+              {% comment %} Script in custom.js {% endcomment %}
+              {%- render 'swatch',
+                id: swatch_input_id_m,
+                name: swatch_input_name_m,
+                title: swatch_title,
+                value: value,
+                file_extension: swatch_file_extension,
+                swatch: swatches,
+                tooltip: value,
+                swatch_stock:swatch_stock,
+                selected: swatch_selected
+              -%}
+            </li>
+          {%- endif -%}
 
         {%- endunless -%}
       {%- endfor -%}
@@ -100,9 +111,7 @@
         <a
           href="{{ product.url }}"
           class="reversed-link"
-          aria-controls="{{ quick_view_modal_id }}"
-          aria-expanded="false"
-          >+{{ swatch_count | minus: max_swatch_count -}}
+          >+{{ swatch_count | minus: max_swatch_count -}}<span class="visually-hidden"> {{ option.name | escape }} - {{ product.title | escape }}</span>
         </a>
       {%- endif -%}
     </div>
@@ -112,9 +121,7 @@
         <a
           href="{{ product.url }}"
           class="reversed-link"
-          aria-controls="{{ quick_view_modal_id }}"
-          aria-expanded="false"
-          >+{{ swatch_count | minus: max_swatch_count_mobile -}}
+          >+{{ swatch_count | minus: max_swatch_count_mobile -}}<span class="visually-hidden"> {{ option.name | escape }} - {{ product.title | escape }}</span>
         </a>
       {%- endif -%}
     </div>

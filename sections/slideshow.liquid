@@ -199,7 +199,7 @@
                   {% comment %} {%- assign animate_delay = animate_delay | plus: 100 -%} {% endcomment %}
                 {%- endunless -%}
                 {%- unless block.settings.title == blank -%}
-                  <h2 class="slideshow__title {{ block.settings.heading_size }} rich-text__heading">
+                  <div class="slideshow__title {{ block.settings.heading_size }} rich-text__heading">
                     <motion-element
                       {% comment %} data-motion="fade-up"
                       data-motion-delay="{{ animate_delay }}" {% endcomment %}
@@ -220,7 +220,7 @@
                       <h2 class="{{ block.settings.heading_size }} slideshow__title" style="{% if block.settings.content_color %}color:{{ block.settings.content_color }}{% endif %}">{{ clean_title }}</h2>
                     {% endif %}
                     </motion-element>
-                  </h2>
+                  </div>
                   {% comment %} {%- assign animate_delay = animate_delay | plus: 100 -%} {% endcomment %}
                 {%- endunless -%}
                 {%- unless block.settings.description == blank -%}

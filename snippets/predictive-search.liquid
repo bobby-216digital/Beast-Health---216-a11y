@@ -30,12 +30,7 @@
       {% endif %}
       placeholder="{{ 'general.search.search' | t }}"
       {% if settings.predictive_search_enabled %}
-        role="combobox"
-        aria-expanded="false"
-        aria-owns="predictive-search-results"
-        aria-controls="predictive-search-results"
-        aria-haspopup="listbox"
-        aria-autocomplete="list"
+        aria-controls="PredictiveSearchResults-{{ section.id }}"
         autocorrect="off"
         autocomplete="off"
         autocapitalize="off"
@@ -97,7 +92,7 @@
                         <img
                           class=""
                           src="{{ product.featured_media | image_url: width: 150 }}"
-                          alt="{{ product.featured_media.alt }}"
+                          alt="{% render 'media-alt', media: product.featured_media, product: product, escape_output: true %}"
                           width="100"
                           is="image-lazy"
                           loading="lazy"
@@ -122,9 +117,9 @@
       </div>
     {%- endif -%}
     <div class="search__box search__results w-full h-full">
+      <p class="visually-hidden" role="status" aria-live="polite" data-predictive-search-status></p>
       <div
         id="PredictiveSearchResults-{{ section.id }}"
-        role="listbox"
         class="h-full w-full"
       >
         {%- if predictive_search.performed -%}
@@ -137,12 +132,11 @@
             <div class="grid gap-6 w-full">
               {%- if predictive_search.resources.queries.size > 0 -%}
                 <div class="grid gap-3 predictive-search-result search__box-item predictive-search-result--queries">
-                  <h4 class="h5 predictive-search-result__heading">
+                  <h4 id="predictive-search-queries" class="h5 predictive-search-result__heading">
                     {{- 'templates.search.suggestions' | t -}}
                   </h4>
                   <ul
                     id="predictive-search-results-queries-list"
-                    role="group"
                     aria-labelledby="predictive-search-queries"
                     class="predictive-search-result__list flex flex-wrap gap-x-5 gap-y-2"
                   >
@@ -150,8 +144,6 @@
                       <li
                         id="predictive-search-option-query-{{ forloop.index }}"
                         class="predictive-search-result__list-item"
-                        role="option"
-                        aria-selected="false"
                       >
                         <a href="{{ query.url }}" class="reversed-link" aria-label="{{ query.text }}">
                           {{ query.styled_text }}
@@ -163,22 +155,19 @@
               {%- endif -%}
               {%- if predictive_search.resources.products.size > 0 -%}
                 <div class="grid gap-3 predictive-search-result search__box-item predictive-search-result--products">
-                  <h4 class="h5 predictive-search-result__heading">
+                  <h4 id="predictive-search-products" class="h5 predictive-search-result__heading">
                     {{- 'templates.search.products' | t -}}
                   </h4>
                   <div class="grid">
                     <ul
                       id="predictive-search-results-products-list"
                       class="grid gap-4"
-                      role="group"
                       aria-labelledby="predictive-search-products"
                     >
                       {%- for product in predictive_search.resources.products -%}
                         <li
                           id="predictive-search-option-product-{{ forloop.index }}"
                           class="predictive-search__list-item"
-                          role="option"
-                          aria-selected="false"
                         >
                           <div class="flex items-center gap-3">
                             {%- if product.featured_media != blank -%}
@@ -186,7 +175,7 @@
                                 <img
                                   class=""
                                   src="{{ product.featured_media | image_url: width: 150 }}"
-                                  alt="{{ product.featured_media.alt }}"
+                                  alt="{% render 'media-alt', media: product.featured_media, product: product, escape_output: true %}"
                                   loading="lazy"
                                   width="100"
                                   is="image-lazy"
@@ -219,12 +208,11 @@
               {%- endif -%}
               {%- if predictive_search.resources.collections.size > 0 -%}
                 <div class="grid gap-3 predictive-search-result search__box-item predictive-search-result--collections">
-                  <h4 class="h5 predictive-search-result__heading">
+                  <h4 id="predictive-search-collection" class="h5 predictive-search-result__heading">
                     {{ 'templates.search.collections' | t }}
                   </h4>
                   <ul
                     id="predictive-search-results-collection-list"
-                    role="group"
                     aria-labelledby="predictive-search-collection"
                     class="predictive-search-result__list flex flex-wrap gap-x-5 gap-y-2"
                   >
@@ -232,8 +220,6 @@
                       <li
                         id="predictive-search-option-collection-{{ forloop.index }}"
                         class="predictive-search__list-item"
-                        role="option"
-                        aria-selected="false"
                       >
                         <a href="{{ collection.url }}" class="reversed-link">
                           {{ collection.title | escape }}
@@ -263,11 +249,10 @@
     {%- endfor -%}
 
     {%- if has_recipes -%}
-      <h4 class="h5 predictive-search-result__heading">Beast Blender Recipes</h4>
+      <h4 id="predictive-search-recipes" class="h5 predictive-search-result__heading">Beast Blender Recipes</h4>
       <ul
         id="predictive-search-results-recipes-list"
         class="grid gap-4"
-        role="group"
         aria-labelledby="predictive-search-recipes"
       >
         {%- for article in predictive_search.resources.articles -%}
@@ -275,8 +260,6 @@
             <li
               id="predictive-search-option-recipe-{{ forloop.index }}"
               class="predictive-search-result__list-item"
-              role="option"
-              aria-selected="false"
             >
               <div class="flex items-center gap-3">
                 <a href="{{ article.url }}" class="media-wrapper blocks-radius-sm">
@@ -303,11 +286,10 @@
     {%- endif -%}
 
     {%- if has_journal -%}
-      <h4 class="h5 predictive-search-result__heading search__box-item">Beast Living: Health Hub</h4>
+      <h4 id="predictive-search-journal" class="h5 predictive-search-result__heading search__box-item">Beast Living: Health Hub</h4>
       <ul
         id="predictive-search-results-journal-list"
         class="grid gap-4"
-        role="group"
         aria-labelledby="predictive-search-journal"
       >
         {%- for article in predictive_search.resources.articles -%}
@@ -315,8 +297,6 @@
             <li
               id="predictive-search-option-journal-{{ forloop.index }}"
               class="predictive-search-result__list-item"
-              role="option"
-              aria-selected="false"
             >
               <div class="flex items-center gap-3">
                 <a href="{{ article.url }}" class="media-wrapper blocks-radius-sm">
@@ -343,19 +323,16 @@
     {%- endif -%}
 
     {%- if filtered_pages.size > 0 -%}
-      <h4 class="h5 predictive-search-result__heading search__box-item"> Pages </h4>
+      <h4 id="predictive-search-pages" class="h5 predictive-search-result__heading search__box-item"> Pages </h4>
       <ul
         id="predictive-search-results-pages-list"
         class="predictive-search-result__list flex flex-wrap gap-x-5 gap-y-2"
-        role="group"
         aria-labelledby="predictive-search-pages"
       >
         {%- for page in filtered_pages -%}
           <li
             id="predictive-search-option-page-{{ forloop.index }}"
             class="predictive-search-result__list-item"
-            role="option"
-            aria-selected="false"
           >
             <a href="{{ page.url }}" class="reversed-link">
               {{ page.title | escape }}

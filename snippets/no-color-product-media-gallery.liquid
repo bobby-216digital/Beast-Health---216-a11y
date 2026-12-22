@@ -80,6 +80,7 @@
         {% for media in product.media %}
         {% render 'product-thumbnail',
           media: media,
+          product: product,
           media_count: media_count,
           position: position,
           desktop_layout: media_layout,
@@ -143,6 +144,7 @@
             data-media-position="{{ media_index }}"
             data-color="{{ get_color }}"
           >
+            {%- capture thumb_display_alt -%}{% render 'media-alt', media: media, product: product %}{%- endcapture -%}
             <div class="product__thumbs-container medium-blocks-radius media-wrapper">
               <div class="product__thumbs-inner" style="--aspect-ratio: 1">
                 {{
@@ -152,7 +154,7 @@
                     widths: '70, 100, 140, 150, 200, 300, 400',
                     sizes: '(max-width: 767px) calc((100vw - 30px) / 4), (max-width: 1023px) 70px, 150px',
                     id: thumbnail_id,
-                    alt: media.alt
+                    alt: thumb_display_alt
                   | escape
                 }}
               </div>
@@ -202,4 +204,9 @@
     }
   }
 </style>
+{%- assign badge_alt = badge_url.alt -%}
+{%- if badge_alt == blank -%}
+  {%- assign badge_alt = badge_url | image_url: width: 1 | split: '?' | first | split: '/' | last | split: '.' | first | replace: '_', ' ' | replace: '-', ' ' -%}
+{%- endif -%}
+<p class="visually-hidden">{{ badge_alt | escape }}</p>
 {% endif %}

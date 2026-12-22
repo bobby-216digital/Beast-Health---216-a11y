@@ -85,7 +85,8 @@
                   class: 'motion-reduce',
                   widths: '66, 100, 132, 200',
                   sizes: image_sizes,
-                  is: 'image-lazy'
+                  is: 'image-lazy',
+                  alt: ''
               }}
             </div>
           {%- else -%}
@@ -140,7 +141,7 @@
               aria-controls="{{ quick_view_modal_id }}"
               aria-haspopup="dialog"
             {% endif %}
-            aria-label="{{ 'products.product.choose_options' | t }}"
+            aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
             class="product-card__action-button product-card__atc btn btn--secondary"
           >
             <span class="product-card__atc-icon inline-flex">
@@ -171,7 +172,7 @@
               {% if variant.available == false %}
                 disabled
               {% endif %}
-              aria-label="{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}"
+              aria-label="{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}: {{ product.title | escape }}"
               class="product-card__action-button product-card__atc btn btn--secondary"
             >
               <span class="product-card__atc-icon inline-flex">

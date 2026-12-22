@@ -17,8 +17,8 @@
   endif
 
   assign video_id = video.id | default: video_url_id
-  assign video_alt = video.alt | default: description
-  assign alt = 'accessibility.load_video' | t: description: video_alt | escape
+  assign video_alt = video_alt | default: video.alt | default: description
+  assign alt = 'accessibility.load_video' | t: description: video_alt
   if cover_image != blank
     assign preview_image = cover_image
   elsif video != blank
@@ -59,16 +59,17 @@
             fetchpriority: fetchpriority,
             preload: 'auto',
             image_size: '800x'
+          | replace: '<img ', '<img alt="" '
         -}}
       {%- else -%}
         {%- if video_url_type == 'youtube' -%}
-          <iframe class="youtube__video"
+          <iframe title="Video" class="youtube__video"
             src="https://www.youtube.com/embed/{{ video_url_id }}?playsinline=1{% if controls %}&controls=1{% else %}&controls=0{% endif %}{% if autoplay %}&autoplay=1{% endif %}{% if muted %}&mute=1{% endif %}{% if loop %}&loop=1{% endif %}&playlist={{ video_url_id }}&enablejsapi=1&rel=0&modestbranding=1&origin={{ 'https://' | append: request.host | url_encode }}"
             allow="autoplay; encrypted-media"
             allowfullscreen="allowfullscreen"
           ></iframe>
         {%- elsif video_url_type == 'vimeo' -%}
-          <iframe class="vimeo__video"
+          <iframe title="Video" class="vimeo__video"
             src="https://player.vimeo.com/video/{{ video_url_id }}?autopause=1{% if controls %}&background=0{% else %}&background=1{% endif %}{% if autoplay %}&autoplay=1{% endif %}{% if muted %}&muted=1{% endif %}{% if loop %}&loop=1{% endif %}&transparent=0&responsive=1&portrait=0&title=0&byline=0"
             allow="autoplay; encrypted-media;"
             allowfullscreen="allowfullscreen"

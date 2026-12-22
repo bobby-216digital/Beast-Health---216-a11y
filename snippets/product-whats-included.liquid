@@ -14,9 +14,12 @@
 
   {%- if title != blank or description != blank or image != blank -%}
     <li class="included_product_wrap {% if free_label == 'true' %}included_product--free{% endif %}">
+      {%- if free_label == 'true' -%}
+        <span class="visually-hidden">Bonus</span>
+      {%- endif -%}
       {%- if image != blank -%}
         <div class="included_product-image">
-          <img src="{{ image }}" alt="{{ title }}">
+          <img src="{{ image }}" alt="">
         </div>
       {%- endif -%}
 

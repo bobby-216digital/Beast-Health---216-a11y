@@ -274,6 +274,12 @@
                 endif
               endif
 
+              # Autoplaying video always gets controls so it can be paused
+              assign video_controls = block.settings.show_video_controls
+              if block.settings.enable_video_autoplay
+                assign video_controls = true
+              endif
+
               assign loading       = 'lazy'
               assign fetchpriority = 'auto'
               if section.index < 2 and is_active
@@ -295,7 +301,7 @@
                   video_url:        block.settings.video_url,
                   muted:            block.settings.enable_video_autoplay,
                   autoplay:         block.settings.enable_video_autoplay,
-                  controls:         block.settings.show_video_controls,
+                  controls:         video_controls,
                   loop:             block.settings.enable_video_looping,
                   description:      block.settings.title,
                   cover_image:      block.settings.cover_image,

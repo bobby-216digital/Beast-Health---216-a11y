@@ -1,4 +1,53 @@
 /* ------ ADD TO CART ------ */
+// The cart drawer is a modal dialog, so a status message outside it isn't read while it's open
+function cartStatusRegion() {
+    const cart = document.getElementById("rebuy-cart");
+    if (!cart) return document.getElementById("CartStatus");
+    let region = cart.querySelector("[data-cart-status]");
+    if (!region) {
+        region = document.createElement("div");
+        region.className = "visually-hidden";
+        region.setAttribute("role", "status");
+        region.setAttribute("aria-live", "polite");
+        region.setAttribute("aria-atomic", "true");
+        region.setAttribute("data-cart-status", "");
+        region.id = "RebuyCartStatus";
+        cart.prepend(region);
+    }
+    // Read as the drawer's description when focus moves into it
+    const describedBy = (cart.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+    if (!describedBy.includes(region.id)) {
+        describedBy.unshift(region.id);
+        cart.setAttribute("aria-describedby", describedBy.join(" "));
+    }
+    return region;
+}
+
+// Set before the drawer opens so the message is read with the drawer when focus moves into it
+function announceCartStatus(message) {
+    if (!message) return;
+    const region = cartStatusRegion();
+    if (!region) return;
+    region.textContent = message;
+    clearTimeout(announceCartStatus.timer);
+    announceCartStatus.timer = setTimeout(() => {
+        region.textContent = "";
+    }, 10000);
+}
+
+function cartAddedMessage(item) {
+    const strings = (window.FoxTheme && FoxTheme.cartStrings) || {};
+    const added = strings.itemAdded || "Item added to your cart";
+    if (!item || !item.product_title) return added;
+    let title = item.product_title;
+    if (item.variant_title) title += " - " + item.variant_title;
+    return title + ". " + added;
+}
+
+document.addEventListener("product-ajax:added", function (e) {
+    announceCartStatus(cartAddedMessage(e.detail && e.detail.product));
+});
+
 // used on PLP atc button
 document.addEventListener("click", function (e) {
 
@@ -25,8 +74,14 @@ document.addEventListener("click", function (e) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
     })
-    .then((res) => res.json())
-    .then(() => {
+    .then((res) => res.json().then((item) => ({ ok: res.ok, item })))
+    .then(({ ok, item }) => {
+        if (ok) {
+            announceCartStatus(cartAddedMessage(item));
+        } else {
+            const strings = (window.FoxTheme && FoxTheme.cartStrings) || {};
+            announceCartStatus((strings.error || "Error") + ": " + (item.description || item.message || ""));
+        }
         Rebuy.SmartCart.show();
     })
     .catch((error) => {
@@ -166,8 +221,6 @@ document.addEventListener('DOMContentLoaded', function() {
 /* ------ PLP ------ */
   // Script to replace the swatch click from redirect to rather display the variant image
   $('body').on('click', '.product-card__swatches ul.swatches--product-card li', function(event) {
-    event.preventDefault();
-
     // Get the ATC button
     var atcButton = $(this).closest('.product-card').find('button.add-to-cart');
     // Get the swatch variant ID
@@ -220,9 +273,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if(variantStock == false ) {
-      atcButton.prop('disabled', true).text('Out of Stock');
+      atcButton.prop('disabled', true).find('.add-to-cart__text').text('Out of Stock');
     } else {
-      atcButton.prop('disabled', false).text('Add to Cart');
+      atcButton.prop('disabled', false).find('.add-to-cart__text').text('Add to Cart');
     }
   });
 
@@ -278,7 +331,7 @@ document.body.addEventListener('click', function(event) {
         $('.accessories_title').hide();
       } else {
         $('.accessories_title').fadeIn();
-        $('.accessories_title h3').text('Shop ' + selectedTitle + ' Accessories');
+        $('.accessories_title h3').text('Shop ' + selectedTitle + ' Accessories').prop('hidden', false);
       }
     });
   });
@@ -531,4 +584,26 @@ document.body.addEventListener('click', function(event) {
     select2.addEventListener('change', updateSelectOptions);
     select3.addEventListener('change', updateSelectOptions);
   });
+})();
+
+// Reduced motion: stop autoplaying videos and let the user start them with native controls
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function stopAutoplayVideos() {
+    if (!reduceMotion.matches) return;
+    document.querySelectorAll('video[autoplay]').forEach(function (video) {
+      video.removeAttribute('autoplay');
+      video.autoplay = false;
+      video.pause();
+      video.controls = true;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', stopAutoplayVideos);
+  } else {
+    stopAutoplayVideos();
+  }
+  reduceMotion.addEventListener('change', stopAutoplayVideos);
 })();

@@ -50,8 +50,8 @@
               data-url="{{ current_product.url }}"
               data-title="{{ current_product.metafields.global.title }}">
             <div class="compare_select_wrap">
-              <a href="{{ current_product.url }}">
-                <input type="radio" {% if current_product.handle == product.handle %}checked{% endif %}>
+              <a href="{{ current_product.url }}"{% if current_product.handle == product.handle %} aria-current="page"{% endif %}>
+                <input type="radio" tabindex="-1" aria-hidden="true" {% if current_product.handle == product.handle %}checked{% endif %}>
                 {{ current_product.metafields.global.title }}
               </a>
             </div>
@@ -76,8 +76,8 @@
         {% if current_product.title != blank %}
           <li class="{% if current_product.handle == product.handle %}active_bundle{% endif %}">
             <div class="compare_select_wrap">
-              <a href="{{ current_product.url }}">
-                <input type="radio" {% if current_product.handle == product.handle %}checked{% endif %}>
+              <a href="{{ current_product.url }}"{% if current_product.handle == product.handle %} aria-current="page"{% endif %}>
+                <input type="radio" tabindex="-1" aria-hidden="true" {% if current_product.handle == product.handle %}checked{% endif %}>
                 {{ current_product.metafields.global.title }}
               </a>
             </div>

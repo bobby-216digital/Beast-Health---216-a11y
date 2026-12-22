@@ -29,6 +29,7 @@
             </motion-element>
             {%- assign motion_delay = motion_delay | plus: 50 -%}
           {% when 'heading' %}
+            {%- if block.settings.heading != blank -%}
             <h2
               class="rich-text__heading {{ block.settings.heading_size }}"
               {{ block.shopify_attributes }}
@@ -40,6 +41,9 @@
                 %}
               </motion-element>
             </h2>
+            {%- else -%}
+            <div class="rich-text__heading {{ block.settings.heading_size }}" {{ block.shopify_attributes }}></div>
+            {%- endif -%}
             {%- assign motion_delay = motion_delay | plus: 50 -%}
           {% when 'text' %}
             <motion-element

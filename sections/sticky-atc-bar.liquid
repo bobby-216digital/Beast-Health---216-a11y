@@ -32,10 +32,9 @@
               class="motion-reduce"
               width="90"
               height="90"
-              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              alt=""
               data-default-src="{{ product.featured_image | image_url: width: 180 }}"
               data-product-image="{{ product.featured_image | image_url: width: 180 }}"
-              data-product-image-alt="{{ product.featured_image.alt | default: product.title | escape }}"
             >
           {%- else -%}
             {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
@@ -60,6 +59,7 @@
           <select
             name="id"
             class="sticky-atc-bar__variant-select form-control form-control--select"
+            aria-label="{{ 'products.product.product_variants' | t }}: {{ product.title | escape }}"
           >
             {%- for variant in product.variants -%}
               {%- liquid
@@ -106,6 +106,7 @@
                 type="number"
                 name="quantity"
                 id="Quantity-{{ section.id }}"
+                aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
                 data-cart-quantity="{{ cart_qty }}"
                 step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
                 value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"

@@ -439,6 +439,7 @@
                   controls: show_controls,
                   playsinline: true,
                   poster: beast_settings.poster
+                | replace: '<img ', '<img alt="" '
               }}
             {%- elsif has_poster -%}
               {{ beast_settings.poster | image_url: width: 1600 | image_tag: loading: loading, sizes: '(min-width: 768px) 60vw, 100vw', widths: '600, 900, 1200, 1600', alt: beast_settings.poster.alt | default: beast_settings.title | escape }}
