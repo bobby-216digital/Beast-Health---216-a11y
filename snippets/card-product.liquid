@@ -106,13 +106,9 @@
   class="product-card product-card-style-{{ settings.pcard_style }}{% if settings.pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}"
 >
   
-  {% assign pdp_badge = product.metafields.custom.pdp_badge.value %}
+  {% assign pdp_badge = product.metafields.custom.pdp_badge | media_tag %}
   {% if pdp_badge %}
-    {%- assign pdp_badge_alt = pdp_badge.alt -%}
-    {%- if pdp_badge_alt == blank -%}
-      {%- assign pdp_badge_alt = pdp_badge | image_url: width: 1 | split: '?' | first | split: '/' | last | split: '.' | first | replace: '_', ' ' | replace: '-', ' ' -%}
-    {%- endif -%}
-    <div class="plp__badge">{{ pdp_badge | image_url: width: 300 | image_tag: alt: pdp_badge_alt }}</div>
+    <div class="plp__badge">{{ pdp_badge }}</div>
   {% endif %}
 
   <div class="product-card__wrapper h-full">

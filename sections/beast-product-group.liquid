@@ -416,6 +416,9 @@
                           {% endif %}
                         >
                           {{- card.settings.button_label -}}
+                          {%- if card.settings.heading != blank -%}
+                            <span class="visually-hidden">: {{ card.settings.heading | strip_html | escape }}</span>
+                          {%- endif -%}
                         </a>
                       </div>
                     {%- endif -%}

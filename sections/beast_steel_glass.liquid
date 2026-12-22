@@ -99,8 +99,24 @@
                 </div>
               {%- endif -%}
               <div class="multicolumn-card__info">
+                {%- liquid
+                  # Name the linked product or collection so short titles like "Stainless Steel" stay unique
+                  assign link_target_title = ''
+                  assign link_url = block.settings.button_link | default: ''
+                  if link_url contains '/products/'
+                    assign link_handle = link_url | split: '/products/' | last | split: '?' | first | split: '/' | first
+                    assign link_target_title = all_products[link_handle].title
+                  elsif link_url contains '/collections/'
+                    assign link_handle = link_url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                    assign link_target_title = collections[link_handle].title
+                  endif
+                  assign link_title_text = block.settings.title | strip_html | strip
+                  if link_target_title == link_title_text
+                    assign link_target_title = ''
+                  endif
+                -%}
                 {%- if block.settings.title != blank -%}
-                  <h3 class="multicolumn-card__title {{ block.settings.heading_size }}"><a target="_self" href="{{ block.settings.button_link }}">{{ block.settings.title }}</a> </h3>
+                  <h3 class="multicolumn-card__title {{ block.settings.heading_size }}"><a target="_self" href="{{ block.settings.button_link }}">{{ block.settings.title }}{% if link_target_title != blank %}<span class="visually-hidden">: {{ link_target_title | escape }}</span>{% endif %}</a> </h3>
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
                   <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }}">
@@ -117,6 +133,9 @@
                     class="btn {{ block.settings.button_style }}"
                   >
                     {{- block.settings.button_label -}}
+                    {%- if link_target_title != blank -%}
+                      <span class="visually-hidden">: {{ link_target_title | escape }}</span>
+                    {%- endif -%}
                   </a>
                 {%- endif -%}
               </div>
